@@ -1,0 +1,21 @@
+const MAZE_COLOR = {
+  //*Semantic Colors
+  BLACK: '#070707',
+  GREY50: '#F2F2F2',
+  GREY100: '#E8E8E8',
+  GREY200: '#D1D1D1',
+  GREY300: '#BABABA',
+  GREY400: '#A3A3A3',
+  GREY500: '#8C8C8C',
+
+  WHITE: '#FFFFFF',
+
+  //* Theme_Colors
+  BRAND_LIGHTER: '#FFEFE7',
+  BRAND_LIGHT: '#FDC3A9',
+  BRAND_DEFAULT: '#F96B31',
+  BRAND_DARK: '#E55420',
+  BRAND_DARKER: '#B94318',
+}
+
+export default MAZE_COLOR
