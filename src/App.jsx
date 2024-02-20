@@ -7,7 +7,7 @@ function App() {
   return (
     <div style={{ backgroundColor: 'white' }}>
       <AllBarLawLogo />
-      <div style={{ ...MAZE_FONT.BODY_LG_18B }}>ALLBARLAW 초기세팅</div>
+      <p className='text-3xl font-bold underline'>Hello world!</p>
     </div>
   )
 }
