@@ -1,16 +1,25 @@
 //* react core
 
 //* external
+import styled from 'styled-components'
 
 //* internal
-import { IconWrap } from '../atoms'
+import { LogoBox } from '../atoms'
 
 const Header = () => {
   return (
-    <div className='flex-column w-full items-center justify-between px-8 py-8 pl-32 pr-32'>
-      <IconWrap />
-    </div>
+    <HeaderDiv>
+      <LogoBox />
+    </HeaderDiv>
   )
 }
 
 export default Header
+
+const HeaderDiv = styled.div`
+  width: 100%;
+  padding: 32px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+`

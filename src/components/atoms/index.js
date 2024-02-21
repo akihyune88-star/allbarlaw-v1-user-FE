@@ -1,3 +1,3 @@
-import IconWrap from './IconWrap'
+import LogoBox from './LogoBox'
 
-export { IconWrap }
+export { LogoBox }
