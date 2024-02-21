@@ -10,9 +10,7 @@ import { MAZE_FONT, MAZE_COLOR } from '../../constants/index'
 const LogoBox = () => {
   return (
     <LogoDiv>
-      <div>
-        <AllBarLawLogo />
-      </div>
+      <AllBarLawLogo />
       <p style={{ ...MAZE_FONT.HEADING_SM_20M, color: MAZE_COLOR.GREY500, lineHeight: 0 }}>당신의 억울함, 올바로!</p>
     </LogoDiv>
   )
