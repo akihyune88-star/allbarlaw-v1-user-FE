@@ -5,20 +5,39 @@ import styled from 'styled-components'
 
 //* internal
 import { HeaderMenuItem } from '../atoms'
+import { ROUTES } from '../../constants'
+import { useNavigate } from 'react-router-dom'
+import { useState } from 'react'
 
 const HeaderMenuList = () => {
-  const MENU = ['올바로 소개', '사례 찾기', '사례 모음', '사례 영상']
+  const [selectedMenu, setSelectedMenu] = useState(1)
+  const navigation = useNavigate()
 
   return (
     <HeaderMenuListDiv>
-      {MENU.map((menuitem, idx) => (
-        <HeaderMenuItem key={idx} menuitem={menuitem} />
+      {MENU.map(menuitem => (
+        <HeaderMenuItem
+          key={menuitem.name + menuitem.index}
+          itemName={menuitem.name}
+          selected={selectedMenu === menuitem.index}
+          onClick={() => {
+            setSelectedMenu(menuitem.index)
+            // navigation.navigate(menuitem.route)
+          }}
+        />
       ))}
     </HeaderMenuListDiv>
   )
 }
 
 export default HeaderMenuList
+
+const MENU = [
+  { index: 0, name: '올바로 소개', route: ROUTES.INTRO },
+  { index: 1, name: '사례 찾기', route: ROUTES.MAIN },
+  { index: 2, name: '사례 모음', route: ROUTES.CASELIST },
+  { index: 3, name: '사례 영상', route: ROUTES.CASEVIDEO },
+]
 
 const HeaderMenuListDiv = styled.div`
   display: flex;

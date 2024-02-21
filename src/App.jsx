@@ -7,13 +7,19 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './assets/fonts/pretendard.css'
 import { Header } from './components/organisms'
 import GlobalStyle from './components/GlobalStyle'
+import { ROUTES } from './constants'
 
 function App() {
   return (
     <BrowserRouter>
       <GlobalStyle />
       <Header />
-      <Routes>{/* <Route path={routes.HOME} element={<Home />} /> */}</Routes>
+      <Routes>
+        {/* <Route path={ROUTES.INTRO} element={<Home />} />
+        <Route path={ROUTES.MAIN} element={<Home />} />
+        <Route path={ROUTES.CASELIST} element={<Home />} />
+        <Route path={ROUTES.CASEVIDEO} element={<Home />} /> */}
+      </Routes>
     </BrowserRouter>
   )
 }
