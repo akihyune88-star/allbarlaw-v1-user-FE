@@ -11,8 +11,8 @@ const HeaderMenuItem = ({ itemName, selected, onClick }) => {
       <p
         style={{
           ...MAZE_FONT.HEADING_SM_20M,
-          fontWeight: 500,
-          color: `${selected ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.BLACK}`,
+          fontWeight: `${selected ? 700 : 500}`,
+          color: `${selected || itemName === '사례 찾기' ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.BLACK}`,
         }}
       >
         {itemName}

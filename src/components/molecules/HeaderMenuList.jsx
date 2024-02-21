@@ -10,7 +10,7 @@ import { ROUTES } from '../../constants'
 import { useState } from 'react'
 
 const HeaderMenuList = () => {
-  const [selectedMenu, setSelectedMenu] = useState(1)
+  const [selectedMenu, setSelectedMenu] = useState(-1)
   const navigation = useNavigate()
 
   return (
