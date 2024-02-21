@@ -4,7 +4,7 @@
 import styled from 'styled-components'
 
 //* internal
-import { LogoBox } from '../atoms'
+import { LogoBox, SearchInput } from '../atoms/index'
 import { HeaderMenuList } from '../molecules/index'
 
 const Header = () => {
@@ -14,6 +14,7 @@ const Header = () => {
         <LogoBox />
         <HeaderMenuList />
       </LeftWrapperDiv>
+      <SearchInput />
     </HeaderDiv>
   )
 }
@@ -21,10 +22,9 @@ const Header = () => {
 export default Header
 
 const HeaderDiv = styled.div`
-  width: 100%;
   padding: 32px 6%;
   display: flex;
-  /* justify-content: space-between; */
+  justify-content: space-between;
   align-items: center;
 `
 

@@ -5,10 +5,15 @@ import { MAZE_COLOR } from '../constants'
 const GlobalStyle = createGlobalStyle`
   body {
     background-color: ${MAZE_COLOR.WHITE};
-    height: 100%;
+    /* height: 100%; */
     margin: 0;
-    box-sizing: border-box;
   }
+
+  * {
+-webkit-box-sizing: border-box;
+   -moz-box-sizing: border-box;
+        box-sizing: border-box;
+}
 `
 
 export default GlobalStyle
