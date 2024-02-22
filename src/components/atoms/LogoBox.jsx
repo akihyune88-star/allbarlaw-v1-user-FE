@@ -11,7 +11,9 @@ const LogoBox = () => {
   return (
     <LogoDiv>
       <AllBarLawLogo />
-      <p style={{ ...MAZE_FONT.HEADING_SM_20M, color: MAZE_COLOR.GREY500, margin: 0 }}>당신의 억울함, 올바로!</p>
+      <p style={{ ...MAZE_FONT.HEADING_SM_20M, color: MAZE_COLOR.GREY500, margin: 0, paddingTop: '4px' }}>
+        당신의 억울함, 올바로!
+      </p>
     </LogoDiv>
   )
 }
@@ -20,8 +22,6 @@ export default LogoBox
 
 const LogoDiv = styled.div`
   display: flex;
-  height: 91px;
   flex-direction: column;
-  justify-content: space-between;
   align-items: flex-start;
 `

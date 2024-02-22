@@ -10,7 +10,11 @@ import { MAZE_FONT } from '../../constants'
 const SearchInput = () => {
   return (
     <SearchInputDiv>
-      <Input type='text' placeholder='찾고 싶은 사례를 입력하세요.' style={{ ...MAZE_FONT.HEADING_SM_20M }} />
+      <Input
+        type='text'
+        placeholder='찾고 싶은 사례를 입력하세요.'
+        style={{ ...MAZE_FONT.HEADING_SM_20M, padding: 0 }}
+      />
       <SearchIcon />
     </SearchInputDiv>
   )
@@ -23,7 +27,8 @@ const SearchInputDiv = styled.div`
   justify-content: space-between;
   align-items: center;
   width: 450px;
-  padding: 20px 30px;
+  margin-bottom: 2px;
+  padding: 16px 30px;
   border-radius: 60px;
   box-shadow:
     0px 0px 4px rgba(0, 0, 0, 0.1),
