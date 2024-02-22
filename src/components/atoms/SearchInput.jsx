@@ -5,7 +5,7 @@ import styled from 'styled-components'
 
 //* internal
 import { SearchIcon } from '../../assets/icons'
-import { MAZE_FONT } from '../../constants'
+import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 
 const SearchInput = () => {
   return (
@@ -39,4 +39,8 @@ const Input = styled.input`
   width: 90%;
   border: none;
   outline: none;
+
+  &::placeholder {
+    color: ${MAZE_COLOR.GREY300};
+  }
 `
