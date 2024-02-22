@@ -5,7 +5,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 
 //* internal
 import './assets/fonts/pretendard.css'
-import { Header } from './components/organisms'
+import { Footer, Header } from './components/organisms'
 import GlobalStyle from './components/GlobalStyle'
 import { ROUTES } from './constants'
 
@@ -20,6 +20,7 @@ function App() {
         <Route path={ROUTES.CASELIST} element={<Home />} />
         <Route path={ROUTES.CASEVIDEO} element={<Home />} /> */}
       </Routes>
+      <Footer />
     </BrowserRouter>
   )
 }
