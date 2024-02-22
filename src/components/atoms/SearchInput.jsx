@@ -27,7 +27,7 @@ const SearchInputDiv = styled.div`
   justify-content: space-between;
   align-items: center;
   width: 450px;
-  margin-bottom: 2px;
+  margin-bottom: 4px;
   padding: 16px 30px;
   border-radius: 60px;
   box-shadow:
