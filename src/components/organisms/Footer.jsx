@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import { MAZE_COLOR } from '../../constants'
+import { BREAK_POINT, MAZE_COLOR } from '../../constants'
 import { FooterBottomWeb, FooterBottomMobile, FooterTop } from '../atoms'
 
 const Footer = () => {
@@ -14,7 +14,7 @@ const Footer = () => {
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth
-      setIsMobile(width <= 768)
+      setIsMobile(width <= 1353)
     }
 
     window.addEventListener('resize', handleResize)
@@ -43,4 +43,8 @@ const ContainerDiv = styled.div`
   padding: 75px 120px;
   color: ${MAZE_COLOR.WHITE};
   font-family: Pretendard;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    padding: 40px 24px;
+  }
 `
