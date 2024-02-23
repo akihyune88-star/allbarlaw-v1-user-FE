@@ -4,7 +4,7 @@
 import styled from 'styled-components'
 
 //* internal
-import { MAZE_FONT, MAZE_COLOR } from '../../constants'
+import { MAZE_FONT, MAZE_COLOR } from '../../../constants'
 
 const FooterBottomMobile = () => {
   return (

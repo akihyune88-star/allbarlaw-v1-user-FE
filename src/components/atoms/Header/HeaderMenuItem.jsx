@@ -3,7 +3,7 @@
 //* external
 
 //* internal
-import { MAZE_FONT, MAZE_COLOR } from '../../constants/index'
+import { MAZE_FONT, MAZE_COLOR } from '../../../constants'
 
 const HeaderMenuItem = ({ itemName, selected, onClick }) => {
   return (

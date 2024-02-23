@@ -4,8 +4,8 @@
 import styled from 'styled-components'
 
 //* internal
-import { AllBarLawLogo } from '../../assets/icons/index'
-import { MAZE_FONT, MAZE_COLOR } from '../../constants/index'
+import { AllBarLawLogo } from '../../../assets/icons'
+import { MAZE_FONT, MAZE_COLOR } from '../../../constants'
 
 const LogoBox = () => {
   return (

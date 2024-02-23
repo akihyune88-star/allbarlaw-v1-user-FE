@@ -4,9 +4,9 @@
 import styled, { css } from 'styled-components'
 
 //* internal
-import { MAZE_COLOR } from '../../constants'
-import { AllBarLawIcon } from '../../assets/icons'
-import { BREAK_POINT } from '../../constants'
+import { MAZE_COLOR } from '../../../constants'
+import { AllBarLawIcon } from '../../../assets/icons'
+import { BREAK_POINT } from '../../../constants'
 
 const CompanyInfoBox = () => {
   return (
