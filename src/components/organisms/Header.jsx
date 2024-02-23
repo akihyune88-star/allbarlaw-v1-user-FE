@@ -23,7 +23,7 @@ export default Header
 
 const HeaderDiv = styled.div`
   width: 100%;
-  height: 155px;
+  /* height: 155px; */
   display: flex;
   padding: 32px 6%;
   justify-content: space-between;
