@@ -4,7 +4,6 @@
 import styled from 'styled-components'
 
 //* internal
-import { AccordionMenu } from '../components/organisms'
 
 const Main = () => {
   return <ContainerDiv></ContainerDiv>
