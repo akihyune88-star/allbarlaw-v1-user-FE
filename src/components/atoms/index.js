@@ -4,5 +4,6 @@ import SearchInput from './SearchInput'
 import FooterTop from './Footer/FooterTop'
 import FooterBottomWeb from './Footer/FooterBottomWeb'
 import FooterBottomMobile from './Footer/FooterBottomMobile'
+import AccordionItem from './AccordionItem'
 
-export { LogoBox, HeaderMenuItem, SearchInput, FooterTop, FooterBottomWeb, FooterBottomMobile }
+export { LogoBox, HeaderMenuItem, SearchInput, FooterTop, FooterBottomWeb, FooterBottomMobile, AccordionItem }
