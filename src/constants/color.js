@@ -11,11 +11,7 @@ const MAZE_COLOR = {
   WHITE: '#FFFFFF',
 
   //* Theme_Colors
-  BRAND_LIGHTER: '#FFEFE7',
-  BRAND_LIGHT: '#FDC3A9',
-  BRAND_DEFAULT: '#F96B31',
-  BRAND_DARK: '#E55420',
-  BRAND_DARKER: '#B94318',
+  MAIN_GREEN: '#08AC04',
 }
 
 export default MAZE_COLOR

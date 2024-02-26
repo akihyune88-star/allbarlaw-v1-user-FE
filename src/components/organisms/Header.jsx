@@ -1,0 +1,74 @@
+//* react core
+import { useEffect, useState } from 'react'
+
+//* external
+import styled from 'styled-components'
+
+//* internal
+import { LogoBox, SearchInput } from '../atoms/index'
+import { HeaderMenuList } from '../molecules/index'
+import { BREAK_POINT } from '../../constants'
+import { AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons'
+
+const Header = () => {
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth
+      setIsMobile(width <= BREAK_POINT.MOBILE)
+    }
+
+    window.addEventListener('resize', handleResize)
+    handleResize()
+
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  return (
+    <HeaderDiv>
+      {isMobile ? (
+        <>
+          <MenuIcon />
+          <AllBarLawLogoSmall />
+          <SearchGrayIcon />
+        </>
+      ) : (
+        <>
+          <LeftWrapperDiv>
+            <LogoBox />
+            <HeaderMenuList />
+          </LeftWrapperDiv>
+          <SearchInput />
+        </>
+      )}
+    </HeaderDiv>
+  )
+}
+
+export default Header
+
+const HeaderDiv = styled.div`
+  width: 100%;
+  display: flex;
+  padding: 32px 6%;
+  justify-content: space-between;
+  align-items: center;
+
+  @media (max-width: ${BREAK_POINT.PC_1280}px) {
+    padding: 20px 6%;
+  }
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    padding: 12px 4%;
+  }
+`
+
+const LeftWrapperDiv = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 80px;
+`

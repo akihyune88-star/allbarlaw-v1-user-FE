@@ -1,12 +1,28 @@
-import './App.css'
+//* react core
+
+//* external
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+
+//* internal
 import './assets/fonts/pretendard.css'
-import { MAZE_FONT } from './constants/index'
+import { Footer, Header } from './components/organisms'
+import GlobalStyle from './components/GlobalStyle'
+import { ROUTES } from './constants'
+import { Main } from './pages'
 
 function App() {
   return (
-    <>
-      <div style={{ ...MAZE_FONT.BODY_LG_18B }}>ALLBARLAW 초기세팅</div>
-    </>
+    <BrowserRouter>
+      <GlobalStyle />
+      <Header />
+      <Routes>
+        {/* <Route path={ROUTES.INTRO} element={<Home />} />
+        <Route path={ROUTES.CASELIST} element={<Home />} />
+        <Route path={ROUTES.CASEVIDEO} element={<Home />} /> */}
+        <Route path={ROUTES.MAIN} element={<Main />} />
+      </Routes>
+      <Footer />
+    </BrowserRouter>
   )
 }
 
