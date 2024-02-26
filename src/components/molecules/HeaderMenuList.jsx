@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 
 //* internal
 import { HeaderMenuItem } from '../atoms'
-import { ROUTES } from '../../constants'
+import { BREAK_POINT, ROUTES } from '../../constants'
 import { useState } from 'react'
 
 const HeaderMenuList = () => {
@@ -44,4 +44,8 @@ const HeaderMenuListDiv = styled.div`
   justify-content: space-between;
   align-items: center;
   gap: 40px;
+
+  @media (max-width: ${BREAK_POINT.PC_1280}px) {
+    gap: 20px;
+  }
 `

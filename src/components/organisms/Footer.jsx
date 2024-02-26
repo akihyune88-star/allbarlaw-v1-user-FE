@@ -14,7 +14,7 @@ const Footer = () => {
   useEffect(() => {
     const handleResize = () => {
       const width = window.innerWidth
-      setIsMobile(width <= 1353)
+      setIsMobile(width <= BREAK_POINT.MOBILE)
     }
 
     window.addEventListener('resize', handleResize)
