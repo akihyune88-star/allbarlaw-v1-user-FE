@@ -5,9 +5,7 @@ import styled from 'styled-components'
 
 //* internal
 import { CategoryBox, MainBackgroundMobile, SortBox } from '../../atoms'
-import MazeButton from '../../atoms/Button'
-import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
-import BlogList from '../BlogList'
+import { CardList } from '../../molecules'
 
 const MainMobile = () => {
   return (
@@ -15,7 +13,7 @@ const MainMobile = () => {
       <MainBackgroundMobile />
       <CategoryBox />
       <SortBox />
-      <BlogList />
+      <CardList />
     </ContainerDiv>
   )
 }

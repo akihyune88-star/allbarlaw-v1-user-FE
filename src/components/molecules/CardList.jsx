@@ -6,7 +6,7 @@ import styled from 'styled-components'
 //* internal
 import { BlogCard } from '../molecules'
 
-const BlogList = () => {
+const CardList = () => {
   return (
     <ContainerDiv>
       <BlogCard />
@@ -16,7 +16,7 @@ const BlogList = () => {
   )
 }
 
-export default BlogList
+export default CardList
 
 const ContainerDiv = styled.div`
   width: 100%;
