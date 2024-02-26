@@ -7,6 +7,7 @@ import styled from 'styled-components'
 import { CategoryBox, MainBackgroundMobile, SortBox } from '../../atoms'
 import MazeButton from '../../atoms/Button'
 import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import BlogCard from '../../molecules/BlogCard'
 
 const MainMobile = () => {
   return (
@@ -14,6 +15,7 @@ const MainMobile = () => {
       <MainBackgroundMobile />
       <CategoryBox />
       <SortBox />
+      <BlogCard />
     </ContainerDiv>
   )
 }

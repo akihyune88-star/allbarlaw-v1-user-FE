@@ -6,6 +6,9 @@ import SearchIconSmall from './SearchIconSmall.svg?react'
 import AllBarLawIcon from './AllbarlawIcon.svg?react'
 import SearchGrayIcon from './SearchGrayIcon.svg?react'
 import MenuIcon from './MenuIcon.svg?react'
+import HeartIcon from './HeartIcon.svg?react'
+import HeartFillIcon from './HeartFillIcon.svg?react'
+import ChevronRightIcon from './ChevronRightIcon.svg?react'
 
 export {
   AllBarLawLogoBig,
@@ -16,4 +19,7 @@ export {
   AllBarLawIcon,
   SearchGrayIcon,
   MenuIcon,
+  HeartIcon,
+  HeartFillIcon,
+  ChevronRightIcon,
 }
