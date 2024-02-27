@@ -5,13 +5,18 @@ import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import { LogoBox, SearchInput } from '../atoms/index'
-import { HeaderMenuList } from '../molecules/index'
+import { LogoBox, MobileMenu, SearchInput } from '../atoms'
+import { HeaderMenuList } from '../molecules'
 import { BREAK_POINT } from '../../constants'
 import { AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons'
 
 const Header = () => {
   const [isMobile, setIsMobile] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+  const handleMenuOpen = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen) // 토글
+  }
 
   useEffect(() => {
     const handleResize = () => {
@@ -31,9 +36,10 @@ const Header = () => {
     <HeaderDiv>
       {isMobile ? (
         <>
-          <MenuIcon />
+          {isMobileMenuOpen && <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />}
+          <MenuIcon onClick={handleMenuOpen} style={{ cursor: 'pointer' }} />
           <AllBarLawLogoSmall />
-          <SearchGrayIcon />
+          <SearchGrayIcon style={{ cursor: 'pointer' }} />
         </>
       ) : (
         <>

@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 
 //* internal
 import { HeaderMenuItem } from '../atoms'
-import { BREAK_POINT, ROUTES } from '../../constants'
+import { BREAK_POINT, MENU, ROUTES } from '../../constants'
 import { useState } from 'react'
 
 const HeaderMenuList = () => {
@@ -31,13 +31,6 @@ const HeaderMenuList = () => {
 }
 
 export default HeaderMenuList
-
-const MENU = [
-  { index: 0, name: '올바로 소개', route: ROUTES.INTRO },
-  { index: 1, name: '사례 찾기', route: ROUTES.MAIN },
-  { index: 2, name: '사례 모음', route: ROUTES.CASELIST },
-  { index: 3, name: '사례 영상', route: ROUTES.CASEVIDEO },
-]
 
 const HeaderMenuListDiv = styled.div`
   display: flex;

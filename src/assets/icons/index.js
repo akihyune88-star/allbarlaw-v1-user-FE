@@ -9,6 +9,7 @@ import MenuIcon from './MenuIcon.svg?react'
 import HeartIcon from './HeartIcon.svg?react'
 import HeartFillIcon from './HeartFillIcon.svg?react'
 import ChevronRightIcon from './ChevronRightIcon.svg?react'
+import CloseIcon from './CloseIcon.svg?react'
 
 export {
   AllBarLawLogoBig,
@@ -22,4 +23,5 @@ export {
   HeartIcon,
   HeartFillIcon,
   ChevronRightIcon,
+  CloseIcon,
 }
