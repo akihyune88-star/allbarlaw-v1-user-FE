@@ -15,7 +15,7 @@ const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   const handleMenuOpen = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen) // 토글
+    setIsMobileMenuOpen(!isMobileMenuOpen)
   }
 
   useEffect(() => {
