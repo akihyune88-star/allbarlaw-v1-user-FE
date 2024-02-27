@@ -9,6 +9,7 @@ import MainBackgroundMobile from './Main/MainBackgroundMobile'
 import CategoryBox from './CategoryBox'
 import SortBox from './SortBox'
 import Button from './Button'
+import GrayButton from './GrayButton'
 
 export {
   LogoBox,
@@ -22,4 +23,5 @@ export {
   CategoryBox,
   SortBox,
   Button,
+  GrayButton,
 }
