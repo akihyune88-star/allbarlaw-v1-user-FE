@@ -9,23 +9,19 @@ import CategoryArrowBox from '../atoms/CategoryArrowBox'
 import { BlogImg } from '../../assets/images'
 import { BREAK_POINT, MAZE_FONT } from '../../constants'
 
-const BlogCard = () => {
+const BlogCard = props => {
+  const { isLiked, category, specificCategory, title, content, blogImage } = props
+
   return (
     <ContainerDiv>
       <LikeAndCategoryWrapperDiv>
-        <LikeBox isLiked={false} count={212} />
-        <CategoryArrowBox category='재산범죄' specificCategory='사기/공갈' />
+        <LikeBox isLiked={isLiked} count={212} />
+        <CategoryArrowBox category={category} specificCategory={specificCategory} />
       </LikeAndCategoryWrapperDiv>
       <BlogWrapperDiv>
         <ContentWrapperDiv>
-          <TitleDiv>보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례</TitleDiv>
-          <ContentDiv>
-            보이스피싱 하위 조직원들에 대한 형량은 정부 지침 및 대검찰청 가이드라인에 따라 계속 늘어나고 있고, 구속율과
-            실형 선고율도 급속히높아졌는데요. 오늘은 바로 이 보이스피싱 인출책에 대하여 검찰 단계에서부터 기소를 막은,
-            3개가 보이스피싱 하위 조직원들에 대한 형량은 정부 지침 및 대검찰청 가이드라인에 따라 계속 늘어나고 있고,
-            구속율과 실형 선고율도 급속히높아졌는데요. 오늘은 바로 이 보이스피싱 인출책에 대하여 검찰 단계에서부터
-            기소를 막은, 3개가
-          </ContentDiv>
+          <TitleDiv>{title}</TitleDiv>
+          <ContentDiv>{content}</ContentDiv>
         </ContentWrapperDiv>
         <img src={BlogImg} alt='blogImage' />
       </BlogWrapperDiv>

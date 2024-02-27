@@ -4,16 +4,20 @@
 import styled from 'styled-components'
 
 //* internal
-import { BlogCard } from '../molecules'
+import { BlogCard, VideoCard } from '../molecules'
 import { GrayButton } from '../atoms'
 
-const CardList = () => {
+const CardList = ({ list, type, style }) => {
   return (
-    <ContainerDiv>
-      <BlogCard />
-      <BlogCard />
-      <BlogCard />
-      <GrayButton style={{ width: '100%' }}>블로그 더보기 (5/50)</GrayButton>
+    <ContainerDiv style={{ ...style }}>
+      {list.map((item, idx) => {
+        return type === 'blog' ? (
+          <BlogCard key={item.title + idx} {...item} />
+        ) : (
+          <VideoCard key={item.title + idx} {...item} />
+        )
+      })}
+      <GrayButton style={{ width: '100%' }}>{type === 'blog' ? '블로그' : '동영상'} 더보기 (5/50)</GrayButton>
     </ContainerDiv>
   )
 }
@@ -26,6 +30,6 @@ const ContainerDiv = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 20px 24px;
+  padding: 20px 24px 0px;
   gap: 20px;
 `
