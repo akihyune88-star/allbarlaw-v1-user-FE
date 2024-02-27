@@ -6,7 +6,7 @@ import styled from 'styled-components'
 //* internal
 import { MAZE_FONT, MAZE_COLOR } from '../../constants'
 
-const MazeButton = props => {
+const Button = props => {
   const { onClick, selected, style, children } = props
 
   return (
@@ -25,6 +25,8 @@ const MazeButton = props => {
   )
 }
 
+export default Button
+
 const ButtonWrapperDiv = styled.div`
   display: flex;
   justify-content: center;
@@ -33,5 +35,3 @@ const ButtonWrapperDiv = styled.div`
   border-radius: 60px;
   cursor: pointer;
 `
-
-export default MazeButton

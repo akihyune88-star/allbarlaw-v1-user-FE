@@ -4,14 +4,14 @@
 import styled from 'styled-components'
 
 //* internal
-import MazeButton from '../../atoms/Button'
-import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { Button } from '.'
+import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 
 const CategoryBox = () => {
   return (
     <ContainerDiv>
       <div style={{ ...MAZE_FONT.CAPTION_SM_12B, fontWeight: 700 }}>전체보기</div>
-      <MazeButton selected>분야 선택</MazeButton>
+      <Button selected>분야 선택</Button>
     </ContainerDiv>
   )
 }

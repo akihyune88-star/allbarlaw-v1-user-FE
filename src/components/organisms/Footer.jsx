@@ -43,8 +43,6 @@ const ContainerDiv = styled.div`
   padding: 75px 120px;
   color: ${MAZE_COLOR.WHITE};
   font-family: Pretendard;
-  bottom: 0px;
-  position: absolute;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     padding: 40px 24px;

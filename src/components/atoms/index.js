@@ -6,8 +6,9 @@ import FooterBottomWeb from './Footer/FooterBottomWeb'
 import FooterBottomMobile from './Footer/FooterBottomMobile'
 import AccordionItem from './AccordionItem'
 import MainBackgroundMobile from './Main/MainBackgroundMobile'
-import CategoryBox from './Main/CategoryBox'
-import SortBox from './Main/SortBox'
+import CategoryBox from './CategoryBox'
+import SortBox from './SortBox'
+import Button from './Button'
 
 export {
   LogoBox,
@@ -20,4 +21,5 @@ export {
   MainBackgroundMobile,
   CategoryBox,
   SortBox,
+  Button,
 }
