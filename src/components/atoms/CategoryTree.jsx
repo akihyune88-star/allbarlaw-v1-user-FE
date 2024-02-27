@@ -7,7 +7,7 @@ import { ChevronRightIcon } from '../../assets/icons'
 //* internal
 import { MAZE_FONT, MAZE_COLOR } from '../../constants'
 
-const CategoryArrowBox = ({ category, specificCategory }) => {
+const CategoryTree = ({ category, specificCategory }) => {
   return (
     <ContainerDiv>
       <div style={{ ...MAZE_FONT.CAPTION_SM_12M, color: MAZE_COLOR.GREY500 }}>{category}</div>
@@ -17,7 +17,7 @@ const CategoryArrowBox = ({ category, specificCategory }) => {
   )
 }
 
-export default CategoryArrowBox
+export default CategoryTree
 
 const ContainerDiv = styled.div`
   display: flex;

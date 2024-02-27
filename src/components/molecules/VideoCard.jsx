@@ -5,16 +5,15 @@ import styled from 'styled-components'
 
 //* internal
 import LikeBox from '../atoms/LikeBox'
-import CategoryArrowBox from '../atoms/CategoryArrowBox'
 import { VideoImg } from '../../assets/images'
-import { BREAK_POINT, MAZE_FONT } from '../../constants'
+import { CategoryTree } from '../atoms'
 
 const VideoCard = () => {
   return (
     <ContainerDiv>
       <img src={VideoImg} alt='VideoImg' style={{ width: '100%', borderRadius: '12px', marginBottom: '10px' }} />
       <LikeAndCategoryWrapperDiv>
-        <CategoryArrowBox category='재산범죄' specificCategory='사기/공갈' />
+        <CategoryTree category='재산범죄' specificCategory='사기/공갈' />
         <LikeBox isLiked={false} count={212} />
       </LikeAndCategoryWrapperDiv>
       <TitleDiv>보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례</TitleDiv>

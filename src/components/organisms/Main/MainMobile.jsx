@@ -1,17 +1,44 @@
 //* react core
+import { useEffect, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
 
 //* internal
 import { CategoryBox, MainBackgroundMobile, SortBox } from '../../atoms'
-import { CardList } from '../../molecules'
+import { CardList, MobileCategoryModal } from '../../molecules'
 
 const MainMobile = () => {
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [selectedCategory, setSelectedCategory] = useState({ category: '', subCategories: -1 })
+
+  const handleCategoryChange = (category, idx) => {
+    setSelectedCategory({ category, subCategories: idx })
+    setIsModalOpen(false)
+  }
+
+  //* 모달 떠 있을 때 body 스크롤 방지
+  useEffect(() => {
+    const body = document.querySelector('body')
+    body.style.overflow = isModalOpen ? 'hidden' : 'auto'
+
+    return () => {
+      body.style.overflow = 'auto'
+    }
+  }, [isModalOpen])
+
   return (
     <ContainerDiv>
+      {isModalOpen && (
+        <MobileCategoryModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          selectedCategory={selectedCategory}
+          handleCategoryChange={handleCategoryChange}
+        />
+      )}
       <MainBackgroundMobile />
-      <CategoryBox />
+      <CategoryBox onClick={() => setIsModalOpen(true)} />
       <SortBox />
       <CardList list={BlogList} type={'blog'} />
       <CardList list={VideoList} type={'video'} style={{ paddingBottom: '20px' }} />
@@ -27,7 +54,6 @@ const ContainerDiv = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  overflow-y: scroll;
 `
 
 //* TODO : 키 값 추후 변경

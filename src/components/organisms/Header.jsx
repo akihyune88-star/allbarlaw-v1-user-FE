@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import { LogoBox, MobileMenu, SearchInput } from '../atoms'
-import { HeaderMenuList } from '../molecules'
+import { LogoBox, SearchInput } from '../atoms'
+import { HeaderMenuList, MobileMenu } from '../molecules'
 import { BREAK_POINT } from '../../constants'
 import { AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons'
 

@@ -10,7 +10,8 @@ import CategoryBox from './CategoryBox'
 import SortBox from './SortBox'
 import Button from './Button'
 import GrayButton from './GrayButton'
-import MobileMenu from './Main/MobileMenu'
+import CategoryTree from './CategoryTree'
+import CategoryTable from './Main/CategoryTable'
 
 export {
   LogoBox,
@@ -25,5 +26,6 @@ export {
   SortBox,
   Button,
   GrayButton,
-  MobileMenu,
+  CategoryTree,
+  CategoryTable,
 }

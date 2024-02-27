@@ -5,9 +5,9 @@ import styled from 'styled-components'
 
 //* internal
 import LikeBox from '../atoms/LikeBox'
-import CategoryArrowBox from '../atoms/CategoryArrowBox'
 import { BlogImg } from '../../assets/images'
 import { BREAK_POINT, MAZE_FONT } from '../../constants'
+import { CategoryTree } from '../atoms'
 
 const BlogCard = props => {
   const { isLiked, category, specificCategory, title, content, blogImage } = props
@@ -16,7 +16,7 @@ const BlogCard = props => {
     <ContainerDiv>
       <LikeAndCategoryWrapperDiv>
         <LikeBox isLiked={isLiked} count={212} />
-        <CategoryArrowBox category={category} specificCategory={specificCategory} />
+        <CategoryTree category={category} specificCategory={specificCategory} />
       </LikeAndCategoryWrapperDiv>
       <BlogWrapperDiv>
         <ContentWrapperDiv>

@@ -1,4 +1,5 @@
 //* react core
+import { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -7,11 +8,13 @@ import styled from 'styled-components'
 import { Button } from '.'
 import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 
-const CategoryBox = () => {
+const CategoryBox = ({ onClick }) => {
   return (
     <ContainerDiv>
       <div style={{ ...MAZE_FONT.CAPTION_SM_12B, fontWeight: 700 }}>전체보기</div>
-      <Button selected>분야 선택</Button>
+      <Button selected onClick={onClick}>
+        분야 선택
+      </Button>
     </ContainerDiv>
   )
 }
