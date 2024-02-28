@@ -42,13 +42,13 @@ export default CategoryTable
 const ContainerDiv = styled.div`
   width: 100%;
   height: 100%;
-  overflow-y: auto;
+  overflow-y: scroll;
 
   table {
     border-collapse: collapse;
     width: 100%;
-    border: 1px solid ${MAZE_COLOR.GREY50};
     height: 100%;
+    border: 1px solid ${MAZE_COLOR.GREY50};
   }
 
   td {

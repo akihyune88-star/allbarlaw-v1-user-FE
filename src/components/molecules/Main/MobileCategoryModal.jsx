@@ -39,14 +39,14 @@ const BackdropDiv = styled.div`
 
 const ModalContainerDiv = styled.div`
   width: 100%;
+  height: 91%;
   display: ${({ $isOpen }) => ($isOpen ? 'flex' : 'none')};
   flex-direction: column;
   align-items: center;
   position: fixed;
-  top: 60px;
+  bottom: 0px;
   right: 12px;
   width: calc(100% - 24px);
-  height: 100%;
   border-radius: 8px;
   background-color: ${MAZE_COLOR.WHITE};
   z-index: 3;
