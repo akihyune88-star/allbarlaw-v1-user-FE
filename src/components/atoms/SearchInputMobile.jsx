@@ -9,11 +9,11 @@ import { ChevronLeftIcon, CloseCircleIcon, SearchGrayIcon } from '../../assets/i
 import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 
 const SearchInputMobile = ({ searchValue, onChange }) => {
-  const navigation = useNavigate()
+  const navigate = useNavigate()
 
   return (
     <ContainerDiv>
-      <ChevronLeftIcon style={{ cursor: 'poiner' }} onClick={() => navigation.pop()} />
+      <ChevronLeftIcon style={{ cursor: 'poiner' }} onClick={() => navigate(-1)} />
       <InputWrapperDiv>
         <SearchGrayIcon />
         <Input

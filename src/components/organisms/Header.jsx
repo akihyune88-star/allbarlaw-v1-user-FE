@@ -1,6 +1,6 @@
 //* react core
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 //* external
 import styled from 'styled-components'
@@ -12,6 +12,10 @@ import { BREAK_POINT, ROUTES } from '../../constants'
 import { AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons'
 
 const Header = () => {
+  const location = useLocation()
+
+  if (location.pathname === ROUTES.SEARCHMOBILE) return null
+
   const [isMobile, setIsMobile] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 

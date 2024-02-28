@@ -11,7 +11,7 @@ import { useState } from 'react'
 
 const HeaderMenuList = () => {
   const [selectedMenu, setSelectedMenu] = useState(-1)
-  const navigation = useNavigate()
+  const navigate = useNavigate()
 
   return (
     <HeaderMenuListDiv>
@@ -22,7 +22,7 @@ const HeaderMenuList = () => {
           selected={selectedMenu === menuitem.index}
           onClick={() => {
             setSelectedMenu(menuitem.index)
-            // navigation.navigate(menuitem.route)
+            //navigate(menuitem.route)
           }}
         />
       ))}
