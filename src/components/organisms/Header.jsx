@@ -1,5 +1,6 @@
 //* react core
 import { useEffect, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 
 //* external
 import styled from 'styled-components'
@@ -7,12 +8,14 @@ import styled from 'styled-components'
 //* internal
 import { LogoBox, SearchInput } from '../atoms'
 import { HeaderMenuList, MobileMenu } from '../molecules'
-import { BREAK_POINT } from '../../constants'
+import { BREAK_POINT, ROUTES } from '../../constants'
 import { AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons'
 
 const Header = () => {
   const [isMobile, setIsMobile] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+  const navigate = useNavigate()
 
   const handleMenuOpen = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
@@ -39,7 +42,7 @@ const Header = () => {
           {isMobileMenuOpen && <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />}
           <MenuIcon onClick={handleMenuOpen} style={{ cursor: 'pointer' }} />
           <AllBarLawLogoSmall />
-          <SearchGrayIcon style={{ cursor: 'pointer' }} />
+          <SearchGrayIcon style={{ cursor: 'pointer' }} onClick={() => navigate(ROUTES.SEARCHMOBILE)} />
         </>
       ) : (
         <>

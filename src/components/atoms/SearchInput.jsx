@@ -26,16 +26,16 @@ const SearchInput = () => {
   }, [])
 
   return (
-    <SearchInputDiv>
+    <ContainerDiv>
       <Input type='text' placeholder='찾고 싶은 사례를 입력하세요.' />
       {isMid ? <SearchIconSmall /> : <SearchIconBig />}
-    </SearchInputDiv>
+    </ContainerDiv>
   )
 }
 
 export default SearchInput
 
-const SearchInputDiv = styled.div`
+const ContainerDiv = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;

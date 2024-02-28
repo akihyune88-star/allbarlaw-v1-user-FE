@@ -12,6 +12,7 @@ import Button from './Button'
 import GrayButton from './GrayButton'
 import CategoryTree from './CategoryTree'
 import CategoryTable from './Main/CategoryTable'
+import SearchInputMobile from './SearchInputMobile'
 
 export {
   LogoBox,
@@ -28,4 +29,5 @@ export {
   GrayButton,
   CategoryTree,
   CategoryTable,
+  SearchInputMobile,
 }
