@@ -14,14 +14,16 @@ function App() {
   return (
     <BrowserRouter>
       <GlobalStyle />
-      <Header />
-      <Routes>
-        {/* <Route path={ROUTES.INTRO} element={<Home />} />
+      <div style={{ minHeight: '65vh' }}>
+        <Header />
+        <Routes>
+          {/* <Route path={ROUTES.INTRO} element={<Home />} />
         <Route path={ROUTES.CASELIST} element={<Home />} />
         <Route path={ROUTES.CASEVIDEO} element={<Home />} /> */}
-        <Route path={ROUTES.MAIN} element={<Main />} />
-        <Route path={ROUTES.SEARCHMOBILE} element={<SearchMobile />} />
-      </Routes>
+          <Route path={ROUTES.MAIN} element={<Main />} />
+          <Route path={ROUTES.SEARCHMOBILE} element={<SearchMobile />} />
+        </Routes>
+      </div>
       <Footer />
     </BrowserRouter>
   )
