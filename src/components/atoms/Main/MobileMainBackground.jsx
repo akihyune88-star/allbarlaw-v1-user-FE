@@ -8,7 +8,7 @@ import styled from 'styled-components'
 import { MainBackground } from '../../../assets/images'
 import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
 
-const MainBackgroundMobile = () => {
+const MobileMainBackground = () => {
   return (
     <ContainerDiv>
       <ImageDiv style={{ ...MAZE_FONT.BODY_SM_16M, color: MAZE_COLOR.WHITE }}>정제된 법률정보 사례 찾기</ImageDiv>
@@ -16,7 +16,7 @@ const MainBackgroundMobile = () => {
   )
 }
 
-export default MainBackgroundMobile
+export default MobileMainBackground
 
 const ContainerDiv = styled.div`
   width: 100%;

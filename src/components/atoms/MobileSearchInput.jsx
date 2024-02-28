@@ -8,7 +8,7 @@ import styled from 'styled-components'
 import { ChevronLeftIcon, CloseCircleIcon, SearchGrayIcon } from '../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 
-const SearchInputMobile = ({ searchValue, onChange }) => {
+const MobileSearchInput = ({ searchValue, onChange }) => {
   const navigate = useNavigate()
 
   return (
@@ -28,7 +28,7 @@ const SearchInputMobile = ({ searchValue, onChange }) => {
   )
 }
 
-export default SearchInputMobile
+export default MobileSearchInput
 
 const ContainerDiv = styled.div`
   display: flex;

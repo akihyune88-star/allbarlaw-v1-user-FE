@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import { CategoryBox, MainBackgroundMobile, SortBox } from '../../atoms'
+import { CategoryBox, MobileMainBackground, SortBox } from '../../atoms'
 import { CardList, MobileCategoryModal } from '../../molecules'
 
 const MainMobile = () => {
@@ -37,7 +37,7 @@ const MainMobile = () => {
           handleCategoryChange={handleCategoryChange}
         />
       )}
-      <MainBackgroundMobile />
+      <MobileMainBackground />
       <CategoryBox onClick={() => setIsModalOpen(true)} />
       <SortBox />
       <CardList list={BlogList} type={'blog'} />

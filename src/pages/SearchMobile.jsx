@@ -5,7 +5,7 @@ import { useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import SearchInputMobile from '../components/atoms/SearchInputMobile'
+import { MobileSearchInput } from '../components/atoms'
 
 const SearchMobile = () => {
   const [searchValue, setSearchValue] = useState('')
@@ -14,7 +14,8 @@ const SearchMobile = () => {
 
   return (
     <ContainerDiv>
-      <SearchInputMobile searchValue={searchValue} onChange={handleChangeSearchValue} />
+      <MobileSearchInput searchValue={searchValue} onChange={handleChangeSearchValue} />
+      {!!searchValue.length}
     </ContainerDiv>
   )
 }

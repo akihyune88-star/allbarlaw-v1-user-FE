@@ -6,7 +6,7 @@ import styled from 'styled-components'
 
 //* internal
 import { BREAK_POINT, MAZE_COLOR } from '../../constants'
-import { FooterBottomWeb, FooterBottomMobile, FooterTop } from '../atoms'
+import { FooterTop, MobileFooterBottom, WebFooterBottom } from '../atoms'
 
 const Footer = () => {
   const [isMobile, setIsMobile] = useState(false)
@@ -28,7 +28,7 @@ const Footer = () => {
   return (
     <ContainerDiv>
       <FooterTop />
-      {isMobile ? <FooterBottomMobile /> : <FooterBottomWeb />}
+      {isMobile ? <MobileFooterBottom /> : <WebFooterBottom />}
     </ContainerDiv>
   )
 }
