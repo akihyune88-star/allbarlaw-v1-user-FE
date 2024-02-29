@@ -20,7 +20,7 @@ const CategoryTable = ({ selectedCategory, handleCategoryChange }) => {
                     <StyledLi
                       key={subIdx}
                       onClick={() => handleCategoryChange(category.category, subIdx)}
-                      selected={
+                      $selected={
                         selectedCategory.category === category.category && selectedCategory.subCategories === subIdx
                       }
                     >
@@ -83,7 +83,7 @@ const StyledLi = styled.li`
   border-bottom: 1px solid ${MAZE_COLOR.GREY50};
   cursor: pointer;
 
-  background-color: ${({ selected }) => (selected ? '#08AC040D' : 'transparent')};
-  color: ${({ selected }) => (selected ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.BLACK)};
-  font-weight: ${({ selected }) => (selected ? '700' : '500')};
+  background-color: ${({ $selected }) => ($selected ? '#08AC040D' : 'transparent')};
+  color: ${({ $selected }) => ($selected ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.BLACK)};
+  font-weight: ${({ $selected }) => ($selected ? '700' : '500')};
 `

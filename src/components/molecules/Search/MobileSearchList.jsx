@@ -19,8 +19,6 @@ const MobileSearchList = () => {
 export default MobileSearchList
 
 const ContainerDiv = styled.div`
-  display: flex;
-  flex-direction: column;
   width: 100%;
   height: 100vh;
   overflow-y: scroll;

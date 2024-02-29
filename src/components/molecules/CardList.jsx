@@ -30,6 +30,6 @@ const ContainerDiv = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 20px 24px 0px;
+  padding: 0px 24px;
   gap: 20px;
 `

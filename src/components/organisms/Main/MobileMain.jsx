@@ -34,7 +34,7 @@ const MainMobile = () => {
       <MobileMainBackground />
       <CategoryBox onClick={() => setIsModalOpen(true)} />
       <SortBox />
-      <CardList list={BlogList} type={'blog'} />
+      <CardList list={BlogList} type={'blog'} style={{ paddingTop: '20px' }} />
       <CardList list={VideoList} type={'video'} style={{ paddingBottom: '20px' }} />
     </ContainerDiv>
   )

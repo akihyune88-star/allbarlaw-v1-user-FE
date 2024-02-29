@@ -8,6 +8,7 @@ import styled from 'styled-components'
 import useBodyOverflow from '../../hooks'
 import { MobileSearchInput } from '../../components/atoms'
 import { MobileSearchList } from '../../components/molecules'
+import { MobileSearchResultList } from '../../components/organisms'
 
 const MobileSearch = () => {
   const [searchValue, setSearchValue] = useState('')
@@ -19,7 +20,7 @@ const MobileSearch = () => {
   return (
     <ContainerDiv>
       <MobileSearchInput searchValue={searchValue} onChange={handleChangeSearchValue} />
-      {!!searchValue.length ? <MobileSearchList /> : <div>hi</div>}
+      {!!searchValue.length ? <MobileSearchList /> : <MobileSearchResultList />}
     </ContainerDiv>
   )
 }
