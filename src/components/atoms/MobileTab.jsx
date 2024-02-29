@@ -11,7 +11,7 @@ const MobileTab = ({ selectedTab, setSelectedTab }) => {
     <ContainerDiv>
       {TAB.map((tab, idx) => (
         <TabDiv key={idx} onClick={() => setSelectedTab(idx)} $selected={selectedTab === idx}>
-          <div>{tab}</div>
+          <p>{tab}</p>
         </TabDiv>
       ))}
     </ContainerDiv>
@@ -28,16 +28,17 @@ const ContainerDiv = styled.div`
   align-items: center;
   padding: 0px 48px;
   border-bottom: 2px solid ${MAZE_COLOR.GREY50};
-  position: relative;
 `
 
 const TabDiv = styled.div`
+  position: relative;
   padding: 8px;
   cursor: pointer;
   border-bottom: 2px solid ${({ $selected }) => ($selected ? MAZE_COLOR.BLACK : 'none')};
   font-weight: 700;
+  bottom: -1px;
 
-  div {
+  p {
     color: ${({ $selected }) => ($selected ? MAZE_COLOR.BLACK : MAZE_COLOR.GREY300)};
   }
 `
