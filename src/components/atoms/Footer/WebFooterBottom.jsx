@@ -17,7 +17,6 @@ const FooterBottomWeb = () => {
           ...MAZE_FONT.CAPTION_LG_14M,
           color: MAZE_COLOR.WHITE,
           marginBottom: '40px',
-          lineHeight: '14px',
         }}
       >
         {`본 사이트는 포털사이트에 공개된 컨텐츠를 기반으로 전제된 정보를 전달하기 위해 운영중 입니다. 해당 정보는 법률적 자문이나 해석을 위하여 제공되는 것이 아닙니다.\n 

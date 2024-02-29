@@ -13,7 +13,6 @@ const FooterBottomMobile = () => {
         style={{
           whiteSpace: 'pre-line',
           marginBottom: '40px',
-          lineHeight: '7px',
         }}
       >
         {`
@@ -26,7 +25,6 @@ const FooterBottomMobile = () => {
         style={{
           whiteSpace: 'no-wrap',
           marginBottom: '25px',
-          lineHeight: '14px',
         }}
       >
         {`본 사이트는 포털사이트에 공개된 컨텐츠를 기반으로 전제된 정보를 전달하기 위해 운영중 입니다. 해당 정보는 법률적 자문이나 해석을 위하여 제공되는 것이 아닙니다. 사이트에서 취득한 정보로 통해 사건 해결 사례를 보여주는 것이며, 해당 해결 사례가 항상 동일하지 않음을 유의하시기 바랍니다. 
@@ -36,7 +34,6 @@ const FooterBottomMobile = () => {
         style={{
           whiteSpace: 'pre-line',
           marginBottom: '18px',
-          lineHeight: '7px',
         }}
       >
         {`

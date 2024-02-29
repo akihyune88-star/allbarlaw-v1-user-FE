@@ -1,0 +1,104 @@
+//* react core
+import { useState } from 'react'
+
+//* external
+import styled from 'styled-components'
+
+//* internal
+import { CardList } from '../../molecules'
+import { MobileTab } from '../../atoms'
+import { MAZE_FONT, MAZE_COLOR } from '../../../constants'
+
+const MobileSearchResultList = ({ searchResult }) => {
+  const [selectedTab, setSelectedTab] = useState(0)
+
+  return (
+    <ContainerDiv>
+      <MobileTab selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
+      {selectedTab < 2 && (
+        <>
+          <CaseNumberDiv>
+            블로그 사례 <span>195건</span>
+          </CaseNumberDiv>
+          <CardList list={BlogList} type={'blog'} style={{ paddingBottom: selectedTab === 1 ? '20px' : '0px' }} />
+        </>
+      )}
+      {(selectedTab === 0 || selectedTab === 2) && (
+        <>
+          <CaseNumberDiv>
+            동영상 사례 <span>195건</span>
+          </CaseNumberDiv>
+          <CardList list={VideoList} type={'video'} style={{ paddingBottom: '20px' }} />
+        </>
+      )}
+    </ContainerDiv>
+  )
+}
+
+export default MobileSearchResultList
+
+const ContainerDiv = styled.div`
+  width: 100%;
+`
+
+const CaseNumberDiv = styled.div`
+  ${MAZE_FONT.BODY_SM_16B}
+  font-weight: 700;
+  padding: 16px 24px;
+
+  span {
+    color: ${MAZE_COLOR.MAIN_GREEN};
+  }
+`
+
+//* TODO : 키 값 추후 변경
+const BlogList = [
+  {
+    isLiked: false,
+    category: '재산범죄',
+    specificCategory: '사기/공갈',
+    title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
+    content:
+      '보이스피싱 하위 조직원들에 대한 형량은 정부 지침 및 대검찰청 가이드라인에 따라 계속 늘어나고 있고, 구속율과 실형 선고율도 급속히높아졌는데요. 오늘은 바로 이 보이스피싱 인출책에 대하여 검찰 단계에서부터 기소를 막은, 3개가 보이스피싱 하위 조직원들에 대한 형량은 정부 지침 및 대검찰청 가이드라인에 따라 계속 늘어나고 있고, 구속율과 실형 선고율도 급속히높아졌는데요. 오늘은 바로 이 보이스피싱 인출책에 대하여 검찰 단계에서부터 기소를 막은, 3개가',
+    blogImage: '',
+  },
+  {
+    isLiked: false,
+    category: '재산범죄',
+    specificCategory: '사기/공갈',
+    title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
+    content:
+      '보이스피싱 하위 조직원들에 대한 형량은 정부 지침 및 대검찰청 가이드라인에 따라 계속 늘어나고 있고, 구속율과 실형 선고율도 급속히높아졌는데요. 오늘은 바로 이 보이스피싱 인출책에 대하여 검찰 단계에서부터 기소를 막은, 3개가 보이스피싱 하위 조직원들에 대한 형량은 정부 지침 및 대검찰청 가이드라인에 따라 계속 늘어나고 있고, 구속율과 실형 선고율도 급속히높아졌는데요. 오늘은 바로 이 보이스피싱 인출책에 대하여 검찰 단계에서부터 기소를 막은, 3개가',
+    blogImage: '',
+  },
+  {
+    isLiked: false,
+    category: '재산범죄',
+    specificCategory: '사기/공갈',
+    title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
+    content:
+      '보이스피싱 하위 조직원들에 대한 형량은 정부 지침 및 대검찰청 가이드라인에 따라 계속 늘어나고 있고, 구속율과 실형 선고율도 급속히높아졌는데요. 오늘은 바로 이 보이스피싱 인출책에 대하여 검찰 단계에서부터 기소를 막은, 3개가 보이스피싱 하위 조직원들에 대한 형량은 정부 지침 및 대검찰청 가이드라인에 따라 계속 늘어나고 있고, 구속율과 실형 선고율도 급속히높아졌는데요. 오늘은 바로 이 보이스피싱 인출책에 대하여 검찰 단계에서부터 기소를 막은, 3개가',
+    blogImage: '',
+  },
+]
+
+const VideoList = [
+  {
+    isLiked: false,
+    category: '재산범죄',
+    specificCategory: '사기/공갈',
+    title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
+  },
+  {
+    isLiked: false,
+    category: '재산범죄',
+    specificCategory: '사기/공갈',
+    title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
+  },
+  {
+    isLiked: false,
+    category: '재산범죄',
+    specificCategory: '사기/공갈',
+    title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
+  },
+]

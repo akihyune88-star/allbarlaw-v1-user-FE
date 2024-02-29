@@ -1,16 +1,30 @@
 //* react core
+import { useEffect, useState } from 'react'
 
 //* external
-import styled from 'styled-components'
+import { MobileMain, WebMain } from '../components/organisms'
+import { BREAK_POINT } from '../constants'
 
 //* internal
 
 const Main = () => {
-  return <ContainerDiv></ContainerDiv>
+  const [isMobile, setIsMobile] = useState(false)
+
+  useEffect(() => {
+    const handleResize = () => {
+      const width = window.innerWidth
+      setIsMobile(width <= BREAK_POINT.MOBILE)
+    }
+
+    window.addEventListener('resize', handleResize)
+    handleResize()
+
+    return () => {
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  return <>{isMobile ? <MobileMain /> : <WebMain />}</>
 }
 
 export default Main
-
-const ContainerDiv = styled.div`
-  padding: 0px 250px;
-`

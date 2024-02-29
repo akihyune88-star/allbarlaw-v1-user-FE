@@ -1,17 +1,29 @@
 //* react core
 import { useEffect, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 //* external
 import styled from 'styled-components'
 
 //* internal
-import { LogoBox, SearchInput } from '../atoms/index'
-import { HeaderMenuList } from '../molecules/index'
-import { BREAK_POINT } from '../../constants'
+import { LogoBox, SearchInput } from '../atoms'
+import { HeaderMenuList, MobileMenu } from '../molecules'
+import { BREAK_POINT, ROUTES } from '../../constants'
 import { AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons'
 
 const Header = () => {
+  const location = useLocation()
+
+  if (location.pathname === ROUTES.SEARCHMOBILE) return null
+
   const [isMobile, setIsMobile] = useState(false)
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
+  const navigate = useNavigate()
+
+  const handleMenuOpen = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen)
+  }
 
   useEffect(() => {
     const handleResize = () => {
@@ -31,9 +43,10 @@ const Header = () => {
     <HeaderDiv>
       {isMobile ? (
         <>
-          <MenuIcon />
+          {isMobileMenuOpen && <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />}
+          <MenuIcon onClick={handleMenuOpen} style={{ cursor: 'pointer' }} />
           <AllBarLawLogoSmall />
-          <SearchGrayIcon />
+          <SearchGrayIcon style={{ cursor: 'pointer' }} onClick={() => navigate(ROUTES.SEARCHMOBILE)} />
         </>
       ) : (
         <>

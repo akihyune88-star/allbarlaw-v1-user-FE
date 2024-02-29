@@ -2,5 +2,7 @@ import MAZE_COLOR from './color'
 import MAZE_FONT from './font'
 import ROUTES from './routes'
 import BREAK_POINT from './breakPoint'
+import MENU from './menu'
+import CATEGORY from './category'
 
-export { MAZE_COLOR, MAZE_FONT, ROUTES, BREAK_POINT }
+export { MAZE_COLOR, MAZE_FONT, ROUTES, BREAK_POINT, MENU, CATEGORY }
