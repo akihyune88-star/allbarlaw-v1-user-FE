@@ -5,11 +5,11 @@ import { useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import { MobileSearchInput } from '../components/atoms'
-import { MobileSearchList } from '../components/molecules'
-import useBodyOverflow from '../hooks'
+import useBodyOverflow from '../../hooks'
+import { MobileSearchInput } from '../../components/atoms'
+import { MobileSearchList } from '../../components/molecules'
 
-const SearchMobile = () => {
+const MobileSearch = () => {
   const [searchValue, setSearchValue] = useState('')
 
   const handleChangeSearchValue = value => setSearchValue(value)
@@ -24,7 +24,7 @@ const SearchMobile = () => {
   )
 }
 
-export default SearchMobile
+export default MobileSearch
 
 const ContainerDiv = styled.div`
   min-height: 100%;

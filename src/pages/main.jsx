@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react'
 
 //* external
-import { MainMobile, MainWeb } from '../components/organisms'
+import { MobileMain, WebMain } from '../components/organisms'
 import { BREAK_POINT } from '../constants'
 
 //* internal
@@ -24,7 +24,7 @@ const Main = () => {
     }
   }, [])
 
-  return <>{isMobile ? <MainMobile /> : <MainWeb />}</>
+  return <>{isMobile ? <MobileMain /> : <WebMain />}</>
 }
 
 export default Main

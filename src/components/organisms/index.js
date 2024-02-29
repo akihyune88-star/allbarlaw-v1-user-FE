@@ -1,7 +1,7 @@
 import Header from './Header'
 import Footer from './Footer'
 import AccordionMenu from './AccordionMenu'
-import MainMobile from './Main/MainMobile'
-import MainWeb from './Main/MainWeb'
+import MobileMain from './Main/MobileMain'
+import WebMain from './Main/WebMain'
 
-export { Header, Footer, AccordionMenu, MainMobile, MainWeb }
+export { Header, Footer, AccordionMenu, MobileMain, WebMain }
