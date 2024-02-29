@@ -20,7 +20,7 @@ const MobileSearch = () => {
   return (
     <ContainerDiv>
       <MobileSearchInput searchValue={searchValue} onChange={handleChangeSearchValue} />
-      {!!searchValue.length ? <MobileSearchList /> : <MobileSearchResultList />}
+      {!!searchValue.length ? <MobileSearchList searchValue={searchValue} /> : <MobileSearchResultList />}
     </ContainerDiv>
   )
 }

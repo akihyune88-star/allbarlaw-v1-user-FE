@@ -2,15 +2,43 @@
 
 //* external
 import styled from 'styled-components'
-import { MAZE_FONT } from '../../../constants'
+import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { filterCategories } from '../../../Helpers'
 
 //* internal
 
-const MobileSearchList = () => {
+const MobileSearchList = ({ searchValue }) => {
+  const filteredCategories = filterCategories(searchValue)
+
+  // 검색어와 서브 카테고리를 비교하여 일치하는 부분을 강조
+  const highlightSearchText = (searchValue, subCategory) => {
+    const parts = subCategory.split(new RegExp(`(${searchValue})`, 'gi'))
+    return (
+      <span>
+        {parts.map((part, index) => (
+          <span
+            key={index}
+            style={{
+              ...MAZE_FONT.CAPTION_LG_14B,
+              fontWeight: part.toLowerCase() === searchValue.toLowerCase() && '700',
+              color: part.toLowerCase() === searchValue.toLowerCase() && MAZE_COLOR.MAIN_GREEN,
+            }}
+          >
+            {part}
+          </span>
+        ))}
+      </span>
+    )
+  }
+
   return (
     <ContainerDiv>
-      {RESULT_LITS.map((item, index) => (
-        <ItemDiv key={index}>{item}</ItemDiv>
+      {filteredCategories.map((item, index) => (
+        <div key={index}>
+          {item.subCategories.map((subCategory, subIndex) => (
+            <ItemDiv key={subIndex}>{highlightSearchText(searchValue, subCategory)}</ItemDiv>
+          ))}
+        </div>
       ))}
     </ContainerDiv>
   )
@@ -29,5 +57,3 @@ const ItemDiv = styled.div`
   ${MAZE_FONT.CAPTION_LG_14M}
   padding: 12px 0px 12px 24px;
 `
-
-const RESULT_LITS = ['기타 재산범죄', '재개발/재건축', '지식재산권/엔터', '채무불이행자명부등재']
