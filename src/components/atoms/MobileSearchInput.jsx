@@ -32,7 +32,6 @@ export default MobileSearchInput
 
 const ContainerDiv = styled.div`
   display: flex;
-  /* justify-content: space-between; */
   align-items: center;
   padding: 24px 24px 24px 8px;
   z-index: 3;

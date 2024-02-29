@@ -38,8 +38,6 @@ export default Footer
 const ContainerDiv = styled.div`
   background-color: #464646;
   width: 100%;
-  display: flex;
-  flex-direction: column;
   padding: 75px 120px;
   color: ${MAZE_COLOR.WHITE};
   font-family: Pretendard;

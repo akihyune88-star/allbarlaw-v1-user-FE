@@ -1,5 +1,5 @@
 //* react core
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -7,6 +7,7 @@ import styled from 'styled-components'
 //* internal
 import { CategoryBox, MobileMainBackground, SortBox } from '../../atoms'
 import { CardList, MobileCategoryModal } from '../../molecules'
+import useBodyOverflow from '../../../hooks'
 
 const MainMobile = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
@@ -17,15 +18,7 @@ const MainMobile = () => {
     setIsModalOpen(false)
   }
 
-  //* 모달 떠 있을 때 body 스크롤 방지
-  useEffect(() => {
-    const body = document.querySelector('body')
-    body.style.overflow = isModalOpen ? 'hidden' : 'auto'
-
-    return () => {
-      body.style.overflow = 'auto'
-    }
-  }, [isModalOpen])
+  useBodyOverflow(isModalOpen)
 
   return (
     <ContainerDiv>
@@ -50,10 +43,6 @@ export default MainMobile
 
 const ContainerDiv = styled.div`
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
 `
 
 //* TODO : 키 값 추후 변경
