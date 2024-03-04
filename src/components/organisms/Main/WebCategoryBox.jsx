@@ -5,15 +5,20 @@ import styled from 'styled-components'
 
 //* internal
 import { MAZE_COLOR } from '../../../constants'
+import { WebCategoryGrid } from '../../molecules'
 
 const WebCategoryBox = ({ selectedCategory }) => {
-  return <ContainerDiv>hi</ContainerDiv>
+  return (
+    <ContainerDiv>
+      <WebCategoryGrid />
+    </ContainerDiv>
+  )
 }
 
 export default WebCategoryBox
 
 const ContainerDiv = styled.div`
-  width: 80%;
+  width: calc(100% - 208px);
   background-color: ${MAZE_COLOR.WHITE};
   position: absolute;
   top: 210px;

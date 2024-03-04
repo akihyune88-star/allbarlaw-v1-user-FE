@@ -14,6 +14,7 @@ import CategoryTree from './CategoryTree'
 import CategoryTable from './Main/CategoryTable'
 import MobileSearchInput from './MobileSearchInput'
 import MobileTab from './MobileTab'
+import CategoryGridItem from './Main/CategoryGridItem'
 
 export {
   LogoBox,
@@ -32,4 +33,5 @@ export {
   CategoryTable,
   MobileSearchInput,
   MobileTab,
+  CategoryGridItem,
 }
