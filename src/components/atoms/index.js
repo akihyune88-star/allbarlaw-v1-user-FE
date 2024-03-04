@@ -6,7 +6,7 @@ import WebFooterBottom from './Footer/WebFooterBottom'
 import MobileFooterBottom from './Footer/MobileFooterBottom'
 import AccordionItem from './AccordionItem'
 import MainGradient from './Main/MainGradient'
-import CategoryBox from './CategoryBox'
+import MobileCategoryInfo from './MobileCategoryInfo'
 import SortBox from './SortBox'
 import Button from './Button'
 import GrayButton from './GrayButton'
@@ -24,7 +24,7 @@ export {
   MobileFooterBottom,
   AccordionItem,
   MainGradient,
-  CategoryBox,
+  MobileCategoryInfo,
   SortBox,
   Button,
   GrayButton,

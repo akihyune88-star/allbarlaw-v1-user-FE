@@ -8,7 +8,7 @@ import styled from 'styled-components'
 import { Button } from '.'
 import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 
-const CategoryBox = ({ onClick }) => {
+const MobileCategoryInfo = ({ onClick }) => {
   return (
     <ContainerDiv>
       <div style={{ ...MAZE_FONT.CAPTION_SM_12B, fontWeight: 700 }}>전체보기</div>
@@ -19,7 +19,7 @@ const CategoryBox = ({ onClick }) => {
   )
 }
 
-export default CategoryBox
+export default MobileCategoryInfo
 
 const ContainerDiv = styled.div`
   width: 100%;

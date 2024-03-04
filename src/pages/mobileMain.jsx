@@ -2,15 +2,13 @@
 import { useState } from 'react'
 
 //* external
-import styled from 'styled-components'
 
 //* internal
+import useBodyOverflow from '../hooks'
+import { CardList, MobileCategoryModal } from '../components/molecules'
+import { MainGradient, MobileCategoryInfo, SortBox } from '../components/atoms'
 
-import useBodyOverflow from '../../../hooks'
-import { CategoryBox, MainGradient, SortBox } from '../../atoms'
-import { CardList, MobileCategoryModal } from '../../molecules'
-
-const MainMobile = () => {
+const MobileMain = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState({ category: '', subCategories: -1 })
 
@@ -32,7 +30,7 @@ const MainMobile = () => {
         />
       )}
       <MainGradient />
-      <CategoryBox onClick={() => setIsModalOpen(true)} />
+      <MobileCategoryInfo onClick={() => setIsModalOpen(true)} />
       <SortBox />
       <CardList list={BlogList} type={'blog'} style={{ paddingTop: '20px' }} />
       <CardList list={VideoList} type={'video'} style={{ paddingBottom: '20px' }} />
@@ -40,7 +38,7 @@ const MainMobile = () => {
   )
 }
 
-export default MainMobile
+export default MobileMain
 
 //* TODO : 키 값 추후 변경
 const BlogList = [
