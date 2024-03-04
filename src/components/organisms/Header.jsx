@@ -36,7 +36,6 @@ const Header = () => {
     }
   }, [])
 
-  // 조건문 안에서는 Hook을 사용하지 않도록 구조를 변경합니다.
   if (location.pathname === ROUTES.SEARCHMOBILE) return null
 
   return (
