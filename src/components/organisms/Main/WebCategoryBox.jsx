@@ -5,13 +5,18 @@ import styled from 'styled-components'
 
 //* internal
 import { MAZE_COLOR } from '../../../constants'
-import { WebCategoryGrid } from '../../molecules'
+import { WebCategoryGrid, WebSubCategory } from '../../molecules'
 
-const WebCategoryBox = ({ selectedCategory }) => {
+const WebCategoryBox = ({ selectedCategory, onCategoryChange, selectedSubCategory, onSubCategoryChange }) => {
   return (
     <ContainerDiv>
-      <WebCategoryGrid />
+      <WebCategoryGrid selectedCategory={selectedCategory} onCategoryChange={onCategoryChange} />
       <Hr />
+      <WebSubCategory
+        selectedCategory={selectedCategory}
+        selectedSubCategory={selectedSubCategory}
+        onSubCategoryChange={onSubCategoryChange}
+      />
     </ContainerDiv>
   )
 }

@@ -4,14 +4,24 @@
 import styled from 'styled-components'
 
 //* internal
-import { MAZE_FONT } from '../../../constants'
+import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import { MenuIcon } from '../../../assets/icons'
 
-const CategoryGridItem = ({ name }) => {
+const CategoryGridItem = ({ name, selectedCategory, onCategoryChange }) => {
+  const isSelected = selectedCategory === name
+
   return (
-    <ContainerDiv>
+    <ContainerDiv onClick={() => onCategoryChange(name)}>
       <MenuIcon />
-      <div style={{ ...MAZE_FONT.BODY_LG_18B }}>{name}</div>
+      <div
+        style={{
+          ...MAZE_FONT.BODY_LG_18B,
+          color: isSelected && MAZE_COLOR.MAIN_GREEN,
+          fontWeight: isSelected && '700',
+        }}
+      >
+        {name}
+      </div>
     </ContainerDiv>
   )
 }
@@ -24,4 +34,5 @@ const ContainerDiv = styled.div`
   justify-content: center;
   align-items: center;
   gap: 20px;
+  cursor: pointer;
 `

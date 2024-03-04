@@ -7,11 +7,16 @@ import styled from 'styled-components'
 import { CATEGORY } from '../../../constants'
 import { CategoryGridItem } from '../../atoms'
 
-const WebCategoryGrid = ({ selectedCategory }) => {
+const WebCategoryGrid = ({ selectedCategory, onCategoryChange }) => {
   return (
     <GridContainer>
       {CATEGORY.map((item, index) => (
-        <CategoryGridItem key={index} name={item.category} />
+        <CategoryGridItem
+          key={index}
+          name={item.category}
+          selectedCategory={selectedCategory}
+          onCategoryChange={onCategoryChange}
+        />
       ))}
     </GridContainer>
   )
