@@ -26,8 +26,6 @@ export default CardList
 
 const ContainerDiv = styled.div`
   width: 100%;
-  display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 0px 24px;

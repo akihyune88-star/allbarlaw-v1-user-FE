@@ -30,8 +30,6 @@ export default CompanyInfoBox
 const ResponsiveAllBarLawIcon = () => <StyledResponsiveAllBarLawIcon />
 
 const ContainerDiv = styled.div`
-  display: flex;
-  flex-direction: column;
   margin-bottom: 52px;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
