@@ -11,6 +11,7 @@ const WebCategoryBox = ({ selectedCategory }) => {
   return (
     <ContainerDiv>
       <WebCategoryGrid />
+      <Hr />
     </ContainerDiv>
   )
 }
@@ -28,4 +29,10 @@ const ContainerDiv = styled.div`
   box-shadow:
     0px 0px 4px rgba(0, 0, 0, 0.1),
     0px 4px 6px rgba(0, 0, 0, 0.12);
+`
+
+const Hr = styled.hr`
+  border: none;
+  border-bottom: 1px solid ${MAZE_COLOR.GREY100};
+  margin: 40px 0px;
 `

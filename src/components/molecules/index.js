@@ -6,6 +6,7 @@ import MobileMenu from './Main/MobileMenu'
 import MobileCategoryModal from './Main/MobileCategoryModal'
 import MobileSearchList from './Search/MobileSearchList'
 import WebCategoryGrid from './Main/WebCategoryGrid'
+import WebSubCategory from './Main/WebSubCategory'
 
 export {
   HeaderMenuList,
@@ -16,4 +17,5 @@ export {
   MobileCategoryModal,
   MobileSearchList,
   WebCategoryGrid,
+  WebSubCategory,
 }
