@@ -14,11 +14,11 @@ const MobileMenu = ({ isOpen, onClose }) => {
         <AllBarLawLogoMid />
         <CloseIcon onClick={onClose} style={{ cursor: 'pointer' }} />
       </HeaderWrapperDiv>
-      <MenuItemWrapperDiv>
+      <div style={{ padding: '32px' }}>
         {MENU.map((menuItem, idx) => (
           <MenuItemDiv key={menuItem.name + idx}>{menuItem.name}</MenuItemDiv>
         ))}
-      </MenuItemWrapperDiv>
+      </div>
     </DrawerContainerDiv>
   )
 }
@@ -43,17 +43,15 @@ const HeaderWrapperDiv = styled.div`
   border-bottom: 1px solid ${MAZE_COLOR.GREY50};
 `
 
-const MenuItemWrapperDiv = styled.div`
-  display: flex;
-  flex-direction: column;
-  padding: 32px;
-  gap: 18px;
-`
-
 const MenuItemDiv = styled.div`
   ${MAZE_FONT.HEADING_SM_20B}
   font-weight: 700;
   cursor: pointer;
+  margin-top: 18px;
+
+  &:first-child {
+    margin-top: 0px;
+  }
 `
 
 export default MobileMenu

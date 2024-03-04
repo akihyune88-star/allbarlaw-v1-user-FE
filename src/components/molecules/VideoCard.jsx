@@ -25,11 +25,8 @@ export default VideoCard
 
 const ContainerDiv = styled.div`
   width: 100%;
-  display: flex;
-  flex-direction: column;
   align-items: flex-start;
   padding: 24px;
-  gap: 12px;
   border-radius: 16px;
   box-shadow:
     0px 0px 4px rgba(0, 0, 0, 0.1),
@@ -42,6 +39,7 @@ const LikeAndCategoryWrapperDiv = styled.div`
   justify-content: space-between;
   align-items: center;
   gap: 20px;
+  margin-top: 12px;
 `
 
 const TitleDiv = styled.div`
@@ -52,4 +50,5 @@ const TitleDiv = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  margin-top: 12px;
 `
