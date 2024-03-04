@@ -7,7 +7,7 @@ import styled from 'styled-components'
 //* internal
 
 import useBodyOverflow from '../../../hooks'
-import { CategoryBox, MobileMainBackground, SortBox } from '../../atoms'
+import { CategoryBox, MainGradient, SortBox } from '../../atoms'
 import { CardList, MobileCategoryModal } from '../../molecules'
 
 const MainMobile = () => {
@@ -31,7 +31,7 @@ const MainMobile = () => {
           handleCategoryChange={handleCategoryChange}
         />
       )}
-      <MobileMainBackground />
+      <MainGradient />
       <CategoryBox onClick={() => setIsModalOpen(true)} />
       <SortBox />
       <CardList list={BlogList} type={'blog'} style={{ paddingTop: '20px' }} />

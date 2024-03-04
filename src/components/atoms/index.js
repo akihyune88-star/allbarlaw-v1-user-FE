@@ -5,7 +5,7 @@ import FooterTop from './Footer/FooterTop'
 import WebFooterBottom from './Footer/WebFooterBottom'
 import MobileFooterBottom from './Footer/MobileFooterBottom'
 import AccordionItem from './AccordionItem'
-import MobileMainBackground from './Main/MobileMainBackground'
+import MainGradient from './Main/MainGradient'
 import CategoryBox from './CategoryBox'
 import SortBox from './SortBox'
 import Button from './Button'
@@ -23,7 +23,7 @@ export {
   WebFooterBottom,
   MobileFooterBottom,
   AccordionItem,
-  MobileMainBackground,
+  MainGradient,
   CategoryBox,
   SortBox,
   Button,
