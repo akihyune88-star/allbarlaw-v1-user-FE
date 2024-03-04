@@ -13,13 +13,10 @@ import { AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons
 
 const Header = () => {
   const location = useLocation()
-
-  if (location.pathname === ROUTES.SEARCHMOBILE) return null
+  const navigate = useNavigate()
 
   const [isMobile, setIsMobile] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-
-  const navigate = useNavigate()
 
   const handleMenuOpen = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
@@ -38,6 +35,9 @@ const Header = () => {
       window.removeEventListener('resize', handleResize)
     }
   }, [])
+
+  // 조건문 안에서는 Hook을 사용하지 않도록 구조를 변경합니다.
+  if (location.pathname === ROUTES.SEARCHMOBILE) return null
 
   return (
     <HeaderDiv>
