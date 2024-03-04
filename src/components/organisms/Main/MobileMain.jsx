@@ -22,7 +22,7 @@ const MainMobile = () => {
   useBodyOverflow(isModalOpen)
 
   return (
-    <ContainerDiv>
+    <div style={{ width: '100%' }}>
       {isModalOpen && (
         <MobileCategoryModal
           isOpen={isModalOpen}
@@ -36,15 +36,11 @@ const MainMobile = () => {
       <SortBox />
       <CardList list={BlogList} type={'blog'} style={{ paddingTop: '20px' }} />
       <CardList list={VideoList} type={'video'} style={{ paddingBottom: '20px' }} />
-    </ContainerDiv>
+    </div>
   )
 }
 
 export default MainMobile
-
-const ContainerDiv = styled.div`
-  width: 100%;
-`
 
 //* TODO : 키 값 추후 변경
 const BlogList = [

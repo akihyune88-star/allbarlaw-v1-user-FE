@@ -10,17 +10,13 @@ import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
 
 const MobileMainBackground = () => {
   return (
-    <ContainerDiv>
+    <div style={{ width: '100%' }}>
       <ImageDiv style={{ ...MAZE_FONT.BODY_SM_16M, color: MAZE_COLOR.WHITE }}>정제된 법률정보 사례 찾기</ImageDiv>
-    </ContainerDiv>
+    </div>
   )
 }
 
 export default MobileMainBackground
-
-const ContainerDiv = styled.div`
-  width: 100%;
-`
 
 const ImageDiv = styled.div`
   width: 100%;
@@ -32,4 +28,5 @@ const ImageDiv = styled.div`
   background-image: url(${MainBackground});
   background-size: cover;
   background-repeat: no-repeat;
+  background-position: center;
 `
