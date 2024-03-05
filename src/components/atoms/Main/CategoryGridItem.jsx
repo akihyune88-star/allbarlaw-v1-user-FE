@@ -5,14 +5,14 @@ import styled from 'styled-components'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
-import { MenuIcon } from '../../../assets/icons'
+import { CategoryItemIcon } from '../../../assets/icons'
 
 const CategoryGridItem = ({ name, selectedCategory, onCategoryChange }) => {
   const isSelected = selectedCategory === name
 
   return (
     <ContainerDiv onClick={() => onCategoryChange(name)}>
-      <MenuIcon />
+      <CategoryItemIcon />
       <div
         style={{
           ...MAZE_FONT.BODY_LG_18B,
