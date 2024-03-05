@@ -4,7 +4,7 @@
 import styled from 'styled-components'
 
 //* internal
-import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { MAZE_COLOR } from '../../../constants'
 import { InfoTextBox } from '../../atoms'
 
 const LegalCase = () => {
