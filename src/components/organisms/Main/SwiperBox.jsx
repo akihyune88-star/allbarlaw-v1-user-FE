@@ -4,7 +4,6 @@
 import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
 import { Navigation } from 'swiper/modules'
-
 import './swiper.css'
 import 'swiper/css'
 import 'swiper/css/navigation'
@@ -13,8 +12,9 @@ import 'swiper/css/scrollbar'
 
 //* internal
 import { NextIcon, PreviousIcon } from '../../../assets/icons'
+import { SwiperBlogItem } from '../../atoms'
 
-const SwiperBox = () => {
+const SwiperBox = ({ list }) => {
   return (
     <div style={{ marginTop: '40px', position: 'relative' }}>
       <div className='swiper-button image-swiper-button-next'>
@@ -37,15 +37,11 @@ const SwiperBox = () => {
         style={{ height: '100%', padding: '0px 120px' }}
         initialSlide={1}
       >
-        <SwiperSlide>Slide 1</SwiperSlide>
-        <SwiperSlide>Slide 2</SwiperSlide>
-        <SwiperSlide>Slide 3</SwiperSlide>
-        <SwiperSlide>Slide 4</SwiperSlide>
-        <SwiperSlide>Slide 5</SwiperSlide>
-        <SwiperSlide>Slide 6</SwiperSlide>
-        <SwiperSlide>Slide 7</SwiperSlide>
-        <SwiperSlide>Slide 8</SwiperSlide>
-        <SwiperSlide>Slide 9</SwiperSlide>
+        {list.map((item, idx) => (
+          <SwiperSlide key={idx}>
+            <SwiperBlogItem item={item} />
+          </SwiperSlide>
+        ))}
       </Swiper>
     </div>
   )
