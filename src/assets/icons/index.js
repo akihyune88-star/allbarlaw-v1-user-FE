@@ -13,6 +13,8 @@ import CloseIcon from './CloseIcon.svg?react'
 import CloseCircleIcon from './CloseCircleIcon.svg?react'
 import ChevronLeftIcon from './ChevronLeftIcon.svg?react'
 import CategoryItemIcon from './CategoryItemIcon.svg?react'
+import NextIcon from './NextIcon.svg?react'
+import PreviousIcon from './PreviousIcon.svg?react'
 
 export {
   AllBarLawLogoBig,
@@ -30,4 +32,6 @@ export {
   CloseCircleIcon,
   ChevronLeftIcon,
   CategoryItemIcon,
+  NextIcon,
+  PreviousIcon,
 }
