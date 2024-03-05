@@ -6,7 +6,7 @@ import styled from 'styled-components'
 //* internal
 
 const WebSubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryChange }) => {
-  return <ContainerDiv>hi</ContainerDiv>
+  return <ContainerDiv>사라질 가능성 있음...</ContainerDiv>
 }
 
 export default WebSubCategory
