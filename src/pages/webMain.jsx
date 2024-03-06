@@ -2,11 +2,9 @@
 import { useState } from 'react'
 
 //* external
-import styled from 'styled-components'
 
 //* internal
-import { MainGradient } from '../components/atoms'
-import { LegalCase, WebCategoryBox } from '../components/organisms'
+import { WebMainTop } from '../components/organisms'
 
 const WebMain = () => {
   const [selectedCategory, setSelectedCategory] = useState('')
@@ -22,16 +20,12 @@ const WebMain = () => {
 
   return (
     <div style={{ width: '100%' }}>
-      <div style={{ position: 'relative' }}>
-        <MainGradient />
-        <WebCategoryBox
-          selectedCategory={selectedCategory}
-          onCategoryChange={handleCategoryChange}
-          selectedSubCategory={selectedSubCategory}
-          onSubCategoryChange={handleSubCategoryChange}
-        />
-        <LegalCase />
-      </div>
+      <WebMainTop
+        selectedCategory={selectedCategory}
+        handleCategoryChange={handleCategoryChange}
+        selectedSubCategory={selectedSubCategory}
+        handleSubCategoryChange={handleSubCategoryChange}
+      />
     </div>
   )
 }

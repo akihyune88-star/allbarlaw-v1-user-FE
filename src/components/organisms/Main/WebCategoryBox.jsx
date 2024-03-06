@@ -1,4 +1,5 @@
 //* react core
+import { useEffect, useRef, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -6,10 +7,42 @@ import styled from 'styled-components'
 //* internal
 import { MAZE_COLOR } from '../../../constants'
 import { WebCategoryGrid, WebSubCategory } from '../../molecules'
+import { InfoTextBox } from '../../atoms'
 
-const WebCategoryBox = ({ selectedCategory, onCategoryChange, selectedSubCategory, onSubCategoryChange }) => {
+const WebCategoryBox = ({
+  selectedCategory,
+  onCategoryChange,
+  selectedSubCategory,
+  onSubCategoryChange,
+  onBoxHeightChange,
+}) => {
+  const boxRef = useRef(null)
+
+  useEffect(() => {
+    const resizeObserver = new ResizeObserver(entries => {
+      for (let entry of entries) {
+        const { height } = entry.contentRect
+        onBoxHeightChange(height)
+      }
+    })
+
+    if (boxRef.current) {
+      resizeObserver.observe(boxRef.current)
+    }
+
+    return () => {
+      resizeObserver.disconnect()
+    }
+  }, [onBoxHeightChange])
+
   return (
-    <ContainerDiv>
+    <ContainerDiv ref={boxRef}>
+      <InfoTextBox
+        color={MAZE_COLOR.BLACK}
+        caseInfo={'All in Allbarlaw'}
+        description={'어떤 사례를 찾으시나요?'}
+        style={{ marginBottom: '40px' }}
+      />
       <WebCategoryGrid selectedCategory={selectedCategory} onCategoryChange={onCategoryChange} />
       <Hr />
       <WebSubCategory

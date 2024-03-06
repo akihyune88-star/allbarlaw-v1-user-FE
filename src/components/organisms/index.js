@@ -5,5 +5,6 @@ import MobileSearchResultList from './Search/MobileSearchResultList'
 import WebCategoryBox from './Main/WebCategoryBox'
 import LegalCase from './Main/LegalCase'
 import SwiperBox from './Main/SwiperBox'
+import WebMainTop from './Main/WebMainTop'
 
-export { Header, Footer, AccordionMenu, MobileSearchResultList, WebCategoryBox, LegalCase, SwiperBox }
+export { Header, Footer, AccordionMenu, MobileSearchResultList, WebCategoryBox, LegalCase, SwiperBox, WebMainTop }

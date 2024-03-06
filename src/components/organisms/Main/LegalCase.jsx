@@ -1,4 +1,5 @@
 //* react core
+import { useEffect, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -8,9 +9,16 @@ import { MAZE_COLOR } from '../../../constants'
 import { InfoTextBox } from '../../atoms'
 import SwiperBox from './SwiperBox'
 
-const LegalCase = () => {
+const LegalCase = ({ categoryBoxHeight }) => {
+  const [marginTop, setMarginTop] = useState(categoryBoxHeight - 100)
+
+  useEffect(() => {
+    console.log('change height', categoryBoxHeight, marginTop)
+    setMarginTop(categoryBoxHeight - 100)
+  }, [categoryBoxHeight])
+
   return (
-    <ContainerDiv>
+    <ContainerDiv $marginTop={marginTop}>
       <InfoTextBox
         color={MAZE_COLOR.WHITE}
         caseInfo={'Allbarlaw Legal Case'}
@@ -26,7 +34,7 @@ export default LegalCase
 const ContainerDiv = styled.div`
   background: linear-gradient(to right, #15bdc8, #86e983);
   width: 100%;
-  margin-top: 356px;
+  margin-top: ${({ $marginTop }) => `${$marginTop}px`};
   padding: 160px 0px 80px;
 `
 
