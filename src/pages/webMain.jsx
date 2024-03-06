@@ -5,9 +5,10 @@ import { useState } from 'react'
 
 //* internal
 import { WebMainTop } from '../components/organisms'
+import { CATEGORY } from '../constants'
 
 const WebMain = () => {
-  const [selectedCategory, setSelectedCategory] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState(CATEGORY[0].category)
   const [selectedSubCategory, setSelectedSubCategory] = useState(-1)
 
   const handleCategoryChange = category => {
