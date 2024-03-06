@@ -17,6 +17,7 @@ import NextIcon from './NextIcon.svg?react'
 import PreviousIcon from './PreviousIcon.svg?react'
 import HeartIconBig from './HeartIconBig.svg?react'
 import HeartFillIconBig from './HeartFillIconBig.svg?react'
+import SeeMoreIcon from './SeeMoreIcon.svg?react'
 
 export {
   AllBarLawLogoBig,
@@ -38,4 +39,5 @@ export {
   PreviousIcon,
   HeartIconBig,
   HeartFillIconBig,
+  SeeMoreIcon,
 }

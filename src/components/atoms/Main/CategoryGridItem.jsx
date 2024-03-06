@@ -5,14 +5,14 @@ import styled from 'styled-components'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
-import { CategoryItemIcon } from '../../../assets/icons'
+import { CategoryItemIcon, SeeMoreIcon } from '../../../assets/icons'
 
-const CategoryGridItem = ({ name, selectedCategory, onCategoryChange }) => {
+const CategoryGridItem = ({ name, selectedCategory, onClick }) => {
   const isSelected = selectedCategory === name
 
   return (
-    <ContainerDiv onClick={() => onCategoryChange(name)}>
-      <CategoryItemIcon />
+    <ContainerDiv onClick={() => onClick(name)}>
+      {name !== '더보기' ? <CategoryItemIcon /> : <SeeMoreIcon />}
       <div
         style={{
           ...MAZE_FONT.BODY_LG_18B,
