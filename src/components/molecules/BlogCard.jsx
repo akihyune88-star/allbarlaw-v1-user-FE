@@ -15,7 +15,7 @@ const BlogCard = props => {
   return (
     <ContainerDiv>
       <LikeAndCategoryWrapperDiv>
-        <LikeBox isLiked={isLiked} count={212} />
+        <LikeBox isLiked={isLiked} count={212} isMobile />
         <CategoryTree category={category} specificCategory={specificCategory} />
       </LikeAndCategoryWrapperDiv>
       <BlogWrapperDiv>

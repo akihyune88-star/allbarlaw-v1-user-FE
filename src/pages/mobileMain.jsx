@@ -2,15 +2,13 @@
 import { useState } from 'react'
 
 //* external
-import styled from 'styled-components'
 
 //* internal
+import useBodyOverflow from '../hooks'
+import { CardList, MobileCategoryModal } from '../components/molecules'
+import { MainGradient, MobileCategoryInfo, SortBox } from '../components/atoms'
 
-import useBodyOverflow from '../../../hooks'
-import { CategoryBox, MobileMainBackground, SortBox } from '../../atoms'
-import { CardList, MobileCategoryModal } from '../../molecules'
-
-const MainMobile = () => {
+const MobileMain = () => {
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [selectedCategory, setSelectedCategory] = useState({ category: '', subCategories: -1 })
 
@@ -22,7 +20,7 @@ const MainMobile = () => {
   useBodyOverflow(isModalOpen)
 
   return (
-    <ContainerDiv>
+    <div style={{ width: '100%' }}>
       {isModalOpen && (
         <MobileCategoryModal
           isOpen={isModalOpen}
@@ -31,20 +29,16 @@ const MainMobile = () => {
           handleCategoryChange={handleCategoryChange}
         />
       )}
-      <MobileMainBackground />
-      <CategoryBox onClick={() => setIsModalOpen(true)} />
+      <MainGradient />
+      <MobileCategoryInfo onClick={() => setIsModalOpen(true)} />
       <SortBox />
       <CardList list={BlogList} type={'blog'} style={{ paddingTop: '20px' }} />
       <CardList list={VideoList} type={'video'} style={{ paddingBottom: '20px' }} />
-    </ContainerDiv>
+    </div>
   )
 }
 
-export default MainMobile
-
-const ContainerDiv = styled.div`
-  width: 100%;
-`
+export default MobileMain
 
 //* TODO : 키 값 추후 변경
 const BlogList = [

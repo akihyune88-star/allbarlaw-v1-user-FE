@@ -5,8 +5,8 @@ import FooterTop from './Footer/FooterTop'
 import WebFooterBottom from './Footer/WebFooterBottom'
 import MobileFooterBottom from './Footer/MobileFooterBottom'
 import AccordionItem from './AccordionItem'
-import MobileMainBackground from './Main/MobileMainBackground'
-import CategoryBox from './CategoryBox'
+import MainGradient from './Main/MainGradient'
+import MobileCategoryInfo from './MobileCategoryInfo'
 import SortBox from './SortBox'
 import Button from './Button'
 import GrayButton from './GrayButton'
@@ -14,6 +14,9 @@ import CategoryTree from './CategoryTree'
 import CategoryTable from './Main/CategoryTable'
 import MobileSearchInput from './MobileSearchInput'
 import MobileTab from './MobileTab'
+import CategoryGridItem from './Main/CategoryGridItem'
+import InfoTextBox from './Main/InfoTextBox'
+import SwiperBlogItem from './Main/SwiperBlogItem'
 
 export {
   LogoBox,
@@ -23,8 +26,8 @@ export {
   WebFooterBottom,
   MobileFooterBottom,
   AccordionItem,
-  MobileMainBackground,
-  CategoryBox,
+  MainGradient,
+  MobileCategoryInfo,
   SortBox,
   Button,
   GrayButton,
@@ -32,4 +35,7 @@ export {
   CategoryTable,
   MobileSearchInput,
   MobileTab,
+  CategoryGridItem,
+  InfoTextBox,
+  SwiperBlogItem,
 }

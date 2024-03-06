@@ -12,6 +12,12 @@ const category = [
   { category: '횡령 배임1', subCategories: ['횡령 배임', '재개발/재건축', '기타 재산범위'] },
   { category: '성 범죄1', subCategories: ['성폭력', '성추행', '지식재산권/엔터', '기타 성범죄'] },
   { category: '폭력 범죄2', subCategories: ['폭행', '협박', '강도', '채무불이행자명부등재'] },
+  { category: '횡령 배임1', subCategories: ['횡령 배임', '재개발/재건축', '기타 재산범위'] },
+  { category: '성 범죄1', subCategories: ['성폭력', '성추행', '지식재산권/엔터', '기타 성범죄'] },
+  { category: '폭력 범죄2', subCategories: ['폭행', '협박', '강도', '채무불이행자명부등재'] },
+  { category: '횡령 배임1', subCategories: ['횡령 배임', '재개발/재건축', '기타 재산범위'] },
+  { category: '성 범죄1', subCategories: ['성폭력', '성추행', '지식재산권/엔터', '기타 성범죄'] },
+  { category: '폭력 범죄2', subCategories: ['폭행', '협박', '강도', '채무불이행자명부등재'] },
 ]
 
 export default category

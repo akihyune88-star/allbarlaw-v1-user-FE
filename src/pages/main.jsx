@@ -2,8 +2,10 @@
 import { useEffect, useState } from 'react'
 
 //* external
-import { MobileMain, WebMain } from '../components/organisms'
+
 import { BREAK_POINT } from '../constants'
+import MobileMain from './mobileMain'
+import WebMain from './webMain'
 
 //* internal
 

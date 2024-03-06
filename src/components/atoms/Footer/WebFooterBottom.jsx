@@ -9,7 +9,7 @@ const FooterBottomWeb = () => {
   return (
     <div>
       <div style={{ ...MAZE_FONT.CAPTION_LG_14M, color: MAZE_COLOR.WHITE, marginBottom: '25px' }}>
-        사업자등록번호 : 000-00-00000 | 대표이사 : 이요민 | 주소 : 서울시 서초구 서초동 123, 2층
+        사업자등록번호 : 000-00-00000 | 대표이사 : 이현이 | 주소 : 서울시 서초구 서초동 123, 2층
       </div>
       <div
         style={{

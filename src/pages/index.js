@@ -1,4 +1,6 @@
 import Main from './main'
-import MobileSearch from './Mobile/mobileSearch'
+import MobileMain from './mobileMain'
+import MobileSearch from './mobileSearch'
+import WebMain from './webMain'
 
-export { Main, MobileSearch }
+export { Main, MobileMain, MobileSearch, WebMain }

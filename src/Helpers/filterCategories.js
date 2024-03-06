@@ -32,9 +32,12 @@ const combine = (cho, jung, jong) => {
 }
 
 const makeRegexByCho = (search = '') => {
+  // 특수 문자들을 이스케이핑 처리
+  const escapedSearchValue = search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
   const regex = CHO_HANGUL.reduce(
     (acc, cho, index) => acc.replace(new RegExp(cho, 'g'), `[${combine(index, 0, 0)}-${combine(index + 1, 0, -1)}]`),
-    search
+    escapedSearchValue
   )
 
   return new RegExp(`(${regex})`, 'g')

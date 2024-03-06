@@ -6,12 +6,18 @@ import SearchIconSmall from './SearchIconSmall.svg?react'
 import AllBarLawIcon from './AllbarlawIcon.svg?react'
 import SearchGrayIcon from './SearchGrayIcon.svg?react'
 import MenuIcon from './MenuIcon.svg?react'
-import HeartIcon from './HeartIcon.svg?react'
-import HeartFillIcon from './HeartFillIcon.svg?react'
+import HeartFillIconSmall from './HeartFillIconSmall.svg?react'
+import HeartIconSmall from './HeartIconSmall.svg?react'
 import ChevronRightIcon from './ChevronRightIcon.svg?react'
 import CloseIcon from './CloseIcon.svg?react'
 import CloseCircleIcon from './CloseCircleIcon.svg?react'
 import ChevronLeftIcon from './ChevronLeftIcon.svg?react'
+import CategoryItemIcon from './CategoryItemIcon.svg?react'
+import NextIcon from './NextIcon.svg?react'
+import PreviousIcon from './PreviousIcon.svg?react'
+import HeartIconBig from './HeartIconBig.svg?react'
+import HeartFillIconBig from './HeartFillIconBig.svg?react'
+import SeeMoreIcon from './SeeMoreIcon.svg?react'
 
 export {
   AllBarLawLogoBig,
@@ -22,10 +28,16 @@ export {
   AllBarLawIcon,
   SearchGrayIcon,
   MenuIcon,
-  HeartIcon,
-  HeartFillIcon,
+  HeartFillIconSmall,
+  HeartIconSmall,
   ChevronRightIcon,
   CloseIcon,
   CloseCircleIcon,
   ChevronLeftIcon,
+  CategoryItemIcon,
+  NextIcon,
+  PreviousIcon,
+  HeartIconBig,
+  HeartFillIconBig,
+  SeeMoreIcon,
 }

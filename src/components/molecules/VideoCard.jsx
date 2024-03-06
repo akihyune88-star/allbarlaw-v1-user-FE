@@ -14,7 +14,7 @@ const VideoCard = () => {
       <img src={VideoImg} alt='VideoImg' style={{ width: '100%', borderRadius: '12px', marginBottom: '10px' }} />
       <LikeAndCategoryWrapperDiv>
         <CategoryTree category='재산범죄' specificCategory='사기/공갈' />
-        <LikeBox isLiked={false} count={212} />
+        <LikeBox isLiked={false} count={212} isMobile />
       </LikeAndCategoryWrapperDiv>
       <TitleDiv>보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례</TitleDiv>
     </ContainerDiv>
