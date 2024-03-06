@@ -29,13 +29,27 @@ const SwiperBox = ({ list }) => {
         slidesPerView={3}
         slidesPerGroup={3}
         pagination={{ clickable: true }}
-        loopAddBlankSlides={true}
         navigation={{
           nextEl: '.image-swiper-button-next',
           prevEl: '.image-swiper-button-prev',
         }}
         style={{ height: '100%', padding: '0px 120px' }}
         initialSlide={1}
+        onInit={swiper => {
+          swiper.slides.forEach((slide, index) => {
+            const isVisible = index < 3
+            slide.style.opacity = isVisible ? '1' : '0.5'
+            slide.style.pointerEvents = isVisible ? 'auto' : 'none'
+          })
+        }}
+        onSlideChange={swiper => {
+          swiper.slides.forEach((slide, index) => {
+            const visibleIndex = swiper.activeIndex + 1
+            const isVisible = Math.abs(visibleIndex - index) <= 1
+            slide.style.opacity = isVisible ? '1' : '0.5'
+            slide.style.pointerEvents = isVisible ? 'auto' : 'none'
+          })
+        }}
       >
         {list.map((item, idx) => (
           <SwiperSlide key={idx}>
