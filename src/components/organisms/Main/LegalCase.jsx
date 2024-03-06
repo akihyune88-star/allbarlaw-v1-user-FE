@@ -1,5 +1,4 @@
 //* react core
-import { useEffect, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -10,15 +9,8 @@ import { InfoTextBox } from '../../atoms'
 import SwiperBox from './SwiperBox'
 
 const LegalCase = ({ categoryBoxHeight }) => {
-  const [marginTop, setMarginTop] = useState(categoryBoxHeight - 100)
-
-  useEffect(() => {
-    console.log('change height', categoryBoxHeight, marginTop)
-    setMarginTop(categoryBoxHeight - 100)
-  }, [categoryBoxHeight])
-
   return (
-    <ContainerDiv $marginTop={marginTop}>
+    <ContainerDiv $marginTop={categoryBoxHeight - 100}>
       <InfoTextBox
         color={MAZE_COLOR.WHITE}
         caseInfo={'Allbarlaw Legal Case'}
