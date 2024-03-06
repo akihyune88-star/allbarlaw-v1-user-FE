@@ -1,5 +1,5 @@
 //* react core
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 //* external
 import styled from 'styled-components'
