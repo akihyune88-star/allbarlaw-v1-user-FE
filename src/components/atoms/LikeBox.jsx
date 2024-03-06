@@ -4,23 +4,40 @@
 import styled from 'styled-components'
 
 //* internal
-import { HeartFillIcon, HeartIcon } from '../../assets/icons'
-import { MAZE_COLOR, MAZE_FONT } from '../../constants'
+import { HeartFillIconBig, HeartFillIconSmall, HeartIconBig, HeartIconSmall } from '../../assets/icons'
+import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../constants'
 
-const LikeBox = ({ isLiked, count }) => {
+const LikeBox = ({ isLiked, count, isMobile = false }) => {
   return (
-    <ContainerDiv>
-      {isLiked ? <HeartFillIcon /> : <HeartIcon />}
-      <div style={{ ...MAZE_FONT.CAPTION_SM_12M, color: MAZE_COLOR.MAIN_GREEN }}>{count}</div>
-    </ContainerDiv>
+    <div style={{ display: 'flex' }}>
+      {isLiked ? (
+        isMobile ? (
+          <HeartFillIconSmall />
+        ) : (
+          <HeartFillIconBig />
+        )
+      ) : isMobile ? (
+        <HeartIconSmall />
+      ) : (
+        <HeartIconBig />
+      )}
+      <TextDiv style={{ color: MAZE_COLOR.MAIN_GREEN }}>{count}</TextDiv>
+    </div>
   )
 }
 
 export default LikeBox
 
-const ContainerDiv = styled.div`
-  width: 42px;
+const TextDiv = styled.div`
+  ${MAZE_FONT.BODY_LG_18B}
+  margin-left: 8px;
+  font-weight: 700;
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 8px;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    ${MAZE_FONT.CAPTION_SM_12M}
+    font-weight: 500;
+  }
 `
