@@ -12,7 +12,9 @@ const SwiperBlogItem = ({ item }) => {
   return (
     <ContainerDiv>
       <CategoryDiv>{item.category}</CategoryDiv>
-      <img src={BlogImg} alt='blogImage' />
+      <ImageWrapper>
+        <img src={BlogImg} alt='blogImage' />
+      </ImageWrapper>
       <ContentWrapperDiv>
         <LikeBox isLiked={item.isLiked} count={212} />
         <TitleDiv>{item.title}</TitleDiv>
@@ -35,6 +37,13 @@ const ContainerDiv = styled.div`
   flex-direction: column;
   justify-content: center;
   gap: 24px;
+`
+
+const ImageWrapper = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
 
   img {
     width: 256px;
