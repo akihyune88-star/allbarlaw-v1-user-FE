@@ -4,19 +4,20 @@
 import styled from 'styled-components'
 
 //* internal
-import { MAZE_COLOR } from '../../../constants'
+import { BREAK_POINT, MAZE_COLOR } from '../../../constants'
 import { InfoTextBox } from '../../atoms'
-import SwiperBox from './SwiperBox'
+import { MobileSwiperBox, WebSwiperBox } from '..'
 
-const LegalCase = ({ categoryBoxHeight }) => {
+const LegalCase = ({ categoryBoxHeight, isMobile }) => {
   return (
     <ContainerDiv $marginTop={categoryBoxHeight - 100}>
       <InfoTextBox
         color={MAZE_COLOR.WHITE}
         caseInfo={'Allbarlaw Legal Case'}
         description={'올바로에서 엄선한 올바른 법률정보 사례'}
+        isMobile={isMobile}
       />
-      <SwiperBox list={BlogList} />
+      {isMobile ? <MobileSwiperBox list={BlogList} /> : <WebSwiperBox list={BlogList} />}
     </ContainerDiv>
   )
 }
@@ -28,6 +29,11 @@ const ContainerDiv = styled.div`
   width: 100%;
   margin-top: ${({ $marginTop }) => `${$marginTop}px`};
   padding: 160px 0px 80px;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    margin-top: 0;
+    padding: 40px 0px;
+  }
 `
 
 //* TODO : 키 값 추후 변경

@@ -1,0 +1,20 @@
+.swiper {
+  width: 100%;
+  height: 100%;
+}
+
+/* .swiper-wrapper {
+} */
+
+.swiper-slide {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  align-self: center;
+  width: auto;
+}
+
+.swiper-button-prev:after,
+.swiper-button-next:after {
+  display: none;
+}

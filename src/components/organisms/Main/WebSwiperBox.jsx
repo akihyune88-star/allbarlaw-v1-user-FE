@@ -4,7 +4,7 @@
 import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
 import { Navigation } from 'swiper/modules'
-import './swiper.css'
+import './webSwiper.css'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
@@ -14,7 +14,7 @@ import 'swiper/css/scrollbar'
 import { NextIcon, PreviousIcon } from '../../../assets/icons'
 import { SwiperBlogItem } from '../../atoms'
 
-const SwiperBox = ({ list }) => {
+const WebSwiperBox = ({ list }) => {
   return (
     <div style={{ marginTop: '40px', position: 'relative' }}>
       <div className='swiper-button image-swiper-button-next'>
@@ -61,4 +61,4 @@ const SwiperBox = ({ list }) => {
   )
 }
 
-export default SwiperBox
+export default WebSwiperBox

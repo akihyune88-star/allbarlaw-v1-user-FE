@@ -7,7 +7,7 @@ import { useState } from 'react'
 import { CardList } from '../components/molecules'
 import { MainGradient } from '../components/atoms'
 import { CATEGORY } from '../constants'
-import { MobileCategoryBox } from '../components/organisms'
+import { LegalCase, MobileCategoryBox } from '../components/organisms'
 
 const MobileMain = () => {
   const [selectedCategory, setSelectedCategory] = useState(CATEGORY[0].category)
@@ -30,6 +30,7 @@ const MobileMain = () => {
         selectedSubCategory={selectedSubCategory}
         onSubCategoryChange={handleSubCategoryChange}
       />
+      <LegalCase isMobile />
       <CardList list={BlogList} type={'blog'} style={{ paddingTop: '20px' }} />
       <CardList list={VideoList} type={'video'} style={{ paddingBottom: '20px' }} />
     </div>
