@@ -43,7 +43,7 @@ const MobileSwiperBox = ({ list }) => {
       >
         {list.map((item, idx) => (
           <SwiperSlide key={idx}>
-            <SwiperBlogItem item={item} />
+            <SwiperBlogItem item={item} isMobile />
           </SwiperSlide>
         ))}
       </Swiper>
