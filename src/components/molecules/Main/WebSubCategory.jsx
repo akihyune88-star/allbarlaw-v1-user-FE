@@ -4,14 +4,43 @@
 import styled from 'styled-components'
 
 //* internal
+import { BREAK_POINT, CATEGORY, MAZE_COLOR } from '../../../constants'
+import { Button } from '../../atoms'
 
 const WebSubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryChange }) => {
-  return <ContainerDiv>사라질 가능성 있음...</ContainerDiv>
+  const getSubCategoriesByCategory = selectedCategory => {
+    const category = CATEGORY.find(cat => cat.category === selectedCategory)
+
+    return category ? category.subCategories : []
+  }
+
+  const subCategories = getSubCategoriesByCategory(selectedCategory)
+
+  return (
+    <ContainerDiv>
+      {subCategories.map((subCategory, idx) => (
+        <Button
+          key={subCategory + idx}
+          onClick={() => onSubCategoryChange(subCategory)}
+          selected={selectedSubCategory === subCategory}
+        >
+          {subCategory}
+        </Button>
+      ))}
+    </ContainerDiv>
+  )
 }
 
 export default WebSubCategory
 
 const ContainerDiv = styled.div`
-  width: 100%;
-  height: 108px; //임시
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    gap: 12px;
+    border-radius: 16px;
+    background-color: ${MAZE_COLOR.GREY50};
+  }
 `

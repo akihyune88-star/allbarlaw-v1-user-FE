@@ -9,7 +9,7 @@ import { CATEGORY } from '../constants'
 
 const WebMain = () => {
   const [selectedCategory, setSelectedCategory] = useState(CATEGORY[0].category)
-  const [selectedSubCategory, setSelectedSubCategory] = useState(-1)
+  const [selectedSubCategory, setSelectedSubCategory] = useState('')
 
   const handleCategoryChange = category => {
     setSelectedCategory(category)
