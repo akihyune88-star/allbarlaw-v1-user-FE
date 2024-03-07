@@ -5,10 +5,10 @@ import { useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import useBodyOverflow from '../hooks'
 import { MobileSearchInput } from '../components/atoms'
 import { MobileSearchList } from '../components/molecules'
 import { MobileSearchResultList } from '../components/organisms'
+import { useBodyOverflow } from '../hooks'
 
 const MobileSearch = () => {
   const [searchValue, setSearchValue] = useState('')

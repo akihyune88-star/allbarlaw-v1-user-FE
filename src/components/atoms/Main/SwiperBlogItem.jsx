@@ -8,17 +8,19 @@ import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import LikeBox from '../LikeBox'
 import { BlogImg } from '../../../assets/images'
 
-const SwiperBlogItem = ({ item }) => {
+const SwiperBlogItem = ({ item, isMobile }) => {
+  const { isLiked, category, title, content, blogImage } = item
+
   return (
     <ContainerDiv>
-      <CategoryDiv>{item.category}</CategoryDiv>
+      <CategoryDiv>{category}</CategoryDiv>
       <ImageWrapper>
         <Image src={BlogImg} alt='blogImage' />
       </ImageWrapper>
       <ContentWrapperDiv>
-        <LikeBox isLiked={item.isLiked} count={212} />
-        <TitleDiv>{item.title}</TitleDiv>
-        <ContentDiv>{item.content}</ContentDiv>
+        <LikeBox isLiked={isLiked} count={212} isMobile={isMobile} />
+        <TitleDiv>{title}</TitleDiv>
+        <ContentDiv>{content}</ContentDiv>
       </ContentWrapperDiv>
     </ContainerDiv>
   )
@@ -38,6 +40,26 @@ const ContainerDiv = styled.div`
   justify-content: center;
   gap: 24px;
   cursor: pointer;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    padding: 24px;
+    border-radius: 16px;
+    gap: 12px;
+  }
+`
+
+const CategoryDiv = styled.div`
+  ${MAZE_FONT.HEADING_SM_20B}
+  width: 100%;
+  text-align: center;
+  padding: 10px 0px;
+  border-top: 1px solid ${MAZE_COLOR.MAIN_GREEN};
+  border-bottom: 1px solid ${MAZE_COLOR.MAIN_GREEN};
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    ${MAZE_FONT.CAPTION_SM_12B}
+    padding: 4px 0px;
+  }
 `
 
 const ImageWrapper = styled.div`
@@ -45,6 +67,10 @@ const ImageWrapper = styled.div`
   height: 0;
   padding-top: calc(220 / 256 * 100%);
   position: relative;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    padding-top: calc(132 / 202 * 100%);
+  }
 `
 
 const Image = styled.img`
@@ -55,16 +81,10 @@ const Image = styled.img`
   height: 100%;
   object-fit: cover;
   border-radius: 12px;
-`
 
-const CategoryDiv = styled.div`
-  width: 100%;
-  ${MAZE_FONT.HEADING_SM_20B}
-  font-weight: 700;
-  text-align: center;
-  padding: 10px 0px;
-  border-top: 1px solid ${MAZE_COLOR.MAIN_GREEN};
-  border-bottom: 1px solid ${MAZE_COLOR.MAIN_GREEN};
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    border-radius: 8px;
+  }
 `
 
 const ContentWrapperDiv = styled.div`
@@ -73,12 +93,14 @@ const ContentWrapperDiv = styled.div`
   flex: 1;
   width: 100%;
   gap: 12px;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    gap: 8px;
+  }
 `
 
 const TitleDiv = styled.div`
-  font-family: pretendard;
-  font-size: 16px;
-  font-weight: 700;
+  ${MAZE_FONT.HEADING_SM_20B}
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -87,7 +109,8 @@ const TitleDiv = styled.div`
   line-height: 28px;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    font-size: 14px;
+    ${MAZE_FONT.CAPTION_LG_14B}
+    line-height: 19.6px;
   }
 `
 
@@ -98,4 +121,8 @@ const ContentDiv = styled.div`
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    ${MAZE_FONT.CAPTION_SM_12M}
+  }
 `

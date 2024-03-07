@@ -7,16 +7,18 @@ import styled from 'styled-components'
 import LikeBox from '../atoms/LikeBox'
 import { VideoImg } from '../../assets/images'
 import { CategoryTree } from '../atoms'
+import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 
-const VideoCard = () => {
+const VideoCard = ({ item }) => {
+  const { isLiked, category, specificCategory, title, videoImage } = item
   return (
     <ContainerDiv>
       <img src={VideoImg} alt='VideoImg' style={{ width: '100%', borderRadius: '12px', marginBottom: '10px' }} />
       <LikeAndCategoryWrapperDiv>
-        <CategoryTree category='재산범죄' specificCategory='사기/공갈' />
-        <LikeBox isLiked={false} count={212} isMobile />
+        <CategoryTree category={category} specificCategory={specificCategory} />
+        <LikeBox isLiked={isLiked} count={212} isMobile />
       </LikeAndCategoryWrapperDiv>
-      <TitleDiv>보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례</TitleDiv>
+      <TitleDiv>{title}</TitleDiv>
     </ContainerDiv>
   )
 }
@@ -24,13 +26,18 @@ const VideoCard = () => {
 export default VideoCard
 
 const ContainerDiv = styled.div`
+  background-color: ${MAZE_COLOR.WHITE};
   width: 100%;
+  display: flex;
+  flex-direction: column;
   align-items: flex-start;
+  gap: 10px;
   padding: 24px;
   border-radius: 16px;
   box-shadow:
     0px 0px 4px rgba(0, 0, 0, 0.1),
     0px 4px 6px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
 `
 
 const LikeAndCategoryWrapperDiv = styled.div`
@@ -39,16 +46,12 @@ const LikeAndCategoryWrapperDiv = styled.div`
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  margin-top: 12px;
 `
 
 const TitleDiv = styled.div`
   width: 100%;
-  font-family: pretendard;
-  font-size: 14px;
-  font-weight: 700;
+  ${MAZE_FONT.CAPTION_LG_14B}
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  margin-top: 12px;
 `

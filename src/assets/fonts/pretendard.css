@@ -1,18 +1,18 @@
 @font-face {
-  font-family: 'Pretendard';
+  font-family: 'Pretendard-Regular';
   font-style: normal;
   font-weight: 400;
   src: url(../fonts/Pretendard-Regular.woff) format('woff2');
 }
 
 @font-face {
-  font-family: 'Pretendard';
+  font-family: 'Pretendard-Medium';
   font-weight: 500;
   src: url(../fonts/Pretendard-Medium.woff) format('woff2');
 }
 
 @font-face {
-  font-family: 'Pretendard';
+  font-family: 'Pretendard-Bold';
   font-style: bold;
   font-weight: 700;
   src: url(../fonts/Pretendard-Bold.woff) format('woff2');

@@ -19,7 +19,7 @@ const MobileSearchList = ({ searchValue }) => {
           <span
             key={index}
             style={{
-              ...MAZE_FONT.CAPTION_LG_14B,
+              ...MAZE_FONT.CAPTION_LG_14M,
               fontWeight: part.toLowerCase() === searchValue.toLowerCase() && '700',
               color: part.toLowerCase() === searchValue.toLowerCase() && MAZE_COLOR.MAIN_GREEN,
             }}

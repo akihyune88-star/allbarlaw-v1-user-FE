@@ -12,9 +12,9 @@ const CardList = ({ list, type, style }) => {
     <ContainerDiv style={{ ...style }}>
       {list.map((item, idx) => {
         return type === 'blog' ? (
-          <BlogCard key={item.title + idx} {...item} />
+          <BlogCard key={item.title + idx} item={item} />
         ) : (
-          <VideoCard key={item.title + idx} {...item} />
+          <VideoCard key={item.title + idx} item={item} />
         )
       })}
       <GrayButton style={{ width: '100%' }}>{type === 'blog' ? '블로그' : '동영상'} 더보기 (5/50)</GrayButton>

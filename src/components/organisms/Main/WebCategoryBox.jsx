@@ -6,7 +6,7 @@ import styled from 'styled-components'
 
 //* internal
 import { MAZE_COLOR } from '../../../constants'
-import { WebCategoryGrid, WebSubCategory } from '../../molecules'
+import { SubCategory, WebCategoryGrid } from '../../molecules'
 import { InfoTextBox } from '../../atoms'
 
 const WebCategoryBox = ({
@@ -45,7 +45,7 @@ const WebCategoryBox = ({
       />
       <WebCategoryGrid selectedCategory={selectedCategory} onCategoryChange={onCategoryChange} />
       <Hr />
-      <WebSubCategory
+      <SubCategory
         selectedCategory={selectedCategory}
         selectedSubCategory={selectedSubCategory}
         onSubCategoryChange={onSubCategoryChange}

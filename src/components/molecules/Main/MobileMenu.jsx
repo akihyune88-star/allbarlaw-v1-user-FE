@@ -45,7 +45,6 @@ const HeaderWrapperDiv = styled.div`
 
 const MenuItemDiv = styled.div`
   ${MAZE_FONT.HEADING_SM_20B}
-  font-weight: 700;
   cursor: pointer;
   margin-top: 18px;
 

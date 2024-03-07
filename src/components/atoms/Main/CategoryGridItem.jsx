@@ -4,7 +4,7 @@
 import styled from 'styled-components'
 
 //* internal
-import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import { CategoryItemIcon, SeeMoreIcon } from '../../../assets/icons'
 
 const CategoryGridItem = ({ name, selectedCategory, onClick }) => {
@@ -13,15 +13,7 @@ const CategoryGridItem = ({ name, selectedCategory, onClick }) => {
   return (
     <ContainerDiv onClick={() => onClick(name)}>
       {name !== '더보기' ? <CategoryItemIcon /> : <SeeMoreIcon />}
-      <div
-        style={{
-          ...MAZE_FONT.BODY_LG_18B,
-          color: isSelected && MAZE_COLOR.MAIN_GREEN,
-          fontWeight: isSelected && '700',
-        }}
-      >
-        {name}
-      </div>
+      <CategoryItemDiv $isSelected={isSelected}>{name}</CategoryItemDiv>
     </ContainerDiv>
   )
 }
@@ -35,4 +27,14 @@ const ContainerDiv = styled.div`
   align-items: center;
   gap: 20px;
   cursor: pointer;
+`
+
+const CategoryItemDiv = styled.div`
+  ${props => (props.$isSelected ? MAZE_FONT.BODY_LG_18B : MAZE_FONT.BODY_LG_18M)};
+  color: ${props => (props.$isSelected ? MAZE_COLOR.MAIN_GREEN : 'inherit')};
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    ${props => (props.$isSelected ? MAZE_FONT.CAPTION_SM_12B : MAZE_FONT.CAPTION_SM_12M)};
+    color: ${props => (props.$isSelected ? MAZE_COLOR.MAIN_GREEN : 'inherit')};
+  }
 `

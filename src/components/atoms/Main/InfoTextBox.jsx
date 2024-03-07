@@ -4,13 +4,17 @@
 import styled from 'styled-components'
 
 //* internal
-import { MAZE_FONT } from '../../../constants'
+import { BREAK_POINT, MAZE_FONT } from '../../../constants'
 
-const InfoTextBox = ({ color, caseInfo, description, style }) => {
+const InfoTextBox = ({ color, caseInfo, description, style, isMobile = false }) => {
   return (
     <TextWrapperDiv style={style}>
-      <div style={{ ...MAZE_FONT.HEADING_SM_20M, color: color }}>{caseInfo}</div>
-      <div style={{ ...MAZE_FONT.TITLE_LG_36B, color: color, fontWeight: '700' }}>{description}</div>
+      <div style={{ ...(!isMobile ? MAZE_FONT.HEADING_SM_20M : MAZE_FONT.CAPTION_SM_12M), color: color }}>
+        {caseInfo}
+      </div>
+      <div style={{ ...(!isMobile ? MAZE_FONT.TITLE_LG_36B : MAZE_FONT.BODY_SM_16B), color: color, fontWeight: '700' }}>
+        {description}
+      </div>
     </TextWrapperDiv>
   )
 }
@@ -22,5 +26,9 @@ const TextWrapperDiv = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    gap: 4px;
+  }
 `

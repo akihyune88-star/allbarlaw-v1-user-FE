@@ -4,7 +4,20 @@ import AccordionMenu from './AccordionMenu'
 import MobileSearchResultList from './Search/MobileSearchResultList'
 import WebCategoryBox from './Main/WebCategoryBox'
 import LegalCase from './Main/LegalCase'
-import SwiperBox from './Main/SwiperBox'
+import WebSwiperBox from './Main/WebSwiperBox'
 import WebMainTop from './Main/WebMainTop'
+import MobileCategoryBox from './Main/MobileCategoryBox'
+import MobileSwiperBox from './Main/MobileSwiperBox'
 
-export { Header, Footer, AccordionMenu, MobileSearchResultList, WebCategoryBox, LegalCase, SwiperBox, WebMainTop }
+export {
+  Header,
+  Footer,
+  AccordionMenu,
+  MobileSearchResultList,
+  WebCategoryBox,
+  LegalCase,
+  WebSwiperBox,
+  WebMainTop,
+  MobileCategoryBox,
+  MobileSwiperBox,
+}

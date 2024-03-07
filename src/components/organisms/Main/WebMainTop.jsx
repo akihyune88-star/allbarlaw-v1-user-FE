@@ -8,7 +8,7 @@ import { MainGradient } from '../../atoms'
 import WebCategoryBox from './WebCategoryBox'
 import LegalCase from './LegalCase'
 
-const WebMainTop = ({ selectedCategory, handleCategoryChange, selectedSubCategory, handleSubCategoryChange }) => {
+const WebMainTop = ({ selectedCategory, onCategoryChange, selectedSubCategory, onSubCategoryChange, list }) => {
   const [categoryBoxHeight, setCategoryBoxHeight] = useState(561)
 
   const handleBoxHeightChange = height => {
@@ -20,12 +20,18 @@ const WebMainTop = ({ selectedCategory, handleCategoryChange, selectedSubCategor
       <MainGradient />
       <WebCategoryBox
         selectedCategory={selectedCategory}
-        onCategoryChange={handleCategoryChange}
+        onCategoryChange={onCategoryChange}
         selectedSubCategory={selectedSubCategory}
-        onSubCategoryChange={handleSubCategoryChange}
+        onSubCategoryChange={onSubCategoryChange}
         onBoxHeightChange={handleBoxHeightChange}
       />
-      <LegalCase categoryBoxHeight={categoryBoxHeight} />
+      <LegalCase
+        categoryBoxHeight={categoryBoxHeight}
+        caseInfo={'Allbarlaw Legal Case'}
+        description={'올바로에서 엄선한 올바른 법률정보 사례'}
+        list={list}
+        isMobile={false}
+      />
     </div>
   )
 }
