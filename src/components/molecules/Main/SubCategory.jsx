@@ -18,13 +18,13 @@ const SubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryChang
 
   return (
     <ContainerDiv>
-      {subCategories.map((subCategory, idx) => (
+      {subCategories.map(subCategory => (
         <Button
-          key={subCategory + idx}
-          onClick={() => onSubCategoryChange(subCategory)}
-          selected={selectedSubCategory === subCategory}
+          key={subCategory.subcategoryName + subCategory.id}
+          onClick={() => onSubCategoryChange(subCategory.subcategoryName)}
+          selected={selectedSubCategory === subCategory.subcategoryName}
         >
-          {subCategory}
+          {subCategory.subcategoryName}
         </Button>
       ))}
     </ContainerDiv>
