@@ -10,7 +10,7 @@ import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../../constants'
 const MainGradient = () => {
   return (
     <div style={{ width: '100%' }}>
-      <ImageDiv style={{ color: MAZE_COLOR.WHITE }}>정제된 법률정보 사례 찾기</ImageDiv>
+      <ImageDiv style={{ color: MAZE_COLOR.WHITE }}>당신의 억울함, 올바로!</ImageDiv>
     </div>
   )
 }
