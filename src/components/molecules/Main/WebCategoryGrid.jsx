@@ -10,21 +10,12 @@ import { CategoryGridItem } from '../../atoms'
 
 const WebCategoryGrid = ({ selectedCategory, onCategoryChange }) => {
   const [currentPage, setCurrentPage] = useState(1)
-  const [visibleItems, setVisibleItems] = useState([])
-
   const ITEMS_PER_PAGE = 13
 
-  useEffect(() => {
-    setVisibleItems(CATEGORY.slice(0, ITEMS_PER_PAGE))
-  }, [])
+  const visibleItems = CATEGORY.slice(0, currentPage * ITEMS_PER_PAGE)
 
   const handleLoadMore = () => {
     setCurrentPage(currentPage + 1)
-
-    setVisibleItems([
-      ...visibleItems,
-      ...CATEGORY.slice(currentPage * ITEMS_PER_PAGE, (currentPage + 1) * ITEMS_PER_PAGE),
-    ])
   }
 
   return (

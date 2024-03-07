@@ -23,9 +23,9 @@ const WebMain = () => {
     <div style={{ width: '100%' }}>
       <WebMainTop
         selectedCategory={selectedCategory}
-        handleCategoryChange={handleCategoryChange}
+        onCategoryChange={handleCategoryChange}
         selectedSubCategory={selectedSubCategory}
-        handleSubCategoryChange={handleSubCategoryChange}
+        onSubCategoryChange={handleSubCategoryChange}
       />
     </div>
   )

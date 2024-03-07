@@ -7,7 +7,7 @@ import styled from 'styled-components'
 import { BREAK_POINT, CATEGORY, MAZE_COLOR } from '../../../constants'
 import { Button } from '../../atoms'
 
-const WebSubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryChange }) => {
+const SubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryChange }) => {
   const getSubCategoriesByCategory = selectedCategory => {
     const category = CATEGORY.find(cat => cat.category === selectedCategory)
 
@@ -31,9 +31,10 @@ const WebSubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryCh
   )
 }
 
-export default WebSubCategory
+export default SubCategory
 
 const ContainerDiv = styled.div`
+  width: 100%;
   display: flex;
   flex-wrap: wrap;
   gap: 16px;

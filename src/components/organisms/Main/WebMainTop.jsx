@@ -8,7 +8,7 @@ import { MainGradient } from '../../atoms'
 import WebCategoryBox from './WebCategoryBox'
 import LegalCase from './LegalCase'
 
-const WebMainTop = ({ selectedCategory, handleCategoryChange, selectedSubCategory, handleSubCategoryChange }) => {
+const WebMainTop = ({ selectedCategory, onCategoryChange, selectedSubCategory, onSubCategoryChange }) => {
   const [categoryBoxHeight, setCategoryBoxHeight] = useState(561)
 
   const handleBoxHeightChange = height => {
@@ -20,9 +20,9 @@ const WebMainTop = ({ selectedCategory, handleCategoryChange, selectedSubCategor
       <MainGradient />
       <WebCategoryBox
         selectedCategory={selectedCategory}
-        onCategoryChange={handleCategoryChange}
+        onCategoryChange={onCategoryChange}
         selectedSubCategory={selectedSubCategory}
-        onSubCategoryChange={handleSubCategoryChange}
+        onSubCategoryChange={onSubCategoryChange}
         onBoxHeightChange={handleBoxHeightChange}
       />
       <LegalCase categoryBoxHeight={categoryBoxHeight} />

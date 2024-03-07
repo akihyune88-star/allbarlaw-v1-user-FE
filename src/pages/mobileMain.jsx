@@ -4,34 +4,32 @@ import { useState } from 'react'
 //* external
 
 //* internal
-import useBodyOverflow from '../hooks'
-import { CardList, MobileCategoryModal } from '../components/molecules'
-import { MainGradient, MobileCategoryInfo, SortBox } from '../components/atoms'
+import { CardList } from '../components/molecules'
+import { MainGradient } from '../components/atoms'
+import { CATEGORY } from '../constants'
+import { MobileCategoryBox } from '../components/organisms'
 
 const MobileMain = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false)
-  const [selectedCategory, setSelectedCategory] = useState({ category: '', subCategories: -1 })
+  const [selectedCategory, setSelectedCategory] = useState(CATEGORY[0].category)
+  const [selectedSubCategory, setSelectedSubCategory] = useState('')
 
-  const handleCategoryChange = (category, idx) => {
-    setSelectedCategory({ category, subCategories: idx })
-    setIsModalOpen(false)
+  const handleCategoryChange = category => {
+    setSelectedCategory(category)
   }
 
-  useBodyOverflow(isModalOpen)
+  const handleSubCategoryChange = subCategoryIdx => {
+    setSelectedSubCategory(subCategoryIdx)
+  }
 
   return (
-    <div style={{ width: '100%' }}>
-      {isModalOpen && (
-        <MobileCategoryModal
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-          selectedCategory={selectedCategory}
-          handleCategoryChange={handleCategoryChange}
-        />
-      )}
+    <div>
       <MainGradient />
-      <MobileCategoryInfo onClick={() => setIsModalOpen(true)} />
-      <SortBox />
+      <MobileCategoryBox
+        selectedCategory={selectedCategory}
+        onCategoryChange={handleCategoryChange}
+        selectedSubCategory={selectedSubCategory}
+        onSubCategoryChange={handleSubCategoryChange}
+      />
       <CardList list={BlogList} type={'blog'} style={{ paddingTop: '20px' }} />
       <CardList list={VideoList} type={'video'} style={{ paddingBottom: '20px' }} />
     </div>
@@ -52,7 +50,7 @@ const BlogList = [
     blogImage: '',
   },
   {
-    isLiked: false,
+    isLiked: true,
     category: '재산범죄',
     specificCategory: '사기/공갈',
     title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
