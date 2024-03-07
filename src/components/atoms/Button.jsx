@@ -7,14 +7,14 @@ import styled from 'styled-components'
 import { MAZE_FONT, MAZE_COLOR } from '../../constants'
 
 const Button = props => {
-  const { onClick, selected, style, children } = props
+  const { onClick, selected, style, children, isMobile } = props
 
   return (
     <ButtonWrapperDiv
       onClick={onClick}
       style={{
         ...style,
-        ...MAZE_FONT.CAPTION_SM_12M,
+        ...(isMobile ? MAZE_FONT.BODY_SM_16M : MAZE_FONT.CAPTION_LG_14M),
         border: selected ? 'none' : `1px solid ${MAZE_COLOR.GREY100}`,
         backgroundColor: selected ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE,
         color: selected ? MAZE_COLOR.WHITE : MAZE_COLOR.BLACK,
