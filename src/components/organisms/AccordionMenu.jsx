@@ -9,25 +9,27 @@ import { AccordionItem } from '../atoms'
 import { MAZE_COLOR } from '../../constants'
 
 const AccordionMenu = () => {
-  const [activeIndex, setActiveIndex] = useState(null)
+  const category = JSON.parse(localStorage.getItem('category'))
+  const [activeId, setActiveId] = useState(null)
 
-  const toggleAccordion = index => {
-    if (activeIndex === index) {
-      setActiveIndex(null)
+  const toggleAccordion = id => {
+    if (activeId === id) {
+      setActiveId(null)
     } else {
-      setActiveIndex(index)
+      setActiveId(id)
     }
   }
 
   return (
     <AccordionWrapperDiv>
-      {menuItems.map((item, index) => (
+      {category.map(item => (
         <AccordionItem
-          key={index}
-          title={item.title}
-          content={item.content}
-          isActive={activeIndex === index}
-          onClick={() => toggleAccordion(index)}
+          key={item.id}
+          title={item.category}
+          content={item.subCategories}
+          categoryId={item.id}
+          isActive={activeId === item.id}
+          onClick={() => toggleAccordion(item.id)}
         />
       ))}
     </AccordionWrapperDiv>
@@ -41,18 +43,3 @@ const AccordionWrapperDiv = styled.div`
 `
 
 export default AccordionMenu
-
-const menuItems = [
-  {
-    title: '재산범죄',
-    content: ['횡령/배임', '사기/공갈', '기타 재산범죄'],
-  },
-  {
-    title: '성범죄',
-    content: ['횡령/배임', '사기/공갈', '기타 재산범죄'],
-  },
-  {
-    title: '교통사고',
-    content: ['횡령/배임', '사기/공갈', '기타 재산범죄'],
-  },
-]

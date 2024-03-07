@@ -1,5 +1,5 @@
 //* react core
-import { useState } from 'react'
+import React, { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -7,30 +7,32 @@ import styled from 'styled-components'
 //* internal
 import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 
-const AccordionItem = ({ title, content, isActive, onClick }) => {
-  const [clickedIdx, setClickedIdx] = useState()
+const AccordionItem = ({ title, content, categoryId, isActive, onClick }) => {
+  const [clickedId, setClickedId] = useState()
 
-  const handleIndexClick = idx => {
-    setClickedIdx(idx)
+  const handleIndexClick = id => {
+    setClickedId(id)
+    sessionStorage.setItem('subCategoryId', id)
+    sessionStorage.setItem('categoryId', categoryId)
   }
 
   return (
     <ContainerDiv>
-      <TitleDiv style={{ ...MAZE_FONT.HEADING_LG_24B, fontWeight: 700 }} onClick={onClick}>
+      <TitleDiv style={{ ...MAZE_FONT.BODY_SM_16B }} onClick={onClick}>
         {title}
       </TitleDiv>
       {isActive && (
         <ContentDiv>
-          {content.map((item, idx) => (
+          {content.map(item => (
             <ContentItemDiv
-              key={idx}
+              key={item.id}
               style={{
-                ...MAZE_FONT.HEADING_SM_20M,
-                color: clickedIdx === idx ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.BLACK,
+                ...MAZE_FONT.CAPTION_LG_14M,
+                color: clickedId === item.id ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.BLACK,
               }}
-              onClick={() => handleIndexClick(idx)}
+              onClick={() => handleIndexClick(item.id)}
             >
-              {item}
+              {item.subcategoryName}
             </ContentItemDiv>
           ))}
         </ContentDiv>
@@ -60,4 +62,4 @@ const ContentItemDiv = styled.div`
   cursor: pointer;
 `
 
-export default AccordionItem
+export default React.memo(AccordionItem)

@@ -1,0 +1,27 @@
+import _ from 'lodash'
+import { useEffect, useState } from 'react'
+import { BREAK_POINT } from '../constants'
+
+const useMediaQuery = () => {
+  const [windowSize, setWindowSize] = useState(window.innerWidth)
+  const handleResize = _.debounce(() => {
+    setWindowSize(window.innerWidth)
+  }, 200)
+
+  useEffect(() => {
+    window.addEventListener('resize', handleResize)
+
+    return () => {
+      handleResize.cancel()
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  const isMobile = windowSize < BREAK_POINT.MOBILE
+  const isDesktop1280 = windowSize < BREAK_POINT.PC_1280
+  const isDesktop1920 = windowSize < BREAK_POINT.PC_1920
+
+  return { isMobile, isDesktop1280, isDesktop1920 }
+}
+
+export default useMediaQuery

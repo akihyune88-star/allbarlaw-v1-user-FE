@@ -1,9 +1,9 @@
 const ROUTES = {
   MAIN: '/',
-  CASELIST: '/caselist',
-  CASEVIDEO: '/casevideo',
-  BLOGDETAIL: '/blogdetail/:id',
-  VIDEODETAIL: '/videodetail/:id',
+  CASE_LIST: '/caselist',
+  CASE_VIDEO: '/casevideo',
+  BLOG_DETAIL: '/blogdetail/:id',
+  VIDEO_DETAIL: '/videodetail/:id',
   INTRO: '/intro',
   SEARCHMOBILE: '/searchmobile',
 }
