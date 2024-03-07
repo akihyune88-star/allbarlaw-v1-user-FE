@@ -30,8 +30,14 @@ const MobileMain = () => {
         selectedSubCategory={selectedSubCategory}
         onSubCategoryChange={handleSubCategoryChange}
       />
-      <LegalCase isMobile list={BlogList} />
+      <LegalCase
+        isMobile
+        caseInfo={'Allbarlaw Legal Case'}
+        description={'올바로에서 엄선한 올바른 법률정보 사례'}
+        list={BlogList}
+      />
       <CardList list={BlogList} type={'blog'} style={{ paddingTop: '20px' }} />
+      <LegalCase isMobile caseInfo={'Video Case'} description={'올바른 법률정보 사례 영상'} list={VideoList} isVideo />
     </div>
   )
 }

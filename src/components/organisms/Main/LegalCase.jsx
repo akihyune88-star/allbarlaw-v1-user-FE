@@ -8,17 +8,21 @@ import { BREAK_POINT, MAZE_COLOR } from '../../../constants'
 import { InfoTextBox } from '../../atoms'
 import { MobileSwiperBox, WebSwiperBox } from '..'
 
-const LegalCase = ({ categoryBoxHeight, isMobile, list }) => {
+const LegalCase = ({ categoryBoxHeight, caseInfo, description, isMobile = false, list, isVideo = false }) => {
   return (
     <ContainerDiv $marginTop={categoryBoxHeight - 100}>
       <InfoTextBox
         color={MAZE_COLOR.WHITE}
-        caseInfo={'Allbarlaw Legal Case'}
-        description={'올바로에서 엄선한 올바른 법률정보 사례'}
+        caseInfo={caseInfo}
+        description={description}
         isMobile={isMobile}
-        style={{ marginBottom: isMobile ? '40px' : '32px' }}
+        style={{ marginBottom: isMobile ? '32px' : '40px' }}
       />
-      {isMobile ? <MobileSwiperBox list={list} /> : <WebSwiperBox list={list} />}
+      {isMobile ? (
+        <MobileSwiperBox list={list} isVideo={isVideo} isMobile={isMobile} />
+      ) : (
+        <WebSwiperBox list={list} isVideo={isVideo} isMobile={isMobile} />
+      )}
     </ContainerDiv>
   )
 }

@@ -9,16 +9,18 @@ import LikeBox from '../LikeBox'
 import { BlogImg } from '../../../assets/images'
 
 const SwiperBlogItem = ({ item, isMobile }) => {
+  const { isLiked, category, title, content, blogImage } = item
+
   return (
     <ContainerDiv>
-      <CategoryDiv>{item.category}</CategoryDiv>
+      <CategoryDiv>{category}</CategoryDiv>
       <ImageWrapper>
         <Image src={BlogImg} alt='blogImage' />
       </ImageWrapper>
       <ContentWrapperDiv>
-        <LikeBox isLiked={item.isLiked} count={212} isMobile={isMobile} />
-        <TitleDiv>{item.title}</TitleDiv>
-        <ContentDiv>{item.content}</ContentDiv>
+        <LikeBox isLiked={isLiked} count={212} isMobile={isMobile} />
+        <TitleDiv>{title}</TitleDiv>
+        <ContentDiv>{content}</ContentDiv>
       </ContentWrapperDiv>
     </ContainerDiv>
   )
