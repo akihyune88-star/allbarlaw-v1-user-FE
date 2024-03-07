@@ -16,7 +16,7 @@ const RecomendationCase = ({ list, isMobile }) => {
         caseInfo={'Blog Case'}
         description={'올바로 추천 사례 모음'}
         isMobile={isMobile}
-        style={{ marginBottom: isMobile ? '32px' : '40px' }}
+        style={{ marginBottom: isMobile ? '20px' : '40px' }}
       />
       <div>
         {list.map((item, idx) => (

@@ -10,7 +10,10 @@ import { MobileSwiperBox, WebSwiperBox } from '..'
 
 const LegalCase = ({ categoryBoxHeight, caseInfo, description, isMobile = false, list, isVideo = false }) => {
   return (
-    <ContainerDiv $marginTop={categoryBoxHeight - 100}>
+    <ContainerDiv
+      $marginTop={categoryBoxHeight - 100}
+      style={{ padding: isMobile ? '40px 0px' : isVideo ? '80px 0px' : '170px 0px 80px' }}
+    >
       <InfoTextBox
         color={MAZE_COLOR.WHITE}
         caseInfo={caseInfo}
@@ -33,10 +36,8 @@ const ContainerDiv = styled.div`
   background: linear-gradient(to right, #15bdc8, #86e983);
   width: 100%;
   margin-top: ${({ $marginTop }) => `${$marginTop}px`};
-  padding: 160px 0px 80px;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     margin-top: 0;
-    padding: 40px 0px;
   }
 `
