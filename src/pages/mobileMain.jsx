@@ -30,9 +30,8 @@ const MobileMain = () => {
         selectedSubCategory={selectedSubCategory}
         onSubCategoryChange={handleSubCategoryChange}
       />
-      <LegalCase isMobile />
+      <LegalCase isMobile list={BlogList} />
       <CardList list={BlogList} type={'blog'} style={{ paddingTop: '20px' }} />
-      <CardList list={VideoList} type={'video'} style={{ paddingBottom: '20px' }} />
     </div>
   )
 }
@@ -71,6 +70,36 @@ const BlogList = [
 ]
 
 const VideoList = [
+  {
+    isLiked: false,
+    category: '재산범죄',
+    specificCategory: '사기/공갈',
+    title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
+  },
+  {
+    isLiked: true,
+    category: '재산범죄',
+    specificCategory: '사기/공갈',
+    title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
+  },
+  {
+    isLiked: false,
+    category: '재산범죄',
+    specificCategory: '사기/공갈',
+    title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
+  },
+  {
+    isLiked: false,
+    category: '재산범죄',
+    specificCategory: '사기/공갈',
+    title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
+  },
+  {
+    isLiked: false,
+    category: '재산범죄',
+    specificCategory: '사기/공갈',
+    title: '보이스피싱 인출책에 대한 검찰단계에서 무혐의 처분을 받아낸 사례',
+  },
   {
     isLiked: false,
     category: '재산범죄',

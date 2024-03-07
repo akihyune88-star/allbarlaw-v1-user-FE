@@ -4,7 +4,6 @@
 import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
 import { Navigation } from 'swiper/modules'
-import './webSwiper.css'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
@@ -13,10 +12,11 @@ import 'swiper/css/scrollbar'
 //* internal
 import { NextIcon, PreviousIcon } from '../../../assets/icons'
 import { SwiperBlogItem } from '../../atoms'
+import styled from 'styled-components'
 
 const WebSwiperBox = ({ list }) => {
   return (
-    <div style={{ marginTop: '40px', position: 'relative' }}>
+    <ContainerDiv>
       <div className='swiper-button image-swiper-button-next'>
         <NextIcon />
       </div>
@@ -57,8 +57,57 @@ const WebSwiperBox = ({ list }) => {
           </SwiperSlide>
         ))}
       </Swiper>
-    </div>
+    </ContainerDiv>
   )
 }
 
 export default WebSwiperBox
+
+const ContainerDiv = styled.div`
+  margin-top: '40px';
+  position: relative;
+
+  .swiper {
+    width: 100%;
+    height: 100%;
+  }
+
+  .swiper-slide {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    width: auto;
+  }
+
+  .swiper-button-prev:after,
+  .swiper-button-next:after {
+    display: none;
+  }
+
+  .swiper-button {
+    display: flex;
+    position: absolute;
+    top: calc(45%);
+    z-index: 10;
+    cursor: pointer;
+  }
+
+  .swiper-button svg {
+    width: 40px;
+    height: 40px;
+  }
+
+  .image-swiper-button-prev {
+    left: 50px;
+  }
+
+  .image-swiper-button-next {
+    right: 50px;
+  }
+
+  .swiper-button-disabled {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+`
