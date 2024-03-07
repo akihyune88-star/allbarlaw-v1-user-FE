@@ -36,7 +36,6 @@ const ContainerDiv = styled.div`
 const TextDiv = styled.div`
   ${MAZE_FONT.BODY_LG_18B}
   margin-left: 8px;
-  font-weight: 700;
   display: flex;
   align-items: center;
   padding: 3px 0px 0px 0px;

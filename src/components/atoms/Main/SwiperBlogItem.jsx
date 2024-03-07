@@ -51,7 +51,6 @@ const ContainerDiv = styled.div`
 const CategoryDiv = styled.div`
   ${MAZE_FONT.HEADING_SM_20B}
   width: 100%;
-  font-weight: 700;
   text-align: center;
   padding: 10px 0px;
   border-top: 1px solid ${MAZE_COLOR.MAIN_GREEN};
@@ -108,7 +107,6 @@ const TitleDiv = styled.div`
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   line-height: 28px;
-  font-weight: 700;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     ${MAZE_FONT.CAPTION_LG_14B}

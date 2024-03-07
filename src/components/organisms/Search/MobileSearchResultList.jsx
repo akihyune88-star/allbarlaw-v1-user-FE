@@ -43,7 +43,6 @@ const ContainerDiv = styled.div`
 
 const CaseNumberDiv = styled.div`
   ${MAZE_FONT.BODY_SM_16B}
-  font-weight: 700;
   padding: 16px 24px;
 
   span {

@@ -72,9 +72,7 @@ const ContentWrapperDiv = styled.div`
 `
 
 const TitleDiv = styled.div`
-  font-family: pretendard;
-  font-size: 16px;
-  font-weight: 700;
+  ${MAZE_FONT.BODY_SM_16B}
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -82,7 +80,8 @@ const TitleDiv = styled.div`
   -webkit-box-orient: vertical;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    font-size: 14px;
+    ${MAZE_FONT.CAPTION_LG_14B}
+    line-height: 19.6px;
   }
 `
 

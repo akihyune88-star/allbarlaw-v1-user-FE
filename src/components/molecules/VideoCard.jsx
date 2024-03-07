@@ -7,7 +7,7 @@ import styled from 'styled-components'
 import LikeBox from '../atoms/LikeBox'
 import { VideoImg } from '../../assets/images'
 import { CategoryTree } from '../atoms'
-import { MAZE_COLOR } from '../../constants'
+import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 
 const VideoCard = ({ item }) => {
   const { isLiked, category, specificCategory, title, videoImage } = item
@@ -50,9 +50,7 @@ const LikeAndCategoryWrapperDiv = styled.div`
 
 const TitleDiv = styled.div`
   width: 100%;
-  font-family: pretendard;
-  font-size: 14px;
-  font-weight: 700;
+  ${MAZE_FONT.CAPTION_LG_14B}
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
