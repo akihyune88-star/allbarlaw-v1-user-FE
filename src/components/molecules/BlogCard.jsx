@@ -9,8 +9,8 @@ import { BlogImg } from '../../assets/images'
 import { BREAK_POINT, MAZE_FONT } from '../../constants'
 import { CategoryTree } from '../atoms'
 
-const BlogCard = props => {
-  const { isLiked, category, specificCategory, title, content, blogImage } = props
+const BlogCard = ({ item }) => {
+  const { isLiked, category, specificCategory, title, content, blogImage } = item
 
   return (
     <ContainerDiv>
