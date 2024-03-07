@@ -62,6 +62,7 @@ const CategoryDiv = styled.div`
   ${MAZE_FONT.HEADING_SM_20B}
   font-weight: 700;
   text-align: center;
+  padding: 10px 0px;
   border-top: 1px solid ${MAZE_COLOR.MAIN_GREEN};
   border-bottom: 1px solid ${MAZE_COLOR.MAIN_GREEN};
 `
@@ -83,6 +84,7 @@ const TitleDiv = styled.div`
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  line-height: 28px;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     font-size: 14px;
@@ -90,7 +92,7 @@ const TitleDiv = styled.div`
 `
 
 const ContentDiv = styled.div`
-  ${MAZE_FONT.CAPTION_SM_12M};
+  ${MAZE_FONT.BODY_SM_16M};
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
