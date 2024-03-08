@@ -10,6 +10,15 @@ import { filterCategories } from '../../../Helpers'
 const MobileSearchList = ({ searchValue }) => {
   const filteredCategories = filterCategories(searchValue)
 
+  console.log('filteredCategories', filteredCategories.length)
+
+  if (filteredCategories.length === 0)
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '5%' }}>
+        검색 결과가 없습니다.
+      </div>
+    )
+
   // 검색어와 서브 카테고리를 비교하여 일치하는 부분을 강조
   const highlightSearchText = (searchValue, subCategory) => {
     const parts = subCategory.split(new RegExp(`(${searchValue})`, 'gi'))
