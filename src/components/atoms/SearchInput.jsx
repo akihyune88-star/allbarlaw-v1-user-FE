@@ -5,7 +5,7 @@ import { useState, useEffect } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import { SearchIconBig, SearchIconSmall } from '../../assets/icons'
+import { SearchIconSmall } from '../../assets/icons'
 import { BREAK_POINT, MAZE_COLOR } from '../../constants'
 
 const SearchInput = () => {
@@ -28,7 +28,7 @@ const SearchInput = () => {
   return (
     <ContainerDiv>
       <Input type='text' placeholder='찾고 싶은 사례를 입력하세요.' />
-      {isMid ? <SearchIconSmall /> : <SearchIconBig />}
+      <SearchIconSmall />
     </ContainerDiv>
   )
 }
