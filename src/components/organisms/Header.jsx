@@ -1,4 +1,5 @@
 //* react core
+import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 //* external
@@ -14,11 +15,14 @@ import { useMediaQuery } from '../../hooks'
 const Header = () => {
   const location = useLocation()
   const navigate = useNavigate()
-  const { isMobile } = useMediaQuery()
+
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
 
   const handleMenuOpen = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
   }
+
+  const { isMobile } = useMediaQuery()
 
   if (location.pathname === ROUTES.SEARCHMOBILE) return null
 
