@@ -31,13 +31,12 @@ const MobileMain = () => {
         onSubCategoryChange={handleSubCategoryChange}
       />
       <LegalCase
-        isMobile
         caseInfo={'Allbarlaw Legal Case'}
         description={'올바로에서 엄선한 올바른 법률정보 사례'}
         list={BlogList}
       />
-      <RecomendationCase list={BlogList} isMobile />
-      <LegalCase isMobile caseInfo={'Video Case'} description={'올바른 법률정보 사례 영상'} list={VideoList} isVideo />
+      <RecomendationCase list={BlogList} />
+      <LegalCase caseInfo={'Video Case'} description={'올바른 법률정보 사례 영상'} list={VideoList} isVideo />
     </div>
   )
 }

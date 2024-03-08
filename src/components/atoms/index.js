@@ -1,4 +1,3 @@
-import LogoBox from './Header/LogoBox'
 import HeaderMenuItem from './Header/HeaderMenuItem'
 import SearchInput from './SearchInput'
 import FooterTop from './Footer/FooterTop'
@@ -20,7 +19,6 @@ import SwiperBlogItem from './Main/SwiperBlogItem'
 import PageInfo from './PageInfo'
 
 export {
-  LogoBox,
   HeaderMenuItem,
   SearchInput,
   FooterTop,

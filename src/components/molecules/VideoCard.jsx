@@ -16,7 +16,7 @@ const VideoCard = ({ item }) => {
       <img src={VideoImg} alt='VideoImg' style={{ width: '100%', borderRadius: '12px', marginBottom: '10px' }} />
       <LikeAndCategoryWrapperDiv>
         <CategoryTree category={category} specificCategory={specificCategory} />
-        <LikeBox isLiked={isLiked} count={212} isMobile />
+        <LikeBox isLiked={isLiked} count={212} />
       </LikeAndCategoryWrapperDiv>
       <TitleDiv>{title}</TitleDiv>
     </ContainerDiv>

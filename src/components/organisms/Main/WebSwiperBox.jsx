@@ -15,7 +15,7 @@ import { SwiperBlogItem } from '../../atoms'
 import styled from 'styled-components'
 import { VideoCard } from '../../molecules'
 
-const WebSwiperBox = ({ list, isVideo, isMobile }) => {
+const WebSwiperBox = ({ list, isVideo }) => {
   return (
     <ContainerDiv>
       <div className='swiper-button image-swiper-button-next'>
@@ -53,9 +53,7 @@ const WebSwiperBox = ({ list, isVideo, isMobile }) => {
         }}
       >
         {list.map((item, idx) => (
-          <SwiperSlide key={idx}>
-            {isVideo ? <VideoCard item={item} isMobile /> : <SwiperBlogItem item={item} isMobile />}
-          </SwiperSlide>
+          <SwiperSlide key={idx}>{isVideo ? <VideoCard item={item} /> : <SwiperBlogItem item={item} />}</SwiperSlide>
         ))}
       </Swiper>
     </ContainerDiv>

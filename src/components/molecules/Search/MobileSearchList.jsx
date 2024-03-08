@@ -10,6 +10,13 @@ import { filterCategories } from '../../../Helpers'
 const MobileSearchList = ({ searchValue }) => {
   const filteredCategories = filterCategories(searchValue)
 
+  if (filteredCategories.length === 0)
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '5%' }}>
+        검색 결과가 없습니다.
+      </div>
+    )
+
   // 검색어와 서브 카테고리를 비교하여 일치하는 부분을 강조
   const highlightSearchText = (searchValue, subCategory) => {
     const parts = subCategory.split(new RegExp(`(${searchValue})`, 'gi'))
@@ -35,8 +42,10 @@ const MobileSearchList = ({ searchValue }) => {
     <ContainerDiv>
       {filteredCategories.map((item, index) => (
         <div key={index}>
-          {item.subCategories.map((subCategory, subIndex) => (
-            <ItemDiv key={subIndex}>{highlightSearchText(searchValue, subCategory)}</ItemDiv>
+          {item.subCategories.map(subCategory => (
+            <ItemDiv key={subCategory.id + subCategory.subcategoryName}>
+              {highlightSearchText(searchValue, subCategory.subcategoryName)}
+            </ItemDiv>
           ))}
         </div>
       ))}

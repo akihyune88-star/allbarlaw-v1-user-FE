@@ -7,8 +7,11 @@ import styled from 'styled-components'
 import { BREAK_POINT, MAZE_COLOR } from '../../../constants'
 import { InfoTextBox } from '../../atoms'
 import { MobileSwiperBox, WebSwiperBox } from '..'
+import { useMediaQuery } from '../../../hooks'
 
-const LegalCase = ({ categoryBoxHeight, caseInfo, description, isMobile = false, list, isVideo = false }) => {
+const LegalCase = ({ categoryBoxHeight, caseInfo, description, list, isVideo = false }) => {
+  const { isMobile } = useMediaQuery()
+
   return (
     <ContainerDiv
       $marginTop={categoryBoxHeight - 100}
@@ -18,14 +21,9 @@ const LegalCase = ({ categoryBoxHeight, caseInfo, description, isMobile = false,
         color={MAZE_COLOR.WHITE}
         caseInfo={caseInfo}
         description={description}
-        isMobile={isMobile}
         style={{ marginBottom: isMobile ? '32px' : '40px' }}
       />
-      {isMobile ? (
-        <MobileSwiperBox list={list} isVideo={isVideo} isMobile={isMobile} />
-      ) : (
-        <WebSwiperBox list={list} isVideo={isVideo} isMobile={isMobile} />
-      )}
+      {isMobile ? <MobileSwiperBox list={list} isVideo={isVideo} /> : <WebSwiperBox list={list} isVideo={isVideo} />}
     </ContainerDiv>
   )
 }

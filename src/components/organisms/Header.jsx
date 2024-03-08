@@ -1,40 +1,27 @@
 //* react core
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 //* external
 import styled from 'styled-components'
 
 //* internal
-import { LogoBox, SearchInput } from '../atoms'
+import { SearchInput } from '../atoms'
 import { HeaderMenuList, MobileMenu } from '../molecules'
 import { BREAK_POINT, ROUTES } from '../../constants'
-import { AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons'
+import { AllBarLawLogoMid, AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons'
+import { useMediaQuery } from '../../hooks'
 
 const Header = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
   const location = useLocation()
   const navigate = useNavigate()
-
-  const [isMobile, setIsMobile] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const { isMobile } = useMediaQuery()
 
   const handleMenuOpen = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
   }
-
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth
-      setIsMobile(width <= BREAK_POINT.MOBILE)
-    }
-
-    window.addEventListener('resize', handleResize)
-    handleResize()
-
-    return () => {
-      window.removeEventListener('resize', handleResize)
-    }
-  }, [])
 
   if (location.pathname === ROUTES.SEARCHMOBILE) return null
 
@@ -50,7 +37,7 @@ const Header = () => {
       ) : (
         <>
           <LeftWrapperDiv>
-            <LogoBox />
+            <AllBarLawLogoMid />
             <HeaderMenuList />
           </LeftWrapperDiv>
           <SearchInput />
@@ -65,13 +52,9 @@ export default Header
 const HeaderDiv = styled.div`
   width: 100%;
   display: flex;
-  padding: 32px 6%;
+  padding: 20px 6%;
   justify-content: space-between;
   align-items: center;
-
-  @media (max-width: ${BREAK_POINT.PC_1280}px) {
-    padding: 20px 6%;
-  }
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     padding: 12px 4%;

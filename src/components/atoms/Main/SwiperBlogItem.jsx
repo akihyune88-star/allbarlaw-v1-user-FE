@@ -8,7 +8,7 @@ import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import LikeBox from '../LikeBox'
 import { BlogImg } from '../../../assets/images'
 
-const SwiperBlogItem = ({ item, isMobile }) => {
+const SwiperBlogItem = ({ item }) => {
   const { isLiked, category, title, content, blogImage } = item
 
   return (
@@ -18,7 +18,7 @@ const SwiperBlogItem = ({ item, isMobile }) => {
         <Image src={BlogImg} alt='blogImage' />
       </ImageWrapper>
       <ContentWrapperDiv>
-        <LikeBox isLiked={isLiked} count={212} isMobile={isMobile} />
+        <LikeBox isLiked={isLiked} count={212} />
         <TitleDiv>{title}</TitleDiv>
         <ContentDiv>{content}</ContentDiv>
       </ContentWrapperDiv>
