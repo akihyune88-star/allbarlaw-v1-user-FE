@@ -15,29 +15,11 @@ import { useMediaQuery } from '../../hooks'
 const Header = () => {
   const location = useLocation()
   const navigate = useNavigate()
-
-  // const [isMobile, setIsMobile] = useState(false)
-  // const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const { isMobile } = useMediaQuery()
 
   const handleMenuOpen = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
   }
-
-  const { isMobile } = useMediaQuery()
-
-  // useEffect(() => {
-  //   const handleResize = () => {
-  //     const width = window.innerWidth
-  //     setIsMobile(width <= BREAK_POINT.MOBILE)
-  //   }
-
-  //   window.addEventListener('resize', handleResize)
-  //   handleResize()
-
-  //   return () => {
-  //     window.removeEventListener('resize', handleResize)
-  //   }
-  // }, [])
 
   if (location.pathname === ROUTES.SEARCHMOBILE) return null
 
