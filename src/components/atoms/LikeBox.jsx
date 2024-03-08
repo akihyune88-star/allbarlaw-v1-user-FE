@@ -6,21 +6,12 @@ import styled from 'styled-components'
 //* internal
 import { HeartFillIconBig, HeartFillIconSmall, HeartIconBig, HeartIconSmall } from '../../assets/icons'
 import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../constants'
+import { useMediaQuery } from '../../hooks'
 
-const LikeBox = ({ isLiked, count, isMobile = false }) => {
+const LikeBox = ({ isLiked, count }) => {
   return (
     <ContainerDiv>
-      {isLiked ? (
-        isMobile ? (
-          <HeartFillIconSmall />
-        ) : (
-          <HeartFillIconBig />
-        )
-      ) : isMobile ? (
-        <HeartIconSmall />
-      ) : (
-        <HeartIconBig />
-      )}
+      {isLiked ? <HeartFillIconSmall /> : <HeartIconSmall />}
       <TextDiv style={{ color: MAZE_COLOR.MAIN_GREEN }}>{count}</TextDiv>
     </ContainerDiv>
   )
@@ -34,16 +25,8 @@ const ContainerDiv = styled.div`
 `
 
 const TextDiv = styled.div`
-  ${MAZE_FONT.BODY_LG_18B}
+  ${MAZE_FONT.CAPTION_SM_12M}
   margin-left: 8px;
   display: flex;
   align-items: center;
-  padding: 3px 0px 0px 0px;
-
-  @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    ${MAZE_FONT.CAPTION_SM_12M}
-    font-weight: 500;
-    margin-left: 4px;
-    padding: 2px 0px 0px 0px;
-  }
 `

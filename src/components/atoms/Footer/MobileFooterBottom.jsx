@@ -52,6 +52,6 @@ export default FooterBottomMobile
 const ContainerDiv = styled.div`
   font-family: Pretendard;
   color: ${MAZE_COLOR.WHITE};
-  font-weight: 500;
   font-size: 10px;
+  line-height: 14px;
 `
