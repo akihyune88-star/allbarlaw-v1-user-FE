@@ -1,12 +1,11 @@
 //* react core
-import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 //* external
 import styled from 'styled-components'
 
 //* internal
-import { LogoBox, SearchInput } from '../atoms'
+import { SearchInput } from '../atoms'
 import { HeaderMenuList, MobileMenu } from '../molecules'
 import { BREAK_POINT, ROUTES } from '../../constants'
 import { AllBarLawLogoMid, AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons'
@@ -35,7 +34,6 @@ const Header = () => {
       ) : (
         <>
           <LeftWrapperDiv>
-            {/* <LogoBox /> */}
             <AllBarLawLogoMid />
             <HeaderMenuList />
           </LeftWrapperDiv>
