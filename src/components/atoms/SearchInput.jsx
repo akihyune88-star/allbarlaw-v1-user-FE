@@ -39,18 +39,13 @@ const ContainerDiv = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 450px;
+  width: 340px;
+  padding: 16px 24px;
   margin-bottom: 4px;
-  padding: 16px 30px;
   border-radius: 60px;
   box-shadow:
     0px 0px 4px rgba(0, 0, 0, 0.1),
     0px 4px 6px rgba(0, 0, 0, 0.12);
-
-  @media (max-width: ${BREAK_POINT.PC_1280}px) {
-    width: 340px;
-    padding: 16px 24px;
-  }
 `
 
 const Input = styled.input`
@@ -59,13 +54,9 @@ const Input = styled.input`
   outline: none;
   padding: 0;
   font-family: Pretendard;
-  font-size: 20px;
+  font-size: 16px;
 
   &::placeholder {
     color: ${MAZE_COLOR.GREY300};
-  }
-
-  @media (max-width: ${BREAK_POINT.PC_1280}px) {
-    font-size: 16px;
   }
 `
