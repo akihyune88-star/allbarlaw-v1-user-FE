@@ -51,10 +51,11 @@ const filterCategories = searchValue => {
   CATEGORY.forEach(item => {
     const categoryInfo = {
       category: item.category,
-      subCategories: item.subCategories.filter(subCategory => regex.test(subCategory)),
+      subCategories: item.subCategories.filter(subCategory => regex.test(subCategory.subcategoryName)),
     }
 
-    if (regex.test(item.category) || categoryInfo.subCategories.length > 0) {
+    if (categoryInfo.subCategories.length > 0) {
+      // if (regex.test(item.category) || categoryInfo.subCategories.length > 0) {
       filteredItems.push(categoryInfo)
     }
   })

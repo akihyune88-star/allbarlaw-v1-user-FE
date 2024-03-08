@@ -35,8 +35,10 @@ const MobileSearchList = ({ searchValue }) => {
     <ContainerDiv>
       {filteredCategories.map((item, index) => (
         <div key={index}>
-          {item.subCategories.map((subCategory, subIndex) => (
-            <ItemDiv key={subIndex}>{highlightSearchText(searchValue, subCategory)}</ItemDiv>
+          {item.subCategories.map(subCategory => (
+            <ItemDiv key={subCategory.id + subCategory.subcategoryName}>
+              {highlightSearchText(searchValue, subCategory.subcategoryName)}
+            </ItemDiv>
           ))}
         </div>
       ))}
