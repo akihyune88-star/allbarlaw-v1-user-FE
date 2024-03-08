@@ -29,7 +29,7 @@ const MobileCategoryGrid = ({ selectedCategory, onCategoryChange, selectedSubCat
             onClick={() => onCategoryChange(category.category)}
           />
           {selectedCategory === category.category && (
-            <SubCategoryContainer>
+            <SubCategoryContainer $index={index}>
               <SubCategory
                 selectedCategory={selectedCategory}
                 selectedSubCategory={selectedSubCategory}
@@ -56,5 +56,6 @@ const GridContainerDiv = styled.div`
 
 const SubCategoryContainer = styled.div`
   grid-column: 1 / 4;
-  grid-row: 3/4;
+  /* grid-row: 3/4; */
+  grid-row: ${({ $index }) => ($index / 3 + 1) / 4};
 `
