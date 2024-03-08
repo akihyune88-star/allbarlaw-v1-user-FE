@@ -1,5 +1,5 @@
 //* react core
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -22,7 +22,7 @@ const MobileCategoryGrid = ({ selectedCategory, onCategoryChange, selectedSubCat
   return (
     <GridContainerDiv>
       {visibleItems.map((category, index) => (
-        <div key={index}>
+        <Fragment key={index}>
           <CategoryGridItem
             name={category.category}
             selectedCategory={selectedCategory}
@@ -37,7 +37,7 @@ const MobileCategoryGrid = ({ selectedCategory, onCategoryChange, selectedSubCat
               />
             </SubCategoryContainer>
           )}
-        </div>
+        </Fragment>
       ))}
       {CATEGORY.length > currentPage * ITEMS_PER_PAGE && <CategoryGridItem name={'더보기'} onClick={handleLoadMore} />}
     </GridContainerDiv>
@@ -49,9 +49,12 @@ export default MobileCategoryGrid
 const GridContainerDiv = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, auto);
   gap: 36px 12px;
+  width: 100%;
 `
 
 const SubCategoryContainer = styled.div`
-  grid-column: 1 / span 3;
+  grid-column: 1 / 4;
+  grid-row: 3/4;
 `
