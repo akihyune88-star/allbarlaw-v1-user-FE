@@ -10,8 +10,6 @@ import { filterCategories } from '../../../Helpers'
 const MobileSearchList = ({ searchValue }) => {
   const filteredCategories = filterCategories(searchValue)
 
-  console.log('filteredCategories', filteredCategories.length)
-
   if (filteredCategories.length === 0)
     return (
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '5%' }}>
