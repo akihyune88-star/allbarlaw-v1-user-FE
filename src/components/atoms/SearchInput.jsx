@@ -1,30 +1,13 @@
 //* react core
-import { useState, useEffect } from 'react'
 
 //* external
 import styled from 'styled-components'
 
 //* internal
 import { SearchIconSmall } from '../../assets/icons'
-import { BREAK_POINT, MAZE_COLOR } from '../../constants'
+import { MAZE_COLOR } from '../../constants'
 
 const SearchInput = () => {
-  const [isMid, setIsMid] = useState(false)
-
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth
-      setIsMid(width <= BREAK_POINT.PC_1280)
-    }
-
-    window.addEventListener('resize', handleResize)
-    handleResize()
-
-    return () => {
-      window.removeEventListener('resize', handleResize)
-    }
-  }, [])
-
   return (
     <ContainerDiv>
       <Input type='text' placeholder='찾고 싶은 사례를 입력하세요.' />
