@@ -1,30 +1,15 @@
 //* react core
-import { useEffect, useState } from 'react'
 
 //* external
 
+//* internal
 import { BREAK_POINT } from '../constants'
 import MobileMain from './mobileMain'
 import WebMain from './webMain'
-
-//* internal
+import { useMediaQuery } from '../hooks'
 
 const Main = () => {
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    const handleResize = () => {
-      const width = window.innerWidth
-      setIsMobile(width <= BREAK_POINT.MOBILE)
-    }
-
-    window.addEventListener('resize', handleResize)
-    handleResize()
-
-    return () => {
-      window.removeEventListener('resize', handleResize)
-    }
-  }, [])
+  const { isMobile } = useMediaQuery()
 
   return <>{isMobile ? <MobileMain /> : <WebMain />}</>
 }

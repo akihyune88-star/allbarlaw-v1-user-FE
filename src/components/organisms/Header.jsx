@@ -13,16 +13,15 @@ import { AllBarLawLogoMid, AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '
 import { useMediaQuery } from '../../hooks'
 
 const Header = () => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+
   const location = useLocation()
   const navigate = useNavigate()
-
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const { isMobile } = useMediaQuery()
 
   const handleMenuOpen = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
   }
-
-  const { isMobile } = useMediaQuery()
 
   if (location.pathname === ROUTES.SEARCHMOBILE) return null
 
