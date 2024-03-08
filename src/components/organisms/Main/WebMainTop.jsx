@@ -30,7 +30,6 @@ const WebMainTop = ({ selectedCategory, onCategoryChange, selectedSubCategory, o
         caseInfo={'Allbarlaw Legal Case'}
         description={'올바로에서 엄선한 올바른 법률정보 사례'}
         list={list}
-        isMobile={false}
       />
     </div>
   )

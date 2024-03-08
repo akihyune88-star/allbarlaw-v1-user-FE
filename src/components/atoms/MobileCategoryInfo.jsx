@@ -12,7 +12,7 @@ const MobileCategoryInfo = ({ onClick }) => {
   return (
     <ContainerDiv>
       <div style={{ ...MAZE_FONT.CAPTION_SM_12B, fontWeight: 700 }}>전체보기</div>
-      <Button selected onClick={onClick} isMobile>
+      <Button selected onClick={onClick}>
         분야 선택
       </Button>
     </ContainerDiv>

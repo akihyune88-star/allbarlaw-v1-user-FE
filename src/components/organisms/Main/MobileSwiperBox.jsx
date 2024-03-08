@@ -14,7 +14,7 @@ import styled from 'styled-components'
 import { SwiperBlogItem } from '../../atoms'
 import { VideoCard } from '../../molecules'
 
-const MobileSwiperBox = ({ list, isVideo, isMobile }) => {
+const MobileSwiperBox = ({ list, isVideo }) => {
   return (
     <ContainerDiv>
       <Swiper
@@ -43,9 +43,7 @@ const MobileSwiperBox = ({ list, isVideo, isMobile }) => {
         }}
       >
         {list.map((item, idx) => (
-          <SwiperSlide key={idx}>
-            {isVideo ? <VideoCard item={item} isMobile /> : <SwiperBlogItem item={item} isMobile />}
-          </SwiperSlide>
+          <SwiperSlide key={idx}>{isVideo ? <VideoCard item={item} /> : <SwiperBlogItem item={item} />}</SwiperSlide>
         ))}
       </Swiper>
     </ContainerDiv>

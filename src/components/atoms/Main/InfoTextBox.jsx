@@ -5,8 +5,11 @@ import styled from 'styled-components'
 
 //* internal
 import { BREAK_POINT, MAZE_FONT } from '../../../constants'
+import { useMediaQuery } from '../../../hooks'
 
-const InfoTextBox = ({ color, caseInfo, description, style, isMobile = false }) => {
+const InfoTextBox = ({ color, caseInfo, description, style }) => {
+  const { isMobile } = useMediaQuery()
+
   return (
     <TextWrapperDiv style={style}>
       <div style={{ ...(!isMobile ? MAZE_FONT.HEADING_SM_20M : MAZE_FONT.CAPTION_SM_12M), color: color }}>
