@@ -13,6 +13,11 @@ const HeaderMenuList = () => {
   const [selectedMenu, setSelectedMenu] = useState(0)
   const navigate = useNavigate()
 
+  const handleMenuClick = route => {
+    setSelectedMenu(route)
+    navigate(route)
+  }
+
   return (
     <HeaderMenuListDiv>
       {MENU.map(menuitem => (
@@ -21,8 +26,7 @@ const HeaderMenuList = () => {
           itemName={menuitem.name}
           selected={selectedMenu === menuitem.index}
           onClick={() => {
-            setSelectedMenu(menuitem.index)
-            //navigate(menuitem.route)
+            handleMenuClick(menuitem.route)
           }}
         />
       ))}

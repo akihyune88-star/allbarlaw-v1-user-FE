@@ -6,8 +6,16 @@ import styled from 'styled-components'
 //* internal
 import { AllBarLawLogoMid, CloseIcon } from '../../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT, MENU } from '../../../constants'
+import { useNavigate } from 'react-router-dom'
 
 const MobileMenu = ({ isOpen, onClose }) => {
+  const navigate = useNavigate()
+
+  const handleMenuClick = route => {
+    onClose()
+    navigate(route)
+  }
+
   return (
     <DrawerContainerDiv $isOpen={isOpen}>
       <HeaderWrapperDiv>
@@ -16,7 +24,9 @@ const MobileMenu = ({ isOpen, onClose }) => {
       </HeaderWrapperDiv>
       <div style={{ padding: '32px' }}>
         {MENU.map((menuItem, idx) => (
-          <MenuItemDiv key={menuItem.name + idx}>{menuItem.name}</MenuItemDiv>
+          <MenuItemDiv key={menuItem.name + idx} onClick={() => handleMenuClick(menuItem.route)}>
+            {menuItem.name}
+          </MenuItemDiv>
         ))}
       </div>
     </DrawerContainerDiv>

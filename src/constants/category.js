@@ -83,6 +83,22 @@ const category = [
       { id: 2, subcategoryName: '재산' },
     ],
   },
+  {
+    id: 9,
+    category: '재산범죄2',
+    subCategories: [
+      { id: 1, subcategoryName: '기타 재산범죄' },
+      { id: 2, subcategoryName: '재산' },
+    ],
+  },
+  {
+    id: 10,
+    category: '재산범죄3',
+    subCategories: [
+      { id: 1, subcategoryName: '기타 재산범죄' },
+      { id: 2, subcategoryName: '재산' },
+    ],
+  },
 ]
 
 localStorage.setItem('category', JSON.stringify(category))
