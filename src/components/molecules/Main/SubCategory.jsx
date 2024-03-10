@@ -43,5 +43,6 @@ const ContainerDiv = styled.div`
     gap: 12px;
     border-radius: 16px;
     background-color: ${MAZE_COLOR.GREY50};
+    padding: 12px;
   }
 `
