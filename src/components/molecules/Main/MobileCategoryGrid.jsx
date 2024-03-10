@@ -49,13 +49,11 @@ export default MobileCategoryGrid
 const GridContainerDiv = styled.div`
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-template-rows: repeat(4, auto);
   gap: 36px 12px;
   width: 100%;
 `
 
 const SubCategoryContainer = styled.div`
-  grid-column: 1 / 4;
-  /* grid-row: 3/4; */
-  grid-row: ${({ $index }) => ($index / 3 + 1) / 4};
+  grid-column: 1 / -1;
+  grid-row: ${({ $index }) => Math.floor($index / 3) + 2};
 `
