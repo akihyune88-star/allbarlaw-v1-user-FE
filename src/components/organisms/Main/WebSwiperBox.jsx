@@ -53,7 +53,20 @@ const WebSwiperBox = ({ list, isVideo }) => {
         }}
       >
         {list.map((item, idx) => (
-          <SwiperSlide key={idx}>{isVideo ? <VideoCard item={item} /> : <SwiperBlogItem item={item} />}</SwiperSlide>
+          <SwiperSlide key={idx}>
+            {isVideo ? (
+              <VideoCard item={item} />
+            ) : (
+              <SwiperBlogItem
+                categoryName={item.categoryName}
+                thumbnail={item.thumbnail}
+                isLike={item.isLiked}
+                likesCount={item.likesCount}
+                title={item.title}
+                originalContent={item.originalContent}
+              />
+            )}
+          </SwiperSlide>
         ))}
       </Swiper>
     </ContainerDiv>

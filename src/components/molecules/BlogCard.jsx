@@ -5,25 +5,22 @@ import styled from 'styled-components'
 
 //* internal
 import LikeBox from '../atoms/LikeBox'
-import { BlogImg } from '../../assets/images'
 import { BREAK_POINT, MAZE_FONT } from '../../constants'
 import { CategoryTree } from '../atoms'
 
-const BlogCard = ({ item }) => {
-  const { isLiked, category, specificCategory, title, content, blogImage } = item
-
+const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, originalContent }) => {
   return (
     <ContainerDiv>
       <LikeAndCategoryWrapperDiv>
-        <LikeBox isLiked={isLiked} count={212} />
-        <CategoryTree category={category} specificCategory={specificCategory} />
+        <LikeBox isLiked={isLiked} count={likesCount} />
+        <CategoryTree category={categoryName} specificCategory={subcategoryName} />
       </LikeAndCategoryWrapperDiv>
       <BlogWrapperDiv>
         <ContentWrapperDiv>
           <TitleDiv>{title}</TitleDiv>
-          <ContentDiv>{content}</ContentDiv>
+          <ContentDiv>{originalContent}</ContentDiv>
         </ContentWrapperDiv>
-        <img src={BlogImg} alt='blogImage' />
+        <img src={thumbnail} alt='thumbnail' />
       </BlogWrapperDiv>
     </ContainerDiv>
   )
