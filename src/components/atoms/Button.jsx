@@ -4,7 +4,7 @@
 import styled from 'styled-components'
 
 //* internal
-import { MAZE_FONT, MAZE_COLOR } from '../../constants'
+import { MAZE_FONT, MAZE_COLOR, MEDIA_QUERY } from '../../constants'
 import { useMediaQuery } from '../../hooks'
 
 const Button = props => {
@@ -34,7 +34,11 @@ const ButtonWrapperDiv = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 7.5px 12px;
+  padding: 8px 20px;
   border-radius: 60px;
   cursor: pointer;
+
+  ${MEDIA_QUERY.mobile} {
+    padding: 4px 12px;
+  }
 `

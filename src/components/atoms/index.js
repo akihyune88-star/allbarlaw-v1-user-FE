@@ -17,6 +17,7 @@ import CategoryGridItem from './Main/CategoryGridItem'
 import InfoTextBox from './Main/InfoTextBox'
 import SwiperBlogItem from './Main/SwiperBlogItem'
 import PageInfo from './PageInfo'
+import ResolutionVer from './ResolutionVer'
 
 export {
   HeaderMenuItem,
@@ -38,4 +39,5 @@ export {
   InfoTextBox,
   SwiperBlogItem,
   PageInfo,
+  ResolutionVer,
 }

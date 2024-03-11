@@ -8,6 +8,10 @@ import WebSwiperBox from './Main/WebSwiperBox'
 import WebMainTop from './Main/WebMainTop'
 import MobileCategoryBox from './Main/MobileCategoryBox'
 import MobileSwiperBox from './Main/MobileSwiperBox'
+import IconGradient from './Intro/IconGradient'
+import AllBarLawDotCom from './Intro/AllBarLawDotCom'
+import AIRunning from './Intro/AIRunning'
+import Resolution from './Intro/Resolution'
 
 export {
   Header,
@@ -20,4 +24,8 @@ export {
   WebMainTop,
   MobileCategoryBox,
   MobileSwiperBox,
+  IconGradient,
+  AllBarLawDotCom,
+  AIRunning,
+  Resolution,
 }

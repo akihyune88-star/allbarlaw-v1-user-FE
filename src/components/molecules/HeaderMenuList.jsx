@@ -6,27 +6,27 @@ import { useNavigate } from 'react-router-dom'
 
 //* internal
 import { HeaderMenuItem } from '../atoms'
-import { BREAK_POINT, MENU, ROUTES } from '../../constants'
+import { BREAK_POINT, MENU } from '../../constants'
 import { useState } from 'react'
 
 const HeaderMenuList = () => {
   const [selectedMenu, setSelectedMenu] = useState(0)
   const navigate = useNavigate()
 
-  const handleMenuClick = route => {
-    setSelectedMenu(route)
-    navigate(route)
+  const handleMenuClick = menuitem => {
+    setSelectedMenu(menuitem.id)
+    navigate(menuitem.route)
   }
 
   return (
     <HeaderMenuListDiv>
       {MENU.map(menuitem => (
         <HeaderMenuItem
-          key={menuitem.name + menuitem.index}
+          key={menuitem.name + menuitem.id}
           itemName={menuitem.name}
-          selected={selectedMenu === menuitem.index}
+          selected={selectedMenu === menuitem.id}
           onClick={() => {
-            handleMenuClick(menuitem.route)
+            handleMenuClick(menuitem)
           }}
         />
       ))}

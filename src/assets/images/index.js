@@ -1,6 +1,7 @@
-import MainBackground from './MainBackground.jpg'
+import MainBackground from './MainBackground.webp'
 import BlogImg from './BlogImg.jpg'
 import VideoImg from './VideoImg.jpg'
 import CaseListInfo from './CaseListInfo.webp'
+import IntroBackground from './IntroBackground.webp'
 
-export { MainBackground, BlogImg, VideoImg, CaseListInfo }
+export { MainBackground, BlogImg, VideoImg, CaseListInfo, IntroBackground }
