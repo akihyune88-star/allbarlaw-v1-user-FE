@@ -5,18 +5,16 @@ import styled from 'styled-components'
 
 //* internal
 import LikeBox from '../atoms/LikeBox'
-import { VideoImg } from '../../assets/images'
 import { CategoryTree } from '../atoms'
 import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 
-const VideoCard = ({ item }) => {
-  const { isLiked, category, specificCategory, title, videoImage } = item
+const VideoCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title }) => {
   return (
     <ContainerDiv>
-      <img src={VideoImg} alt='VideoImg' style={{ width: '100%', borderRadius: '12px', marginBottom: '10px' }} />
+      <img src={thumbnail} alt='thumbnail' style={{ width: '100%', borderRadius: '12px', marginBottom: '10px' }} />
       <LikeAndCategoryWrapperDiv>
-        <CategoryTree category={category} specificCategory={specificCategory} />
-        <LikeBox isLiked={isLiked} count={212} />
+        <CategoryTree category={categoryName} specificCategory={subcategoryName} />
+        <LikeBox isLiked={isLiked} count={likesCount} />
       </LikeAndCategoryWrapperDiv>
       <TitleDiv>{title}</TitleDiv>
     </ContainerDiv>

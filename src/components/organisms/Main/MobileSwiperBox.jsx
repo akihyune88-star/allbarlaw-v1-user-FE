@@ -43,7 +43,27 @@ const MobileSwiperBox = ({ list, isVideo }) => {
         }}
       >
         {list.map((item, idx) => (
-          <SwiperSlide key={idx}>{isVideo ? <VideoCard item={item} /> : <SwiperBlogItem item={item} />}</SwiperSlide>
+          <SwiperSlide key={idx}>
+            {isVideo ? (
+              <VideoCard
+                categoryName={item.categoryName}
+                thumbnail={item.thumbnail}
+                isLike={item.isLiked}
+                likesCount={item.likeCount}
+                title={item.title}
+                originalContent={item.originalContent}
+              />
+            ) : (
+              <SwiperBlogItem
+                categoryName={item.categoryName}
+                thumbnail={item.thumbnail}
+                isLike={item.isLiked}
+                likesCount={item.likesCount}
+                title={item.title}
+                originalContent={item.originalContent}
+              />
+            )}
+          </SwiperSlide>
         ))}
       </Swiper>
     </ContainerDiv>

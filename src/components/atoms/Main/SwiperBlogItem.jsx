@@ -6,21 +6,18 @@ import styled from 'styled-components'
 //* internal
 import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import LikeBox from '../LikeBox'
-import { BlogImg } from '../../../assets/images'
 
-const SwiperBlogItem = ({ item }) => {
-  const { isLiked, category, title, content, blogImage } = item
-
+const SwiperBlogItem = ({ categoryName, thumbnail, isLiked, likesCount, title, originalContent }) => {
   return (
     <ContainerDiv>
-      <CategoryDiv>{category}</CategoryDiv>
+      <CategoryDiv>{categoryName}</CategoryDiv>
       <ImageWrapper>
-        <Image src={BlogImg} alt='blogImage' />
+        <Image src={thumbnail} alt='thumbnail' />
       </ImageWrapper>
       <ContentWrapperDiv>
-        <LikeBox isLiked={isLiked} count={212} />
+        <LikeBox isLiked={isLiked} count={likesCount} />
         <TitleDiv>{title}</TitleDiv>
-        <ContentDiv>{content}</ContentDiv>
+        <ContentDiv>{originalContent}</ContentDiv>
       </ContentWrapperDiv>
     </ContainerDiv>
   )

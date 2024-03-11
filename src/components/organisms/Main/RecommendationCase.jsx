@@ -22,7 +22,16 @@ const RecomendationCase = ({ list }) => {
       />
       <ListContainerDiv>
         {list.map((item, idx) => (
-          <BlogCard key={item.title + idx} item={item} />
+          <BlogCard
+            key={item.title + idx}
+            categoryName={item.categoryName}
+            subcategoryName={item.subcategoryName}
+            thumbnail={item.thumbnail}
+            isLike={item.isLiked}
+            likesCount={item.likesCount}
+            title={item.title}
+            originalContent={item.originalContent}
+          />
         ))}
       </ListContainerDiv>
       <Button selected style={{ width: '100%', marginTop: '20px' }}>
