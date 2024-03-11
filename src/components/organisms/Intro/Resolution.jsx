@@ -5,7 +5,7 @@ import styled from 'styled-components'
 
 //* internal
 import { useMediaQuery } from '../../../hooks'
-import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
+import { MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { ResolutionVer } from '../../atoms'
 
 const Resolution = () => {

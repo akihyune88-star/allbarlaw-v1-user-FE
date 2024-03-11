@@ -1,4 +1,5 @@
-import AllBarLawLogoBig from './AllbarlawLogoBig.svg?react'
+import AllBarLawLogoSuperBig from './AllBarLawLogoSuperBig.svg?react'
+import AllBarLawLogoBig from './AllBarLawLogoBig.svg?react'
 import AllBarLawLogoMid from './AllBarLawLogoMid.svg?react'
 import AllBarLawLogoSmall from './AllBarLawLogoSmall.svg?react'
 import SearchIconBig from './SearchIconBig.svg?react'
@@ -20,8 +21,11 @@ import HeartFillIconBig from './HeartFillIconBig.svg?react'
 import SeeMoreIcon from './SeeMoreIcon.svg?react'
 import AllBarLawLogoWhiteBig from './AllBarLawLogoWhiteBig.svg?react'
 import AllBarLawLogoWhiteSmall from './AllBarLawLogoWhiteSmall.svg?react'
+import MailIconBig from './MailIconBig.svg?react'
+import MailIconSmall from './MailIconSmall.svg?react'
 
 export {
+  AllBarLawLogoSuperBig,
   AllBarLawLogoBig,
   AllBarLawLogoMid,
   AllBarLawLogoSmall,
@@ -44,4 +48,6 @@ export {
   SeeMoreIcon,
   AllBarLawLogoWhiteBig,
   AllBarLawLogoWhiteSmall,
+  MailIconBig,
+  MailIconSmall,
 }

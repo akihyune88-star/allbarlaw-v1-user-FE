@@ -3,7 +3,7 @@
 //* external
 
 //* internal
-import { AIRunning, AllBarLawDotCom, IconGradient, Resolution } from '../components/organisms'
+import { AIRunning, AllBarLawDotCom, BrandIdentity, IconGradient, Resolution } from '../components/organisms'
 
 const Intro = () => {
   return (
@@ -12,6 +12,7 @@ const Intro = () => {
       <AllBarLawDotCom />
       <AIRunning />
       <Resolution />
+      <BrandIdentity />
     </>
   )
 }

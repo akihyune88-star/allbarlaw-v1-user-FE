@@ -12,6 +12,7 @@ import IconGradient from './Intro/IconGradient'
 import AllBarLawDotCom from './Intro/AllBarLawDotCom'
 import AIRunning from './Intro/AIRunning'
 import Resolution from './Intro/Resolution'
+import BrandIdentity from './Intro/BrandIdentity'
 
 export {
   Header,
@@ -28,4 +29,5 @@ export {
   AllBarLawDotCom,
   AIRunning,
   Resolution,
+  BrandIdentity,
 }
