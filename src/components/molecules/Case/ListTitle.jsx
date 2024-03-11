@@ -1,0 +1,92 @@
+import React, { useState } from 'react'
+import { css, styled } from 'styled-components'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
+import { Ellipse } from '../../../assets/icons'
+
+const ListTitle = ({ sortedBy, blogCaseCount }) => {
+  const [sortBy, setSortBy] = useState(sortedBy)
+
+  const sortOption = [
+    { name: 'viewCount', desc: '추천순' },
+    { name: 'likesCount', desc: '공감순' },
+    { name: 'latest', desc: '최신순' },
+  ]
+
+  return (
+    <ContainerDiv>
+      <ListTitleWrapDiv>
+        <p>올바른 법률정보</p>
+        <TotalCountP>총 {blogCaseCount}건</TotalCountP>
+      </ListTitleWrapDiv>
+      <SortButtonWrapDiv>
+        {sortOption.map(item => {
+          const isClicked = item.name === sortBy
+          return (
+            <SortButton key={item.name} onClick={() => setSortBy(item.name)} $isClicked={isClicked}>
+              <Ellipse fill={isClicked ? MAZE_COLOR.BLACK : 'rgba(0, 0, 0, 0.3)'} />
+              {item.desc}
+            </SortButton>
+          )
+        })}
+      </SortButtonWrapDiv>
+    </ContainerDiv>
+  )
+}
+
+const ContainerDiv = styled.div`
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+`
+
+const ListTitleWrapDiv = styled.div`
+  display: flex;
+  align-items: center;
+  ${MAZE_FONT.CAPTION_LG_14B};
+  gap: 12px;
+
+  ${MEDIA_QUERY.mobile} {
+    ${MAZE_FONT.CAPTION_SM_12B};
+    gap: 8px;
+  }
+`
+
+const TotalCountP = styled.p`
+  ${MAZE_FONT.BODY_SM_16B};
+  color: ${MAZE_COLOR.MAIN_GREEN};
+
+  ${MEDIA_QUERY.mobile} {
+    ${MAZE_FONT.CAPTION_SM_12B};
+  }
+`
+
+const SortButtonWrapDiv = styled.div`
+  display: flex;
+  gap: 16px;
+`
+
+const SortButton = styled.button`
+  ${({ $isClicked }) =>
+    $isClicked
+      ? css`
+          ${MAZE_FONT.CAPTION_LG_14B};
+        `
+      : css`
+          ${MAZE_FONT.CAPTION_LG_14M};
+          color: rgba(0, 0, 0, 0.3);
+        `};
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  background: inherit;
+  border: none;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
+  cursor: pointer;
+`
+
+export default ListTitle
