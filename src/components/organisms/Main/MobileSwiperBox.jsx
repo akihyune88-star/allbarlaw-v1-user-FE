@@ -49,7 +49,7 @@ const MobileSwiperBox = ({ list, isVideo }) => {
                 categoryName={item.categoryName}
                 thumbnail={item.thumbnail}
                 isLike={item.isLiked}
-                likesCount={item.likesCount}
+                likesCount={item.likeCount}
                 title={item.title}
                 originalContent={item.originalContent}
               />
