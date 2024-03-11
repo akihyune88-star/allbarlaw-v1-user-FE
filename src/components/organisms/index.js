@@ -13,6 +13,7 @@ import AllBarLawDotCom from './Intro/AllBarLawDotCom'
 import AIRunning from './Intro/AIRunning'
 import Resolution from './Intro/Resolution'
 import BrandIdentity from './Intro/BrandIdentity'
+import ContactUs from './Intro/ContactUs'
 
 export {
   Header,
@@ -30,4 +31,5 @@ export {
   AIRunning,
   Resolution,
   BrandIdentity,
+  ContactUs,
 }
