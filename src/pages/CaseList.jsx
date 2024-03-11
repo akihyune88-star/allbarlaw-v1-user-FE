@@ -1,12 +1,18 @@
-import React from 'react'
-import { AccordionItem, PageInfo } from '../components/atoms'
-import { CaseListInfo } from '../assets/images'
+//* external
 import { styled } from 'styled-components'
+import { useNavigate, useSearchParams } from 'react-router-dom'
+
+//* internal
+import { PageInfo } from '../components/atoms'
+import { CaseListInfo } from '../assets/images'
 import { AccordionMenu } from '../components/organisms'
-import { useMediaQuery, useGetCategory } from '../hooks'
+import { useMediaQuery } from '../hooks'
+import { SubCategoryDetail } from '../components/organisms/CaseList'
+import { MEDIA_QUERY } from '../constants'
 
 const CaseList = () => {
   const { isMobile } = useMediaQuery()
+
   return (
     <ContainerDiv>
       <PageInfo
@@ -18,15 +24,22 @@ const CaseList = () => {
         }}
       />
       {isMobile || <AccordionMenu />}
-      <div>kdkdkdk</div>
+      <SubCategoryDetail />
     </ContainerDiv>
   )
 }
 
 const ContainerDiv = styled.div`
   display: grid;
-  grid-template-columns: repeat(2, auto);
+  grid-template-columns: 1fr 2.5fr;
   grid-template-rows: repeat(2, auto);
+  margin-bottom: 80px;
+
+  ${MEDIA_QUERY.mobile} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
 `
 
 export default CaseList

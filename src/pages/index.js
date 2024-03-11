@@ -5,5 +5,7 @@ import WebMain from './webMain'
 import CaseList from './CaseList'
 import CaseVideo from './CaseVideo'
 import WebSearch from './webSearch'
+import BlogDetail from './BlogDetail'
+import VideoDetail from './VideoDetail'
 
-export { Main, MobileMain, MobileSearch, WebMain, CaseList, CaseVideo, WebSearch }
+export { Main, MobileMain, MobileSearch, WebMain, CaseList, CaseVideo, WebSearch, BlogDetail, VideoDetail }

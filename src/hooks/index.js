@@ -1,5 +1,5 @@
 import useBodyOverflow from './useBodyOverflow'
 import useMediaQuery from './useMediaQuery'
-import useGetCategory from './useGetCategory'
+import useGetListTitle from './useGetListTitle'
 
-export { useBodyOverflow, useMediaQuery, useGetCategory }
+export { useBodyOverflow, useMediaQuery, useGetListTitle }
