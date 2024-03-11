@@ -34,7 +34,7 @@ const RecomendationCase = ({ list }) => {
           />
         ))}
       </ListContainerDiv>
-      <Button selected style={{ width: '100%', marginTop: '20px' }}>
+      <Button selected style={{ width: '60%', marginTop: '20px' }}>
         올바른 사례 모음 더 알아보기
       </Button>
     </ContainerDiv>
@@ -49,14 +49,15 @@ const ContainerDiv = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 80px 340px;
+  padding: 80px 0px;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    padding: 40px 24px;
+    padding: 40px 0px;
   }
 `
 
 const ListContainerDiv = styled.div`
+  width: 60%;
   display: flex;
   flex-direction: column;
   justify-content: center;

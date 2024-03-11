@@ -5,8 +5,12 @@ import { MAZE_COLOR } from '../constants'
 const GlobalStyle = createGlobalStyle`
   body {
     background-color: ${MAZE_COLOR.WHITE};
-    /* height: 100%; */
+  	-ms-overflow-style: none;
   }
+
+	::-webkit-scrollbar {
+  display: none;
+}
 
   html, body, div, span, applet, object, iframe,
 h1, h2, h3, h4, h5, h6, p, blockquote, pre,
@@ -50,6 +54,15 @@ q:before, q:after {
 table {
 	border-collapse: collapse;
 	border-spacing: 0;
+}
+button{
+	background: inherit ; 
+	border:none; 
+	box-shadow:none; 
+	border-radius:0; 
+	padding:0; 
+	overflow:visible; 
+	cursor:pointer
 }
 
   * {

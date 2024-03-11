@@ -8,7 +8,7 @@ import './assets/fonts/pretendard.css'
 import { Footer, Header } from './components/organisms'
 import GlobalStyle from './components/GlobalStyle'
 import { ROUTES } from './constants'
-import { BlogDetail, CaseList, CaseVideo, Main, MobileSearch, VideoDetail } from './pages'
+import { BlogDetail, CaseList, CaseVideo, Main, MobileSearch, VideoDetail, Intro } from './pages'
 
 function App() {
   return (
@@ -22,6 +22,7 @@ function App() {
           <Route path={ROUTES.CASE_LIST} element={<CaseList />} />
           <Route path={ROUTES.BLOG_DETAIL} element={<BlogDetail />} />
           <Route path={ROUTES.CASE_VIDEO} element={<CaseVideo />} />
+          <Route path={ROUTES.INTRO} element={<Intro />} />
           <Route path={ROUTES.VIDEO_DETAIL} element={<VideoDetail />} />
         </Routes>
       </div>

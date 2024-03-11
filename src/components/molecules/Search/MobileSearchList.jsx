@@ -13,7 +13,7 @@ const MobileSearchList = ({ searchValue }) => {
   if (filteredCategories.length === 0)
     return (
       <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '5%' }}>
-        검색 결과가 없습니다.
+        추천 검색어가 없습니다.
       </div>
     )
 

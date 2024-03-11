@@ -68,7 +68,7 @@ const WebSwiperBox = ({ list, isVideo }) => {
                 categoryName={item.categoryName}
                 thumbnail={item.thumbnail}
                 isLike={item.isLiked}
-                likesCount={item.likeCount}
+                likesCount={item.likesCount}
                 title={item.title}
                 originalContent={item.originalContent}
               />
