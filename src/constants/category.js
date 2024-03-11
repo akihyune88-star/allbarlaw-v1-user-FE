@@ -101,6 +101,4 @@ const category = [
   },
 ]
 
-localStorage.setItem('category', JSON.stringify(category))
-
 export default category

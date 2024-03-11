@@ -23,6 +23,7 @@ import AllBarLawLogoWhiteBig from './AllBarLawLogoWhiteBig.svg?react'
 import AllBarLawLogoWhiteSmall from './AllBarLawLogoWhiteSmall.svg?react'
 import MailIconBig from './MailIconBig.svg?react'
 import MailIconSmall from './MailIconSmall.svg?react'
+import Ellipse from './Ellipse.svg?react'
 
 export {
   AllBarLawLogoSuperBig,
@@ -50,4 +51,5 @@ export {
   AllBarLawLogoWhiteSmall,
   MailIconBig,
   MailIconSmall,
+  Ellipse,
 }
