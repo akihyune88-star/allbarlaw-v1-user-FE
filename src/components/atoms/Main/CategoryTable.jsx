@@ -6,25 +6,28 @@ import styled from 'styled-components'
 //* internal
 import { CATEGORY, MAZE_COLOR, MAZE_FONT } from '../../../constants'
 
-const CategoryTable = ({ selectedCategory, handleCategoryChange }) => {
+const CategoryTable = ({ selectedCategoryId }) => {
+  const categoryList = JSON.parse(localStorage.getItem('category'))
+
+  const handleCategoryChange = (categoryName, subIdx) => {}
+
+  console.log('categoryList', categoryList)
   return (
     <ContainerDiv>
       <table>
         <tbody>
-          {CATEGORY.map((category, idx) => (
+          {categoryList.map((category, idx) => (
             <tr key={idx}>
-              <td>{category.category}</td>
+              <td>{category.categoryName}</td>
               <td>
                 <ul>
-                  {category.subCategories.map((subCategory, subIdx) => (
+                  {category.subcategories.map((subCategory, subIdx) => (
                     <StyledLi
-                      key={subIdx}
-                      onClick={() => handleCategoryChange(category.category, subIdx)}
-                      $selected={
-                        selectedCategory.category === category.category && selectedCategory.subCategories === subIdx
-                      }
+                      key={subCategory.id}
+                      onClick={() => handleCategoryChange(category.categoryName, subIdx)}
+                      $selected={selectedCategoryId === subCategory.id}
                     >
-                      {subCategory}
+                      {subCategory.subcategoryName}
                     </StyledLi>
                   ))}
                 </ul>

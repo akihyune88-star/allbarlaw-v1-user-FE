@@ -1,14 +1,14 @@
 //* react core
 
 //* external
-import styled from 'styled-components'
+import styled, { keyframes } from 'styled-components'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import { CloseIcon } from '../../../assets/icons'
 import { CategoryTable } from '../../atoms'
 
-const MobileCategoryModal = ({ isOpen, onClose, selectedCategory, handleCategoryChange }) => {
+const MobileCategoryModal = ({ isOpen, onClose, selectedCategoryId }) => {
   return (
     <>
       <BackdropDiv $isOpen={isOpen} onClick={onClose} />
@@ -17,7 +17,7 @@ const MobileCategoryModal = ({ isOpen, onClose, selectedCategory, handleCategory
           <div style={{ ...MAZE_FONT.CAPTION_LG_14B, fontWeight: '700' }}>분야를 선택하세요.</div>
           <CloseIcon onClick={onClose} style={{ cursor: 'pointer' }} />
         </HeaderWrapperDiv>
-        <CategoryTable selectedCategory={selectedCategory} handleCategoryChange={handleCategoryChange} />
+        <CategoryTable selectedCategoryId={selectedCategoryId} />
       </ModalContainerDiv>
     </>
   )
@@ -38,6 +38,15 @@ const BackdropDiv = styled.div`
   z-index: 2;
 `
 
+const bottomToTop = keyframes`
+  from {
+    bottom: -100%;
+  }
+  to {
+    bottom: 0;
+  }
+`
+
 const ModalContainerDiv = styled.div`
   width: 100%;
   height: 91%;
@@ -51,6 +60,8 @@ const ModalContainerDiv = styled.div`
   border-radius: 8px;
   background-color: ${MAZE_COLOR.WHITE};
   z-index: 3;
+
+  animation: ${bottomToTop} 0.5s ease-in-out;
 `
 
 const HeaderWrapperDiv = styled.div`
