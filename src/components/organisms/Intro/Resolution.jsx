@@ -71,6 +71,7 @@ const ResolutionItemDiv = styled.div`
   justify-content: center;
   align-items: center;
   gap: 20px;
+  flex: 1;
 
   ${MEDIA_QUERY.mobile} {
     gap: 16px;
@@ -80,4 +81,5 @@ const ResolutionItemDiv = styled.div`
 const ContentDiv = styled.div`
   ${({ $isMobile }) => ($isMobile ? MAZE_FONT.CAPTION_SM_12M : MAZE_FONT.HEADING_LG_24M)};
   white-space: 'no-wrap';
+  flex: 2;
 `
