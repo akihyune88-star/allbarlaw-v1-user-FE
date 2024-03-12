@@ -4,13 +4,16 @@
 
 //* internal
 import styled from 'styled-components'
-import { BREAK_POINT, MAZE_COLOR } from '../../../constants'
+import { BREAK_POINT, MAZE_COLOR, ROUTES } from '../../../constants'
 import { Button, InfoTextBox } from '../../atoms'
 import { BlogCard } from '../../molecules'
 import { useMediaQuery } from '../../../hooks'
+import { useNavigate } from 'react-router-dom'
 
 const RecomendationCase = ({ list }) => {
   const { isMobile } = useMediaQuery()
+
+  const navigate = useNavigate()
 
   return (
     <ContainerDiv>
@@ -34,7 +37,11 @@ const RecomendationCase = ({ list }) => {
           />
         ))}
       </ListContainerDiv>
-      <Button selected style={{ width: '60%', marginTop: '20px' }}>
+      <Button
+        selected
+        style={{ width: isMobile ? '80%' : '60%', marginTop: '20px' }}
+        onClick={() => navigate(ROUTES.CASE_LIST)}
+      >
         올바른 사례 모음 더 알아보기
       </Button>
     </ContainerDiv>
@@ -63,4 +70,8 @@ const ListContainerDiv = styled.div`
   justify-content: center;
   align-items: center;
   gap: 20px;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    width: 80%;
+  }
 `
