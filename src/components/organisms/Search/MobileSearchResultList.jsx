@@ -15,22 +15,26 @@ const MobileSearchResultList = ({ searchResult }) => {
   return (
     <ContainerDiv>
       <MobileTab selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
-      {selectedTab < 2 && (
-        <>
-          <CaseNumberDiv>
-            블로그 사례 <span>195건</span>
-          </CaseNumberDiv>
-          <CardList list={BlogList} type={'blog'} style={{ paddingBottom: selectedTab === 1 ? '20px' : '0px' }} />
-        </>
-      )}
-      {(selectedTab === 0 || selectedTab === 2) && (
-        <>
-          <CaseNumberDiv>
-            동영상 사례 <span>195건</span>
-          </CaseNumberDiv>
-          <CardList list={VideoList} type={'video'} style={{ paddingBottom: '20px' }} />
-        </>
-      )}
+      <>
+        <CaseNumberDiv>
+          블로그 사례 <span>195건</span>
+        </CaseNumberDiv>
+        <CardList
+          list={BlogList}
+          type={'blog'}
+          style={{ paddingBottom: '20px' }}
+          buttonText={'블로그 사례 195건 더보기'}
+        />
+        <CaseNumberDiv>
+          동영상 사례 <span>195건</span>
+        </CaseNumberDiv>
+        <CardList
+          list={VideoList}
+          type={'video'}
+          style={{ paddingBottom: '20px' }}
+          buttonText={'동영상 사례 195건 더보기'}
+        />
+      </>
     </ContainerDiv>
   )
 }

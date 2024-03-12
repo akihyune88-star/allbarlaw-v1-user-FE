@@ -10,7 +10,7 @@ import { LegalCase, MobileCategoryBox } from '../components/organisms'
 import RecomendationCase from '../components/organisms/Main/RecommendationCase'
 
 const MobileMain = () => {
-  const [selectedCategory, setSelectedCategory] = useState(CATEGORY[0].category)
+  const [selectedCategory, setSelectedCategory] = useState(CATEGORY[0].categoryName)
   const [selectedSubCategory, setSelectedSubCategory] = useState('')
 
   const handleCategoryChange = category => {

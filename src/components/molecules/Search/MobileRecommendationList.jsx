@@ -1,14 +1,18 @@
 //* react core
 
 //* external
+import _ from 'lodash'
 import styled from 'styled-components'
 import { MAZE_FONT } from '../../../constants'
 import { filterCategories } from '../../../Helpers'
 import { HighlightSearchText } from '../../atoms'
+import { useSnapshot } from 'valtio'
+import { searchValueState } from '../../../valtio/search'
 
 //* internal
 
-const MobileRecommendationList = ({ searchValue }) => {
+const MobileRecommendationList = () => {
+  const { searchValue } = useSnapshot(searchValueState)
   const filteredCategories = filterCategories(searchValue)
 
   if (filteredCategories.length === 0)
@@ -20,15 +24,16 @@ const MobileRecommendationList = ({ searchValue }) => {
 
   return (
     <ContainerDiv>
-      {filteredCategories.map((item, index) => (
-        <div key={index}>
-          {item.subCategories.map(subCategory => (
-            <ItemDiv key={subCategory.id + subCategory.subcategoryName}>
-              {HighlightSearchText(searchValue, subCategory.subcategoryName)}
-            </ItemDiv>
-          ))}
-        </div>
-      ))}
+      {!_.isEmpty(searchValue) &&
+        filteredCategories.map((item, index) => (
+          <div key={index}>
+            {item.subCategories.map(subCategory => (
+              <ItemDiv key={subCategory.id + subCategory.subcategoryName}>
+                {HighlightSearchText(searchValue, subCategory.subcategoryName)}
+              </ItemDiv>
+            ))}
+          </div>
+        ))}
     </ContainerDiv>
   )
 }

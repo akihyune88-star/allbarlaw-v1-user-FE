@@ -7,7 +7,7 @@ import styled from 'styled-components'
 import { BlogCard, VideoCard } from '../molecules'
 import { GrayButton } from '../atoms'
 
-const CardList = ({ list, type, style }) => {
+const CardList = ({ list, type, style, buttonText }) => {
   return (
     <ContainerDiv style={{ ...style }}>
       {list.map((item, idx) => {
@@ -34,7 +34,7 @@ const CardList = ({ list, type, style }) => {
           />
         )
       })}
-      <GrayButton style={{ width: '100%' }}>{type === 'blog' ? '블로그' : '동영상'} 더보기 (5/50)</GrayButton>
+      <GrayButton style={{ width: '100%' }}>{buttonText}</GrayButton>
     </ContainerDiv>
   )
 }

@@ -1,5 +1,4 @@
 //* react core
-import { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -8,19 +7,25 @@ import styled from 'styled-components'
 import { MobileSearchInput } from '../components/atoms'
 import { MobileRecommendationList } from '../components/molecules'
 import { MobileSearchResultList } from '../components/organisms'
-import { useBodyOverflow } from '../hooks'
+import { searchValueState } from '../valtio/search'
+import { useEffect, useState } from 'react'
 
 const MobileSearch = () => {
-  const [searchValue, setSearchValue] = useState('')
+  const [inputValue, setInputValue] = useState('')
+  console.log(inputValue)
 
-  const handleChangeSearchValue = value => setSearchValue(value)
+  useEffect(() => {
+    searchValueState.searchValue = inputValue
+  }, [inputValue])
 
-  useBodyOverflow(!!searchValue.length)
+  const handleChangeSearchValue = value => {
+    setInputValue(value)
+  }
 
   return (
     <ContainerDiv>
-      <MobileSearchInput searchValue={searchValue} onChange={handleChangeSearchValue} />
-      {!!searchValue.length ? <MobileRecommendationList searchValue={searchValue} /> : <MobileSearchResultList />}
+      <MobileSearchInput searchValue={inputValue} onChange={handleChangeSearchValue} />
+      {!!searchValueState.searchValue?.length ? <MobileRecommendationList /> : <MobileSearchResultList />}
     </ContainerDiv>
   )
 }

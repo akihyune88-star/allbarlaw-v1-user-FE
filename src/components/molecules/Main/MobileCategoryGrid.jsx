@@ -24,11 +24,11 @@ const MobileCategoryGrid = ({ selectedCategory, onCategoryChange, selectedSubCat
       {visibleItems.map((category, index) => (
         <Fragment key={index}>
           <CategoryGridItem
-            name={category.category}
+            name={category.categoryName}
             selectedCategory={selectedCategory}
-            onClick={() => onCategoryChange(category.category)}
+            onClick={() => onCategoryChange(category.categoryName)}
           />
-          {selectedCategory === category.category && (
+          {selectedCategory === category.categoryName && (
             <SubCategoryContainer $index={index}>
               <SubCategory
                 selectedCategory={selectedCategory}
