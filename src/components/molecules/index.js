@@ -4,10 +4,11 @@ import CardList from './CardList'
 import VideoCard from './VideoCard'
 import MobileMenu from './Main/MobileMenu'
 import MobileCategoryModal from './Main/MobileCategoryModal'
-import MobileSearchList from './Search/MobileSearchList'
+import MobileRecommendationList from './Search/MobileRecommendationList'
 import WebCategoryGrid from './Main/WebCategoryGrid'
 import SubCategory from './Main/SubCategory'
 import MobileCategoryGrid from './Main/MobileCategoryGrid'
+import WebRecommendationList from './Search/WebRecommendationList'
 
 export {
   HeaderMenuList,
@@ -16,8 +17,9 @@ export {
   VideoCard,
   MobileMenu,
   MobileCategoryModal,
-  MobileSearchList,
+  MobileRecommendationList,
   WebCategoryGrid,
   SubCategory,
   MobileCategoryGrid,
+  WebRecommendationList,
 }

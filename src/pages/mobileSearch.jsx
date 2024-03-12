@@ -6,7 +6,7 @@ import styled from 'styled-components'
 
 //* internal
 import { MobileSearchInput } from '../components/atoms'
-import { MobileSearchList } from '../components/molecules'
+import { MobileRecommendationList } from '../components/molecules'
 import { MobileSearchResultList } from '../components/organisms'
 import { useBodyOverflow } from '../hooks'
 
@@ -20,7 +20,7 @@ const MobileSearch = () => {
   return (
     <ContainerDiv>
       <MobileSearchInput searchValue={searchValue} onChange={handleChangeSearchValue} />
-      {!!searchValue.length ? <MobileSearchList searchValue={searchValue} /> : <MobileSearchResultList />}
+      {!!searchValue.length ? <MobileRecommendationList searchValue={searchValue} /> : <MobileSearchResultList />}
     </ContainerDiv>
   )
 }
