@@ -1,5 +1,4 @@
 //* react core
-import { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -8,12 +7,15 @@ import styled from 'styled-components'
 import { SearchIconSmall } from '../../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import { WebRecommendationList } from '../../molecules'
+import { useSnapshot } from 'valtio'
+import { searchValueState } from '../../../valtio/search'
 
 const SearchInput = () => {
-  //* TODO : 발티오로 관리하는 것으로 변경
-  const [searchValue, setSearchValue] = useState('')
+  const { searchValue } = useSnapshot(searchValueState)
 
-  const handleChangeSearchValue = value => setSearchValue(value)
+  const handleChangeSearchValue = value => {
+    searchValueState.searchValue = value
+  }
 
   return (
     <ContainerDiv>
