@@ -13,8 +13,11 @@ import styled from 'styled-components'
 //* internal
 import { SwiperBlogItem } from '../../atoms'
 import { VideoCard } from '../../molecules'
+import { useMediaQuery } from '../../../hooks'
 
 const MobileSwiperBox = ({ list, isVideo }) => {
+  const { isMobileFold } = useMediaQuery()
+
   return (
     <ContainerDiv>
       <Swiper
@@ -24,7 +27,7 @@ const MobileSwiperBox = ({ list, isVideo }) => {
         centeredSlides={true}
         loop={false}
         pagination={{ clickable: true }}
-        style={{ height: '100%', padding: '0px 80px' }}
+        style={{ height: '100%', padding: isMobileFold ? '0px 40px' : '0px 80px' }}
         initialSlide={0}
         onInit={swiper => {
           swiper.slides.forEach((slide, index) => {

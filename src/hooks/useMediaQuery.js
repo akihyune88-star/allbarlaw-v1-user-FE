@@ -17,11 +17,12 @@ const useMediaQuery = () => {
     }
   }, [])
 
+  const isMobileFold = windowSize < BREAK_POINT.MOBILE_FOLD
   const isMobile = windowSize < BREAK_POINT.MOBILE
   const isDesktop1280 = windowSize < BREAK_POINT.PC_1280
   const isDesktop1920 = windowSize < BREAK_POINT.PC_1920
 
-  return { isMobile, isDesktop1280, isDesktop1920 }
+  return { isMobileFold, isMobile, isDesktop1280, isDesktop1920 }
 }
 
 export default useMediaQuery
