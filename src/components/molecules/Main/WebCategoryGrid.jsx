@@ -1,5 +1,5 @@
 //* react core
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -23,7 +23,7 @@ const WebCategoryGrid = ({ selectedCategory, onCategoryChange }) => {
       {visibleItems.map((item, index) => (
         <CategoryGridItem
           key={index}
-          name={item.category}
+          name={item.categoryName}
           selectedCategory={selectedCategory}
           onClick={onCategoryChange}
         />

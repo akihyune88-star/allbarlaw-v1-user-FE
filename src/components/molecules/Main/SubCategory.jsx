@@ -9,7 +9,7 @@ import { Button } from '../../atoms'
 
 const SubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryChange }) => {
   const getSubCategoriesByCategory = selectedCategory => {
-    const category = CATEGORY.find(cat => cat.category === selectedCategory)
+    const category = CATEGORY.find(cat => cat.categoryName === selectedCategory)
 
     return category ? category.subCategories : []
   }

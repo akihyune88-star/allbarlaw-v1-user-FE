@@ -1,7 +1,7 @@
 const category = [
   {
     id: 1,
-    category: '횡령 배임',
+    categoryName: '횡령 배임',
     subCategories: [
       { id: 1, subcategoryName: '횡령 배임' },
       { id: 2, subcategoryName: '사기/공갈' },
@@ -19,7 +19,7 @@ const category = [
   },
   {
     id: 2,
-    category: '성 범죄',
+    categoryName: '성 범죄',
     subCategories: [
       { id: 1, subcategoryName: '성폭력' },
       { id: 2, subcategoryName: '성추행' },
@@ -29,7 +29,7 @@ const category = [
   },
   {
     id: 3,
-    category: '폭력 범죄',
+    categoryName: '폭력 범죄',
     subCategories: [
       { id: 1, subcategoryName: '폭행' },
       { id: 2, subcategoryName: '협박' },
@@ -39,7 +39,7 @@ const category = [
   },
   {
     id: 4,
-    category: '교통 사고',
+    categoryName: '교통 사고',
     subCategories: [
       { id: 1, subcategoryName: '폭행' },
       { id: 2, subcategoryName: '협박' },
@@ -49,7 +49,7 @@ const category = [
   },
   {
     id: 5,
-    category: '형사 절차',
+    categoryName: '형사 절차',
     subCategories: [
       { id: 1, subcategoryName: '폭행' },
       { id: 2, subcategoryName: '협박' },
@@ -59,7 +59,7 @@ const category = [
   },
   {
     id: 6,
-    category: '명예훼손/모욕',
+    categoryName: '명예훼손/모욕',
     subCategories: [
       { id: 1, subcategoryName: '폭행' },
       { id: 2, subcategoryName: '협박' },
@@ -69,7 +69,7 @@ const category = [
   },
   {
     id: 7,
-    category: '재산범죄',
+    categoryName: '재산범죄',
     subCategories: [
       { id: 1, subcategoryName: '기타 재산범죄' },
       { id: 2, subcategoryName: '재산' },
@@ -77,7 +77,7 @@ const category = [
   },
   {
     id: 8,
-    category: '재산범죄1',
+    categoryName: '재산범죄1',
     subCategories: [
       { id: 1, subcategoryName: '기타 재산범죄' },
       { id: 2, subcategoryName: '재산' },
@@ -85,7 +85,7 @@ const category = [
   },
   {
     id: 9,
-    category: '재산범죄2',
+    categoryName: '재산범죄2',
     subCategories: [
       { id: 1, subcategoryName: '기타 재산범죄' },
       { id: 2, subcategoryName: '재산' },
@@ -93,7 +93,7 @@ const category = [
   },
   {
     id: 10,
-    category: '재산범죄3',
+    categoryName: '재산범죄3',
     subCategories: [
       { id: 1, subcategoryName: '기타 재산범죄' },
       { id: 2, subcategoryName: '재산' },
