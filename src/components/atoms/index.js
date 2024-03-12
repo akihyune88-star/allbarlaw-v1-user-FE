@@ -1,5 +1,5 @@
 import HeaderMenuItem from './Header/HeaderMenuItem'
-import SearchInput from './SearchInput'
+import SearchInput from './Search/SearchInput'
 import FooterTop from './Footer/FooterTop'
 import WebFooterBottom from './Footer/WebFooterBottom'
 import MobileFooterBottom from './Footer/MobileFooterBottom'
@@ -18,6 +18,7 @@ import InfoTextBox from './Main/InfoTextBox'
 import SwiperBlogItem from './Main/SwiperBlogItem'
 import PageInfo from './PageInfo'
 import ResolutionVer from './ResolutionVer'
+import HighlightSearchText from './Search/HighlightSearchText'
 
 export {
   HeaderMenuItem,
@@ -40,4 +41,5 @@ export {
   SwiperBlogItem,
   PageInfo,
   ResolutionVer,
+  HighlightSearchText,
 }
