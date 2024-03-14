@@ -7,34 +7,30 @@ import { useSnapshot } from 'valtio'
 
 //* internal
 import { MAZE_FONT } from '../../../constants'
-import { filterCategories } from '../../../Helpers'
+
 import { HighlightSearchText } from '../../atoms'
 import { VALTIO } from '../../../constants/valtio'
+import { filterKeywords } from '../../../Helpers'
 
 const MobileRecommendationList = ({ onChange }) => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
 
-  const filteredCategories = filterCategories(searchValue)
+  const filterdKeywords = filterKeywords(searchValue)
 
-  const handleClick = category => {
-    onChange(category)
+  const handleClick = keyword => {
+    onChange(keyword)
     VALTIO.INPUT_FOCUS.isInputFocused = false
   }
 
+  console.log('filterdKeywords', filterdKeywords)
+
   return (
     <ContainerDiv>
-      {!_.isEmpty(searchValue) &&
-        filteredCategories.map((item, index) => (
-          <div key={index}>
-            {item.subCategories.map(subCategory => (
-              <ItemDiv
-                key={subCategory.id + subCategory.subcategoryName}
-                onClick={() => handleClick(subCategory.subcategoryName)}
-              >
-                {HighlightSearchText(searchValue, subCategory.subcategoryName)}
-              </ItemDiv>
-            ))}
-          </div>
+      {!_.isEmpty(searchValue.trim()) &&
+        filterdKeywords.map((item, index) => (
+          <ItemDiv key={index} onClick={() => handleClick(item)}>
+            {HighlightSearchText(searchValue, item)}
+          </ItemDiv>
         ))}
     </ContainerDiv>
   )

@@ -1,3 +1,3 @@
-import filterCategories from './filterCategories'
+import filterKeywords from './filterKeywords'
 
-export { filterCategories }
+export { filterKeywords }
