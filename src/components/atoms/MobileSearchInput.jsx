@@ -12,6 +12,20 @@ import { VALTIO } from '../../constants/valtio'
 const MobileSearchInput = ({ searchValue, onChange }) => {
   const navigate = useNavigate()
 
+  const filterSpecialCharacters = value => {
+    return value.replace(/[^\w\sㄱ-ㅎㅏ-ㅣ가-힣]/g, '')
+  }
+
+  const handleChangeSearchValue = value => {
+    const filteredValue = filterSpecialCharacters(value)
+
+    if (filteredValue.length > 0) {
+      onChange(filteredValue)
+    } else {
+      onChange('')
+    }
+  }
+
   const handleFocus = () => {
     VALTIO.INPUT_FOCUS.isInputFocused = true
   }
@@ -29,7 +43,7 @@ const MobileSearchInput = ({ searchValue, onChange }) => {
         <Input
           type='text'
           value={searchValue}
-          onChange={e => onChange(e.target.value)}
+          onChange={e => handleChangeSearchValue(e.target.value)}
           placeholder='찾고 싶은 사례를 입력하세요.'
           onFocus={handleFocus}
         />

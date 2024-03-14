@@ -1,4 +1,5 @@
 //* react core
+import { useEffect, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -11,17 +12,33 @@ import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
 
 const SearchInput = () => {
+  const [inputValue, setInputValue] = useState('')
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
 
-  const handleChangeSearchValue = value => {
-    VALTIO.SEARCH_VALUE.searchValue = value
+  const filterSpecialCharacters = value => {
+    return value.replace(/[^\w\sㄱ-ㅎㅏ-ㅣ가-힣]/g, '')
   }
+
+  const handleChangeSearchValue = value => {
+    const filteredValue = filterSpecialCharacters(value)
+
+    if (filteredValue.length > 0) {
+      setInputValue(filteredValue)
+    } else {
+      setInputValue('')
+    }
+  }
+
+  useEffect(() => {
+    VALTIO.SEARCH_VALUE.searchValue = inputValue
+  }, [inputValue])
 
   return (
     <ContainerDiv>
       <InputWrapper>
         <Input
           type='text'
+          value={inputValue}
           placeholder='찾고 싶은 사례를 입력하세요.'
           onChange={e => handleChangeSearchValue(e.target.value)}
         />
@@ -47,9 +64,7 @@ const InputWrapper = styled.div`
   padding: 16px 24px;
   margin-bottom: 4px;
   border-radius: 60px;
-  box-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
 `
 
 const Input = styled.input`
