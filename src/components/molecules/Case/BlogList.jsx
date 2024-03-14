@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom'
 //* internal
 import BlogCard from '../BlogCard'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
-import { getBlogListApi } from '../../../api'
+import { getBlogListApi, getBlogVideoApi } from '../../../api'
 import { useParamValtio } from '../../../hooks'
 import VideoCard from '../VideoCard'
 
@@ -15,11 +15,16 @@ const BlogList = () => {
 
   const otherBlogCasesLength = totalCaseCount - blogCases.length
 
+  const isBlog = pathname === ROUTES.CASE_LIST
+
   const clickOtherButtonHandler = () => {
-    getBlogListApi(subcategoryId, sort)
+    if (isBlog) {
+      getBlogListApi(subcategoryId, sort, true)
+    } else {
+      getBlogVideoApi(subcategoryId, sort, true)
+    }
   }
 
-  const isBlog = pathname === ROUTES.CASE_LIST
   return (
     <ContainerDiv>
       {blogCases.map(item =>

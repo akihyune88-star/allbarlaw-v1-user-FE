@@ -2,12 +2,20 @@
 import { css, styled } from 'styled-components'
 
 //* internal
-import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { Ellipse } from '../../../assets/icons'
 import { useParamValtio } from '../../../hooks'
+import { useLocation } from 'react-router-dom'
+import { getBlogListApi, getBlogVideoApi } from '../../../api'
 
 const ListTitle = () => {
-  const { sort, totalCaseCount } = useParamValtio()
+  const { pathname } = useLocation()
+  const { sort, totalCaseCount, subcategoryId } = useParamValtio()
+
+  const setSortBy = sort => {
+    if (pathname === ROUTES.CASE_LIST) getBlogListApi(subcategoryId, sort)
+    else if (pathname === ROUTES.CASE_VIDEO) getBlogVideoApi(subcategoryId, sort)
+  }
 
   const sortOption = [
     { name: 'viewCount', desc: '추천순' },
