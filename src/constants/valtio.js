@@ -1,4 +1,4 @@
-import { caseListState, categoryState, recommandCaseState } from '../valtio'
+import { caseListState, categoryState, inputFocusState, recommandCaseState, searchValueState } from '../valtio'
 import { caseVideoState } from '../valtio/caseVideoStore'
 
 export const VALTIO = {
@@ -6,4 +6,6 @@ export const VALTIO = {
   CASE_VIDEO: caseVideoState,
   CATEGOTY: categoryState,
   RECOMMAND_CASE: recommandCaseState,
+  SEARCH_VALUE: searchValueState,
+  INPUT_FOCUS: inputFocusState,
 }

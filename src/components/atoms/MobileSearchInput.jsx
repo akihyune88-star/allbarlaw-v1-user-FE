@@ -7,18 +7,18 @@ import styled from 'styled-components'
 //* internal
 import { ChevronLeftIcon, CloseCircleIcon, SearchGrayIcon } from '../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT } from '../../constants'
-import { inputFocusState } from '../../valtio/search'
+import { VALTIO } from '../../constants/valtio'
 
 const MobileSearchInput = ({ searchValue, onChange }) => {
   const navigate = useNavigate()
 
   const handleFocus = () => {
-    inputFocusState.isInputFocused = true
+    VALTIO.INPUT_FOCUS.isInputFocused = true
   }
 
   const handleClose = () => {
     onChange('')
-    inputFocusState.isInputFocused = true
+    VALTIO.INPUT_FOCUS.isInputFocused = true
   }
 
   return (

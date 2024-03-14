@@ -9,16 +9,16 @@ import { useSnapshot } from 'valtio'
 import { MAZE_FONT } from '../../../constants'
 import { filterCategories } from '../../../Helpers'
 import { HighlightSearchText } from '../../atoms'
-import { inputFocusState, searchValueState } from '../../../valtio/search'
+import { VALTIO } from '../../../constants/valtio'
 
 const MobileRecommendationList = ({ onChange }) => {
-  const { searchValue } = useSnapshot(searchValueState)
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
 
   const filteredCategories = filterCategories(searchValue)
 
   const handleClick = category => {
     onChange(category)
-    inputFocusState.isInputFocused = false
+    VALTIO.INPUT_FOCUS.isInputFocused = false
   }
 
   return (
