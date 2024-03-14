@@ -7,7 +7,7 @@ import styled from 'styled-components'
 import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import LikeBox from '../LikeBox'
 
-const SwiperBlogItem = ({ categoryName, thumbnail, isLiked, likesCount, title, originalContent }) => {
+const SwiperBlogItem = ({ categoryName, thumbnail, isLiked, likesCount, title, aiContent }) => {
   return (
     <ContainerDiv>
       <CategoryDiv>{categoryName}</CategoryDiv>
@@ -17,7 +17,7 @@ const SwiperBlogItem = ({ categoryName, thumbnail, isLiked, likesCount, title, o
       <ContentWrapperDiv>
         <LikeBox isLiked={isLiked} count={likesCount} />
         <TitleDiv>{title}</TitleDiv>
-        <ContentDiv>{originalContent}</ContentDiv>
+        <ContentDiv>{aiContent}</ContentDiv>
       </ContentWrapperDiv>
     </ContainerDiv>
   )

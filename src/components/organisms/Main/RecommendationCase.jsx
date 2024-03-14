@@ -33,7 +33,7 @@ const RecomendationCase = ({ list }) => {
             isLike={item.isLiked}
             likesCount={item.likesCount}
             title={item.title}
-            originalContent={item.originalContent}
+            aiContent={item.aiContent}
           />
         ))}
       </ListContainerDiv>

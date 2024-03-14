@@ -54,7 +54,7 @@ const MobileSwiperBox = ({ list, isVideo }) => {
                 isLike={item.isLiked}
                 likesCount={item.likeCount}
                 title={item.title}
-                originalContent={item.originalContent}
+                aiContent={item.aiContent}
               />
             ) : (
               <SwiperBlogItem
@@ -63,7 +63,7 @@ const MobileSwiperBox = ({ list, isVideo }) => {
                 isLike={item.isLiked}
                 likesCount={item.likesCount}
                 title={item.title}
-                originalContent={item.originalContent}
+                aiContent={item.aiContent}
               />
             )}
           </SwiperSlide>
