@@ -43,13 +43,12 @@ const makeRegexByCho = (search = '') => {
 
 const filterKeywords = searchValue => {
   const filteredItems = []
-  const keywords = KEYWORDS
 
   const searchKeywords = searchValue.split(' ')
 
   const regexes = searchKeywords.map(keyword => makeRegexByCho(keyword))
 
-  keywords.forEach(keyword => {
+  KEYWORDS.forEach(keyword => {
     const isMatched = regexes.every(regex => regex.test(keyword))
 
     if (isMatched) {

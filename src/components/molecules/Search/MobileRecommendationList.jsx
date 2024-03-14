@@ -22,8 +22,6 @@ const MobileRecommendationList = ({ onChange }) => {
     VALTIO.INPUT_FOCUS.isInputFocused = false
   }
 
-  console.log('filterdKeywords', filterdKeywords)
-
   return (
     <ContainerDiv>
       {!_.isEmpty(searchValue.trim()) &&
