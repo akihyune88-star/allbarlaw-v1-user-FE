@@ -1,6 +1,6 @@
 //* external
 import { styled } from 'styled-components'
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import _ from 'lodash'
 
 //* internal
 import { PageInfo } from '../components/atoms'
@@ -31,7 +31,7 @@ const CaseList = () => {
 
 const ContainerDiv = styled.div`
   display: grid;
-  grid-template-columns: 1fr 2.5fr;
+  grid-template-columns: 1fr 2fr;
   grid-template-rows: repeat(2, auto);
   margin-bottom: 80px;
 

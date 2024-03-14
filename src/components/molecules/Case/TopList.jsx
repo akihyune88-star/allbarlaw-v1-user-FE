@@ -1,18 +1,23 @@
-import React from 'react'
-import { styled } from 'styled-components'
-import { useMediaQuery } from '../../../hooks'
-import { MAZE_FONT } from '../../../constants'
+//* external
+import { css, styled } from 'styled-components'
+import { useLocation } from 'react-router-dom'
+
+//* internal
+import { useMediaQuery, useParamValtio } from '../../../hooks'
+import { MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import BlogCard from '../BlogCard'
 import VideoCard from '../VideoCard'
 
-const Top3List = ({ pickCases, type }) => {
+const Top3List = () => {
+  const { pathname } = useLocation()
   const { isMobile } = useMediaQuery()
+  const { pickCases } = useParamValtio()
+  const isBlog = pathname === ROUTES.CASE_LIST
 
-  const isBlog = type === 'blog'
   return (
     <ContainerDiv>
-      <InnerContainerDiv style={{ margin: 20 }}>
-        <p style={isMobile ? MAZE_FONT.CAPTION_SM_12B : MAZE_FONT.CAPTION_LG_14B}>올바로 엄선 사례 TOP3</p>
+      <InnerContainerDiv style={{ margin: 20 }} $isBlog={isBlog}>
+        <TitleP>올바로 엄선 사례 TOP3</TitleP>
         {isBlog
           ? pickCases.map(item => (
               <BlogCard
@@ -23,7 +28,7 @@ const Top3List = ({ pickCases, type }) => {
                 isLike={item.isLiked}
                 likesCount={item.likesCount}
                 title={item.title}
-                originalContent={item.originalContent}
+                aiContent={item.aiContent}
               />
             ))
           : pickCases.map(item => (
@@ -32,8 +37,8 @@ const Top3List = ({ pickCases, type }) => {
                 categoryName={item.categoryName}
                 subcategoryName={item.subcategoryName}
                 thumbnail={item.thumbnail}
-                isLike={item.isLiked}
-                likesCount={item.likeCount}
+                isLiked={item.isLiked}
+                likesCount={item.likesCount}
                 title={item.title}
               />
             ))}
@@ -49,12 +54,34 @@ const ContainerDiv = styled.div`
   background-origin: border-box;
   background-clip: content-box, border-box;
 `
+const TitleP = styled.p`
+  ${MAZE_FONT.CAPTION_LG_14B};
+  grid-column: 1 / 4;
+
+  ${MEDIA_QUERY.mobile} {
+    ${MAZE_FONT.CAPTION_SM_12B};
+  }
+`
 
 const InnerContainerDiv = styled.div`
   margin: 20px;
-  display: flex;
-  flex-direction: column;
+  ${({ $isBlog }) =>
+    $isBlog
+      ? css`
+          display: flex;
+          flex-direction: column;
+        `
+      : css`
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr;
+        `}
   gap: 16px;
+
+  ${MEDIA_QUERY.mobile} {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
 `
 
 export default Top3List

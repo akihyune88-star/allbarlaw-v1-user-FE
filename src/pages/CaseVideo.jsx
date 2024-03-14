@@ -1,7 +1,44 @@
-import React from 'react'
+//* external
+import { styled } from 'styled-components'
+
+//* internal
+import { useMediaQuery } from '../hooks'
+import { AccordionMenu } from '../components/organisms'
+import { PageInfo } from '../components/atoms'
+import { CaseVideoInfo } from '../assets/images'
+import { SubCategoryDetail } from '../components/organisms/CaseList'
+import { MEDIA_QUERY } from '../constants'
 
 const CaseVideo = () => {
-  return <div>CaseVideo</div>
+  const { isMobile } = useMediaQuery()
+
+  return (
+    <ContainerDiv>
+      <PageInfo
+        imageUrl={CaseVideoInfo}
+        titleText='정제된 법률정보 사례 영상'
+        descText={`법률정보, 유사한 사례영상으로 확인하고 올바른 정보 확인하세요.\n나와 비슷한 사례를 찾아보고 해결방법을 확인하세요`}
+        style={{
+          gridColumn: '1 / 3',
+        }}
+      />
+      {isMobile || <AccordionMenu />}
+      <SubCategoryDetail />
+    </ContainerDiv>
+  )
 }
+
+const ContainerDiv = styled.div`
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  grid-template-rows: repeat(2, auto);
+  margin-bottom: 80px;
+
+  ${MEDIA_QUERY.mobile} {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+`
 
 export default CaseVideo

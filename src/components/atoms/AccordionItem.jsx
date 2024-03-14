@@ -1,22 +1,22 @@
-//* react core
-import React, { useState } from 'react'
-
 //* external
 import styled from 'styled-components'
+import { useLocation } from 'react-router-dom'
 
 //* internal
-import { MAZE_COLOR, MAZE_FONT } from '../../constants'
-import { useSearchParams } from 'react-router-dom'
+import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
+import { getBlogListApi, getBlogVideoApi } from '../../api'
+import { useParamValtio } from '../../hooks'
 
 const AccordionItem = ({ title, content, categoryId, isActive, onClick }) => {
-  const [searchParams, setSearchParams] = useSearchParams()
-  const [clickedId, setClickedId] = useState(Number(searchParams.get('category') ?? 1))
+  const { pathname } = useLocation()
+  const { subcategoryId } = useParamValtio()
 
-  const handleIndexClick = id => {
-    setClickedId(id)
-    sessionStorage.setItem('subCategoryId', id)
-    sessionStorage.setItem('categoryId', categoryId)
-    setSearchParams({ category: id })
+  const clickItemHandler = subcategoryId => {
+    if (pathname === ROUTES.CASE_LIST) {
+      getBlogListApi(subcategoryId)
+    } else if (pathname === ROUTES.CASE_VIDEO) {
+      getBlogVideoApi(subcategoryId)
+    }
   }
   return (
     <ContainerDiv>
@@ -29,9 +29,9 @@ const AccordionItem = ({ title, content, categoryId, isActive, onClick }) => {
                 key={item.id}
                 style={{
                   ...MAZE_FONT.CAPTION_LG_14M,
-                  color: clickedId === item.id ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.BLACK,
+                  color: subcategoryId === item.id ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.BLACK,
                 }}
-                onClick={() => handleIndexClick(item.id)}
+                onClick={() => clickItemHandler(item.id, item.subcategoryName, categoryId, title)}
               >
                 {item.subcategoryName}
               </ContentItemDiv>
