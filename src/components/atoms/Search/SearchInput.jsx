@@ -8,13 +8,13 @@ import { SearchIconSmall } from '../../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import { WebRecommendationList } from '../../molecules'
 import { useSnapshot } from 'valtio'
-import { searchValueState } from '../../../valtio/search'
+import { VALTIO } from '../../../constants/valtio'
 
 const SearchInput = () => {
-  const { searchValue } = useSnapshot(searchValueState)
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
 
   const handleChangeSearchValue = value => {
-    searchValueState.searchValue = value
+    VALTIO.SEARCH_VALUE.searchValue = value
   }
 
   return (

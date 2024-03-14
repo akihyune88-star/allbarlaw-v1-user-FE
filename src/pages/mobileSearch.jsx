@@ -9,15 +9,15 @@ import { useSnapshot } from 'valtio'
 import { MobileSearchInput } from '../components/atoms'
 import { MobileRecommendationList } from '../components/molecules'
 import { MobileSearchResultList } from '../components/organisms'
-import { inputFocusState, searchValueState } from '../valtio/search'
+import { VALTIO } from '../constants/valtio'
 
 const MobileSearch = () => {
   const [inputValue, setInputValue] = useState('')
 
-  const { isInputFocused } = useSnapshot(inputFocusState)
+  const { isInputFocused } = useSnapshot(VALTIO.INPUT_FOCUS)
 
   useEffect(() => {
-    searchValueState.searchValue = inputValue
+    VALTIO.SEARCH_VALUE.searchValue = inputValue
   }, [inputValue])
 
   const handleChangeSearchValue = value => {
