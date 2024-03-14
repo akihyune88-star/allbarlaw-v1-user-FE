@@ -19,6 +19,7 @@ import SwiperBlogItem from './Main/SwiperBlogItem'
 import PageInfo from './PageInfo'
 import ResolutionVer from './ResolutionVer'
 import HighlightSearchText from './Search/HighlightSearchText'
+import MobileCaseNumberInfo from './Search/MobileCaseNumberInfo'
 
 export {
   HeaderMenuItem,
@@ -42,4 +43,5 @@ export {
   PageInfo,
   ResolutionVer,
   HighlightSearchText,
+  MobileCaseNumberInfo,
 }

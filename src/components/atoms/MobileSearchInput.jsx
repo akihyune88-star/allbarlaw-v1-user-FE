@@ -16,9 +16,14 @@ const MobileSearchInput = ({ searchValue, onChange }) => {
     inputFocusState.isInputFocused = true
   }
 
+  const handleClose = () => {
+    onChange('')
+    inputFocusState.isInputFocused = true
+  }
+
   return (
     <ContainerDiv>
-      <ChevronLeftIcon style={{ cursor: 'poiner' }} onClick={() => navigate(-1)} />
+      <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={() => navigate(-1)} />
       <InputWrapperDiv>
         <SearchGrayIcon />
         <Input
@@ -28,7 +33,7 @@ const MobileSearchInput = ({ searchValue, onChange }) => {
           placeholder='찾고 싶은 사례를 입력하세요.'
           onFocus={handleFocus}
         />
-        {!!searchValue.length && <CloseCircleIcon style={{ cursor: 'poiner' }} onClick={() => onChange('')} />}
+        {!!searchValue.length && <CloseCircleIcon style={{ cursor: 'pointer' }} onClick={handleClose} />}
       </InputWrapperDiv>
     </ContainerDiv>
   )
