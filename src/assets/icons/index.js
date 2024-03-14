@@ -10,6 +10,7 @@ import MenuIcon from './MenuIcon.svg?react'
 import HeartFillIconSmall from './HeartFillIconSmall.svg?react'
 import HeartIconSmall from './HeartIconSmall.svg?react'
 import ChevronRightIcon from './ChevronRightIcon.svg?react'
+import ChevronRightIconSvg from './ChevronRightIcon.svg'
 import CloseIcon from './CloseIcon.svg?react'
 import CloseCircleIcon from './CloseCircleIcon.svg?react'
 import ChevronLeftIcon from './ChevronLeftIcon.svg?react'
@@ -52,4 +53,5 @@ export {
   MailIconBig,
   MailIconSmall,
   Ellipse,
+  ChevronRightIconSvg,
 }

@@ -24,17 +24,14 @@ const VideoCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCou
 export default VideoCard
 
 const ContainerDiv = styled.div`
-  background-color: ${MAZE_COLOR.WHITE};
   width: 100%;
+  background-color: ${MAZE_COLOR.WHITE};
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   gap: 10px;
   padding: 24px;
   border-radius: 16px;
-  box-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
   cursor: pointer;
 `
 
@@ -47,9 +44,9 @@ const LikeAndCategoryWrapperDiv = styled.div`
 `
 
 const TitleDiv = styled.div`
-  width: 100%;
+  /* width: 90%; */
   ${MAZE_FONT.CAPTION_LG_14B}
-  overflow: hidden;
+  overflow-x: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 `

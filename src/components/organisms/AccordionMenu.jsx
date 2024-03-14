@@ -9,7 +9,7 @@ import { AccordionItem } from '../atoms'
 import { MAZE_COLOR } from '../../constants'
 
 const AccordionMenu = () => {
-  const category = JSON.parse(localStorage.getItem('category'))
+  const category = JSON.parse(sessionStorage.getItem('categories'))
   const [activeId, setActiveId] = useState(null)
 
   const toggleAccordion = id => {

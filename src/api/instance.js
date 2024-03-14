@@ -1,10 +1,8 @@
 //* external
-import { VITE_APP_BACKEND_URL } from '@env'
-//* internal
 import axios from 'axios'
 
 const instance = axios.create({
-  baseURL: VITE_APP_BACKEND_URL,
+  baseURL: import.meta.env.VITE_APP_BACKEND_URL,
   headers: {
     'Content-Type': 'application/json',
   },

@@ -1,33 +1,44 @@
-//* react core
-
 //* external
+import { useSnapshot } from 'valtio'
 import styled from 'styled-components'
+import { useLocation } from 'react-router-dom'
 
 //* internal
-import { CATEGORY, MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
+import { VALTIO } from '../../../constants/valtio'
+import { getBlogListApi, getBlogVideoApi } from '../../../api'
+import { useParamValtio } from '../../../hooks'
 
-const CategoryTable = ({ selectedCategoryId }) => {
-  const categoryList = JSON.parse(localStorage.getItem('category'))
+const CategoryTable = ({ onClose, contentref }) => {
+  const { pathname } = useLocation()
+  const { categories } = useSnapshot(VALTIO.CATEGOTY)
+  const { subcategoryId } = useParamValtio()
 
-  const handleCategoryChange = (categoryName, subIdx) => {}
+  const clickCategoryFn = id => {
+    if (pathname === ROUTES.CASE_LIST) {
+      getBlogListApi(id)
+    } else if (pathname === ROUTES.CASE_VIDEO) {
+      getBlogVideoApi(id)
+    }
+    onClose()
+  }
 
-  console.log('categoryList', categoryList)
   return (
-    <ContainerDiv>
+    <ContainerDiv ref={contentref}>
       <table>
         <tbody>
-          {categoryList.map((category, idx) => (
+          {categories.map((category, idx) => (
             <tr key={idx}>
               <td>{category.categoryName}</td>
               <td>
                 <ul>
-                  {category.subcategories.map((subCategory, subIdx) => (
+                  {category.subcategories.map(subcategory => (
                     <StyledLi
-                      key={subCategory.id}
-                      onClick={() => handleCategoryChange(category.categoryName, subIdx)}
-                      $selected={selectedCategoryId === subCategory.id}
+                      key={subcategory.id}
+                      onClick={() => clickCategoryFn(subcategory.id)}
+                      $selected={subcategoryId === subcategory.id}
                     >
-                      {subCategory.subcategoryName}
+                      {subcategory.subcategoryName}
                     </StyledLi>
                   ))}
                 </ul>
@@ -51,7 +62,7 @@ const ContainerDiv = styled.div`
     border-collapse: collapse;
     width: 100%;
     height: 100%;
-    border: 1px solid ${MAZE_COLOR.GREY50};
+    /* border: 1px solid ${MAZE_COLOR.GREY50}; */
   }
 
   td {

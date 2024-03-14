@@ -1,24 +1,57 @@
-import React from 'react'
+//* external
 import { styled } from 'styled-components'
-import BlogCard from '../BlogCard'
-import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { useLocation } from 'react-router-dom'
 
-const BlogList = ({ blogCases }) => {
+//* internal
+import BlogCard from '../BlogCard'
+import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
+import { getBlogListApi } from '../../../api'
+import { useParamValtio } from '../../../hooks'
+import VideoCard from '../VideoCard'
+
+const BlogList = () => {
+  const { pathname } = useLocation()
+  const { blogCases, totalCaseCount, subcategoryId, sort } = useParamValtio()
+
+  const otherBlogCasesLength = totalCaseCount - blogCases.length
+
+  const clickOtherButtonHandler = () => {
+    getBlogListApi(subcategoryId, sort)
+  }
+
+  const isBlog = pathname === ROUTES.CASE_LIST
   return (
     <ContainerDiv>
-      {blogCases.map(item => (
-        <BlogCard
-          key={item.id}
-          categoryName={item.categoryName}
-          subcategoryName={item.subcategoryName}
-          thumbnail={item.thumbnail}
-          isLike={item.isLiked}
-          likesCount={item.likesCount}
-          title={item.title}
-          originalContent={item.originalContent}
-        />
-      ))}
-      <OtherButton>블로그 더보기 (1/50)</OtherButton>
+      {blogCases.map(item =>
+        isBlog ? (
+          <BlogCard
+            key={item.id}
+            categoryName={item.categoryName}
+            subcategoryName={item.subcategoryName}
+            thumbnail={item.thumbnail}
+            isLike={item.isLiked}
+            likesCount={item.likesCount}
+            title={item.title}
+            aiContent={item.aiContent}
+          />
+        ) : (
+          <VideoCard
+            key={item.id}
+            categoryName={item.categoryName}
+            subcategoryName={item.subcategoryName}
+            thumbnail={item.thumbnail}
+            isLike={item.isLiked}
+            likesCount={item.likeCount}
+            title={item.title}
+          />
+        )
+      )}
+      {otherBlogCasesLength !== 0 && (
+        <OtherButton onClick={clickOtherButtonHandler}>
+          {isBlog ? '블로그' : '동영상'} 더보기 ({blogCases.length}/{totalCaseCount})
+          {/* 블로그 더보기 ({otherBlogCasesLength > 5 ? 5 : otherBlogCasesLength}/{totalCaseCount}) */}
+        </OtherButton>
+      )}
     </ContainerDiv>
   )
 }

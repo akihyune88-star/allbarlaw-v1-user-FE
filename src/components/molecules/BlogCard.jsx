@@ -8,7 +8,7 @@ import LikeBox from '../atoms/LikeBox'
 import { BREAK_POINT, MAZE_FONT } from '../../constants'
 import { CategoryTree } from '../atoms'
 
-const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, originalContent }) => {
+const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, aiContent }) => {
   return (
     <ContainerDiv>
       <LikeAndCategoryWrapperDiv>
@@ -18,7 +18,7 @@ const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCoun
       <BlogWrapperDiv>
         <ContentWrapperDiv>
           <TitleDiv>{title}</TitleDiv>
-          <ContentDiv>{originalContent}</ContentDiv>
+          <ContentDiv>{aiContent}</ContentDiv>
         </ContentWrapperDiv>
         <img src={thumbnail} alt='thumbnail' />
       </BlogWrapperDiv>
@@ -36,9 +36,7 @@ const ContainerDiv = styled.div`
   padding: 24px;
   gap: 12px;
   border-radius: 16px;
-  box-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
 `
 
 const LikeAndCategoryWrapperDiv = styled.div`
