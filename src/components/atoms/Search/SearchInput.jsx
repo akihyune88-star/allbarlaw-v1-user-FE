@@ -10,14 +10,11 @@ import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import { WebRecommendationList } from '../../molecules'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
+import { filterSpecialCharacters } from '../../../Helpers'
 
 const SearchInput = () => {
   const [inputValue, setInputValue] = useState('')
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
-
-  const filterSpecialCharacters = value => {
-    return value.replace(/[^\w\sㄱ-ㅎㅏ-ㅣ가-힣]/g, '')
-  }
 
   const handleChangeSearchValue = value => {
     const filteredValue = filterSpecialCharacters(value)

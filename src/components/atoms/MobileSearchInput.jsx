@@ -8,13 +8,10 @@ import styled from 'styled-components'
 import { ChevronLeftIcon, CloseCircleIcon, SearchGrayIcon } from '../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
+import { filterSpecialCharacters } from '../../Helpers'
 
 const MobileSearchInput = ({ searchValue, onChange }) => {
   const navigate = useNavigate()
-
-  const filterSpecialCharacters = value => {
-    return value.replace(/[^\w\sㄱ-ㅎㅏ-ㅣ가-힣]/g, '')
-  }
 
   const handleChangeSearchValue = value => {
     const filteredValue = filterSpecialCharacters(value)
