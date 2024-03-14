@@ -19,7 +19,7 @@ const CardList = ({ list, type, style }) => {
             isLike={item.isLiked}
             likesCount={item.likesCount}
             title={item.title}
-            originalContent={item.originalContent}
+            aiContent={item.aiContent}
           />
         ) : (
           <VideoCard
@@ -29,7 +29,7 @@ const CardList = ({ list, type, style }) => {
             isLike={item.isLiked}
             likesCount={item.likesCount}
             title={item.title}
-            originalContent={item.originalContent}
+            aiContent={item.aiContent}
           />
         )
       })}
