@@ -2,15 +2,18 @@
 import { useState } from 'react'
 
 //* external
+import { useSnapshot } from 'valtio'
 
 //* internal
 import { MainGradient } from '../components/atoms'
-import { CATEGORY } from '../constants'
 import { LegalCase, MobileCategoryBox, RecomendationCase } from '../components/organisms'
+import { VALTIO } from '../constants/valtio'
 
 const MobileMain = () => {
-  const [selectedCategory, setSelectedCategory] = useState(CATEGORY[0].categoryName)
+  const [selectedCategory, setSelectedCategory] = useState(VALTIO.CATEGOTY?.categories[0].categoryName)
   const [selectedSubCategory, setSelectedSubCategory] = useState('')
+  const { legalCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
+  const { videoCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
 
   const handleCategoryChange = category => {
     setSelectedCategory(category)
@@ -32,111 +35,12 @@ const MobileMain = () => {
       <LegalCase
         caseInfo={'Allbarlaw Legal Case'}
         description={'올바로에서 엄선한 올바른 법률정보 사례'}
-        list={BlogList}
+        list={legalCases}
       />
-      <RecomendationCase list={BlogList} />
-      <LegalCase caseInfo={'Video Case'} description={'올바른 법률정보 사례 영상'} list={VideoList} isVideo />
+      <RecomendationCase />
+      <LegalCase caseInfo={'Video Case'} description={'올바른 법률정보 사례 영상'} list={videoCases} isVideo />
     </div>
   )
 }
 
 export default MobileMain
-
-const BlogList = [
-  {
-    id: 3,
-    title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
-    aiContent: 'AI로 요약된 내용이 나옵니다',
-    aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-    thumbnail: 'https://allbarlaw-bucket.s3.ap-northeast-2.amazonaws.com/allbarlaw/icons/iptime+5.png',
-    isCertified: false,
-    isLiked: false,
-    likesCount: 333,
-    viewCount: 1234,
-    categoryId: 1,
-    categoryName: '재산범죄',
-    subcategoryId: 1,
-    subcategoryName: '횡령/배임',
-    publishedAt: '2024-03-07T06:18:38.553Z',
-  },
-  {
-    id: 2,
-    title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
-    aiContent: 'AI로 요약된 내용이 나옵니다',
-    aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-    thumbnail: 'https://allbarlaw-bucket.s3.ap-northeast-2.amazonaws.com/allbarlaw/icons/iptime+5.png',
-    isCertified: false,
-    isLiked: false,
-    likesCount: 333,
-    viewCount: 1234,
-    categoryId: 1,
-    categoryName: '재산범죄',
-    subcategoryId: 1,
-    subcategoryName: '횡령/배임',
-    publishedAt: '2024-03-07T06:18:38.553Z',
-  },
-  {
-    id: 1,
-    title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
-    aiContent: 'AI로 요약된 내용이 나옵니다',
-    aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-    thumbnail: 'https://allbarlaw-bucket.s3.ap-northeast-2.amazonaws.com/allbarlaw/icons/iptime+5.png',
-    isCertified: false,
-    isLiked: false,
-    likesCount: 333,
-    viewCount: 1234,
-    categoryId: 1,
-    categoryName: '재산범죄',
-    subcategoryId: 1,
-    subcategoryName: '횡령/배임',
-    publishedAt: '2024-03-07T06:18:38.553Z',
-  },
-]
-
-const VideoList = [
-  {
-    id: 1,
-    title: '제목 1',
-    thumbnail:
-      'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
-    isCertified: true,
-    isLiked: true,
-    likeCount: 100,
-    viewCount: 99,
-    categoryId: 1,
-    categoryName: '재산범죄',
-    subcategoryId: 1,
-    subcategoryName: '횡령/배임',
-    publishedAt: '2024-03-07T06:18:38.553Z',
-  },
-  {
-    id: 2,
-    title: '제목 1',
-    thumbnail:
-      'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
-    isCertified: true,
-    isLiked: true,
-    likeCount: 100,
-    viewCount: 99,
-    categoryId: 1,
-    categoryName: '재산범죄',
-    subcategoryId: 1,
-    subcategoryName: '횡령/배임',
-    publishedAt: '2024-03-07T06:18:38.553Z',
-  },
-  {
-    id: 3,
-    title: '제목 1',
-    thumbnail:
-      'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
-    isCertified: true,
-    isLiked: true,
-    likeCount: 100,
-    viewCount: 99,
-    categoryId: 1,
-    categoryName: '재산범죄',
-    subcategoryId: 1,
-    subcategoryName: '횡령/배임',
-    publishedAt: '2024-03-07T06:18:38.553Z',
-  },
-]

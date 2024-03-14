@@ -9,8 +9,12 @@ import MobileMain from './mobileMain'
 import WebMain from './webMain'
 import { useMediaQuery } from '../hooks'
 import { getInitApi } from '../api'
+import { VALTIO } from '../constants/valtio'
+import { useSnapshot } from 'valtio'
 
 const Main = () => {
+  const { categories } = useSnapshot(VALTIO.CATEGOTY)
+
   useEffect(() => {
     if (_.isEmpty(sessionStorage.getItem('categories'))) {
       getInitApi()
@@ -18,7 +22,7 @@ const Main = () => {
   }, [])
   const { isMobile } = useMediaQuery()
 
-  return <>{isMobile ? <MobileMain /> : <WebMain />}</>
+  return <>{!_.isEmpty(categories) && (isMobile ? <MobileMain /> : <WebMain />)}</>
 }
 
 export default Main

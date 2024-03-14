@@ -1,6 +1,7 @@
 //* react core
 
 //* external
+import { useSnapshot } from 'valtio'
 
 //* internal
 import styled from 'styled-components'
@@ -9,8 +10,11 @@ import { Button, InfoTextBox } from '../../atoms'
 import { BlogCard } from '../../molecules'
 import { useMediaQuery } from '../../../hooks'
 import { useNavigate } from 'react-router-dom'
+import { VALTIO } from '../../../constants/valtio'
 
-const RecomendationCase = ({ list }) => {
+const RecomendationCase = () => {
+  const { blogCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
+
   const { isMobile } = useMediaQuery()
 
   const navigate = useNavigate()
@@ -24,7 +28,7 @@ const RecomendationCase = ({ list }) => {
         style={{ marginBottom: isMobile ? '20px' : '40px' }}
       />
       <ListContainerDiv>
-        {list.map((item, idx) => (
+        {blogCases.map((item, idx) => (
           <BlogCard
             key={item.title + idx}
             categoryName={item.categoryName}
