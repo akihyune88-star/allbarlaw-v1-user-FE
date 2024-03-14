@@ -1,4 +1,4 @@
-import { CATEGORY } from '../constants'
+import { VALTIO } from '../constants/valtio'
 
 const CHO_HANGUL = [
   'ㄱ',
@@ -45,18 +45,20 @@ const makeRegexByCho = (search = '') => {
 
 const filterCategories = searchValue => {
   const filteredItems = []
+  const { categories } = VALTIO.CATEGOTY
 
   const regex = makeRegexByCho(searchValue)
 
-  CATEGORY.forEach(item => {
+  categories.forEach(item => {
     const categoryInfo = {
       category: item.category,
       subCategories: item.subCategories.filter(subCategory => regex.test(subCategory.subcategoryName)),
     }
 
     if (categoryInfo.subCategories.length > 0) {
-      // if (regex.test(item.category) || categoryInfo.subCategories.length > 0) {
-      filteredItems.push(categoryInfo)
+      if (regex.test(item.category) || categoryInfo.subCategories.length > 0) {
+        filteredItems.push(categoryInfo)
+      }
     }
   })
 

@@ -9,7 +9,7 @@ import { InfoTextBox } from '../../atoms'
 import { MobileSwiperBox, WebSwiperBox } from '..'
 import { useMediaQuery } from '../../../hooks'
 
-const LegalCase = ({ categoryBoxHeight, caseInfo, description, list, isVideo = false }) => {
+const LegalCase = ({ categoryBoxHeight, caseInfo, description, isVideo = false, list }) => {
   const { isMobile } = useMediaQuery()
 
   return (

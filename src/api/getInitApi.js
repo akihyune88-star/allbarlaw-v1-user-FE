@@ -22,6 +22,9 @@ const getInitApi = async () => {
     VALTIO.CASE_LIST.categoryName = categories[0].categoryName
 
     sessionStorage.setItem('categories', JSON.stringify(categories))
+    sessionStorage.setItem('legalCases', JSON.stringify(legalCases))
+    sessionStorage.setItem('blogCases', JSON.stringify(blogCases))
+    sessionStorage.setItem('videoCases', JSON.stringify(videoCases))
 
     return { isSuccess: true, message: 'success' }
   } catch (error) {
