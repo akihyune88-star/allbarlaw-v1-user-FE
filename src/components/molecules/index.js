@@ -9,6 +9,9 @@ import WebCategoryGrid from './Main/WebCategoryGrid'
 import SubCategory from './Main/SubCategory'
 import MobileCategoryGrid from './Main/MobileCategoryGrid'
 import WebRecommendationList from './Search/WebRecommendationList'
+import MobileTotalResult from './Search/MobileTotalResult'
+import MobileBlogResult from './Search/MobileBlogResult'
+import MobileVideoResult from './Search/MobileVideoResult'
 
 export {
   HeaderMenuList,
@@ -22,4 +25,7 @@ export {
   SubCategory,
   MobileCategoryGrid,
   WebRecommendationList,
+  MobileTotalResult,
+  MobileBlogResult,
+  MobileVideoResult,
 }

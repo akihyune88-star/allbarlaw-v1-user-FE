@@ -1,58 +1,48 @@
 //* react core
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 //* external
-import styled from 'styled-components'
 
 //* internal
-import { CardList } from '../../molecules'
+import { MobileBlogResult, MobileTotalResult, MobileVideoResult } from '../../molecules'
 import { MobileTab } from '../../atoms'
-import { MAZE_FONT, MAZE_COLOR } from '../../../constants'
 
 const MobileSearchResultList = ({ searchResult }) => {
   const [selectedTab, setSelectedTab] = useState(0)
 
+  useEffect(() => {
+    const scrollToTop = () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
+
+    scrollToTop()
+  }, [selectedTab])
+
+  const handleChangeTab = tab => {
+    setSelectedTab(tab)
+  }
+
   return (
-    <ContainerDiv>
+    <div style={{ width: '100%' }}>
       <MobileTab selectedTab={selectedTab} setSelectedTab={setSelectedTab} />
-      <>
-        <CaseNumberDiv>
-          블로그 사례 <span>195건</span>
-        </CaseNumberDiv>
-        <CardList
-          list={BlogList}
-          type={'blog'}
-          style={{ paddingBottom: '20px' }}
-          buttonText={'블로그 사례 195건 더보기'}
+      {selectedTab === 0 ? (
+        <MobileTotalResult
+          blogList={BlogList}
+          blogCaseNumber={195}
+          videoList={VideoList}
+          videoCaseNumber={195}
+          onChangeTab={handleChangeTab}
         />
-        <CaseNumberDiv>
-          동영상 사례 <span>195건</span>
-        </CaseNumberDiv>
-        <CardList
-          list={VideoList}
-          type={'video'}
-          style={{ paddingBottom: '20px' }}
-          buttonText={'동영상 사례 195건 더보기'}
-        />
-      </>
-    </ContainerDiv>
+      ) : selectedTab === 1 ? (
+        <MobileBlogResult blogList={BlogList} blogCaseNumber={195} />
+      ) : (
+        <MobileVideoResult videoList={VideoList} videoCaseNumber={195} />
+      )}
+    </div>
   )
 }
 
 export default MobileSearchResultList
-
-const ContainerDiv = styled.div`
-  width: 100%;
-`
-
-const CaseNumberDiv = styled.div`
-  ${MAZE_FONT.BODY_SM_16B}
-  padding: 16px 24px;
-
-  span {
-    color: ${MAZE_COLOR.MAIN_GREEN};
-  }
-`
 
 const BlogList = [
   {

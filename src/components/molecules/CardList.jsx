@@ -5,9 +5,8 @@ import styled from 'styled-components'
 
 //* internal
 import { BlogCard, VideoCard } from '../molecules'
-import { GrayButton } from '../atoms'
 
-const CardList = ({ list, type, style, buttonText }) => {
+const CardList = ({ list, type, style }) => {
   return (
     <ContainerDiv style={{ ...style }}>
       {list.map((item, idx) => {
@@ -34,7 +33,6 @@ const CardList = ({ list, type, style, buttonText }) => {
           />
         )
       })}
-      <GrayButton style={{ width: '100%' }}>{buttonText}</GrayButton>
     </ContainerDiv>
   )
 }
@@ -47,6 +45,5 @@ const ContainerDiv = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding: 0px 24px;
   gap: 20px;
 `

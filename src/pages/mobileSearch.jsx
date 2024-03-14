@@ -1,18 +1,20 @@
 //* react core
+import { useEffect, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
+import { useSnapshot } from 'valtio'
 
 //* internal
 import { MobileSearchInput } from '../components/atoms'
 import { MobileRecommendationList } from '../components/molecules'
 import { MobileSearchResultList } from '../components/organisms'
-import { searchValueState } from '../valtio/search'
-import { useEffect, useState } from 'react'
+import { inputFocusState, searchValueState } from '../valtio/search'
 
 const MobileSearch = () => {
   const [inputValue, setInputValue] = useState('')
-  console.log(inputValue)
+
+  const { isInputFocused } = useSnapshot(inputFocusState)
 
   useEffect(() => {
     searchValueState.searchValue = inputValue
@@ -25,7 +27,7 @@ const MobileSearch = () => {
   return (
     <ContainerDiv>
       <MobileSearchInput searchValue={inputValue} onChange={handleChangeSearchValue} />
-      {!!searchValueState.searchValue?.length ? <MobileRecommendationList /> : <MobileSearchResultList />}
+      {isInputFocused ? <MobileRecommendationList onChange={handleChangeSearchValue} /> : <MobileSearchResultList />}
     </ContainerDiv>
   )
 }
