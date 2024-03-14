@@ -20,10 +20,7 @@ const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCoun
           <TitleDiv>{title}</TitleDiv>
           <ContentDiv>{aiContent}</ContentDiv>
         </ContentWrapperDiv>
-        <img
-          src='https://blogthumb.pstatic.net/MjAyNDAzMDhfMTk5/MDAxNzA5ODYyNDQ1OTMx.QFWL5AmcEjPKpLZd2jbn8wXn_f2VKtM6fkF1jNhDeewg.y3IcAT-uVDmb6kcm0KgnjiuVPcdanxbNqSc4Q4_ylJgg.JPEG/KakaoTalk_20240308_091535280_21.jpg?type=w2'
-          alt='thumbnail'
-        />
+        <img src={thumbnail} alt='thumbnail' />
       </BlogWrapperDiv>
     </ContainerDiv>
   )
