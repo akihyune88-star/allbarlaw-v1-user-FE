@@ -24,9 +24,9 @@ const TAB = ['전체', '블로그', '동영상']
 
 const ContainerDiv = styled.div`
   display: flex;
-  justify-content: space-between;
+  justify-content: space-evenly;
   align-items: center;
-  padding: 0px 48px;
+  /* padding: 0px 48px; */
   border-bottom: 2px solid ${MAZE_COLOR.GREY50};
 `
 
