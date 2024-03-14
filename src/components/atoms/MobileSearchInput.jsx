@@ -7,18 +7,29 @@ import styled from 'styled-components'
 //* internal
 import { ChevronLeftIcon, CloseCircleIcon, SearchGrayIcon } from '../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT } from '../../constants'
-import { inputFocusState } from '../../valtio/search'
+import { VALTIO } from '../../constants/valtio'
+import { filterSpecialCharacters } from '../../Helpers'
 
 const MobileSearchInput = ({ searchValue, onChange }) => {
   const navigate = useNavigate()
 
+  const handleChangeSearchValue = value => {
+    const filteredValue = filterSpecialCharacters(value)
+
+    if (filteredValue.length > 0) {
+      onChange(filteredValue)
+    } else {
+      onChange('')
+    }
+  }
+
   const handleFocus = () => {
-    inputFocusState.isInputFocused = true
+    VALTIO.INPUT_FOCUS.isInputFocused = true
   }
 
   const handleClose = () => {
     onChange('')
-    inputFocusState.isInputFocused = true
+    VALTIO.INPUT_FOCUS.isInputFocused = true
   }
 
   return (
@@ -29,7 +40,7 @@ const MobileSearchInput = ({ searchValue, onChange }) => {
         <Input
           type='text'
           value={searchValue}
-          onChange={e => onChange(e.target.value)}
+          onChange={e => handleChangeSearchValue(e.target.value)}
           placeholder='찾고 싶은 사례를 입력하세요.'
           onFocus={handleFocus}
         />

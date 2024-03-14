@@ -1,28 +1,21 @@
 //* react core
 
 //* external
+import _ from 'lodash'
 import styled from 'styled-components'
 
 //* internal
-import { filterCategories } from '../../../Helpers'
+import { filterKeywords } from '../../../Helpers'
 import { HighlightSearchText } from '../../atoms'
 import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
 
 const WebRecommendationList = ({ searchValue }) => {
-  const filteredCategories = filterCategories(searchValue)
+  const filterdKeywords = filterKeywords(searchValue)
 
   return (
     <RecommendListDiv>
-      {!!filteredCategories.length ? (
-        filteredCategories.map((item, index) => (
-          <div key={index}>
-            {item.subCategories.map(subCategory => (
-              <ItemDiv key={subCategory.id + subCategory.subcategoryName}>
-                {HighlightSearchText(searchValue, subCategory.subcategoryName)}
-              </ItemDiv>
-            ))}
-          </div>
-        ))
+      {!_.isEmpty(searchValue.trim()) ? (
+        filterdKeywords.map((item, index) => <ItemDiv key={index}>{HighlightSearchText(searchValue, item)}</ItemDiv>)
       ) : (
         <div style={{ ...MAZE_FONT.CAPTION_LG_14M, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
           추천 검색어가 없습니다.
@@ -41,9 +34,7 @@ const RecommendListDiv = styled.div`
   margin-top: 5px;
   background-color: ${MAZE_COLOR.WHITE};
   border-radius: 8px;
-  box-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
   padding: 12px 0px;
 `
 

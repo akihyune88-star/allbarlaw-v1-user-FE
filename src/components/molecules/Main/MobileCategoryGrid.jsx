@@ -3,17 +3,20 @@ import { Fragment, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
+import { useSnapshot } from 'valtio'
 
 //* internal
-import { CATEGORY } from '../../../constants'
 import { CategoryGridItem } from '../../atoms'
 import { SubCategory } from '../../molecules'
+import { VALTIO } from '../../../constants/valtio'
 
 const MobileCategoryGrid = ({ selectedCategory, onCategoryChange, selectedSubCategory, onSubCategoryChange }) => {
   const [currentPage, setCurrentPage] = useState(1)
+  const { categories } = useSnapshot(VALTIO.CATEGOTY)
+
   const ITEMS_PER_PAGE = 8
 
-  const visibleItems = CATEGORY.slice(0, currentPage * ITEMS_PER_PAGE)
+  const visibleItems = categories.slice(0, currentPage * ITEMS_PER_PAGE)
 
   const handleLoadMore = () => {
     setCurrentPage(currentPage + 1)
@@ -39,7 +42,9 @@ const MobileCategoryGrid = ({ selectedCategory, onCategoryChange, selectedSubCat
           )}
         </Fragment>
       ))}
-      {CATEGORY.length > currentPage * ITEMS_PER_PAGE && <CategoryGridItem name={'더보기'} onClick={handleLoadMore} />}
+      {categories.length > currentPage * ITEMS_PER_PAGE && (
+        <CategoryGridItem name={'더보기'} onClick={handleLoadMore} />
+      )}
     </GridContainerDiv>
   )
 }
