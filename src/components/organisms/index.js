@@ -14,6 +14,7 @@ import AIRunning from './Intro/AIRunning'
 import Resolution from './Intro/Resolution'
 import BrandIdentity from './Intro/BrandIdentity'
 import ContactUs from './Intro/ContactUs'
+import RecomendationCase from './Main/RecommendationCase'
 
 export {
   Header,
@@ -32,4 +33,5 @@ export {
   Resolution,
   BrandIdentity,
   ContactUs,
+  RecomendationCase,
 }

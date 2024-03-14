@@ -4,12 +4,11 @@ import { useState } from 'react'
 //* external
 
 //* internal
-import { LegalCase, WebMainTop } from '../components/organisms'
-import { CATEGORY } from '../constants'
-import RecomendationCase from '../components/organisms/Main/RecommendationCase'
+import { LegalCase, RecomendationCase, WebMainTop } from '../components/organisms'
+import { VALTIO } from '../constants/valtio'
 
 const WebMain = () => {
-  const [selectedCategory, setSelectedCategory] = useState(CATEGORY[0].categoryName)
+  const [selectedCategory, setSelectedCategory] = useState(VALTIO.CATEGOTY.categories[0].categoryName)
   const [selectedSubCategory, setSelectedSubCategory] = useState('')
 
   const handleCategoryChange = category => {

@@ -6,8 +6,7 @@ import { useState } from 'react'
 //* internal
 import { MainGradient } from '../components/atoms'
 import { CATEGORY } from '../constants'
-import { LegalCase, MobileCategoryBox } from '../components/organisms'
-import RecomendationCase from '../components/organisms/Main/RecommendationCase'
+import { LegalCase, MobileCategoryBox, RecomendationCase } from '../components/organisms'
 
 const MobileMain = () => {
   const [selectedCategory, setSelectedCategory] = useState(CATEGORY[0].categoryName)
