@@ -2,16 +2,20 @@
 
 //* external
 import styled from 'styled-components'
+import { useSnapshot } from 'valtio'
 
 //* internal
-import { BREAK_POINT, CATEGORY, MAZE_COLOR } from '../../../constants'
+import { BREAK_POINT, MAZE_COLOR } from '../../../constants'
 import { Button } from '../../atoms'
+import { VALTIO } from '../../../constants/valtio'
 
 const SubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryChange }) => {
-  const getSubCategoriesByCategory = selectedCategory => {
-    const category = CATEGORY.find(cat => cat.categoryName === selectedCategory)
+  const { categories } = useSnapshot(VALTIO.CATEGOTY)
 
-    return category ? category.subCategories : []
+  const getSubCategoriesByCategory = selectedCategory => {
+    const category = categories.find(cat => cat.categoryName === selectedCategory)
+
+    return category ? category.subcategories : []
   }
 
   const subCategories = getSubCategoriesByCategory(selectedCategory)

@@ -5,14 +5,18 @@ import { useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import { CATEGORY } from '../../../constants'
+// import { CATEGORY } from '../../../constants'
 import { CategoryGridItem } from '../../atoms'
+import { useSnapshot } from 'valtio'
+import { VALTIO } from '../../../constants/valtio'
 
 const WebCategoryGrid = ({ selectedCategory, onCategoryChange }) => {
   const [currentPage, setCurrentPage] = useState(1)
+  const { categories } = useSnapshot(VALTIO.CATEGOTY)
+
   const ITEMS_PER_PAGE = 13
 
-  const visibleItems = CATEGORY.slice(0, currentPage * ITEMS_PER_PAGE)
+  const visibleCategories = categories.slice(0, currentPage * ITEMS_PER_PAGE)
 
   const handleLoadMore = () => {
     setCurrentPage(currentPage + 1)
@@ -20,7 +24,7 @@ const WebCategoryGrid = ({ selectedCategory, onCategoryChange }) => {
 
   return (
     <GridContainerDiv>
-      {visibleItems.map((item, index) => (
+      {visibleCategories.map((item, index) => (
         <CategoryGridItem
           key={index}
           name={item.categoryName}
@@ -28,7 +32,9 @@ const WebCategoryGrid = ({ selectedCategory, onCategoryChange }) => {
           onClick={onCategoryChange}
         />
       ))}
-      {CATEGORY.length > currentPage * ITEMS_PER_PAGE && <CategoryGridItem name={'더보기'} onClick={handleLoadMore} />}
+      {categories.length > currentPage * ITEMS_PER_PAGE && (
+        <CategoryGridItem name={'더보기'} onClick={handleLoadMore} />
+      )}
     </GridContainerDiv>
   )
 }
