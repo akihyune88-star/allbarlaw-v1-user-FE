@@ -1,10 +1,13 @@
-import React, { useState } from 'react'
+//* external
 import { css, styled } from 'styled-components'
+
+//* internal
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { Ellipse } from '../../../assets/icons'
+import { useParamValtio } from '../../../hooks'
 
-const ListTitle = ({ sortedBy, blogCaseCount }) => {
-  const [sortBy, setSortBy] = useState(sortedBy)
+const ListTitle = () => {
+  const { sort, totalCaseCount } = useParamValtio()
 
   const sortOption = [
     { name: 'viewCount', desc: '추천순' },
@@ -16,11 +19,11 @@ const ListTitle = ({ sortedBy, blogCaseCount }) => {
     <ContainerDiv>
       <ListTitleWrapDiv>
         <p>올바른 법률정보</p>
-        <TotalCountP>총 {blogCaseCount}건</TotalCountP>
+        <TotalCountP>총 {totalCaseCount}건</TotalCountP>
       </ListTitleWrapDiv>
       <SortButtonWrapDiv>
         {sortOption.map(item => {
-          const isClicked = item.name === sortBy
+          const isClicked = item.name === sort
           return (
             <SortButton key={item.name} onClick={() => setSortBy(item.name)} $isClicked={isClicked}>
               <Ellipse fill={isClicked ? MAZE_COLOR.BLACK : 'rgba(0, 0, 0, 0.3)'} />
@@ -57,13 +60,16 @@ const TotalCountP = styled.p`
   color: ${MAZE_COLOR.MAIN_GREEN};
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.CAPTION_SM_12B};
+    font-size: 12px;
   }
 `
 
 const SortButtonWrapDiv = styled.div`
   display: flex;
   gap: 16px;
+  ${MEDIA_QUERY.mobile} {
+    gap: 8px;
+  }
 `
 
 const SortButton = styled.button`
@@ -71,22 +77,25 @@ const SortButton = styled.button`
     $isClicked
       ? css`
           ${MAZE_FONT.CAPTION_LG_14B};
+          ${MEDIA_QUERY.mobile} {
+            ${MAZE_FONT.CAPTION_SM_12B};
+          }
         `
       : css`
           ${MAZE_FONT.CAPTION_LG_14M};
           color: rgba(0, 0, 0, 0.3);
+          ${MEDIA_QUERY.mobile} {
+            ${MAZE_FONT.CAPTION_SM_12M};
+            color: rgba(0, 0, 0, 0.3);
+          }
         `};
   display: flex;
   align-items: center;
   gap: 8px;
 
-  background: inherit;
-  border: none;
-  box-shadow: none;
-  border-radius: 0;
-  padding: 0;
-  overflow: visible;
-  cursor: pointer;
+  ${MEDIA_QUERY.mobile} {
+    gap: 4px;
+  }
 `
 
 export default ListTitle

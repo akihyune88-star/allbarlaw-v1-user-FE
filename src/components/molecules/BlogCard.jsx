@@ -8,7 +8,7 @@ import LikeBox from '../atoms/LikeBox'
 import { BREAK_POINT, MAZE_FONT } from '../../constants'
 import { CategoryTree } from '../atoms'
 
-const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, originalContent }) => {
+const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, aiContent }) => {
   return (
     <ContainerDiv>
       <LikeAndCategoryWrapperDiv>
@@ -18,9 +18,12 @@ const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCoun
       <BlogWrapperDiv>
         <ContentWrapperDiv>
           <TitleDiv>{title}</TitleDiv>
-          <ContentDiv>{originalContent}</ContentDiv>
+          <ContentDiv>{aiContent}</ContentDiv>
         </ContentWrapperDiv>
-        <img src={thumbnail} alt='thumbnail' />
+        <img
+          src='https://blogthumb.pstatic.net/MjAyNDAzMDhfMTk5/MDAxNzA5ODYyNDQ1OTMx.QFWL5AmcEjPKpLZd2jbn8wXn_f2VKtM6fkF1jNhDeewg.y3IcAT-uVDmb6kcm0KgnjiuVPcdanxbNqSc4Q4_ylJgg.JPEG/KakaoTalk_20240308_091535280_21.jpg?type=w2'
+          alt='thumbnail'
+        />
       </BlogWrapperDiv>
     </ContainerDiv>
   )
@@ -36,9 +39,7 @@ const ContainerDiv = styled.div`
   padding: 24px;
   gap: 12px;
   border-radius: 16px;
-  box-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
 `
 
 const LikeAndCategoryWrapperDiv = styled.div`
