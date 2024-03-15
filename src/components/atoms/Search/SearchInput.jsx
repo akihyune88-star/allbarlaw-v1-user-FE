@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import _, { set } from 'lodash'
+import _ from 'lodash'
 import { SearchIconSmall } from '../../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { WebRecommendationList } from '../../molecules'
