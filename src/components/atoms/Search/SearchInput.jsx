@@ -14,9 +14,12 @@ import { filterSpecialCharacters } from '../../../Helpers'
 
 const SearchInput = () => {
   const [inputValue, setInputValue] = useState('')
+  const [isRecommendationsVisible, setRecommendationsVisible] = useState(true)
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
+  const { isReset } = useSnapshot(VALTIO.INPUT_VALUE_RESET)
 
   const handleChangeSearchValue = value => {
+    setRecommendationsVisible(true)
     const filteredValue = filterSpecialCharacters(value)
 
     if (filteredValue.length > 0) {
@@ -36,6 +39,13 @@ const SearchInput = () => {
     VALTIO.SEARCH_VALUE.searchValue = inputValue
   }, [inputValue])
 
+  useEffect(() => {
+    if (VALTIO.INPUT_VALUE_RESET.isReset) {
+      setInputValue('')
+      VALTIO.INPUT_VALUE_RESET.isReset = false
+    }
+  }, [isReset])
+
   return (
     <ContainerDiv>
       <InputWrapper>
@@ -48,7 +58,13 @@ const SearchInput = () => {
         />
         <SearchIconSmall />
       </InputWrapper>
-      {!!searchValue.length && <WebRecommendationList searchValue={searchValue} />}
+      {!!searchValue.length && isRecommendationsVisible && (
+        <WebRecommendationList
+          searchValue={searchValue}
+          setInputValue={setInputValue}
+          setRecommendationsVisible={setRecommendationsVisible}
+        />
+      )}
     </ContainerDiv>
   )
 }

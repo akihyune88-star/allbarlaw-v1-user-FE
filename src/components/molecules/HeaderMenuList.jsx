@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom'
 import { HeaderMenuItem } from '../atoms'
 import { BREAK_POINT, MENU } from '../../constants'
 import { useState } from 'react'
+import { VALTIO } from '../../constants/valtio'
 
 const HeaderMenuList = () => {
   const [selectedMenu, setSelectedMenu] = useState(0)
@@ -16,6 +17,8 @@ const HeaderMenuList = () => {
   const handleMenuClick = menuitem => {
     setSelectedMenu(menuitem.id)
     navigate(menuitem.route)
+    VALTIO.SEARCH_VALUE.searchValue = ''
+    VALTIO.INPUT_VALUE_RESET.isReset = true
   }
 
   return (

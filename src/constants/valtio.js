@@ -2,6 +2,8 @@ import {
   caseListState,
   categoryState,
   inputFocusState,
+  inputValueResetState,
+  isSearchingState,
   recommandCaseState,
   searchValueState,
   detailCaseState,
@@ -20,4 +22,5 @@ export const VALTIO = {
   DETAIL_CASE: detailCaseState,
   DETAIL_VIDEO: detailVideoState,
   IS_SEARCHING: isSearchingState,
+  INPUT_VALUE_RESET: inputValueResetState,
 }
