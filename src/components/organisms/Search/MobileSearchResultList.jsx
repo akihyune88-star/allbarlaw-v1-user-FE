@@ -15,11 +15,7 @@ const MobileSearchResultList = () => {
   const { searchValue } = useState(VALTIO.SEARCH_VALUE)
 
   useEffect(() => {
-    const scrollToTop = () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
-
-    scrollToTop()
+    window.scrollTo(0, 0)
   }, [selectedTab])
 
   const handleChangeTab = tab => {
@@ -32,15 +28,15 @@ const MobileSearchResultList = () => {
       {selectedTab === 0 ? (
         <MobileTotalResult
           blogList={BlogList}
-          blogCaseNumber={195}
+          blogCaseNumber={0}
           videoList={VideoList}
-          videoCaseNumber={195}
+          videoCaseNumber={0}
           onChangeTab={handleChangeTab}
         />
       ) : selectedTab === 1 ? (
-        <MobileBlogResult blogList={BlogList} blogCaseNumber={195} />
+        <MobileBlogResult blogList={BlogList} blogCaseNumber={0} />
       ) : (
-        <MobileVideoResult videoList={VideoList} videoCaseNumber={195} />
+        <MobileVideoResult videoList={VideoList} videoCaseNumber={0} />
       )}
     </div>
   )
