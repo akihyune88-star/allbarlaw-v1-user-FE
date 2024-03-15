@@ -57,9 +57,9 @@ const SearchInput = () => {
   useEffect(() => {
     VALTIO.SEARCH_VALUE.searchValue = inputValue
 
-    // if (searchValue.length === 0) {
-    //   VALTIO.IS_SEARCHING.isSearching = false
-    // }
+    if (inputValue.length === 0) {
+      VALTIO.IS_SEARCHING.isSearching = false
+    }
   }, [inputValue])
 
   useEffect(() => {
