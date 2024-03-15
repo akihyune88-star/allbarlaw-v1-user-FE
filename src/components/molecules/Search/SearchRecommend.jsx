@@ -11,6 +11,7 @@ import { VALTIO } from '../../../constants/valtio'
 import { useMediaQuery } from '../../../hooks'
 import { Button } from '../../atoms'
 import BlogCard from '../BlogCard'
+import VideoCard from '../VideoCard'
 
 const SearchRecommend = ({ keywordList }) => {
   const { isMobile } = useMediaQuery()
