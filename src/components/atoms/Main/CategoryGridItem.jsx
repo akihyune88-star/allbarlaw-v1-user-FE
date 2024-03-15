@@ -10,8 +10,6 @@ import { SeeMoreIcon } from '../../../assets/icons'
 const CategoryGridItem = ({ name, thumbnail, selectedCategory, onClick }) => {
   const isSelected = selectedCategory === name
 
-  console.log('thumbnail', thumbnail)
-
   return (
     <ContainerDiv onClick={() => onClick(name)}>
       {name !== '더보기' ? (
