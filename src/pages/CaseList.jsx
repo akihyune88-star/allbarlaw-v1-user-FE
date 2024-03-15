@@ -16,6 +16,8 @@ const CaseList = () => {
   const { isMobile } = useMediaQuery()
   const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
 
+  console.log('isSearching:', isSearching)
+
   return (
     <ContainerDiv>
       {!isSearching ? (

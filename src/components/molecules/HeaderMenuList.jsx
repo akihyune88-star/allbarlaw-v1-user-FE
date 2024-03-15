@@ -17,7 +17,8 @@ const HeaderMenuList = () => {
 
   const handleMenuClick = menuitem => {
     navigate(menuitem.route)
-    VALTIO.SEARCH_VALUE.searchValue = ''
+    // VALTIO.SEARCH_VALUE.searchValue = ''
+    VALTIO.IS_SEARCHING.isSearching = false
     VALTIO.INPUT_VALUE_RESET.isReset = true
   }
 
