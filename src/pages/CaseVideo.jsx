@@ -6,12 +6,16 @@ import { useMediaQuery } from '../hooks'
 import { AccordionMenu } from '../components/organisms'
 import { PageInfo } from '../components/atoms'
 import { CaseVideoInfo } from '../assets/images'
-import { SubCategoryDetail } from '../components/organisms/CaseList'
 import { MEDIA_QUERY } from '../constants'
+import { VideoDetail } from '../components/organisms/CaseVideo'
+import { useSearchParams } from 'react-router-dom'
+import { SubCategoryDetail } from '../components/organisms/CaseList'
 
 const CaseVideo = () => {
-  const { isMobile } = useMediaQuery()
+  const [searchParams, setSearchParams] = useSearchParams()
+  const videoId = searchParams.toString()
 
+  const { isMobile } = useMediaQuery()
   return (
     <ContainerDiv>
       <PageInfo
@@ -23,7 +27,7 @@ const CaseVideo = () => {
         }}
       />
       {isMobile || <AccordionMenu />}
-      <SubCategoryDetail />
+      {videoId ? <VideoDetail /> : <SubCategoryDetail />}
     </ContainerDiv>
   )
 }
