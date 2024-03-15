@@ -8,7 +8,7 @@ import { useSnapshot } from 'valtio'
 //* internal
 import { VALTIO } from '../../../constants/valtio'
 import { MAZE_FONT } from '../../../constants'
-import { VideoCard } from '../../molecules'
+import { RecommendCase, RecommendKeyword, VideoCard } from '../../molecules'
 import { GrayButton } from '../../atoms'
 
 const WebSearchVideoResultList = () => {
@@ -36,6 +36,8 @@ const WebSearchVideoResultList = () => {
         ))}
       </ResultGridDiv>
       <GrayButton>{`동영상 더보기 (${12}/${50})`}</GrayButton>
+      {/* <RecommendKeyword />
+      <RecommendCase /> */}
     </ContainerDiv>
   )
 }
