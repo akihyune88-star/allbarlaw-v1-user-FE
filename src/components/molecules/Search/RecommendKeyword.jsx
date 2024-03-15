@@ -7,6 +7,7 @@ import styled from 'styled-components'
 import { BREAK_POINT, KEYWORDS, MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { useMediaQuery } from '../../../hooks'
 import { Button } from '../../atoms'
+import { VALTIO } from '../../../constants/valtio'
 
 const RecommendKeyword = ({ isBorder }) => {
   const { isMobile } = useMediaQuery()
