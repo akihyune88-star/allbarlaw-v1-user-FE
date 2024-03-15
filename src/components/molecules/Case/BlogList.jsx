@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom'
 //* internal
 import BlogCard from '../BlogCard'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
-import { getBlogListApi } from '../../../api'
+import { getBlogListApi, getBlogVideoApi } from '../../../api'
 import { useParamValtio } from '../../../hooks'
 import VideoCard from '../VideoCard'
 
@@ -15,11 +15,16 @@ const BlogList = () => {
 
   const otherBlogCasesLength = totalCaseCount - blogCases.length
 
+  const isBlog = pathname === ROUTES.CASE_LIST
+
   const clickOtherButtonHandler = () => {
-    getBlogListApi(subcategoryId, sort)
+    if (isBlog) {
+      getBlogListApi(subcategoryId, sort, true)
+    } else {
+      getBlogVideoApi(subcategoryId, sort, true)
+    }
   }
 
-  const isBlog = pathname === ROUTES.CASE_LIST
   return (
     <ContainerDiv>
       {blogCases.map(item =>
@@ -33,6 +38,7 @@ const BlogList = () => {
             likesCount={item.likesCount}
             title={item.title}
             aiContent={item.aiContent}
+            id={item.id}
           />
         ) : (
           <VideoCard
@@ -43,13 +49,13 @@ const BlogList = () => {
             isLike={item.isLiked}
             likesCount={item.likeCount}
             title={item.title}
+            id={item.id}
           />
         )
       )}
       {otherBlogCasesLength !== 0 && (
         <OtherButton onClick={clickOtherButtonHandler}>
           {isBlog ? '블로그' : '동영상'} 더보기 ({blogCases.length}/{totalCaseCount})
-          {/* 블로그 더보기 ({otherBlogCasesLength > 5 ? 5 : otherBlogCasesLength}/{totalCaseCount}) */}
         </OtherButton>
       )}
     </ContainerDiv>

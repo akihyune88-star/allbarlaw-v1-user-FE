@@ -1,18 +1,22 @@
 import { VALTIO } from '../constants/valtio'
 import instance from './instance'
 
-export const getBlogVideoApi = async (subcategoryId, sort = 'viewCount') => {
-  if (VALTIO.CASE_VIDEO.sort !== sort || subcategoryId !== VALTIO.CASE_VIDEO.subcategoryId) {
-    VALTIO.CASE_VIDEO.cursor = ''
-    VALTIO.CASE_VIDEO.cursorId = ''
+export const getBlogVideoApi = async (subcategoryId, sort = 'viewCount', isNextPage = false) => {
+  const params = {
+    sort,
+    cursor: '',
+    cursorId: '',
   }
+  if (isNextPage) {
+    params.cursor = VALTIO.CASE_VIDEO.cursor
+    params.cursorId = VALTIO.CASE_VIDEO.cursorId
+  }
+  // 동일요청 방지
+  else if (subcategoryId === VALTIO.CASE_VIDEO.subcategoryId && sort === VALTIO.CASE_VIDEO.sort && !isNextPage) return
+
   try {
     const { data } = await instance.get(`/categories/${subcategoryId}/video`, {
-      params: {
-        sort,
-        cursor: VALTIO.CASE_VIDEO.cursor,
-        cursorId: VALTIO.CASE_VIDEO.cursorId,
-      },
+      params,
     })
 
     // 페이지네이션
@@ -33,7 +37,6 @@ export const getBlogVideoApi = async (subcategoryId, sort = 'viewCount') => {
         pickCases,
         videoCases,
       } = data
-      console.log('pickCases', pickCases)
       VALTIO.CASE_VIDEO.blogCases = videoCases
       VALTIO.CASE_VIDEO.pickCases = pickCases
       VALTIO.CASE_VIDEO.cursor = nextCursor

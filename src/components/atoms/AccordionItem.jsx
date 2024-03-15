@@ -1,6 +1,6 @@
 //* external
 import styled from 'styled-components'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
@@ -8,6 +8,7 @@ import { getBlogListApi, getBlogVideoApi } from '../../api'
 import { useParamValtio } from '../../hooks'
 
 const AccordionItem = ({ title, content, categoryId, isActive, onClick }) => {
+  const navigate = useNavigate()
   const { pathname } = useLocation()
   const { subcategoryId } = useParamValtio()
 
@@ -15,6 +16,7 @@ const AccordionItem = ({ title, content, categoryId, isActive, onClick }) => {
     if (pathname === ROUTES.CASE_LIST) {
       getBlogListApi(subcategoryId)
     } else if (pathname === ROUTES.CASE_VIDEO) {
+      navigate(ROUTES.CASE_VIDEO, { replace: true })
       getBlogVideoApi(subcategoryId)
     }
   }

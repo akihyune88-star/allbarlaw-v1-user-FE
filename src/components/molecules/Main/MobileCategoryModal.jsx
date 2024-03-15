@@ -16,7 +16,6 @@ const MobileCategoryModal = ({ isOpen, onClose }) => {
   const contentref = useRef(null)
   useEffect(() => {
     contentref.current.scrollTop = -100
-    console.log('isOpen', isOpen)
   }, [isOpen])
   return (
     <>
@@ -108,6 +107,6 @@ const HeaderWrapperDiv = styled.div`
   padding: 16px 20px;
   position: sticky;
   top: 0;
-  background-color: #fff;
+  background-color: ${MAZE_COLOR.WHITE};
   border-bottom: 1px solid ${MAZE_COLOR.GREY50};
 `

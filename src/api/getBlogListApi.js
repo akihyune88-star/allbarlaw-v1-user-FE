@@ -1,22 +1,26 @@
 import { VALTIO } from '../constants/valtio'
 import { instance } from '.'
 
-export const getBlogListApi = async (subcategoryId, sort = 'viewCount') => {
-  if (VALTIO.CASE_LIST.sort !== sort || subcategoryId !== VALTIO.CASE_LIST.subcategoryId) {
-    VALTIO.CASE_LIST.cursor = ''
-    VALTIO.CASE_LIST.cursorId = ''
+export const getBlogListApi = async (subcategoryId, sort = 'viewCount', isNextPage = false) => {
+  const params = {
+    sort,
+    cursor: '',
+    cursorId: '',
   }
+  if (isNextPage) {
+    params.cursor = VALTIO.CASE_LIST.cursor
+    params.cursorId = VALTIO.CASE_LIST.cursorId
+  }
+  // 동일요청 방지
+  else if (subcategoryId === VALTIO.CASE_LIST.subcategoryId && sort === VALTIO.CASE_LIST.sort && !isNextPage) return
+
   try {
     const { data } = await instance.get(`/categories/${subcategoryId}/blog`, {
-      params: {
-        sort,
-        cursor: VALTIO.CASE_LIST.cursor,
-        cursorId: VALTIO.CASE_LIST.cursorId,
-      },
+      params,
     })
 
     // 페이지네이션
-    if (sort === VALTIO.CASE_LIST.sort && subcategoryId === VALTIO.CASE_LIST.subcategoryId) {
+    if (isNextPage) {
       const { blogCases, nextCursor, nextCursorId } = data
       VALTIO.CASE_LIST.blogCases.push(...blogCases)
       VALTIO.CASE_LIST.cursor = nextCursor
@@ -47,7 +51,6 @@ export const getBlogListApi = async (subcategoryId, sort = 'viewCount') => {
       const categories = JSON.parse(sessionStorage.getItem('categories'))
       VALTIO.CASE_LIST.categoryName = categories.find(category => category.id === categoryId).categoryName
     }
-
     return { isSuccess: true, message: 'success' }
   } catch (error) {
     console.log('getBlogListApi에러', error)

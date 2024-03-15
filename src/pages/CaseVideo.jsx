@@ -7,14 +7,18 @@ import { useMediaQuery } from '../hooks'
 import { AccordionMenu, WebSearchVideoResultList } from '../components/organisms'
 import { PageInfo } from '../components/atoms'
 import { CaseVideoInfo } from '../assets/images'
-import { SubCategoryDetail } from '../components/organisms/CaseList'
 import { MEDIA_QUERY } from '../constants'
 import { VALTIO } from '../constants/valtio'
+import { VideoDetail } from '../components/organisms/CaseVideo'
+import { useSearchParams } from 'react-router-dom'
+import { SubCategoryDetail } from '../components/organisms/CaseList'
 
 const CaseVideo = () => {
-  const { isMobile } = useMediaQuery()
   const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
+  const [searchParams, setSearchParams] = useSearchParams()
+  const videoId = searchParams.toString()
 
+  const { isMobile } = useMediaQuery()
   return (
     <>
       {!isSearching ? (
@@ -28,7 +32,7 @@ const CaseVideo = () => {
             }}
           />
           {isMobile || <AccordionMenu />}
-          <SubCategoryDetail />
+          {videoId ? <VideoDetail /> : <SubCategoryDetail />}
         </ContainerDiv>
       ) : (
         <WebSearchVideoResultList />
