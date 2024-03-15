@@ -6,17 +6,21 @@ import styled from 'styled-components'
 
 //* internal
 import { SearchIconSmall } from '../../../assets/icons'
-import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { WebRecommendationList } from '../../molecules'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
 import { filterSpecialCharacters } from '../../../Helpers'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 const SearchInput = () => {
   const [inputValue, setInputValue] = useState('')
   const [isRecommendationsVisible, setRecommendationsVisible] = useState(true)
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   const { isReset } = useSnapshot(VALTIO.INPUT_VALUE_RESET)
+
+  const location = useLocation()
+  const navigate = useNavigate()
 
   const handleChangeSearchValue = value => {
     setRecommendationsVisible(true)
@@ -33,6 +37,19 @@ const SearchInput = () => {
     if (event.key === 'Enter') {
       setRecommendationsVisible(false)
       VALTIO.IS_SEARCHING.isSearching = true
+
+      if (location.pathname === ROUTES.MAIN || location.pathname === ROUTES.INTRO) {
+        navigate(ROUTES.CASE_LIST)
+      }
+    }
+  }
+
+  const handleSearchIconClick = () => {
+    setRecommendationsVisible(false)
+    VALTIO.IS_SEARCHING.isSearching = true
+
+    if (location.pathname === ROUTES.MAIN || location.pathname === ROUTES.INTRO) {
+      navigate(ROUTES.CASE_LIST)
     }
   }
 
@@ -57,7 +74,7 @@ const SearchInput = () => {
           onChange={e => handleChangeSearchValue(e.target.value)}
           onKeyDown={handleKeyDown}
         />
-        <SearchIconSmall />
+        <SearchIconSmall onClick={handleSearchIconClick} />
       </InputWrapper>
       {!!searchValue.length && isRecommendationsVisible && (
         <WebRecommendationList
