@@ -16,9 +16,9 @@ const CaseVideo = () => {
   const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
 
   return (
-    <ContainerDiv>
+    <>
       {!isSearching ? (
-        <>
+        <ContainerDiv>
           <PageInfo
             imageUrl={CaseVideoInfo}
             titleText='정제된 법률정보 사례 영상'
@@ -29,11 +29,11 @@ const CaseVideo = () => {
           />
           {isMobile || <AccordionMenu />}
           <SubCategoryDetail />
-        </>
+        </ContainerDiv>
       ) : (
         <WebSearchVideoResultList />
       )}
-    </ContainerDiv>
+    </>
   )
 }
 
