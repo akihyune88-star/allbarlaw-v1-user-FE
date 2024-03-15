@@ -24,16 +24,7 @@ const WebSearchBlogResultList = () => {
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
       <ResultGridDiv>
         {BlogList.map(item => (
-          <BlogCard
-            key={item.id}
-            categoryName={item.categoryName}
-            subcategoryName={item.subcategoryName}
-            thumbnail={item.thumbnail}
-            isLike={item.isLiked}
-            likesCount={item.likesCount}
-            title={item.title}
-            aiContent={item.aiContent}
-          />
+          <BlogCard key={item.id} id={item.id} />
         ))}
       </ResultGridDiv>
       <GrayButton>{`블로그 더보기 (${12}/${50})`}</GrayButton>
