@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import _ from 'lodash'
+import _, { set } from 'lodash'
 import { SearchIconSmall } from '../../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { WebRecommendationList } from '../../molecules'
@@ -15,20 +15,25 @@ import { filterSpecialCharacters } from '../../../Helpers'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 const SearchInput = () => {
-  const [inputValue, setInputValue] = useState('')
-  const [isRecommendationsVisible, setRecommendationsVisible] = useState(true)
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   const { isReset } = useSnapshot(VALTIO.INPUT_VALUE_RESET)
+  const [inputValue, setInputValue] = useState(searchValue || '')
+  const [isRecommendationsVisible, setRecommendationsVisible] = useState(true)
 
   const location = useLocation()
   const navigate = useNavigate()
 
   const handleChangeSearchValue = value => {
+    if (inputValue.length === 0) {
+      VALTIO.IS_SEARCHING.isSearching = false
+    }
+
     setRecommendationsVisible(true)
     const filteredValue = filterSpecialCharacters(value)
 
     if (filteredValue.length > 0) {
       setInputValue(filteredValue)
+      VALTIO.SEARCH_VALUE.searchValue = filteredValue
     } else {
       setInputValue('')
     }
@@ -54,13 +59,7 @@ const SearchInput = () => {
     }
   }
 
-  useEffect(() => {
-    VALTIO.SEARCH_VALUE.searchValue = inputValue
-
-    if (inputValue.length === 0) {
-      VALTIO.IS_SEARCHING.isSearching = false
-    }
-  }, [inputValue])
+  // useEffect(() => {}, [inputValue])
 
   useEffect(() => {
     if (VALTIO.INPUT_VALUE_RESET.isReset) {
@@ -68,6 +67,10 @@ const SearchInput = () => {
       VALTIO.INPUT_VALUE_RESET.isReset = false
     }
   }, [isReset])
+
+  useEffect(() => {
+    setInputValue(searchValue)
+  }, [searchValue])
 
   return (
     <ContainerDiv>
