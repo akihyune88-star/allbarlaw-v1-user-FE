@@ -28,15 +28,15 @@ const MobileSearchResultList = () => {
       {selectedTab === 0 ? (
         <MobileTotalResult
           blogList={BlogList}
-          blogCaseNumber={0}
+          blogCaseNumber={100}
           videoList={VideoList}
-          videoCaseNumber={0}
+          videoCaseNumber={100}
           onChangeTab={handleChangeTab}
         />
       ) : selectedTab === 1 ? (
-        <MobileBlogResult blogList={BlogList} blogCaseNumber={0} />
+        <MobileBlogResult blogList={BlogList} blogCaseNumber={100} />
       ) : (
-        <MobileVideoResult videoList={VideoList} videoCaseNumber={0} />
+        <MobileVideoResult videoList={VideoList} videoCaseNumber={100} />
       )}
     </div>
   )

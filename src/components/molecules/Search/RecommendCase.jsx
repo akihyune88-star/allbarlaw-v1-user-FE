@@ -6,17 +6,17 @@ import { useSnapshot } from 'valtio'
 import { useLocation } from 'react-router-dom'
 
 //* internal
-import { MAZE_FONT, ROUTES } from '../../../constants'
+import { BREAK_POINT, MAZE_FONT, ROUTES } from '../../../constants'
 import { useMediaQuery } from '../../../hooks'
 import BlogCard from '../BlogCard'
 import VideoCard from '../VideoCard'
 
-const RecommendCase = () => {
+const RecommendCase = ({ isBlogMobile = false }) => {
   const { isMobile } = useMediaQuery()
 
   const { pathname } = useLocation()
 
-  const isBlog = pathname === ROUTES.CASE_LIST
+  const isBlog = isMobile ? isBlogMobile : pathname === ROUTES.CASE_LIST
 
   return (
     <RecommendWrapperDiv>
@@ -55,6 +55,10 @@ export default RecommendCase
 
 const RecommendWrapperDiv = styled.div`
   padding: 40px 0px;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    padding: 20px 0px;
+  }
 `
 
 const RecommendListDiv = styled.div`
@@ -64,6 +68,13 @@ const RecommendListDiv = styled.div`
   grid-template-columns: ${({ $isBlog }) => ($isBlog ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)')};
   grid-template-rows: repeat(4, auto);
   gap: 20px;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
 `
 
 const BlogList = [
