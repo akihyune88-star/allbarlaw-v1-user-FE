@@ -11,3 +11,7 @@ export const inputFocusState = proxy({
 export const isSearchingState = proxy({
   isSearching: false,
 })
+
+export const inputValueResetState = proxy({
+  isReset: false,
+})

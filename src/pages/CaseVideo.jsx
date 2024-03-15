@@ -1,29 +1,38 @@
 //* external
 import { styled } from 'styled-components'
+import { useSnapshot } from 'valtio'
 
 //* internal
 import { useMediaQuery } from '../hooks'
-import { AccordionMenu } from '../components/organisms'
+import { AccordionMenu, WebSearchVideoResultList } from '../components/organisms'
 import { PageInfo } from '../components/atoms'
 import { CaseVideoInfo } from '../assets/images'
 import { SubCategoryDetail } from '../components/organisms/CaseList'
 import { MEDIA_QUERY } from '../constants'
+import { VALTIO } from '../constants/valtio'
 
 const CaseVideo = () => {
   const { isMobile } = useMediaQuery()
+  const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
 
   return (
     <ContainerDiv>
-      <PageInfo
-        imageUrl={CaseVideoInfo}
-        titleText='정제된 법률정보 사례 영상'
-        descText={`법률정보, 유사한 사례영상으로 확인하고 올바른 정보 확인하세요.\n나와 비슷한 사례를 찾아보고 해결방법을 확인하세요`}
-        style={{
-          gridColumn: '1 / 3',
-        }}
-      />
-      {isMobile || <AccordionMenu />}
-      <SubCategoryDetail />
+      {!isSearching ? (
+        <>
+          <PageInfo
+            imageUrl={CaseVideoInfo}
+            titleText='정제된 법률정보 사례 영상'
+            descText={`법률정보, 유사한 사례영상으로 확인하고 올바른 정보 확인하세요.\n나와 비슷한 사례를 찾아보고 해결방법을 확인하세요`}
+            style={{
+              gridColumn: '1 / 3',
+            }}
+          />
+          {isMobile || <AccordionMenu />}
+          <SubCategoryDetail />
+        </>
+      ) : (
+        <WebSearchVideoResultList />
+      )}
     </ContainerDiv>
   )
 }
