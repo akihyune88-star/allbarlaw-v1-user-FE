@@ -2,7 +2,7 @@
 
 //* external
 import styled from 'styled-components'
-import { useNavigate, useLocation } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 
 //* internal
 import { HeaderMenuItem } from '../atoms'
@@ -10,9 +10,6 @@ import { BREAK_POINT, MENU } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
 
 const HeaderMenuList = () => {
-  const location = useLocation()
-  const { pathname } = location
-
   const navigate = useNavigate()
 
   const handleMenuClick = menuitem => {
@@ -28,7 +25,7 @@ const HeaderMenuList = () => {
         <HeaderMenuItem
           key={menuitem.name + menuitem.id}
           itemName={menuitem.name}
-          selected={pathname === menuitem.route}
+          selected={window.location.pathname === menuitem.route}
           onClick={() => {
             handleMenuClick(menuitem)
           }}
