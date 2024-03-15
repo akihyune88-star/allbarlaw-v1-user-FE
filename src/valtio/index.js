@@ -7,6 +7,9 @@ import { searchValueState, inputFocusState, isSearchingState, inputValueResetSta
 export {
   categoryState,
   caseListState,
+  detailCaseState,
+  caseVideoState,
+  detailVideoState,
   recommandCaseState,
   searchValueState,
   detailCaseState,
