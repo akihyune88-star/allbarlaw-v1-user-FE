@@ -31,6 +31,7 @@ const SearchInput = () => {
 
   const handleKeyDown = event => {
     if (event.key === 'Enter') {
+      setRecommendationsVisible(false)
       VALTIO.IS_SEARCHING.isSearching = true
     }
   }
