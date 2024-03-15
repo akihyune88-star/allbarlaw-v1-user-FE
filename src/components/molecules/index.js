@@ -12,6 +12,8 @@ import WebRecommendationList from './Search/WebRecommendationList'
 import MobileTotalResult from './Search/MobileTotalResult'
 import MobileBlogResult from './Search/MobileBlogResult'
 import MobileVideoResult from './Search/MobileVideoResult'
+import RecommendKeyword from './Search/RecommendKeyword'
+import RecommendCase from './Search/RecommendCase'
 
 export {
   HeaderMenuList,
@@ -28,4 +30,6 @@ export {
   MobileTotalResult,
   MobileBlogResult,
   MobileVideoResult,
+  RecommendKeyword,
+  RecommendCase,
 }

@@ -2,15 +2,17 @@ import { categoryState } from './categoryStore'
 import { caseListState, detailCaseState } from './caseListStore'
 import { caseVideoState, detailVideoState } from './caseVideoStore'
 import { recommandCaseState } from './recommandCaseStore'
-import { searchValueState, inputFocusState } from './searchStore'
+import { searchValueState, inputFocusState, isSearchingState, inputValueResetState } from './searchStore'
 
 export {
   categoryState,
   caseListState,
-  recommandCaseState,
-  searchValueState,
   detailCaseState,
-  inputFocusState,
   caseVideoState,
   detailVideoState,
+  recommandCaseState,
+  searchValueState,
+  inputFocusState,
+  isSearchingState,
+  inputValueResetState,
 }

@@ -11,26 +11,9 @@ const CardList = ({ list, type, style }) => {
     <ContainerDiv style={{ ...style }}>
       {list.map((item, idx) => {
         return type === 'blog' ? (
-          <BlogCard
-            key={item.title + idx}
-            categoryName={item.categoryName}
-            subcategoryName={item.subcategoryName}
-            thumbnail={item.thumbnail}
-            isLike={item.isLiked}
-            likesCount={item.likesCount}
-            title={item.title}
-            aiContent={item.aiContent}
-          />
+          <BlogCard key={item.title + idx} id={item.id} />
         ) : (
-          <VideoCard
-            key={item.title + idx}
-            categoryName={item.categoryName}
-            thumbnail={item.thumbnail}
-            isLike={item.isLiked}
-            likesCount={item.likesCount}
-            title={item.title}
-            aiContent={item.aiContent}
-          />
+          <VideoCard key={item.title + idx} id={item.id} />
         )
       })}
     </ContainerDiv>

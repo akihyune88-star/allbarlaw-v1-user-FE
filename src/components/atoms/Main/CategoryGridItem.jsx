@@ -5,14 +5,18 @@ import styled from 'styled-components'
 
 //* internal
 import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../../constants'
-import { CategoryItemIcon, SeeMoreIcon } from '../../../assets/icons'
+import { SeeMoreIcon } from '../../../assets/icons'
 
-const CategoryGridItem = ({ name, selectedCategory, onClick }) => {
+const CategoryGridItem = ({ name, thumbnail, selectedCategory, onClick }) => {
   const isSelected = selectedCategory === name
 
   return (
     <ContainerDiv onClick={() => onClick(name)}>
-      {name !== '더보기' ? <CategoryItemIcon /> : <SeeMoreIcon />}
+      {name !== '더보기' ? (
+        <img src={thumbnail} alt='thumbnail' style={{ width: '60px', height: '60px', borderRadius: '60px' }} />
+      ) : (
+        <SeeMoreIcon />
+      )}
       <CategoryItemDiv $isSelected={isSelected}>{name}</CategoryItemDiv>
     </ContainerDiv>
   )

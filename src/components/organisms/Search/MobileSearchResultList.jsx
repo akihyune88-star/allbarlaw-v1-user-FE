@@ -6,16 +6,16 @@ import { useState, useEffect } from 'react'
 //* internal
 import { MobileBlogResult, MobileTotalResult, MobileVideoResult } from '../../molecules'
 import { MobileTab } from '../../atoms'
+import { VALTIO } from '../../../constants/valtio'
 
-const MobileSearchResultList = ({ searchResult }) => {
+//* 진입하면 검색 API 호출하고, 검색 결과 나올 때까지 로딩 스피너 띄우기
+
+const MobileSearchResultList = () => {
   const [selectedTab, setSelectedTab] = useState(0)
+  const { searchValue } = useState(VALTIO.SEARCH_VALUE)
 
   useEffect(() => {
-    const scrollToTop = () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
-    }
-
-    scrollToTop()
+    window.scrollTo(0, 0)
   }, [selectedTab])
 
   const handleChangeTab = tab => {
@@ -28,15 +28,15 @@ const MobileSearchResultList = ({ searchResult }) => {
       {selectedTab === 0 ? (
         <MobileTotalResult
           blogList={BlogList}
-          blogCaseNumber={195}
+          blogCaseNumber={100}
           videoList={VideoList}
-          videoCaseNumber={195}
+          videoCaseNumber={100}
           onChangeTab={handleChangeTab}
         />
       ) : selectedTab === 1 ? (
-        <MobileBlogResult blogList={BlogList} blogCaseNumber={195} />
+        <MobileBlogResult blogList={BlogList} blogCaseNumber={100} />
       ) : (
-        <MobileVideoResult videoList={VideoList} videoCaseNumber={195} />
+        <MobileVideoResult videoList={VideoList} videoCaseNumber={100} />
       )}
     </div>
   )

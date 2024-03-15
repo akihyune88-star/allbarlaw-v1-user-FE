@@ -3,19 +3,38 @@
 //* external
 import _ from 'lodash'
 import styled from 'styled-components'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 //* internal
 import { filterKeywords } from '../../../Helpers'
 import { HighlightSearchText } from '../../atoms'
-import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
+import { VALTIO } from '../../../constants/valtio'
 
-const WebRecommendationList = ({ searchValue }) => {
+const WebRecommendationList = ({ searchValue, setInputValue, setRecommendationsVisible }) => {
   const filterdKeywords = filterKeywords(searchValue)
+
+  const location = useLocation()
+  const navigate = useNavigate()
+
+  const handleClick = keyword => {
+    setInputValue(keyword)
+    VALTIO.IS_SEARCHING.isSearching = true
+    setRecommendationsVisible(false)
+
+    if (location.pathname === ROUTES.MAIN || location.pathname === ROUTES.INTRO) {
+      navigate(ROUTES.CASE_LIST)
+    }
+  }
 
   return (
     <RecommendListDiv>
       {!_.isEmpty(searchValue.trim()) ? (
-        filterdKeywords.map((item, index) => <ItemDiv key={index}>{HighlightSearchText(searchValue, item)}</ItemDiv>)
+        filterdKeywords.map((item, index) => (
+          <ItemDiv key={index} onClick={() => handleClick(item)}>
+            {HighlightSearchText(searchValue, item)}
+          </ItemDiv>
+        ))
       ) : (
         <div style={{ ...MAZE_FONT.CAPTION_LG_14M, display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
           추천 검색어가 없습니다.
@@ -42,4 +61,5 @@ const ItemDiv = styled.div`
   width: 100%;
   ${MAZE_FONT.CAPTION_LG_14M}
   padding: 12px 0px 12px 24px;
+  cursor: pointer;
 `

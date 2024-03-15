@@ -28,6 +28,7 @@ const MobileCategoryGrid = ({ selectedCategory, onCategoryChange, selectedSubCat
         <Fragment key={index}>
           <CategoryGridItem
             name={category.categoryName}
+            thumbnail={category.imageUrl}
             selectedCategory={selectedCategory}
             onClick={() => onCategoryChange(category.categoryName)}
           />

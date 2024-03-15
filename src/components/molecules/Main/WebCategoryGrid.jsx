@@ -28,6 +28,7 @@ const WebCategoryGrid = ({ selectedCategory, onCategoryChange }) => {
         <CategoryGridItem
           key={index}
           name={item.categoryName}
+          thumbnail={item.imageUrl}
           selectedCategory={selectedCategory}
           onClick={onCategoryChange}
         />
