@@ -24,15 +24,7 @@ const WebSearchVideoResultList = () => {
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
       <ResultGridDiv>
         {VideoList.map(item => (
-          <VideoCard
-            key={item.id}
-            categoryName={item.categoryName}
-            subcategoryName={item.subcategoryName}
-            thumbnail={item.thumbnail}
-            isLike={item.isLiked}
-            likesCount={item.likeCount}
-            title={item.title}
-          />
+          <VideoCard key={item.id} id={item.id} />
         ))}
       </ResultGridDiv>
       <GrayButton>{`동영상 더보기 (${12}/${50})`}</GrayButton>
