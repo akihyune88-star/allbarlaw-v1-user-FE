@@ -1,7 +1,7 @@
 //* external
 import { useSnapshot } from 'valtio'
 import styled from 'styled-components'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
@@ -11,6 +11,7 @@ import { useParamValtio } from '../../../hooks'
 
 const CategoryTable = ({ onClose, contentref }) => {
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
   const { subcategoryId } = useParamValtio()
 
@@ -18,6 +19,7 @@ const CategoryTable = ({ onClose, contentref }) => {
     if (pathname === ROUTES.CASE_LIST) {
       getBlogListApi(id)
     } else if (pathname === ROUTES.CASE_VIDEO) {
+      navigate(ROUTES.CASE_VIDEO, { replace: true })
       getBlogVideoApi(id)
     }
     onClose()

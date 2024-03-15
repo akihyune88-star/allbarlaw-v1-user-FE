@@ -2,15 +2,24 @@
 
 //* external
 import styled from 'styled-components'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 
 //* internal
 import LikeBox from '../atoms/LikeBox'
 import { CategoryTree } from '../atoms'
-import { MAZE_COLOR, MAZE_FONT } from '../../constants'
+import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
 
-const VideoCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title }) => {
+const VideoCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, id }) => {
+  const [searchParams, setSearchParams] = useSearchParams()
+  const navigate = useNavigate()
+
+  const clickCardHandler = () => {
+    navigate(ROUTES.CASE_VIDEO)
+    setSearchParams({ video: id })
+  }
+
   return (
-    <ContainerDiv>
+    <ContainerDiv onClick={clickCardHandler}>
       <img src={thumbnail} alt='thumbnail' style={{ width: '100%', borderRadius: '12px', marginBottom: '10px' }} />
       <LikeAndCategoryWrapperDiv>
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />

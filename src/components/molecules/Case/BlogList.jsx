@@ -38,6 +38,7 @@ const BlogList = () => {
             likesCount={item.likesCount}
             title={item.title}
             aiContent={item.aiContent}
+            id={item.id}
           />
         ) : (
           <VideoCard
@@ -48,13 +49,13 @@ const BlogList = () => {
             isLike={item.isLiked}
             likesCount={item.likeCount}
             title={item.title}
+            id={item.id}
           />
         )
       )}
       {otherBlogCasesLength !== 0 && (
         <OtherButton onClick={clickOtherButtonHandler}>
           {isBlog ? '블로그' : '동영상'} 더보기 ({blogCases.length}/{totalCaseCount})
-          {/* 블로그 더보기 ({otherBlogCasesLength > 5 ? 5 : otherBlogCasesLength}/{totalCaseCount}) */}
         </OtherButton>
       )}
     </ContainerDiv>
