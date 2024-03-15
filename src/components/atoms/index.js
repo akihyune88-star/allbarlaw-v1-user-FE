@@ -20,6 +20,7 @@ import PageInfo from './PageInfo'
 import ResolutionVer from './ResolutionVer'
 import HighlightSearchText from './Search/HighlightSearchText'
 import MobileCaseNumberInfo from './Search/MobileCaseNumberInfo'
+import DetailPageInfo from './DetailPageInfo'
 
 export {
   HeaderMenuItem,
@@ -44,4 +45,5 @@ export {
   ResolutionVer,
   HighlightSearchText,
   MobileCaseNumberInfo,
+  DetailPageInfo,
 }

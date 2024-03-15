@@ -5,12 +5,15 @@ import styled from 'styled-components'
 
 //* internal
 import LikeBox from '../atoms/LikeBox'
-import { BREAK_POINT, MAZE_FONT } from '../../constants'
+import { BREAK_POINT, MAZE_FONT, ROUTES } from '../../constants'
 import { CategoryTree } from '../atoms'
+import { useNavigate } from 'react-router-dom'
 
-const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, aiContent }) => {
+const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, aiContent, id }) => {
+  const navigate = useNavigate()
+
   return (
-    <ContainerDiv>
+    <ContainerDiv onClick={() => navigate(`${ROUTES.CASE_LIST}/${id}`)}>
       <LikeAndCategoryWrapperDiv>
         <LikeBox isLiked={isLiked} count={likesCount} />
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
@@ -37,6 +40,7 @@ const ContainerDiv = styled.div`
   gap: 12px;
   border-radius: 16px;
   box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
 `
 
 const LikeAndCategoryWrapperDiv = styled.div`

@@ -26,10 +26,10 @@ const SubCategoryDetail = () => {
       await getInitApi()
     }
     const categories = JSON.parse(sessionStorage.getItem('categories'))
-    if (pathname === ROUTES.CASE_LIST && !VALTIO.CASE_LIST.cursorId) {
-      getBlogListApi(categories[0]?.subcategories[0]?.id ?? 1)
-    } else if (pathname === ROUTES.CASE_VIDEO && !VALTIO.CASE_VIDEO.cursorId) {
-      getBlogVideoApi(categories[0]?.subcategories[0]?.id ?? 1)
+    if (pathname === ROUTES.CASE_LIST) {
+      getBlogListApi(categories[0].subcategories[0].id)
+    } else if (pathname === ROUTES.CASE_VIDEO) {
+      getBlogVideoApi(categories[0].subcategories[0].id)
     }
   }
 

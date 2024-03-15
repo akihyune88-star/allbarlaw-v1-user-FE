@@ -6,6 +6,5 @@ import CaseList from './CaseList'
 import CaseVideo from './CaseVideo'
 import Intro from './Intro'
 import BlogDetail from './BlogDetail'
-import VideoDetail from './VideoDetail'
 
-export { Main, MobileMain, MobileSearch, WebMain, CaseList, CaseVideo, Intro, BlogDetail, VideoDetail }
+export { Main, MobileMain, MobileSearch, WebMain, CaseList, CaseVideo, Intro, BlogDetail }

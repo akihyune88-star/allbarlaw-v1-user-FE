@@ -16,3 +16,25 @@ export const caseListState = proxy({
   totalCaseCount: 0,
   tags: [],
 })
+
+export const detailCaseState = proxy({
+  id: 0,
+  title: '',
+  source: '',
+  aiContent: '',
+  thumbnail: '',
+  lawfirmName: '',
+  lawyerName: '',
+  lawyerContact: '',
+  lawyerEmail: '',
+  isCertified: false,
+  isLiked: false,
+  likesCount: 0,
+  viewCount: 0,
+  categoryId: 0,
+  categoryName: '',
+  subcategoryId: 0,
+  subcategoryName: '',
+  tags: [],
+  publishedAt: '',
+})
