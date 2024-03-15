@@ -7,6 +7,7 @@ import {
   detailCaseState,
   caseVideoState,
   detailVideoState,
+  isSearchingState,
 } from '../valtio'
 
 export const VALTIO = {
@@ -18,4 +19,5 @@ export const VALTIO = {
   INPUT_FOCUS: inputFocusState,
   DETAIL_CASE: detailCaseState,
   DETAIL_VIDEO: detailVideoState,
+  IS_SEARCHING: isSearchingState,
 }

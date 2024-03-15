@@ -7,3 +7,7 @@ export const searchValueState = proxy({
 export const inputFocusState = proxy({
   isInputFocused: true,
 })
+
+export const isSearchingState = proxy({
+  isSearching: false,
+})
