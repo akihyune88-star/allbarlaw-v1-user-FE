@@ -22,7 +22,7 @@ const WebSearchBlogResultList = () => {
   return (
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
-      {/* <ResultGridDiv>
+      <ResultGridDiv>
         {BlogList.map(item => (
           <BlogCard
             key={item.id}
@@ -36,9 +36,9 @@ const WebSearchBlogResultList = () => {
           />
         ))}
       </ResultGridDiv>
-      <GrayButton>{`블로그 더보기 (${12}/${50})`}</GrayButton> */}
-      <RecommendKeyword />
-      <RecommendCase />
+      <GrayButton>{`블로그 더보기 (${12}/${50})`}</GrayButton>
+      {/* <RecommendKeyword />
+      <RecommendCase /> */}
     </ContainerDiv>
   )
 }
