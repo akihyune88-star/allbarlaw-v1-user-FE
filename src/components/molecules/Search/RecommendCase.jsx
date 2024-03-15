@@ -6,94 +6,52 @@ import { useSnapshot } from 'valtio'
 import { useLocation } from 'react-router-dom'
 
 //* internal
-import { BREAK_POINT, KEYWORDS, MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
-import { VALTIO } from '../../../constants/valtio'
+import { MAZE_FONT, ROUTES } from '../../../constants'
 import { useMediaQuery } from '../../../hooks'
-import { Button } from '../../atoms'
 import BlogCard from '../BlogCard'
 import VideoCard from '../VideoCard'
 
-const SearchRecommend = ({ keywordList }) => {
+const RecommendCase = () => {
   const { isMobile } = useMediaQuery()
 
   const { pathname } = useLocation()
 
-  const handlekeywordClick = keyword => {
-    console.log(111, keyword)
-    VALTIO.SEARCH_VALUE.searchValue = keyword
-    VALTIO.IS_SEARCHING.isSearching = true
-  }
-
   const isBlog = pathname === ROUTES.CASE_LIST
 
   return (
-    <ContainerDiv>
-      <KeywordWrapperDiv>
-        <div style={{ ...(isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_LG_18B) }}>이런 검색어는 어때요?</div>
-        <KeywordListDiv>
-          {KEYWORDS.slice(0, 10).map(keyword => (
-            <Button key={keyword.id} onClick={() => handlekeywordClick(keyword.keywordName)}>
-              {keyword.keywordName}
-            </Button>
-          ))}
-        </KeywordListDiv>
-      </KeywordWrapperDiv>
-      <RecommendWrapperDiv>
-        <div style={{ ...(isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_LG_18B) }}>이런 사례는 어때요?</div>
-        <RecommendListDiv $isBlog={isBlog}>
-          {isBlog
-            ? BlogList.map(item => (
-                <BlogCard
-                  key={item.id}
-                  categoryName={item.categoryName}
-                  subcategoryName={item.subcategoryName}
-                  thumbnail={item.thumbnail}
-                  isLike={item.isLiked}
-                  likesCount={item.likesCount}
-                  title={item.title}
-                  aiContent={item.aiContent}
-                />
-              ))
-            : VideoList.map(item => (
-                <VideoCard
-                  key={item.id}
-                  categoryName={item.categoryName}
-                  subcategoryName={item.subcategoryName}
-                  thumbnail={item.thumbnail}
-                  isLike={item.isLiked}
-                  likesCount={item.likeCount}
-                  title={item.title}
-                />
-              ))}
-        </RecommendListDiv>
-      </RecommendWrapperDiv>
-    </ContainerDiv>
+    <RecommendWrapperDiv>
+      <div style={{ ...(isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_LG_18B) }}>이런 사례는 어때요?</div>
+      <RecommendListDiv $isBlog={isBlog}>
+        {isBlog
+          ? BlogList.map(item => (
+              <BlogCard
+                key={item.id}
+                categoryName={item.categoryName}
+                subcategoryName={item.subcategoryName}
+                thumbnail={item.thumbnail}
+                isLike={item.isLiked}
+                likesCount={item.likesCount}
+                title={item.title}
+                aiContent={item.aiContent}
+              />
+            ))
+          : VideoList.map(item => (
+              <VideoCard
+                key={item.id}
+                categoryName={item.categoryName}
+                subcategoryName={item.subcategoryName}
+                thumbnail={item.thumbnail}
+                isLike={item.isLiked}
+                likesCount={item.likeCount}
+                title={item.title}
+              />
+            ))}
+      </RecommendListDiv>
+    </RecommendWrapperDiv>
   )
 }
 
-export default SearchRecommend
-
-const ContainerDiv = styled.div`
-  margin-top: 138px;
-`
-
-const KeywordWrapperDiv = styled.div`
-  padding: 40px 0px;
-  border-top: 1px solid ${MAZE_COLOR.GREY100};
-  border-bottom: 1px solid ${MAZE_COLOR.GREY100};
-`
-
-const KeywordListDiv = styled.div`
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 20px;
-
-  @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    gap: 12px;
-  }
-`
+export default RecommendCase
 
 const RecommendWrapperDiv = styled.div`
   padding: 40px 0px;

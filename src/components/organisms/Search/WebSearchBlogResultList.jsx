@@ -8,13 +8,11 @@ import { useSnapshot } from 'valtio'
 //* internal
 import { VALTIO } from '../../../constants/valtio'
 import { MAZE_FONT } from '../../../constants'
-import { BlogCard, SearchRecommend } from '../../molecules'
+import { BlogCard, RecommendCase, RecommendKeyword } from '../../molecules'
 import { GrayButton } from '../../atoms'
-import { useMediaQuery } from '../../../hooks'
 
 const WebSearchBlogResultList = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
-  const { isMobile } = useMediaQuery()
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -24,7 +22,7 @@ const WebSearchBlogResultList = () => {
   return (
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
-      <ResultGridDiv>
+      {/* <ResultGridDiv>
         {BlogList.map(item => (
           <BlogCard
             key={item.id}
@@ -38,8 +36,9 @@ const WebSearchBlogResultList = () => {
           />
         ))}
       </ResultGridDiv>
-      <GrayButton>{`블로그 더보기 (${12}/${50})`}</GrayButton>
-      {/* <SearchRecommend /> */}
+      <GrayButton>{`블로그 더보기 (${12}/${50})`}</GrayButton> */}
+      <RecommendKeyword />
+      <RecommendCase />
     </ContainerDiv>
   )
 }

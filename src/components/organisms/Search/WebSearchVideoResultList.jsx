@@ -8,7 +8,7 @@ import { useSnapshot } from 'valtio'
 //* internal
 import { VALTIO } from '../../../constants/valtio'
 import { MAZE_FONT } from '../../../constants'
-import { SearchRecommend, VideoCard } from '../../molecules'
+import { VideoCard } from '../../molecules'
 import { GrayButton } from '../../atoms'
 
 const WebSearchVideoResultList = () => {
@@ -22,7 +22,7 @@ const WebSearchVideoResultList = () => {
   return (
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
-      {/* <ResultGridDiv>
+      <ResultGridDiv>
         {VideoList.map(item => (
           <VideoCard
             key={item.id}
@@ -35,8 +35,7 @@ const WebSearchVideoResultList = () => {
           />
         ))}
       </ResultGridDiv>
-      <GrayButton>{`동영상 더보기 (${12}/${50})`}</GrayButton> */}
-      <SearchRecommend />
+      <GrayButton>{`동영상 더보기 (${12}/${50})`}</GrayButton>
     </ContainerDiv>
   )
 }
