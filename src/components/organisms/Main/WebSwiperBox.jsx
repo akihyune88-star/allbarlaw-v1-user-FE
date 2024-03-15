@@ -37,6 +37,9 @@ const WebSwiperBox = ({ list, isVideo }) => {
         style={{ height: '100%', padding: '0px 120px' }}
         initialSlide={1}
         onInit={swiper => {
+          const isVisible = swiper.slides.length >= 3
+          document.querySelector('.image-swiper-button-next').style = isVisible ? 'auto' : 'none'
+
           swiper.slides.forEach((slide, index) => {
             const isVisible = index < 3
             slide.style.opacity = isVisible ? '1' : '0.5'
