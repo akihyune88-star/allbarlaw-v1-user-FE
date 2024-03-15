@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
+import _ from 'lodash'
 import { SearchIconSmall } from '../../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { WebRecommendationList } from '../../molecules'
@@ -55,6 +56,10 @@ const SearchInput = () => {
 
   useEffect(() => {
     VALTIO.SEARCH_VALUE.searchValue = inputValue
+
+    // if (searchValue.length === 0) {
+    //   VALTIO.IS_SEARCHING.isSearching = false
+    // }
   }, [inputValue])
 
   useEffect(() => {
