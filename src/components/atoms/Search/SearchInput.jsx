@@ -59,8 +59,6 @@ const SearchInput = () => {
     }
   }
 
-  // useEffect(() => {}, [inputValue])
-
   useEffect(() => {
     if (VALTIO.INPUT_VALUE_RESET.isReset) {
       setInputValue('')
@@ -84,7 +82,7 @@ const SearchInput = () => {
         />
         <SearchIconSmall onClick={handleSearchIconClick} />
       </InputWrapper>
-      {!!searchValue.length && isRecommendationsVisible && (
+      {!!searchValue.length && !!inputValue.length && isRecommendationsVisible && (
         <WebRecommendationList
           searchValue={searchValue}
           setInputValue={setInputValue}
