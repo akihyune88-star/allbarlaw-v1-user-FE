@@ -18,10 +18,18 @@ import { VideoCard } from '../../molecules'
 const WebSwiperBox = ({ list, isVideo }) => {
   return (
     <ContainerDiv>
-      <div className='swiper-button image-swiper-button-next'>
+      <div
+        className={
+          isVideo ? 'swiper-button-video image-swiper-button-next-video' : 'swiper-button image-swiper-button-next'
+        }
+      >
         <NextIcon />
       </div>
-      <div className='swiper-button image-swiper-button-prev'>
+      <div
+        className={
+          isVideo ? 'swiper-button-video image-swiper-button-prev-video' : 'swiper-button image-swiper-button-prev'
+        }
+      >
         <PreviousIcon />
       </div>
       <Swiper
@@ -31,15 +39,12 @@ const WebSwiperBox = ({ list, isVideo }) => {
         slidesPerGroup={3}
         pagination={{ clickable: true }}
         navigation={{
-          nextEl: '.image-swiper-button-next',
-          prevEl: '.image-swiper-button-prev',
+          nextEl: isVideo ? '.image-swiper-button-next-video' : '.image-swiper-button-next',
+          prevEl: isVideo ? '.image-swiper-button-prev-video' : '.image-swiper-button-prev',
         }}
         style={{ height: '100%', padding: '0px 120px' }}
         initialSlide={1}
         onInit={swiper => {
-          const isVisible = swiper.slides.length >= 3
-          document.querySelector('.image-swiper-button-next').style = isVisible ? 'auto' : 'none'
-
           swiper.slides.forEach((slide, index) => {
             const isVisible = index < 3
             slide.style.opacity = isVisible ? '1' : '0.5'
@@ -107,7 +112,8 @@ const ContainerDiv = styled.div`
     display: none;
   }
 
-  .swiper-button {
+  .swiper-button,
+  .swiper-button-video {
     display: flex;
     position: absolute;
     top: calc(45%);
@@ -115,20 +121,24 @@ const ContainerDiv = styled.div`
     cursor: pointer;
   }
 
-  .swiper-button svg {
+  .swiper-button,
+  .swiper-button-video svg {
     width: 40px;
     height: 40px;
   }
 
-  .image-swiper-button-prev {
+  .image-swiper-button-prev,
+  .image-swiper-button-prev-video {
     left: 50px;
   }
 
-  .image-swiper-button-next {
+  .image-swiper-button-next,
+  .image-swiper-button-next-video {
     right: 50px;
   }
 
-  .swiper-button-disabled {
+  .swiper-button-disabled,
+  .swiper-button-video-disabled {
     opacity: 0.5;
     pointer-events: none;
   }
