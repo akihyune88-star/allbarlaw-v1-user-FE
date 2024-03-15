@@ -17,9 +17,9 @@ const CaseList = () => {
   const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
 
   return (
-    <ContainerDiv>
+    <>
       {!isSearching ? (
-        <>
+        <ContainerDiv>
           <PageInfo
             imageUrl={CaseListInfo}
             titleText='정제된 법률정보 사례 모음'
@@ -30,11 +30,11 @@ const CaseList = () => {
           />
           {isMobile || <AccordionMenu />}
           <SubCategoryDetail />
-        </>
+        </ContainerDiv>
       ) : (
         <WebSearchBlogResultList />
       )}
-    </ContainerDiv>
+    </>
   )
 }
 
