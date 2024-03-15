@@ -13,6 +13,11 @@ const SubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryChang
   //* TODO : 클릭하면 해당 카테고리/서브 카테고리에 맞는 사례 모음 페이지로 이동해야 함
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
 
+  const handleSubCategoryClick = subCategory => {
+    onSubCategoryChange(subCategory)
+    VALTIO.INPUT_VALUE_RESET.isReset = true
+  }
+
   const getSubCategoriesByCategory = selectedCategory => {
     const category = categories.find(cat => cat.categoryName === selectedCategory)
 
@@ -26,7 +31,7 @@ const SubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryChang
       {subCategories.map(subCategory => (
         <Button
           key={subCategory.subcategoryName + subCategory.id}
-          onClick={() => onSubCategoryChange(subCategory.subcategoryName)}
+          onClick={() => handleSubCategoryClick(subCategory.subcategoryName)}
           selected={selectedSubCategory === subCategory.subcategoryName}
         >
           {subCategory.subcategoryName}

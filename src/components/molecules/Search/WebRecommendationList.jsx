@@ -7,16 +7,24 @@ import styled from 'styled-components'
 //* internal
 import { filterKeywords } from '../../../Helpers'
 import { HighlightSearchText } from '../../atoms'
-import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { VALTIO } from '../../../constants/valtio'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 const WebRecommendationList = ({ searchValue, setInputValue, setRecommendationsVisible }) => {
   const filterdKeywords = filterKeywords(searchValue)
+
+  const location = useLocation()
+  const navigate = useNavigate()
 
   const handleClick = keyword => {
     setInputValue(keyword)
     VALTIO.IS_SEARCHING.isSearching = true
     setRecommendationsVisible(false)
+
+    if (location.pathname === ROUTES.MAIN || location.pathname === ROUTES.INTRO) {
+      navigate(ROUTES.CASE_LIST)
+    }
   }
 
   return (
