@@ -3,13 +3,13 @@
 //* external
 import _ from 'lodash'
 import styled from 'styled-components'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 //* internal
 import { filterKeywords } from '../../../Helpers'
 import { HighlightSearchText } from '../../atoms'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { VALTIO } from '../../../constants/valtio'
-import { useLocation, useNavigate } from 'react-router-dom'
 
 const WebRecommendationList = ({ searchValue, setInputValue, setRecommendationsVisible }) => {
   const filterdKeywords = filterKeywords(searchValue)
