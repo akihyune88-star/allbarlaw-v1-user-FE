@@ -25,6 +25,11 @@ import AllBarLawLogoWhiteSmall from './AllBarLawLogoWhiteSmall.svg?react'
 import MailIconBig from './MailIconBig.svg?react'
 import MailIconSmall from './MailIconSmall.svg?react'
 import Ellipse from './Ellipse.svg?react'
+import EmailIcon from './Email.svg?react'
+import LocationIcon from './Location.svg?react'
+import PhoneIcon from './Phone.svg?react'
+import WhiteHeartIcon from './WhiteHeart.svg?react'
+import YoutubeIcon from './YoutubeIcon.svg?react'
 
 export {
   AllBarLawLogoSuperBig,
@@ -54,4 +59,9 @@ export {
   MailIconSmall,
   Ellipse,
   ChevronRightIconSvg,
+  EmailIcon,
+  LocationIcon,
+  PhoneIcon,
+  WhiteHeartIcon,
+  YoutubeIcon,
 }

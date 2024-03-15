@@ -16,3 +16,28 @@ export const caseVideoState = proxy({
   totalCaseCount: 0,
   tags: [],
 })
+
+export const detailVideoState = proxy({
+  isDetail: false,
+  id: 1,
+  title: '',
+  thumbnail: '',
+  source: '',
+  channelName: '',
+  handleName: '',
+  channelThumbnail: '',
+  channelDescription: '',
+  channelSource: '',
+  subscriberCount: 0,
+  isCertified: false,
+  isLiked: false,
+  likesCount: 0,
+  viewCount: 0,
+  categoryId: 0,
+  categoryName: '',
+  subcategoryId: 0,
+  subcategoryName: '',
+  publishedAt: new Date(),
+  tags: [],
+  RecommendedVideoCase: [],
+})

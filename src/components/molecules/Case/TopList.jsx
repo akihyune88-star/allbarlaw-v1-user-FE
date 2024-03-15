@@ -3,14 +3,13 @@ import { css, styled } from 'styled-components'
 import { useLocation } from 'react-router-dom'
 
 //* internal
-import { useMediaQuery, useParamValtio } from '../../../hooks'
+import { useParamValtio } from '../../../hooks'
 import { MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import BlogCard from '../BlogCard'
 import VideoCard from '../VideoCard'
 
 const Top3List = () => {
   const { pathname } = useLocation()
-  const { isMobile } = useMediaQuery()
   const { pickCases } = useParamValtio()
   const isBlog = pathname === ROUTES.CASE_LIST
 
@@ -29,6 +28,7 @@ const Top3List = () => {
                 likesCount={item.likesCount}
                 title={item.title}
                 aiContent={item.aiContent}
+                id={item.id}
               />
             ))
           : pickCases.map(item => (
@@ -40,6 +40,7 @@ const Top3List = () => {
                 isLiked={item.isLiked}
                 likesCount={item.likesCount}
                 title={item.title}
+                id={item.id}
               />
             ))}
       </InnerContainerDiv>

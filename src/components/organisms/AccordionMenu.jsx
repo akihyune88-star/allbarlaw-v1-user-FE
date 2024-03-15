@@ -7,9 +7,11 @@ import styled from 'styled-components'
 //* internal
 import { AccordionItem } from '../atoms'
 import { MAZE_COLOR } from '../../constants'
+import { useSnapshot } from 'valtio'
+import { VALTIO } from '../../constants/valtio'
 
 const AccordionMenu = () => {
-  const category = JSON.parse(sessionStorage.getItem('categories'))
+  const { categories } = useSnapshot(VALTIO.CATEGOTY)
   const [activeId, setActiveId] = useState(null)
 
   const toggleAccordion = id => {
@@ -18,7 +20,7 @@ const AccordionMenu = () => {
 
   return (
     <AccordionWrapperDiv>
-      {category.map(item => (
+      {categories.map(item => (
         <AccordionItem
           key={item.id}
           title={item.categoryName}
