@@ -15,6 +15,7 @@ import Resolution from './Intro/Resolution'
 import BrandIdentity from './Intro/BrandIdentity'
 import ContactUs from './Intro/ContactUs'
 import RecomendationCase from './Main/RecommendationCase'
+import WebSearchBlogResultList from './Search/WebSearchBlogResultList'
 
 export {
   Header,
@@ -34,4 +35,5 @@ export {
   BrandIdentity,
   ContactUs,
   RecomendationCase,
+  WebSearchBlogResultList,
 }

@@ -32,6 +32,12 @@ const MobileSearchInput = ({ searchValue, onChange }) => {
     VALTIO.INPUT_FOCUS.isInputFocused = true
   }
 
+  const handleKeyDown = event => {
+    if (event.key === 'Enter') {
+      VALTIO.INPUT_FOCUS.isInputFocused = false
+    }
+  }
+
   return (
     <ContainerDiv>
       <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={() => navigate(-1)} />
@@ -43,6 +49,7 @@ const MobileSearchInput = ({ searchValue, onChange }) => {
           onChange={e => handleChangeSearchValue(e.target.value)}
           placeholder='찾고 싶은 사례를 입력하세요.'
           onFocus={handleFocus}
+          onKeyDown={handleKeyDown}
         />
         {!!searchValue.length && <CloseCircleIcon style={{ cursor: 'pointer' }} onClick={handleClose} />}
       </InputWrapperDiv>

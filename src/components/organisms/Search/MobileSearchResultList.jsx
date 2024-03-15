@@ -6,9 +6,13 @@ import { useState, useEffect } from 'react'
 //* internal
 import { MobileBlogResult, MobileTotalResult, MobileVideoResult } from '../../molecules'
 import { MobileTab } from '../../atoms'
+import { VALTIO } from '../../../constants/valtio'
 
-const MobileSearchResultList = ({ searchResult }) => {
+//* 진입하면 검색 API 호출하고, 검색 결과 나올 때까지 로딩 스피너 띄우기
+
+const MobileSearchResultList = () => {
   const [selectedTab, setSelectedTab] = useState(0)
+  const { searchValue } = useState(VALTIO.SEARCH_VALUE)
 
   useEffect(() => {
     const scrollToTop = () => {
