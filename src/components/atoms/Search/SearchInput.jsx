@@ -26,6 +26,12 @@ const SearchInput = () => {
     }
   }
 
+  const handleKeyDown = event => {
+    if (event.key === 'Enter') {
+      VALTIO.IS_SEARCHING.isSearching = true
+    }
+  }
+
   useEffect(() => {
     VALTIO.SEARCH_VALUE.searchValue = inputValue
   }, [inputValue])
@@ -38,6 +44,7 @@ const SearchInput = () => {
           value={inputValue}
           placeholder='찾고 싶은 사례를 입력하세요.'
           onChange={e => handleChangeSearchValue(e.target.value)}
+          onKeyDown={handleKeyDown}
         />
         <SearchIconSmall />
       </InputWrapper>
