@@ -62,4 +62,9 @@ const ItemDiv = styled.div`
   ${MAZE_FONT.CAPTION_LG_14M}
   padding: 12px 0px 12px 24px;
   cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: rgba(8, 172, 4, 0.05);
+  }
 `
