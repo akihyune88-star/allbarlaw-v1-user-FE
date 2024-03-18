@@ -1,8 +1,10 @@
 //* react core
 import { useNavigate } from 'react-router-dom'
+import { useEffect } from 'react'
 
 //* external
 import styled from 'styled-components'
+import { useSnapshot } from 'valtio'
 
 //* internal
 import { ChevronLeftIcon, CloseCircleIcon, SearchGrayIcon } from '../../assets/icons'
@@ -10,7 +12,9 @@ import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
 import { filterSpecialCharacters } from '../../Helpers'
 
-const MobileSearchInput = ({ searchValue, onChange }) => {
+const MobileSearchInput = ({ inputValue, onChange }) => {
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
+
   const navigate = useNavigate()
 
   const handleChangeSearchValue = value => {
@@ -18,6 +22,7 @@ const MobileSearchInput = ({ searchValue, onChange }) => {
 
     if (filteredValue.length > 0) {
       onChange(filteredValue)
+      VALTIO.SEARCH_VALUE.searchValue = filteredValue
     } else {
       onChange('')
     }
@@ -38,6 +43,10 @@ const MobileSearchInput = ({ searchValue, onChange }) => {
     }
   }
 
+  useEffect(() => {
+    onChange(searchValue)
+  }, [searchValue])
+
   return (
     <ContainerDiv>
       <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={() => navigate(-1)} />
@@ -45,13 +54,13 @@ const MobileSearchInput = ({ searchValue, onChange }) => {
         <SearchGrayIcon />
         <Input
           type='text'
-          value={searchValue}
+          value={inputValue}
           onChange={e => handleChangeSearchValue(e.target.value)}
           placeholder='찾고 싶은 사례를 입력하세요.'
           onFocus={handleFocus}
           onKeyDown={handleKeyDown}
         />
-        {!!searchValue.length && <CloseCircleIcon style={{ cursor: 'pointer' }} onClick={handleClose} />}
+        {!!inputValue.length && <CloseCircleIcon style={{ cursor: 'pointer' }} onClick={handleClose} />}
       </InputWrapperDiv>
     </ContainerDiv>
   )

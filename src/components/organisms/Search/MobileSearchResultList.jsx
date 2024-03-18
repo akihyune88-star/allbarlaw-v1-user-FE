@@ -28,9 +28,9 @@ const MobileSearchResultList = () => {
       {selectedTab === 0 ? (
         <MobileTotalResult
           blogList={BlogList}
-          blogCaseNumber={100}
+          blogCaseNumber={0}
           videoList={VideoList}
-          videoCaseNumber={100}
+          videoCaseNumber={0}
           onChangeTab={handleChangeTab}
         />
       ) : selectedTab === 1 ? (
