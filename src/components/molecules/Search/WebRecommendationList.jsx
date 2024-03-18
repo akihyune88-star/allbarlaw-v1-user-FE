@@ -29,7 +29,7 @@ const WebRecommendationList = ({ searchValue, setInputValue, setRecommendationsV
 
   return (
     <RecommendListDiv>
-      {!_.isEmpty(searchValue.trim()) ? (
+      {!_.isEmpty(searchValue.trim()) && !_.isEmpty(filterdKeywords) ? (
         filterdKeywords.map((item, index) => (
           <ItemDiv key={index} onClick={() => handleClick(item)}>
             {HighlightSearchText(searchValue, item)}

@@ -7,7 +7,6 @@ import { useSnapshot } from 'valtio'
 
 //* internal
 import { MAZE_FONT } from '../../../constants'
-
 import { HighlightSearchText } from '../../atoms'
 import { VALTIO } from '../../../constants/valtio'
 import { filterKeywords } from '../../../Helpers'
