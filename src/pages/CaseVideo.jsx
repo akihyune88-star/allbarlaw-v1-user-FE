@@ -14,14 +14,15 @@ import { SubCategoryDetail } from '../components/organisms/CaseList'
 import { VALTIO } from '../constants/valtio'
 
 const CaseVideo = () => {
+  const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   const [searchParams, setSearchParams] = useSearchParams()
   const videoId = searchParams.toString()
   const { isMobile } = useMediaQuery()
-  const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
 
   return (
     <>
-      {!isSearching ? (
+      {!isSearching || !searchValue.length ? (
         <ContainerDiv>
           <PageInfo
             imageUrl={CaseVideoInfo}

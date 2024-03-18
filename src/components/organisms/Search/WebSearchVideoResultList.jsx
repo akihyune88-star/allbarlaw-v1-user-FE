@@ -16,7 +16,7 @@ const WebSearchVideoResultList = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    //* TODO : 검색 API 호출
+    //* TODO : 검색 API 호출. 호출 후 isSearching false로 변경
   }, [])
 
   return (
