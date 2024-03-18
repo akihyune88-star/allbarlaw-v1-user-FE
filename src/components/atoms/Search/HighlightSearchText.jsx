@@ -5,8 +5,9 @@
 //* internal
 import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
 
-const HighlightSearchText = (searchValue, category) => {
-  const parts = category.split(new RegExp(`(${searchValue})`, 'gi'))
+const HighlightSearchText = (searchValue, target) => {
+  const parts = target.split(new RegExp(`(${searchValue})`, 'gi'))
+
   return (
     <span>
       {parts.map((part, index) => (
