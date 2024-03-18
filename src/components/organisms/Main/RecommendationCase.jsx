@@ -19,6 +19,11 @@ const RecomendationCase = () => {
 
   const navigate = useNavigate()
 
+  const handleClick = () => {
+    VALTIO.SEARCH_VALUE.searchValue = ''
+    navigate(ROUTES.CASE_LIST)
+  }
+
   return (
     <ContainerDiv>
       <InfoTextBox
@@ -42,11 +47,7 @@ const RecomendationCase = () => {
           />
         ))}
       </ListContainerDiv>
-      <Button
-        selected
-        style={{ width: isMobile ? '80%' : '60%', marginTop: '20px' }}
-        onClick={() => navigate(ROUTES.CASE_LIST)}
-      >
+      <Button selected style={{ width: isMobile ? '80%' : '60%', marginTop: '20px' }} onClick={handleClick}>
         올바른 사례 모음 더 알아보기
       </Button>
     </ContainerDiv>
