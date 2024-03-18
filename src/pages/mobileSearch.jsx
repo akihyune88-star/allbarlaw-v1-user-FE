@@ -16,17 +16,13 @@ const MobileSearch = () => {
 
   const { isInputFocused } = useSnapshot(VALTIO.INPUT_FOCUS)
 
-  useEffect(() => {
-    VALTIO.SEARCH_VALUE.searchValue = inputValue
-  }, [inputValue])
-
   const handleChangeSearchValue = value => {
     setInputValue(value)
   }
 
   return (
     <ContainerDiv>
-      <MobileSearchInput searchValue={inputValue} onChange={handleChangeSearchValue} />
+      <MobileSearchInput inputValue={inputValue} onChange={handleChangeSearchValue} />
       {isInputFocused ? <MobileRecommendationList onChange={handleChangeSearchValue} /> : <MobileSearchResultList />}
     </ContainerDiv>
   )
