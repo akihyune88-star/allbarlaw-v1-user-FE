@@ -24,9 +24,9 @@ const SearchInput = () => {
   const navigate = useNavigate()
 
   const handleChangeSearchValue = value => {
-    if (inputValue.length === 0) {
-      VALTIO.IS_SEARCHING.isSearching = false
-    }
+    // if (inputValue.length === 0) {
+    //   VALTIO.IS_SEARCHING.isSearching = false
+    // }
 
     setRecommendationsVisible(true)
     const filteredValue = filterSpecialCharacters(value)
@@ -80,7 +80,7 @@ const SearchInput = () => {
           onChange={e => handleChangeSearchValue(e.target.value)}
           onKeyDown={handleKeyDown}
         />
-        <SearchIconSmall onClick={handleSearchIconClick} />
+        <SearchIconSmall style={{ cursor: 'pointer' }} onClick={handleSearchIconClick} />
       </InputWrapper>
       {!!searchValue.length && !!inputValue.length && isRecommendationsVisible && (
         <WebRecommendationList
