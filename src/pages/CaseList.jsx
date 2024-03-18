@@ -14,11 +14,13 @@ import { VALTIO } from '../constants/valtio'
 
 const CaseList = () => {
   const { isMobile } = useMediaQuery()
+
   const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
 
   return (
     <>
-      {!isSearching ? (
+      {!isSearching || !searchValue.length ? (
         <ContainerDiv>
           <PageInfo
             imageUrl={CaseListInfo}
