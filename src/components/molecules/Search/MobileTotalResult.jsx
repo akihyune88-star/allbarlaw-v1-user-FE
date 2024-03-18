@@ -15,18 +15,20 @@ const MobileTotalResult = ({ blogList = [], blogCaseNumber, videoList = [], vide
       {blogCaseNumber > 0 && !_.isEmpty(blogList) && (
         <div style={{ padding: '0px 24px' }}>
           <CardList list={blogList} type={'blog'} />
-          <GrayButton style={{ marginTop: '24px' }} onClick={() => onChangeTab(1)}>{`블로그 사례 ${
-            blogCaseNumber - 3
-          }건 더보기`}</GrayButton>
+          <GrayButton
+            style={{ marginTop: '24px' }}
+            onClick={() => onChangeTab(1)}
+          >{`블로그 사례 ${blogCaseNumber}건 더보기`}</GrayButton>
         </div>
       )}
       <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseNumber} isBorder={videoCaseNumber === 0} />
       {videoCaseNumber > 0 && !_.isEmpty(videoList) && (
         <div style={{ padding: '0px 24px' }}>
           <CardList list={videoList} type={'video'} />
-          <GrayButton style={{ margin: '24px 0px' }} onClick={() => onChangeTab(2)}>{`동영상 사례 ${
-            videoCaseNumber - 3
-          }건 더보기`}</GrayButton>
+          <GrayButton
+            style={{ margin: '24px 0px' }}
+            onClick={() => onChangeTab(2)}
+          >{`동영상 사례 ${videoCaseNumber}건 더보기`}</GrayButton>
         </div>
       )}
       <div style={{ padding: '0px 24px' }}>{blogCaseNumber === 0 && videoCaseNumber === 0 && <RecommendKeyword />}</div>

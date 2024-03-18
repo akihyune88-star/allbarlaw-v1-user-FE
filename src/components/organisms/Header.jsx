@@ -11,6 +11,7 @@ import { HeaderMenuList, MobileMenu } from '../molecules'
 import { BREAK_POINT, ROUTES } from '../../constants'
 import { AllBarLawLogoMid, AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
+import { VALTIO } from '../../constants/valtio'
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
@@ -23,6 +24,11 @@ const Header = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen)
   }
 
+  const handleSearchIconClick = () => {
+    VALTIO.INPUT_FOCUS.isInputFocused = true
+    navigate(ROUTES.SEARCHMOBILE)
+  }
+
   if (location.pathname === ROUTES.SEARCHMOBILE) return null
 
   return (
@@ -32,7 +38,7 @@ const Header = () => {
           {isMobileMenuOpen && <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />}
           <MenuIcon onClick={handleMenuOpen} style={{ cursor: 'pointer' }} />
           <AllBarLawLogoSmall />
-          <SearchGrayIcon style={{ cursor: 'pointer' }} onClick={() => navigate(ROUTES.SEARCHMOBILE)} />
+          <SearchGrayIcon style={{ cursor: 'pointer' }} onClick={handleSearchIconClick} />
         </>
       ) : (
         <>

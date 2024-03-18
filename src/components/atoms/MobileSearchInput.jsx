@@ -18,6 +18,8 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
   const navigate = useNavigate()
 
   const handleChangeSearchValue = value => {
+    VALTIO.INPUT_FOCUS.isInputFocused = true
+
     const filteredValue = filterSpecialCharacters(value)
 
     if (filteredValue.length > 0) {
@@ -28,11 +30,17 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
     }
   }
 
+  const handleBack = () => {
+    VALTIO.SEARCH_VALUE.searchValue = ''
+    navigate(-1)
+  }
+
   const handleFocus = () => {
     VALTIO.INPUT_FOCUS.isInputFocused = true
   }
 
   const handleClose = () => {
+    VALTIO.SEARCH_VALUE.searchValue = ''
     onChange('')
     VALTIO.INPUT_FOCUS.isInputFocused = true
   }
@@ -49,7 +57,7 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
 
   return (
     <ContainerDiv>
-      <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={() => navigate(-1)} />
+      <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={handleBack} />
       <InputWrapperDiv>
         <SearchGrayIcon />
         <Input

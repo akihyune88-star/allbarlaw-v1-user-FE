@@ -32,7 +32,7 @@ const WebRecommendationList = ({ searchValue, setInputValue, setRecommendationsV
       {!_.isEmpty(searchValue.trim()) && !_.isEmpty(filterdKeywords) ? (
         filterdKeywords.map((item, index) => (
           <ItemDiv key={index} onClick={() => handleClick(item)}>
-            {HighlightSearchText(searchValue, item)}
+            {HighlightSearchText(searchValue, item, MAZE_FONT.CAPTION_LG_14M)}
           </ItemDiv>
         ))
       ) : (
