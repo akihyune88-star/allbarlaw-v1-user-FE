@@ -1,16 +1,28 @@
 //* react core
+import { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
+import { useNavigate } from 'react-router-dom'
+import { useSnapshot } from 'valtio'
 
 //* internal
+import _ from 'lodash'
 import LikeBox from '../atoms/LikeBox'
 import { BREAK_POINT, MAZE_FONT, ROUTES } from '../../constants'
-import { CategoryTree } from '../atoms'
-import { useNavigate } from 'react-router-dom'
+import { CategoryTree, HighlightSearchText } from '../atoms'
+import { VALTIO } from '../../constants/valtio'
+import { useMediaQuery } from '../../hooks'
 
 const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, aiContent, id }) => {
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
+  const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
+
+  const [currentSearchValue, setCurrentSearchValue] = useState(searchValue)
+  // const [isSearching, setIsSearching] = useState(false)
+
   const navigate = useNavigate()
+  const { isMobile } = useMediaQuery()
 
   return (
     <ContainerDiv onClick={() => navigate(`${ROUTES.CASE_LIST}/${id}`)}>
@@ -20,8 +32,20 @@ const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCoun
       </LikeAndCategoryWrapperDiv>
       <BlogWrapperDiv>
         <ContentWrapperDiv>
-          <TitleDiv>{title}</TitleDiv>
-          <ContentDiv>{aiContent}</ContentDiv>
+          <TitleDiv>
+            {!_.isEmpty(currentSearchValue)
+              ? HighlightSearchText(
+                  currentSearchValue,
+                  title,
+                  isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B
+                )
+              : title}
+          </TitleDiv>
+          <ContentDiv>
+            {!_.isEmpty(currentSearchValue)
+              ? HighlightSearchText(currentSearchValue, aiContent, MAZE_FONT.CAPTION_SM_12M)
+              : aiContent}
+          </ContentDiv>
         </ContentWrapperDiv>
         <img src={thumbnail} alt='thumbnail' />
       </BlogWrapperDiv>
