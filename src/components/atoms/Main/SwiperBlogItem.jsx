@@ -2,14 +2,17 @@
 
 //* external
 import styled from 'styled-components'
+import { useNavigate } from 'react-router-dom'
 
 //* internal
-import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import LikeBox from '../LikeBox'
 
-const SwiperBlogItem = ({ categoryName, thumbnail, isLiked, likesCount, title, aiContent }) => {
+const SwiperBlogItem = ({ categoryName, thumbnail, isLiked, likesCount, title, aiContent, id }) => {
+  const navigate = useNavigate()
+
   return (
-    <ContainerDiv>
+    <ContainerDiv onClick={() => navigate(`${ROUTES.CASE_LIST}/${id}`)}>
       <CategoryDiv>{categoryName}</CategoryDiv>
       <ImageWrapper>
         <Image src={thumbnail} alt='thumbnail' />
@@ -29,9 +32,7 @@ const ContainerDiv = styled.div`
   background-color: ${MAZE_COLOR.WHITE};
   padding: 32px 24px;
   border-radius: 32px;
-  box-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
   justify-content: center;
