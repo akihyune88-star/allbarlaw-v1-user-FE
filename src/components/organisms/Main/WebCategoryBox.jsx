@@ -1,5 +1,5 @@
 //* react core
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -8,15 +8,16 @@ import styled from 'styled-components'
 import { MAZE_COLOR } from '../../../constants'
 import { SubCategory, WebCategoryGrid } from '../../molecules'
 import { InfoTextBox } from '../../atoms'
+import { VALTIO } from '../../../constants/valtio'
 
-const WebCategoryBox = ({
-  selectedCategory,
-  onCategoryChange,
-  selectedSubCategory,
-  onSubCategoryChange,
-  onBoxHeightChange,
-}) => {
+const WebCategoryBox = ({ onBoxHeightChange }) => {
+  const [selectedCategory, setSelectedCategory] = useState(VALTIO.CATEGOTY?.categories[0].categoryName)
+
   const boxRef = useRef(null)
+
+  const handleCategoryChange = category => {
+    setSelectedCategory(category)
+  }
 
   useEffect(() => {
     const resizeObserver = new ResizeObserver(entries => {
@@ -43,13 +44,9 @@ const WebCategoryBox = ({
         description={'어떤 사례를 찾으시나요?'}
         style={{ marginBottom: '40px' }}
       />
-      <WebCategoryGrid selectedCategory={selectedCategory} onCategoryChange={onCategoryChange} />
+      <WebCategoryGrid selectedCategory={selectedCategory} onCategoryChange={handleCategoryChange} />
       <Hr />
-      <SubCategory
-        selectedCategory={selectedCategory}
-        selectedSubCategory={selectedSubCategory}
-        onSubCategoryChange={onSubCategoryChange}
-      />
+      <SubCategory selectedCategory={selectedCategory} />
     </ContainerDiv>
   )
 }
@@ -64,9 +61,7 @@ const ContainerDiv = styled.div`
   left: 104px;
   padding: 40px 80px 60px 80px;
   border-radius: 32px;
-  box-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
 `
 
 const Hr = styled.hr`
