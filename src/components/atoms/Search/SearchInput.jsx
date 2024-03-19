@@ -24,10 +24,8 @@ const SearchInput = () => {
   const navigate = useNavigate()
 
   const handleChangeSearchValue = value => {
-    if (inputValue.length === 0) {
-      VALTIO.IS_SEARCHING.isSearching = false
-    }
-
+    //* TODO : api 적용 후 삭제. 임시로 세팅해놓은 값임
+    VALTIO.IS_SEARCHING.isSearching = false
     setRecommendationsVisible(true)
     const filteredValue = filterSpecialCharacters(value)
 
@@ -36,26 +34,31 @@ const SearchInput = () => {
       VALTIO.SEARCH_VALUE.searchValue = filteredValue
     } else {
       setInputValue('')
+      VALTIO.SEARCH_VALUE.searchValue = ''
     }
   }
 
   const handleKeyDown = event => {
     if (event.key === 'Enter') {
+      if (inputValue.trim() !== '') {
+        setRecommendationsVisible(false)
+        VALTIO.IS_SEARCHING.isSearching = true
+
+        if (location.pathname === ROUTES.MAIN || location.pathname === ROUTES.INTRO) {
+          navigate(ROUTES.CASE_LIST)
+        }
+      }
+    }
+  }
+
+  const handleSearchIconClick = () => {
+    if (inputValue.trim() !== '') {
       setRecommendationsVisible(false)
       VALTIO.IS_SEARCHING.isSearching = true
 
       if (location.pathname === ROUTES.MAIN || location.pathname === ROUTES.INTRO) {
         navigate(ROUTES.CASE_LIST)
       }
-    }
-  }
-
-  const handleSearchIconClick = () => {
-    setRecommendationsVisible(false)
-    VALTIO.IS_SEARCHING.isSearching = true
-
-    if (location.pathname === ROUTES.MAIN || location.pathname === ROUTES.INTRO) {
-      navigate(ROUTES.CASE_LIST)
     }
   }
 
@@ -80,7 +83,7 @@ const SearchInput = () => {
           onChange={e => handleChangeSearchValue(e.target.value)}
           onKeyDown={handleKeyDown}
         />
-        <SearchIconSmall onClick={handleSearchIconClick} />
+        <SearchIconSmall style={{ cursor: 'pointer' }} onClick={handleSearchIconClick} />
       </InputWrapper>
       {!!searchValue.length && !!inputValue.length && isRecommendationsVisible && (
         <WebRecommendationList

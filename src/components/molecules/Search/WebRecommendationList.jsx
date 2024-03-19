@@ -29,10 +29,10 @@ const WebRecommendationList = ({ searchValue, setInputValue, setRecommendationsV
 
   return (
     <RecommendListDiv>
-      {!_.isEmpty(searchValue.trim()) ? (
+      {!_.isEmpty(searchValue.trim()) && !_.isEmpty(filterdKeywords) ? (
         filterdKeywords.map((item, index) => (
           <ItemDiv key={index} onClick={() => handleClick(item)}>
-            {HighlightSearchText(searchValue, item)}
+            {HighlightSearchText(searchValue, item, MAZE_FONT.CAPTION_LG_14M)}
           </ItemDiv>
         ))
       ) : (
@@ -62,4 +62,9 @@ const ItemDiv = styled.div`
   ${MAZE_FONT.CAPTION_LG_14M}
   padding: 12px 0px 12px 24px;
   cursor: pointer;
+  transition: background-color 0.3s ease;
+
+  &:hover {
+    background-color: rgba(8, 172, 4, 0.05);
+  }
 `

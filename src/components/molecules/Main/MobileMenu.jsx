@@ -7,11 +7,13 @@ import styled from 'styled-components'
 import { AllBarLawLogoMid, CloseIcon } from '../../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT, MENU } from '../../../constants'
 import { useNavigate } from 'react-router-dom'
+import { VALTIO } from '../../../constants/valtio'
 
 const MobileMenu = ({ isOpen, onClose }) => {
   const navigate = useNavigate()
 
   const handleMenuClick = route => {
+    VALTIO.SEARCH_VALUE.searchValue = ''
     onClose()
     navigate(route)
   }

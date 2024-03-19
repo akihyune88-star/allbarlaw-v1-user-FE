@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 
 //* internal
 import { HeaderMenuItem } from '../atoms'
-import { BREAK_POINT, MENU } from '../../constants'
+import { BREAK_POINT, MENU, ROUTES } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
 
 const HeaderMenuList = () => {
@@ -14,18 +14,27 @@ const HeaderMenuList = () => {
 
   const handleMenuClick = menuitem => {
     navigate(menuitem.route)
-    // VALTIO.SEARCH_VALUE.searchValue = ''
     VALTIO.IS_SEARCHING.isSearching = false
     VALTIO.INPUT_VALUE_RESET.isReset = true
+  }
+
+  const checkSelected = (id, route) => {
+    if (id < 2) {
+      return window.location.pathname === route
+    } else if (id === 2) {
+      return window.location.pathname.includes(ROUTES.CASE_LIST)
+    } else if (id === 3) {
+      return window.location.pathname.includes(ROUTES.CASE_VIDEO)
+    }
   }
 
   return (
     <HeaderMenuListDiv>
       {MENU.map(menuitem => (
         <HeaderMenuItem
-          key={menuitem.name + menuitem.id}
+          key={menuitem.name}
           itemName={menuitem.name}
-          selected={window.location.pathname === menuitem.route}
+          selected={checkSelected(menuitem.id, menuitem.route)}
           onClick={() => {
             handleMenuClick(menuitem)
           }}

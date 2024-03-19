@@ -19,6 +19,11 @@ const RecomendationCase = () => {
 
   const navigate = useNavigate()
 
+  const handleClick = () => {
+    VALTIO.SEARCH_VALUE.searchValue = ''
+    navigate(ROUTES.CASE_LIST)
+  }
+
   return (
     <ContainerDiv>
       <InfoTextBox
@@ -29,14 +34,20 @@ const RecomendationCase = () => {
       />
       <ListContainerDiv>
         {blogCases.map((item, idx) => (
-          <BlogCard key={item.title + idx} id={item.id} />
+          <BlogCard
+            key={item.id}
+            categoryName={item.categoryName}
+            subcategoryName={item.subcategoryName}
+            thumbnail={item.thumbnail}
+            isLike={item.isLiked}
+            likesCount={item.likesCount}
+            title={item.title}
+            aiContent={item.aiContent}
+            id={item.id}
+          />
         ))}
       </ListContainerDiv>
-      <Button
-        selected
-        style={{ width: isMobile ? '80%' : '60%', marginTop: '20px' }}
-        onClick={() => navigate(ROUTES.CASE_LIST)}
-      >
+      <Button selected style={{ width: isMobile ? '80%' : '60%', marginTop: '20px' }} onClick={handleClick}>
         올바른 사례 모음 더 알아보기
       </Button>
     </ContainerDiv>

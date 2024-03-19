@@ -16,7 +16,7 @@ const WebSearchBlogResultList = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    //* TODO : 검색 API 호출
+    //* TODO : 검색 API 호출. 호출 후 isSearching false로 변경
   }, [])
 
   return (
@@ -24,7 +24,17 @@ const WebSearchBlogResultList = () => {
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
       <ResultGridDiv>
         {BlogList.map(item => (
-          <BlogCard key={item.id} id={item.id} />
+          <BlogCard
+            key={item.id}
+            categoryName={item.categoryName}
+            subcategoryName={item.subcategoryName}
+            thumbnail={item.thumbnail}
+            isLike={item.isLiked}
+            likesCount={item.likesCount}
+            title={item.title}
+            aiContent={item.aiContent}
+            id={item.id}
+          />
         ))}
       </ResultGridDiv>
       <GrayButton>{`블로그 더보기 (${12}/${50})`}</GrayButton>
@@ -60,7 +70,7 @@ const BlogList = [
     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
     aiContent: 'AI로 요약된 내용이 나옵니다',
     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-    thumbnail: 'https://allbarlaw-bucket.s3.ap-northeast-2.amazonaws.com/allbarlaw/icons/iptime+5.png',
+    thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
     isCertified: false,
     isLiked: false,
     likesCount: 333,
@@ -76,7 +86,7 @@ const BlogList = [
     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
     aiContent: 'AI로 요약된 내용이 나옵니다',
     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-    thumbnail: 'https://allbarlaw-bucket.s3.ap-northeast-2.amazonaws.com/allbarlaw/icons/iptime+5.png',
+    thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
     isCertified: false,
     isLiked: false,
     likesCount: 333,
@@ -92,7 +102,7 @@ const BlogList = [
     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
     aiContent: 'AI로 요약된 내용이 나옵니다',
     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-    thumbnail: 'https://allbarlaw-bucket.s3.ap-northeast-2.amazonaws.com/allbarlaw/icons/iptime+5.png',
+    thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
     isCertified: false,
     isLiked: false,
     likesCount: 333,
@@ -108,7 +118,7 @@ const BlogList = [
     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
     aiContent: 'AI로 요약된 내용이 나옵니다',
     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-    thumbnail: 'https://allbarlaw-bucket.s3.ap-northeast-2.amazonaws.com/allbarlaw/icons/iptime+5.png',
+    thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
     isCertified: false,
     isLiked: false,
     likesCount: 333,
@@ -124,7 +134,7 @@ const BlogList = [
     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
     aiContent: 'AI로 요약된 내용이 나옵니다',
     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-    thumbnail: 'https://allbarlaw-bucket.s3.ap-northeast-2.amazonaws.com/allbarlaw/icons/iptime+5.png',
+    thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
     isCertified: false,
     isLiked: false,
     likesCount: 333,
@@ -140,7 +150,7 @@ const BlogList = [
     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
     aiContent: 'AI로 요약된 내용이 나옵니다',
     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-    thumbnail: 'https://allbarlaw-bucket.s3.ap-northeast-2.amazonaws.com/allbarlaw/icons/iptime+5.png',
+    thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
     isCertified: false,
     isLiked: false,
     likesCount: 333,
@@ -156,7 +166,7 @@ const BlogList = [
     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
     aiContent: 'AI로 요약된 내용이 나옵니다',
     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-    thumbnail: 'https://allbarlaw-bucket.s3.ap-northeast-2.amazonaws.com/allbarlaw/icons/iptime+5.png',
+    thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
     isCertified: false,
     isLiked: false,
     likesCount: 333,
@@ -172,7 +182,7 @@ const BlogList = [
     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
     aiContent: 'AI로 요약된 내용이 나옵니다',
     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-    thumbnail: 'https://allbarlaw-bucket.s3.ap-northeast-2.amazonaws.com/allbarlaw/icons/iptime+5.png',
+    thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
     isCertified: false,
     isLiked: false,
     likesCount: 333,

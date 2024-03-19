@@ -1,8 +1,10 @@
 //* react core
 import { useNavigate } from 'react-router-dom'
+import { useEffect } from 'react'
 
 //* external
 import styled from 'styled-components'
+import { useSnapshot } from 'valtio'
 
 //* internal
 import { ChevronLeftIcon, CloseCircleIcon, SearchGrayIcon } from '../../assets/icons'
@@ -10,17 +12,27 @@ import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
 import { filterSpecialCharacters } from '../../Helpers'
 
-const MobileSearchInput = ({ searchValue, onChange }) => {
+const MobileSearchInput = ({ inputValue, onChange }) => {
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
+
   const navigate = useNavigate()
 
   const handleChangeSearchValue = value => {
+    VALTIO.INPUT_FOCUS.isInputFocused = true
+
     const filteredValue = filterSpecialCharacters(value)
 
     if (filteredValue.length > 0) {
       onChange(filteredValue)
+      VALTIO.SEARCH_VALUE.searchValue = filteredValue
     } else {
       onChange('')
     }
+  }
+
+  const handleBack = () => {
+    VALTIO.SEARCH_VALUE.searchValue = ''
+    navigate(-1)
   }
 
   const handleFocus = () => {
@@ -28,30 +40,37 @@ const MobileSearchInput = ({ searchValue, onChange }) => {
   }
 
   const handleClose = () => {
+    VALTIO.SEARCH_VALUE.searchValue = ''
     onChange('')
     VALTIO.INPUT_FOCUS.isInputFocused = true
   }
 
   const handleKeyDown = event => {
     if (event.key === 'Enter') {
-      VALTIO.INPUT_FOCUS.isInputFocused = false
+      if (inputValue.trim() !== '') {
+        VALTIO.INPUT_FOCUS.isInputFocused = false
+      }
     }
   }
 
+  useEffect(() => {
+    onChange(searchValue)
+  }, [searchValue])
+
   return (
     <ContainerDiv>
-      <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={() => navigate(-1)} />
+      <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={handleBack} />
       <InputWrapperDiv>
         <SearchGrayIcon />
         <Input
           type='text'
-          value={searchValue}
+          value={inputValue}
           onChange={e => handleChangeSearchValue(e.target.value)}
           placeholder='찾고 싶은 사례를 입력하세요.'
           onFocus={handleFocus}
           onKeyDown={handleKeyDown}
         />
-        {!!searchValue.length && <CloseCircleIcon style={{ cursor: 'pointer' }} onClick={handleClose} />}
+        {!!inputValue.length && <CloseCircleIcon style={{ cursor: 'pointer' }} onClick={handleClose} />}
       </InputWrapperDiv>
     </ContainerDiv>
   )

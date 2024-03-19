@@ -16,7 +16,7 @@ const WebSearchVideoResultList = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    //* TODO : 검색 API 호출
+    //* TODO : 검색 API 호출. 호출 후 isSearching false로 변경
   }, [])
 
   return (
@@ -24,7 +24,16 @@ const WebSearchVideoResultList = () => {
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
       <ResultGridDiv>
         {VideoList.map(item => (
-          <VideoCard key={item.id} id={item.id} />
+          <VideoCard
+            key={item.id}
+            categoryName={item.categoryName}
+            subcategoryName={item.subcategoryName}
+            thumbnail={item.thumbnail}
+            isLiked={item.isLiked}
+            likesCount={item.likesCount}
+            title={item.title}
+            id={item.id}
+          />
         ))}
       </ResultGridDiv>
       <GrayButton>{`동영상 더보기 (${12}/${50})`}</GrayButton>

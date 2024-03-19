@@ -23,7 +23,19 @@ const RecommendCase = ({ isBlogMobile = false }) => {
       <div style={{ ...(isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_LG_18B) }}>이런 사례는 어때요?</div>
       <RecommendListDiv $isBlog={isBlog}>
         {isBlog
-          ? BlogList.map(item => <BlogCard key={item.id} id={item.id} />)
+          ? BlogList.map(item => (
+              <BlogCard
+                key={item.id}
+                categoryName={item.categoryName}
+                subcategoryName={item.subcategoryName}
+                thumbnail={item.thumbnail}
+                isLike={item.isLiked}
+                likesCount={item.likesCount}
+                title={item.title}
+                aiContent={item.aiContent}
+                id={item.id}
+              />
+            ))
           : VideoList.map(item => <VideoCard key={item.id} id={item.id} />)}
       </RecommendListDiv>
     </RecommendWrapperDiv>

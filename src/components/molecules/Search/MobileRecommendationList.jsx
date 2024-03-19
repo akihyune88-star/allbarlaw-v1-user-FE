@@ -7,7 +7,6 @@ import { useSnapshot } from 'valtio'
 
 //* internal
 import { MAZE_FONT } from '../../../constants'
-
 import { HighlightSearchText } from '../../atoms'
 import { VALTIO } from '../../../constants/valtio'
 import { filterKeywords } from '../../../Helpers'
@@ -27,7 +26,7 @@ const MobileRecommendationList = ({ onChange }) => {
       {!_.isEmpty(searchValue.trim()) &&
         filterdKeywords.map((item, index) => (
           <ItemDiv key={index} onClick={() => handleClick(item)}>
-            {HighlightSearchText(searchValue, item)}
+            {HighlightSearchText(searchValue, item, MAZE_FONT.CAPTION_LG_14M)}
           </ItemDiv>
         ))}
     </ContainerDiv>
