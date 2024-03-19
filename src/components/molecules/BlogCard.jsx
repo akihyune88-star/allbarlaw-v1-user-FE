@@ -19,7 +19,6 @@ const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCoun
   const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
 
   const [currentSearchValue, setCurrentSearchValue] = useState(searchValue)
-  // const [isSearching, setIsSearching] = useState(false)
 
   const navigate = useNavigate()
   const { isMobile } = useMediaQuery()
@@ -33,7 +32,7 @@ const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCoun
       <BlogWrapperDiv>
         <ContentWrapperDiv>
           <TitleDiv>
-            {!_.isEmpty(currentSearchValue)
+            {currentSearchValue.length && isSearching
               ? HighlightSearchText(
                   currentSearchValue,
                   title,
@@ -42,7 +41,7 @@ const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCoun
               : title}
           </TitleDiv>
           <ContentDiv>
-            {!_.isEmpty(currentSearchValue)
+            {currentSearchValue.length && isSearching
               ? HighlightSearchText(currentSearchValue, aiContent, MAZE_FONT.CAPTION_SM_12M)
               : aiContent}
           </ContentDiv>
