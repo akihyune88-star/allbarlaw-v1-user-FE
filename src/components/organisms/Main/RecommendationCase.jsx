@@ -47,7 +47,7 @@ const RecomendationCase = () => {
           />
         ))}
       </ListContainerDiv>
-      <Button selected style={{ width: isMobile ? '80%' : '60%', marginTop: '20px' }} onClick={handleClick}>
+      <Button selected style={{ width: isMobile ? '80%' : '600px', marginTop: '20px' }} onClick={handleClick}>
         올바른 사례 모음 더 알아보기
       </Button>
     </ContainerDiv>
@@ -70,7 +70,7 @@ const ContainerDiv = styled.div`
 `
 
 const ListContainerDiv = styled.div`
-  width: 60%;
+  width: 600px;
   display: flex;
   flex-direction: column;
   justify-content: center;
