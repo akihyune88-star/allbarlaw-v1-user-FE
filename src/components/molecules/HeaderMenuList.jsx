@@ -14,8 +14,11 @@ const HeaderMenuList = () => {
 
   const handleMenuClick = menuitem => {
     navigate(menuitem.route)
-    VALTIO.IS_SEARCHING.isSearching = false
-    VALTIO.INPUT_VALUE_RESET.isReset = true
+
+    if (!window.location.pathname.includes(ROUTES.CASE_VIDEO) && menuitem.route !== ROUTES.CASE_LIST) {
+      VALTIO.IS_SEARCHING.isSearching = false
+      VALTIO.INPUT_VALUE_RESET.isReset = true
+    }
   }
 
   const checkSelected = (id, route) => {
