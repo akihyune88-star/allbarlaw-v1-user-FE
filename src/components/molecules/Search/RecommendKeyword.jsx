@@ -9,7 +9,7 @@ import { useMediaQuery } from '../../../hooks'
 import { Button } from '../../atoms'
 import { VALTIO } from '../../../constants/valtio'
 
-const RecommendKeyword = ({ isBorder }) => {
+const RecommendKeyword = ({ isBorder, style }) => {
   const { isMobile } = useMediaQuery()
 
   const handlekeywordClick = keyword => {
@@ -18,7 +18,7 @@ const RecommendKeyword = ({ isBorder }) => {
   }
 
   return (
-    <KeywordWrapperDiv $isBorder={isBorder}>
+    <KeywordWrapperDiv $isBorder={isBorder} style={style}>
       <div style={{ ...(isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_LG_18B) }}>이런 검색어는 어때요?</div>
       <KeywordListDiv>
         {KEYWORDS.slice(0, 12).map(keyword => (

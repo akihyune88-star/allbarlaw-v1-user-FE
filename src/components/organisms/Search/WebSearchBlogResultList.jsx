@@ -38,7 +38,7 @@ const WebSearchBlogResultList = () => {
         ))}
       </ResultGridDiv>
       <GrayButton>{`블로그 더보기 (${12}/${50})`}</GrayButton>
-      {/* <RecommendKeyword />
+      {/* <RecommendKeyword style={{ marginTop: '138px' }} />
       <RecommendCase /> */}
     </ContainerDiv>
   )

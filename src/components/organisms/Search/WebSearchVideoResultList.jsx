@@ -37,7 +37,7 @@ const WebSearchVideoResultList = () => {
         ))}
       </ResultGridDiv>
       <GrayButton>{`동영상 더보기 (${12}/${50})`}</GrayButton>
-      {/* <RecommendKeyword />
+      {/* <RecommendKeyword style={{ marginTop: '138px' }} />
       <RecommendCase /> */}
     </ContainerDiv>
   )
