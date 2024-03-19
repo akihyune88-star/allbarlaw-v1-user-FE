@@ -22,6 +22,7 @@ import HighlightSearchText from './Search/HighlightSearchText'
 import MobileCaseNumberInfo from './Search/MobileCaseNumberInfo'
 import DetailPageInfo from './DetailPageInfo'
 import Youtube from './Youtube'
+import ScrollToTop from './ScrollToTop'
 
 export {
   HeaderMenuItem,
@@ -48,4 +49,5 @@ export {
   MobileCaseNumberInfo,
   DetailPageInfo,
   Youtube,
+  ScrollToTop,
 }
