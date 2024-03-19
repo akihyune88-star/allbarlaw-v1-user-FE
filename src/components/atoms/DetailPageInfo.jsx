@@ -2,7 +2,7 @@ import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../constants/valtio'
-import { ChevronRightIcon, HeartIconBig, WhiteHeartIcon } from '../../assets/icons'
+import { ChevronRightIcon, WhiteHeartIcon } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
 
 const DetailPageInfo = ({ imageUrl }) => {

@@ -5,13 +5,17 @@ import styled from 'styled-components'
 
 //* internal
 import { useMediaQuery } from '../../../hooks'
-import { AllBarLawLogoWhiteBig, AllBarLawLogoWhiteSmall } from '../../../assets/icons'
-import { MEDIA_QUERY } from '../../../constants'
+import { AllBarLawLogoMid } from '../../../assets/icons'
+import { MAZE_COLOR, MEDIA_QUERY } from '../../../constants'
 
 const IconGradient = () => {
   const { isMobile } = useMediaQuery()
 
-  return <ContainerDiv>{isMobile ? <AllBarLawLogoWhiteSmall /> : <AllBarLawLogoWhiteBig />}</ContainerDiv>
+  return (
+    <ContainerDiv>
+      <AllBarLawLogoMid width={isMobile ? 102 : 295} height={isMobile ? 36 : 107} color={MAZE_COLOR.WHITE} />
+    </ContainerDiv>
+  )
 }
 
 export default IconGradient

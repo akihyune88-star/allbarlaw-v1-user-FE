@@ -4,9 +4,8 @@
 import styled from 'styled-components'
 
 //* internal
-import { HeartFillIconBig, HeartFillIconSmall, HeartIconBig, HeartIconSmall } from '../../assets/icons'
-import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../constants'
-import { useMediaQuery } from '../../hooks'
+import { HeartFillIconSmall, HeartIconSmall } from '../../assets/icons'
+import { MAZE_COLOR, MAZE_FONT } from '../../constants'
 
 const LikeBox = ({ isLiked, count }) => {
   return (

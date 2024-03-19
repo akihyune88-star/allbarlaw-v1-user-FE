@@ -9,7 +9,7 @@ import styled from 'styled-components'
 import { SearchInput } from '../atoms'
 import { HeaderMenuList, MobileMenu } from '../molecules'
 import { BREAK_POINT, ROUTES } from '../../constants'
-import { AllBarLawLogoMid, AllBarLawLogoSmall, MenuIcon, SearchGrayIcon } from '../../assets/icons'
+import { AllBarLawLogoMid, MenuIcon, SearchGrayIcon } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
 import { VALTIO } from '../../constants/valtio'
 
@@ -37,7 +37,7 @@ const Header = () => {
         <>
           {isMobileMenuOpen && <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />}
           <MenuIcon onClick={handleMenuOpen} style={{ cursor: 'pointer' }} />
-          <AllBarLawLogoSmall />
+          <AllBarLawLogoMid width={74} height={26} />
           <SearchGrayIcon style={{ cursor: 'pointer' }} onClick={handleSearchIconClick} />
         </>
       ) : (
