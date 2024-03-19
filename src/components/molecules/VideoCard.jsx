@@ -1,5 +1,5 @@
 //* react core
-import { useState } from 'react'
+import React, { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -13,9 +13,17 @@ import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
 import { useMediaQuery } from '../../hooks'
 
-const VideoCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, id }) => {
-  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
-  const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
+const VideoCard = ({
+  categoryName,
+  subcategoryName,
+  thumbnail,
+  isLiked,
+  likesCount,
+  title,
+  id,
+  mustHighlight = false,
+  searchValue = '',
+}) => {
   const [currentSearchValue, setCurrentSearchValue] = useState(searchValue)
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
@@ -35,7 +43,7 @@ const VideoCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCou
         <LikeBox isLiked={isLiked} count={likesCount} />
       </LikeAndCategoryWrapperDiv>
       <TitleDiv>
-        {currentSearchValue.length && isSearching
+        {mustHighlight
           ? HighlightSearchText(currentSearchValue, title, isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B)
           : title}
       </TitleDiv>
@@ -43,7 +51,7 @@ const VideoCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCou
   )
 }
 
-export default VideoCard
+export default React.memo(VideoCard)
 
 const ContainerDiv = styled.div`
   width: 100%;

@@ -34,6 +34,8 @@ const WebSearchBlogResultList = () => {
             title={item.title}
             aiContent={item.aiContent}
             id={item.id}
+            mustHighlight
+            searchValue={searchValue}
           />
         ))}
       </ResultGridDiv>

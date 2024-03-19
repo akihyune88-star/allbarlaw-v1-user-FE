@@ -14,7 +14,7 @@ const MobileTotalResult = ({ blogList = [], blogCaseNumber, videoList = [], vide
       <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseNumber} isBorder={blogCaseNumber === 0} />
       {blogCaseNumber > 0 && !_.isEmpty(blogList) && (
         <div style={{ padding: '0px 24px' }}>
-          <CardList list={blogList} type={'blog'} />
+          <CardList list={blogList} type={'blog'} mustHighlight />
           <GrayButton
             style={{ marginTop: '24px' }}
             onClick={() => onChangeTab(1)}
@@ -24,7 +24,7 @@ const MobileTotalResult = ({ blogList = [], blogCaseNumber, videoList = [], vide
       <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseNumber} isBorder={videoCaseNumber === 0} />
       {videoCaseNumber > 0 && !_.isEmpty(videoList) && (
         <div style={{ padding: '0px 24px' }}>
-          <CardList list={videoList} type={'video'} />
+          <CardList list={videoList} type={'video'} mustHighlight />
           <GrayButton
             style={{ margin: '24px 0px' }}
             onClick={() => onChangeTab(2)}

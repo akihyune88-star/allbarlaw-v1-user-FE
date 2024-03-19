@@ -1,23 +1,29 @@
 //* react core
-import { useState } from 'react'
+import React, { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
 import { useNavigate } from 'react-router-dom'
-import { useSnapshot } from 'valtio'
 
 //* internal
 import _ from 'lodash'
 import LikeBox from '../atoms/LikeBox'
 import { BREAK_POINT, MAZE_FONT, ROUTES } from '../../constants'
 import { CategoryTree, HighlightSearchText } from '../atoms'
-import { VALTIO } from '../../constants/valtio'
 import { useMediaQuery } from '../../hooks'
 
-const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, aiContent, id }) => {
-  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
-  const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
-
+const BlogCard = ({
+  categoryName,
+  subcategoryName,
+  thumbnail,
+  isLiked,
+  likesCount,
+  title,
+  aiContent,
+  id,
+  mustHighlight = false,
+  searchValue = '',
+}) => {
   const [currentSearchValue, setCurrentSearchValue] = useState(searchValue)
 
   const navigate = useNavigate()
@@ -32,7 +38,7 @@ const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCoun
       <BlogWrapperDiv>
         <ContentWrapperDiv>
           <TitleDiv>
-            {currentSearchValue.length && isSearching
+            {mustHighlight
               ? HighlightSearchText(
                   currentSearchValue,
                   title,
@@ -41,9 +47,7 @@ const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCoun
               : title}
           </TitleDiv>
           <ContentDiv>
-            {currentSearchValue.length && isSearching
-              ? HighlightSearchText(currentSearchValue, aiContent, MAZE_FONT.CAPTION_SM_12M)
-              : aiContent}
+            {mustHighlight ? HighlightSearchText(currentSearchValue, aiContent, MAZE_FONT.CAPTION_SM_12M) : aiContent}
           </ContentDiv>
         </ContentWrapperDiv>
         <img src={thumbnail} alt='thumbnail' />
@@ -52,7 +56,7 @@ const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCoun
   )
 }
 
-export default BlogCard
+export default React.memo(BlogCard)
 
 const ContainerDiv = styled.div`
   width: 100%;

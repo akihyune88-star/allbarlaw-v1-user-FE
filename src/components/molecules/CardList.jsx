@@ -2,14 +2,17 @@
 
 //* external
 import styled from 'styled-components'
+import { useSnapshot } from 'valtio'
 
 //* internal
 import { BlogCard, VideoCard } from '../molecules'
+import { VALTIO } from '../../constants/valtio'
 
-const CardList = ({ list, type, style }) => {
+const CardList = ({ list, type, style, mustHighlight }) => {
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   return (
     <ContainerDiv style={{ ...style }}>
-      {list.map((item, idx) => {
+      {list.map(item => {
         return type === 'blog' ? (
           <BlogCard
             key={item.id}
@@ -21,6 +24,8 @@ const CardList = ({ list, type, style }) => {
             title={item.title}
             aiContent={item.aiContent}
             id={item.id}
+            mustHighlight={mustHighlight}
+            searchValue={searchValue}
           />
         ) : (
           <VideoCard
@@ -32,6 +37,8 @@ const CardList = ({ list, type, style }) => {
             likesCount={item.likesCount}
             title={item.title}
             id={item.id}
+            mustHighlight={mustHighlight}
+            searchValue={searchValue}
           />
         )
       })}

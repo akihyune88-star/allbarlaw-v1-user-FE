@@ -16,7 +16,7 @@ const MobileVideoResult = ({ videoList = [], videoCaseNumber }) => {
       <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseNumber} isBorder={videoCaseNumber === 0} />
       {videoCaseNumber > 0 && !_.isEmpty(videoList) ? (
         <div style={{ padding: '0px 24px' }}>
-          <CardList list={videoList} type={'video'} />
+          <CardList list={videoList} type={'video'} mustHighlight />
           <GrayButton style={{ margin: '24px 0px' }} onClick={() => onChangeTab(2)}>{`동영상 사례 ${
             videoCaseNumber - 3
           }건 더보기`}</GrayButton>

@@ -33,6 +33,8 @@ const WebSearchVideoResultList = () => {
             likesCount={item.likesCount}
             title={item.title}
             id={item.id}
+            mustHighlight
+            searchValue={searchValue}
           />
         ))}
       </ResultGridDiv>
