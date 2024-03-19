@@ -1,7 +1,9 @@
-import React from 'react'
-import YouTube from 'react-youtube'
+//* external
 import { styled } from 'styled-components'
 import { useSnapshot } from 'valtio'
+import ReactPlayer from 'react-player'
+
+//* internal
 import { VALTIO } from '../../constants/valtio'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { Ellipse, HeartIconSmall, YoutubeIcon } from '../../assets/icons'
@@ -24,11 +26,6 @@ const Youtube = () => {
   } = useSnapshot(VALTIO.DETAIL_VIDEO)
   const { isMobile } = useMediaQuery()
 
-  const videoId = source.split('=')[1]
-  const styleOption = {
-    width: '100%',
-  }
-
   const date = () => {
     const date = new Date(publishedAt)
     const month = date.getMonth() + 1
@@ -49,7 +46,14 @@ const Youtube = () => {
   return (
     <div>
       <VideoInfoWrapDiv>
-        <YouTube videoId={videoId} style={{ borderRadius: 12 }} opts={styleOption} />
+        <VideoWrapDiv>
+          <ReactPlayer
+            url={source}
+            width='100%'
+            height='100%'
+            style={{ position: 'absolute', top: 0, left: 0, borderRadius: 12 }}
+          />
+        </VideoWrapDiv>
         <TitleP>{title}</TitleP>
         <FlexDiv>
           <YoutubeIconWrapDiv>
@@ -98,6 +102,11 @@ const VideoInfoWrapDiv = styled.div`
   ${MEDIA_QUERY.mobile} {
     padding: 24px;
   }
+`
+
+const VideoWrapDiv = styled.div`
+  position: relative;
+  padding-bottom: 56.25%; /* 16:9 */
 `
 
 const TitleP = styled.p`
