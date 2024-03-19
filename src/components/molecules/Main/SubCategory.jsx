@@ -11,7 +11,6 @@ import { Button } from '../../atoms'
 import { VALTIO } from '../../../constants/valtio'
 
 const SubCategory = ({ selectedCategory }) => {
-  //* TODO : 클릭하면 해당 카테고리/서브 카테고리에 맞는 사례 모음 페이지로 이동해야 함
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
 
   const navigate = useNavigate()
