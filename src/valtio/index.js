@@ -12,13 +12,7 @@ export {
   detailVideoState,
   recommandCaseState,
   searchValueState,
-  detailCaseState,
-  caseVideoState,
-  detailVideoState,
   isSearchingState,
-  recommandCaseState,
-  searchValueState,
   inputFocusState,
-  isSearchingState,
   inputValueResetState,
 }

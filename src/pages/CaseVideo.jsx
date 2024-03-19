@@ -12,7 +12,6 @@ import { VALTIO } from '../constants/valtio'
 import { VideoDetail } from '../components/organisms/CaseVideo'
 import { useSearchParams } from 'react-router-dom'
 import { SubCategoryDetail } from '../components/organisms/CaseList'
-import { VALTIO } from '../constants/valtio'
 
 const CaseVideo = () => {
   const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
