@@ -13,6 +13,8 @@ import { GrayButton } from '../../atoms'
 
 const WebSearchBlogResultList = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
+  //* TODO : isSearching 여부로 로딩 컴포넌트 보여주기
+  const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
 
   useEffect(() => {
     window.scrollTo(0, 0)
