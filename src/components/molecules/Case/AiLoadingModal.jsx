@@ -1,9 +1,14 @@
+//* react core
 import React, { useEffect } from 'react'
-import { keyframes, styled } from 'styled-components'
+
+//* external
+import { styled } from 'styled-components'
+
+//* internal
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { AllBarLawLogoMid, CloseIcon } from '../../../assets/icons'
-import { Loader } from '../../../assets/images'
 import { useMediaQuery } from '../../../hooks'
+import Loading from '../../atoms/Loading'
 
 const AiLoadingModal = ({ setIsLoading }) => {
   const { isMobile } = useMediaQuery()
@@ -43,7 +48,7 @@ const AiLoadingModal = ({ setIsLoading }) => {
           <span style={{ color: MAZE_COLOR.RED }}>350자</span>로 요약하고 있습니다.
         </p>
         <AnalyzingTextP>블로그 사례 AI 분석 중...</AnalyzingTextP>
-        <LoaderImg src={Loader} alt='Loader' />
+        <Loading webSize='160px' mobileSize='120px' />
       </ContainerDiv>
     </>
   )
@@ -101,29 +106,6 @@ const AnalyzingTextP = styled.p`
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.HEADING_LG_24B};
-  }
-`
-
-const Animation = keyframes`
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-`
-
-const LoaderImg = styled.img`
-  width: 160px;
-  height: 160px;
-  margin: 60px;
-  animation: ${Animation} 1.5s linear infinite;
-
-  ${MEDIA_QUERY.mobile} {
-    width: 120px;
-    height: 120px;
-    margin: 40px 0 0;
   }
 `
 
