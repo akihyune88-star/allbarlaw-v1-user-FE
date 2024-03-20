@@ -57,11 +57,11 @@ export default CategoryTable
 
 const ContainerDiv = styled.div`
   width: 100%;
-  height: 100%;
+  height: calc(100% - 60px);
   overflow-y: scroll;
 
   table {
-    border-collapse: collapse;
+    /* border-collapse: collapse; */
     width: 100%;
     height: 100%;
     /* border: 1px solid ${MAZE_COLOR.GREY50}; */

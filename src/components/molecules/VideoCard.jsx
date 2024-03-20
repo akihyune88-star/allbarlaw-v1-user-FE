@@ -24,6 +24,7 @@ const VideoCard = ({
   mustHighlight = false,
   searchValue = '',
 }) => {
+  const { isMobile } = useMediaQuery()
   const [currentSearchValue, setCurrentSearchValue] = useState(searchValue)
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
