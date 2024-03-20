@@ -24,7 +24,7 @@ const Top3List = () => {
                 categoryName={item.categoryName}
                 subcategoryName={item.subcategoryName}
                 thumbnail={item.thumbnail}
-                isLike={item.isLiked}
+                isLiked={item.isLiked}
                 likesCount={item.likesCount}
                 title={item.title}
                 aiContent={item.aiContent}

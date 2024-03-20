@@ -12,14 +12,15 @@ import { VALTIO } from '../constants/valtio'
 import { VideoDetail } from '../components/organisms/CaseVideo'
 import { useSearchParams } from 'react-router-dom'
 import { SubCategoryDetail } from '../components/organisms/CaseList'
+import { VALTIO } from '../constants/valtio'
 
 const CaseVideo = () => {
   const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
   // const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   const [searchParams, setSearchParams] = useSearchParams()
   const videoId = searchParams.toString()
-
   const { isMobile } = useMediaQuery()
+
   return (
     <>
       {!isSearching ? (

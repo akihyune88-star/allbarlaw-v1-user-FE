@@ -9,11 +9,13 @@ import { Footer, Header } from './components/organisms'
 import GlobalStyle from './components/GlobalStyle'
 import { ROUTES } from './constants'
 import { BlogDetail, CaseList, CaseVideo, Main, MobileSearch, Intro } from './pages'
+import { ScrollToTop } from './components/atoms'
 
 function App() {
   return (
     <BrowserRouter>
       <GlobalStyle />
+      <ScrollToTop />
       <div style={{ minHeight: '65vh' }}>
         <Header />
         <Routes>
@@ -22,7 +24,6 @@ function App() {
           <Route path={ROUTES.CASE_LIST} element={<CaseList />} />
           <Route path={`${ROUTES.CASE_LIST}/:id`} element={<BlogDetail />} />
           <Route path={ROUTES.CASE_VIDEO} element={<CaseVideo />} />
-          <Route path={`${ROUTES.CASE_VIDEO}/:id`} element={<CaseVideo />} />
           <Route path={ROUTES.INTRO} element={<Intro />} />
           <Route path='*' element={<Navigate to='/' />} />
         </Routes>

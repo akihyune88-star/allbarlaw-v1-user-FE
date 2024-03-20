@@ -12,6 +12,8 @@ const MAZE_COLOR = {
 
   //* Theme_Colors
   MAIN_GREEN: '#08AC04',
+
+  RED: '#FF003D',
 }
 
 export default MAZE_COLOR

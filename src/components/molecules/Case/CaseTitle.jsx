@@ -34,6 +34,7 @@ const TitleWrapDiv = styled.div`
   display: flex;
   align-items: center;
   position: relative;
+  border-bottom: 1px solid ${MAZE_COLOR.GREY50};
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.CAPTION_SM_12B}
