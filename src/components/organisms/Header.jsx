@@ -8,7 +8,7 @@ import styled from 'styled-components'
 //* internal
 import { SearchInput } from '../atoms'
 import { HeaderMenuList, MobileMenu } from '../molecules'
-import { BREAK_POINT, ROUTES } from '../../constants'
+import { BREAK_POINT, MAZE_COLOR, ROUTES } from '../../constants'
 import { AllBarLawLogoMid, MenuIcon, SearchGrayIcon } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
 import { VALTIO } from '../../constants/valtio'
@@ -37,13 +37,13 @@ const Header = () => {
         <>
           {isMobileMenuOpen && <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />}
           <MenuIcon onClick={handleMenuOpen} style={{ cursor: 'pointer' }} />
-          <AllBarLawLogoMid width={74} height={26} />
+          <AllBarLawLogoMid width={74} height={26} color={MAZE_COLOR.MAIN_GREEN} />
           <SearchGrayIcon style={{ cursor: 'pointer' }} onClick={handleSearchIconClick} />
         </>
       ) : (
         <>
           <LeftWrapperDiv>
-            <AllBarLawLogoMid />
+            <AllBarLawLogoMid color={MAZE_COLOR.MAIN_GREEN} />
             <HeaderMenuList />
           </LeftWrapperDiv>
           <SearchInput />

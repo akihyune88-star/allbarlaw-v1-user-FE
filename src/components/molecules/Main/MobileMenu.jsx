@@ -21,7 +21,7 @@ const MobileMenu = ({ isOpen, onClose }) => {
   return (
     <DrawerContainerDiv $isOpen={isOpen}>
       <HeaderWrapperDiv>
-        <AllBarLawLogoMid />
+        <AllBarLawLogoMid color={MAZE_COLOR.MAIN_GREEN} />
         <CloseIcon onClick={onClose} style={{ cursor: 'pointer' }} />
       </HeaderWrapperDiv>
       <div style={{ padding: '32px' }}>
