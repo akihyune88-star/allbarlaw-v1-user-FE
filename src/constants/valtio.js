@@ -9,6 +9,8 @@ import {
   inputValueResetState,
   detailCaseState,
   detailVideoState,
+  searchResultState,
+  loadingState,
 } from '../valtio'
 
 export const VALTIO = {
@@ -22,4 +24,6 @@ export const VALTIO = {
   INPUT_VALUE_RESET: inputValueResetState,
   DETAIL_CASE: detailCaseState,
   DETAIL_VIDEO: detailVideoState,
+  SEARCH_RESULT: searchResultState,
+  LOADING: loadingState,
 }

@@ -21,7 +21,7 @@ const MobileSearch = () => {
     setInputValue(value)
   }
 
-  useBodyOverflow(true)
+  useBodyOverflow(isInputFocused)
 
   return (
     <ContainerDiv>
