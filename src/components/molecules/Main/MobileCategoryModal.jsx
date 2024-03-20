@@ -74,15 +74,16 @@ const TopToBottom = keyframes`
 
 const ModalContainerDiv = styled.div`
   width: 100%;
-  height: 91%;
-  overflow-y: scroll;
+  height: 90%;
+  overflow: hidden;
   flex-direction: column;
   align-items: center;
   position: fixed;
   bottom: 0px;
   right: 12px;
   width: calc(100% - 24px);
-  border-radius: 8px;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
   background-color: ${MAZE_COLOR.WHITE};
   z-index: 3;
   ${({ $isOpen }) =>
