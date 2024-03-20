@@ -20,7 +20,7 @@ const BrandIdentity = () => {
         </div>
       </TextWrapperDiv>
       <IconWrapperDiv>
-        <AllBarLawLogoMid width={isMobile ? 176 : 590} height={isMobile ? 64 : 214} />
+        <AllBarLawLogoMid width={isMobile ? 176 : 590} height={isMobile ? 64 : 214} color={MAZE_COLOR.MAIN_GREEN} />
       </IconWrapperDiv>
     </ContainerDiv>
   )
