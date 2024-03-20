@@ -33,12 +33,14 @@ const TagWrapDiv = styled.div`
   background: rgba(8, 172, 4, 0.05);
   gap: 10px;
   color: ${MAZE_COLOR.MAIN_GREEN};
+  border-radius: 8px;
 
   ${MEDIA_QUERY.mobile} {
     font-size: 12px;
     flex-wrap: nowrap;
     overflow-x: scroll;
     white-space: nowrap;
+    border-radius: 0px;
   }
 `
 
