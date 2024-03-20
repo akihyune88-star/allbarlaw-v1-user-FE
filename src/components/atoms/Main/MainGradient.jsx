@@ -28,6 +28,7 @@ const ImageDiv = styled.div`
   background-repeat: no-repeat;
   background-position: center;
   ${MAZE_FONT.TITLE_LG_36R}
+  text-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     ${MAZE_FONT.BODY_SM_16M}

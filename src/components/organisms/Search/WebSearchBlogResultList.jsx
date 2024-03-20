@@ -9,7 +9,7 @@ import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
 import { MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { BlogCard, RecommendCase, RecommendKeyword } from '../../molecules'
-import { GrayButton } from '../../atoms'
+import { GrayButton, Loading } from '../../atoms'
 import { searchApi } from '../../../api'
 import { Loader } from '../../../assets/images'
 
@@ -30,7 +30,9 @@ const WebSearchBlogResultList = () => {
   return (
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
-      {/* {isLoading && <LoaderImg src={Loader} alt='Loader' />} */}
+      <div style={{ justifyContent: 'center', alignContent: 'center', width: '100%' }}>
+        {isLoading && <Loading webSize='140px' mobileSize='100px' />}
+      </div>
       {/* { TODO : 추후 총 검색 결과로 분기치기} */}
       {blogCases.length ? (
         <>

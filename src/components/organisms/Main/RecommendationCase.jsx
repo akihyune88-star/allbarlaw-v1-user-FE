@@ -47,7 +47,11 @@ const RecomendationCase = () => {
           />
         ))}
       </ListContainerDiv>
-      <Button selected style={{ width: isMobile ? '80%' : '600px', marginTop: '20px' }} onClick={handleClick}>
+      <Button
+        selected
+        style={{ width: isMobile ? '100%' : '600px', marginTop: '20px', padding: '7.5px 0px' }}
+        onClick={handleClick}
+      >
         올바른 사례 모음 더 알아보기
       </Button>
     </ContainerDiv>
@@ -65,7 +69,7 @@ const ContainerDiv = styled.div`
   padding: 80px 0px;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    padding: 40px 0px;
+    padding: 40px 24px;
   }
 `
 
@@ -78,6 +82,6 @@ const ListContainerDiv = styled.div`
   gap: 20px;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    width: 80%;
+    width: 100%;
   }
 `
