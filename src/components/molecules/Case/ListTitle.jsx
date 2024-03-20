@@ -49,6 +49,10 @@ const ContainerDiv = styled.div`
   justify-content: space-between;
   align-items: center;
   padding: 24px 0;
+
+  ${MEDIA_QUERY.mobile} {
+    padding: 12px 0;
+  }
 `
 
 const ListTitleWrapDiv = styled.div`
