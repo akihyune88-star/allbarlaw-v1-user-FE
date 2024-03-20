@@ -14,10 +14,12 @@ export const searchApi = async (keyword, type = 'blog', isNextPage = false) => {
   }
 
   try {
+    VALTIO.LOADING.isLoading = true
     const { data } = await instance.get(`/cases/search`, {
       params,
     })
 
+    console.log('data', data)
     if (isNextPage) {
       const { blogCases, videoCases, nextCursor, nextCursorId } = data
       if (type === 'blog') VALTIO.SEARCH_RESULT.blogCases.push(...blogCases)
@@ -31,6 +33,7 @@ export const searchApi = async (keyword, type = 'blog', isNextPage = false) => {
       VALTIO.SEARCH_RESULT.cursor = nextCursor
       VALTIO.SEARCH_RESULT.cursorId = nextCursorId
     }
+    VALTIO.LOADING.isLoading = false
 
     return { isSuccess: true, message: 'success' }
   } catch (error) {

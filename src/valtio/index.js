@@ -4,6 +4,7 @@ import { caseVideoState, detailVideoState } from './caseVideoStore'
 import { recommandCaseState } from './recommandCaseStore'
 import { searchValueState, inputFocusState, isSearchingState, inputValueResetState } from './searchStore'
 import { searchResultState } from './searchResultStore'
+import { loadingState } from './loadingStore'
 
 export {
   categoryState,
@@ -17,4 +18,5 @@ export {
   inputFocusState,
   inputValueResetState,
   searchResultState,
+  loadingState,
 }
