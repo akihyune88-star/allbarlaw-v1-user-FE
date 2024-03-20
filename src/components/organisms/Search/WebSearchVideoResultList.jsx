@@ -31,7 +31,7 @@ const WebSearchVideoResultList = () => {
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
       {/* { TODO : 추후 총 검색 결과로 분기치기} */}
-      {isLoading && <LoaderImg src={Loader} alt='Loader' />}
+      {/* {isLoading && <LoaderImg src={Loader} alt='Loader' />} */}
       {videoCases.length ? (
         <>
           <ResultGridDiv>
@@ -66,29 +66,6 @@ export default WebSearchVideoResultList
 
 const ContainerDiv = styled.div`
   padding: 0px 110px 80px;
-`
-
-const Animation = keyframes`
-  0% {
-    transform: rotate(0deg);
-  }
-
-  100% {
-    transform: rotate(360deg);
-  }
-`
-
-const LoaderImg = styled.img`
-  width: 160px;
-  height: 160px;
-  margin: 60px;
-  animation: ${Animation} 1.5s linear infinite;
-
-  ${MEDIA_QUERY.mobile} {
-    width: 120px;
-    height: 120px;
-    margin: 40px 0 0;
-  }
 `
 
 const CaseNumberDiv = styled.div`
