@@ -37,7 +37,7 @@ const DetailPageInfo = () => {
 }
 
 const ContainerDiv = styled.div`
-  background-image: url(${({ $imageUrl }) => $imageUrl});
+  background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${({ $imageUrl }) => $imageUrl});
   background-size: cover;
   background-position: center;
   color: ${MAZE_COLOR.WHITE};
