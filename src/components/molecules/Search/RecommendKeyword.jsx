@@ -22,7 +22,11 @@ const RecommendKeyword = ({ isBorder, style }) => {
       <div style={{ ...(isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_LG_18B) }}>이런 검색어는 어때요?</div>
       <KeywordListDiv>
         {KEYWORDS.slice(0, 12).map(keyword => (
-          <Button key={keyword.id} onClick={() => handlekeywordClick(keyword.keywordName)}>
+          <Button
+            style={{ padding: isMobile ? '8px 24px' : '12px 24px' }}
+            key={keyword.id}
+            onClick={() => handlekeywordClick(keyword.keywordName)}
+          >
             {keyword.keywordName}
           </Button>
         ))}

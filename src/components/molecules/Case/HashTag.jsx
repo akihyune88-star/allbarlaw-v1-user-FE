@@ -41,6 +41,7 @@ const TagWrapDiv = styled.div`
     overflow-x: scroll;
     white-space: nowrap;
     border-radius: 0px;
+    padding: 12px 24px;
   }
 `
 
