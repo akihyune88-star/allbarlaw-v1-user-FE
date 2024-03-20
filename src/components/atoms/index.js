@@ -23,6 +23,7 @@ import MobileCaseNumberInfo from './Search/MobileCaseNumberInfo'
 import DetailPageInfo from './DetailPageInfo'
 import ScrollToTop from './ScrollToTop'
 import DetailLikeBox from './DetailLikeBox'
+import Loading from './Loading'
 
 export {
   HeaderMenuItem,
@@ -50,4 +51,5 @@ export {
   DetailPageInfo,
   ScrollToTop,
   DetailLikeBox,
+  Loading,
 }

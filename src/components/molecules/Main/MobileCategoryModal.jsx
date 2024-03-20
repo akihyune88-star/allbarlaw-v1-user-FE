@@ -34,7 +34,6 @@ const MobileCategoryModal = ({ isOpen, onClose }) => {
 export default MobileCategoryModal
 
 const BackdropDiv = styled.div`
-  /* display: ${({ $isOpen }) => ($isOpen ? 'block' : 'none')}; */
   position: fixed;
   background-color: ${MAZE_COLOR.BLACK};
   opacity: 0.4;
