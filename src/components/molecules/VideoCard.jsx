@@ -29,8 +29,6 @@ const VideoCard = ({
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
 
-  const { isMobile } = useMediaQuery()
-
   const clickCardHandler = e => {
     e.stopPropagation()
     navigate(`${ROUTES.CASE_VIDEO}?video=${id}`)
