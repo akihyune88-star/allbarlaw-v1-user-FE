@@ -18,7 +18,7 @@ const SwiperBlogItem = ({ categoryName, thumbnail, isLiked, likesCount, title, a
         <Image src={thumbnail} alt='thumbnail' />
       </ImageWrapper>
       <ContentWrapperDiv>
-        <LikeBox isLiked={isLiked} count={likesCount} />
+        <LikeBox isLiked={isLiked} likesCount={likesCount} />
         <TitleDiv>{title}</TitleDiv>
         <ContentDiv>{aiContent}</ContentDiv>
       </ContentWrapperDiv>
