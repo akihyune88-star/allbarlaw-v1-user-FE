@@ -18,8 +18,6 @@ export const searchApi = async (keyword, type = 'blog', isNextPage = false) => {
       params,
     })
 
-    console.log(data, 'data')
-
     if (isNextPage) {
       const { blogCases, videoCases, nextCursor, nextCursorId } = data
       if (type === 'blog') VALTIO.SEARCH_RESULT.blogCases.push(...blogCases)
