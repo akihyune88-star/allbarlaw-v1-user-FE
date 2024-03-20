@@ -28,6 +28,8 @@ const VideoCard = ({
   const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
 
+  const { isMobile } = useMediaQuery()
+
   const clickCardHandler = e => {
     e.stopPropagation()
     navigate(`${ROUTES.CASE_VIDEO}?video=${id}`)
@@ -59,9 +61,7 @@ const ContainerDiv = styled.div`
   gap: 10px;
   padding: 24px;
   border-radius: 16px;
-  box-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
   cursor: pointer;
 `
 

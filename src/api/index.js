@@ -6,6 +6,7 @@ import { getBlogDetailApi } from './getBlogDetailApi'
 import { getVideoDetailApi } from './getVideoDetailApi'
 import { setBlogLike } from './setBlogLike'
 import { setVideoLike } from './setVideoLike'
+import { searchApi } from './searchApi'
 
 export {
   instance,
@@ -16,4 +17,5 @@ export {
   getVideoDetailApi,
   setBlogLike,
   setVideoLike,
+  searchApi,
 }
