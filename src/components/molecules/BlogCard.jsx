@@ -24,10 +24,15 @@ const BlogCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCoun
   const navigate = useNavigate()
   const { isMobile } = useMediaQuery()
 
+  const clickCardHandler = e => {
+    e.stopPropagation()
+    navigate(`${ROUTES.CASE_LIST}/${id}`)
+  }
+
   return (
-    <ContainerDiv onClick={() => navigate(`${ROUTES.CASE_LIST}/${id}`)}>
+    <ContainerDiv onClick={clickCardHandler}>
       <LikeAndCategoryWrapperDiv>
-        <LikeBox isLiked={isLiked} count={likesCount} />
+        <LikeBox isLiked={isLiked} likesCount={likesCount} id={id} isBlog />
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
       </LikeAndCategoryWrapperDiv>
       <BlogWrapperDiv>
@@ -63,7 +68,9 @@ const ContainerDiv = styled.div`
   padding: 24px;
   gap: 12px;
   border-radius: 16px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0px 0px 4px rgba(0, 0, 0, 0.1),
+    0px 4px 6px rgba(0, 0, 0, 0.12);
   cursor: pointer;
 `
 

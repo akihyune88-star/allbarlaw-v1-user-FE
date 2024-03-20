@@ -10,12 +10,11 @@ import { CategoryTree } from '../atoms'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
 
 const VideoCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, id }) => {
-  const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
 
-  const clickCardHandler = () => {
-    navigate(ROUTES.CASE_VIDEO)
-    setSearchParams({ video: id })
+  const clickCardHandler = e => {
+    e.stopPropagation()
+    navigate(`${ROUTES.CASE_VIDEO}?video=${id}`)
   }
 
   return (
@@ -23,7 +22,7 @@ const VideoCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCou
       <img src={thumbnail} alt='thumbnail' style={{ width: '100%', borderRadius: '12px', marginBottom: '10px' }} />
       <LikeAndCategoryWrapperDiv>
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
-        <LikeBox isLiked={isLiked} count={likesCount} />
+        <LikeBox isLiked={isLiked} likesCount={likesCount} id={id} isBlog={false} />
       </LikeAndCategoryWrapperDiv>
       <TitleDiv>{title}</TitleDiv>
     </ContainerDiv>
@@ -40,7 +39,9 @@ const ContainerDiv = styled.div`
   gap: 10px;
   padding: 24px;
   border-radius: 16px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0px 0px 4px rgba(0, 0, 0, 0.1),
+    0px 4px 6px rgba(0, 0, 0, 0.12);
   cursor: pointer;
 `
 

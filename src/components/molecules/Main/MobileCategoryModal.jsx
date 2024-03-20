@@ -22,7 +22,7 @@ const MobileCategoryModal = ({ isOpen, onClose }) => {
       <BackdropDiv $isOpen={isOpen} onClick={onClose} />
       <ModalContainerDiv $isOpen={isOpen}>
         <HeaderWrapperDiv>
-          <div style={{ ...MAZE_FONT.CAPTION_LG_14B, fontWeight: '700' }}>분야를 선택하세요.</div>
+          <div style={MAZE_FONT.CAPTION_LG_14B}>분야를 선택하세요.</div>
           <CloseIcon onClick={onClose} style={{ cursor: 'pointer' }} />
         </HeaderWrapperDiv>
         <CategoryTable onClose={onClose} contentref={contentref} />

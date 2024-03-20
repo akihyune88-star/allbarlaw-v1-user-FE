@@ -1,11 +1,16 @@
-import React, { useEffect } from 'react'
-import { CaseTitle } from '../../molecules/Case'
+//* react core
+import { useEffect } from 'react'
+
+//* external
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { styled } from 'styled-components'
+
+//* internal
+import { CaseTitle } from '../../molecules/Case'
 import { getVideoDetailApi } from '../../../api'
 import { MEDIA_QUERY } from '../../../constants'
-import { styled } from 'styled-components'
-import { Youtube } from '../../atoms'
 import RecommandVideo from './RecommandVideo'
+import { Youtube } from './'
 
 const VideoDetail = () => {
   const navigate = useNavigate()
@@ -33,6 +38,7 @@ const VideoDetail = () => {
 }
 
 const ContainerDiv = styled.div`
+  max-width: 980px;
   padding-left: 40px;
   padding-right: 40px;
 

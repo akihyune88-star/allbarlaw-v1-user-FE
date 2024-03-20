@@ -1,25 +1,34 @@
 //* react core
+import { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
 
 //* internal
-import { HeartFillIconBig, HeartFillIconSmall, HeartIconBig, HeartIconSmall } from '../../assets/icons'
-import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../constants'
-import { useMediaQuery } from '../../hooks'
+import { HeartIconSmall } from '../../assets/icons'
+import { MAZE_COLOR, MAZE_FONT } from '../../constants'
+import { setBlogLike, setVideoLike } from '../../api'
 
-const LikeBox = ({ isLiked, count }) => {
+const LikeBox = ({ isLiked, likesCount, id, isBlog }) => {
+  const toggleLike = async e => {
+    e.stopPropagation()
+    if (isBlog) {
+      setBlogLike(id)
+    } else {
+      setVideoLike(id)
+    }
+  }
   return (
-    <ContainerDiv>
-      {isLiked ? <HeartFillIconSmall /> : <HeartIconSmall />}
-      <TextDiv style={{ color: MAZE_COLOR.MAIN_GREEN }}>{count}</TextDiv>
-    </ContainerDiv>
+    <ContainerButton onClick={toggleLike}>
+      <HeartIconSmall fill={isLiked ? MAZE_COLOR.MAIN_GREEN : 'none'} />
+      <TextDiv style={{ color: MAZE_COLOR.MAIN_GREEN }}>{likesCount}</TextDiv>
+    </ContainerButton>
   )
 }
 
 export default LikeBox
 
-const ContainerDiv = styled.div`
+const ContainerButton = styled.button`
   display: flex;
   align-items: center;
 `
@@ -27,6 +36,4 @@ const ContainerDiv = styled.div`
 const TextDiv = styled.div`
   ${MAZE_FONT.CAPTION_SM_12M}
   margin-left: 8px;
-  display: flex;
-  align-items: center;
 `

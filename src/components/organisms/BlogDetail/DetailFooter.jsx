@@ -9,7 +9,7 @@ const DetailFooter = () => {
   const { source } = useSnapshot(VALTIO.DETAIL_CASE)
 
   const openBlogLink = () => {
-    window.open(source, '_self')
+    window.open(source, '_blank')
   }
   return (
     <ContainerDiv>

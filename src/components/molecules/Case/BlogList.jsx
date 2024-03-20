@@ -1,10 +1,10 @@
 //* external
-import { styled } from 'styled-components'
+import { css, styled } from 'styled-components'
 import { useLocation } from 'react-router-dom'
 
 //* internal
 import BlogCard from '../BlogCard'
-import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { getBlogListApi, getBlogVideoApi } from '../../../api'
 import { useParamValtio } from '../../../hooks'
 import VideoCard from '../VideoCard'
@@ -24,9 +24,9 @@ const BlogList = () => {
       getBlogVideoApi(subcategoryId, sort, true)
     }
   }
-
+  // console.log('blogCases', blogCases)
   return (
-    <ContainerDiv>
+    <ContainerDiv $isBlog={isBlog}>
       {blogCases.map(item =>
         isBlog ? (
           <BlogCard
@@ -34,7 +34,7 @@ const BlogList = () => {
             categoryName={item.categoryName}
             subcategoryName={item.subcategoryName}
             thumbnail={item.thumbnail}
-            isLike={item.isLiked}
+            isLiked={item.isLiked}
             likesCount={item.likesCount}
             title={item.title}
             aiContent={item.aiContent}
@@ -46,8 +46,8 @@ const BlogList = () => {
             categoryName={item.categoryName}
             subcategoryName={item.subcategoryName}
             thumbnail={item.thumbnail}
-            isLike={item.isLiked}
-            likesCount={item.likeCount}
+            isLiked={item.isLiked}
+            likesCount={item.likesCount}
             title={item.title}
             id={item.id}
           />
@@ -67,6 +67,17 @@ const ContainerDiv = styled.div`
   display: flex;
   flex-direction: column;
   gap: 20px;
+
+  ${({ $isBlog }) =>
+    !$isBlog &&
+    css`
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+
+      ${MEDIA_QUERY.mobile} {
+        display: flex;
+      }
+    `}
 `
 
 const OtherButton = styled.button`
@@ -75,6 +86,7 @@ const OtherButton = styled.button`
   background-color: ${MAZE_COLOR.GREY50};
   padding: 8px;
   border-radius: 100px;
+  grid-column: 1/4;
 `
 
 export default BlogList
