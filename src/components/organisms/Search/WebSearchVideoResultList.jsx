@@ -9,7 +9,7 @@ import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
 import { MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { RecommendCase, RecommendKeyword, VideoCard } from '../../molecules'
-import { GrayButton } from '../../atoms'
+import { GrayButton, Loading } from '../../atoms'
 import { searchApi } from '../../../api'
 import { Loader } from '../../../assets/images'
 
@@ -31,7 +31,7 @@ const WebSearchVideoResultList = () => {
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
       {/* { TODO : 추후 총 검색 결과로 분기치기} */}
-      {/* {isLoading && <LoaderImg src={Loader} alt='Loader' />} */}
+      {isLoading && <Loading webSize='140px' mobileSize='100px' />}
       {videoCases.length ? (
         <>
           <ResultGridDiv>
@@ -54,8 +54,8 @@ const WebSearchVideoResultList = () => {
         </>
       ) : (
         <>
-          <RecommendKeyword style={{ marginTop: '138px' }} />
-          <RecommendCase />
+          {/* <RecommendKeyword style={{ marginTop: '138px' }} />
+          <RecommendCase /> */}
         </>
       )}
     </ContainerDiv>
@@ -65,6 +65,7 @@ const WebSearchVideoResultList = () => {
 export default WebSearchVideoResultList
 
 const ContainerDiv = styled.div`
+  width: 100%;
   padding: 0px 110px 80px;
 `
 
