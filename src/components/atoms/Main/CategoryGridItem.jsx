@@ -33,6 +33,10 @@ const ContainerDiv = styled.div`
   align-items: center;
   gap: 20px;
   cursor: pointer;
+
+  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+    gap: 8px;
+  }
 `
 
 const IconWrapperDiv = styled.div`

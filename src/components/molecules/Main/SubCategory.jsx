@@ -9,9 +9,12 @@ import { useNavigate } from 'react-router-dom'
 import { BREAK_POINT, MAZE_COLOR, ROUTES } from '../../../constants'
 import { Button } from '../../atoms'
 import { VALTIO } from '../../../constants/valtio'
+import { useMediaQuery } from '../../../hooks'
 
 const SubCategory = ({ selectedCategory }) => {
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
+
+  const { isMobile } = useMediaQuery()
 
   const navigate = useNavigate()
 
@@ -32,6 +35,7 @@ const SubCategory = ({ selectedCategory }) => {
     <ContainerDiv>
       {subCategories.map(subCategory => (
         <Button
+          style={{ padding: isMobile ? '8px 24px' : '12px 24px' }}
           key={subCategory.subcategoryName + subCategory.id}
           onClick={() => handleSubCategoryClick(subCategory.id)}
         >
