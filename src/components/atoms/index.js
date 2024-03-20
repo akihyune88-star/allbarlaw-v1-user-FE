@@ -21,8 +21,8 @@ import ResolutionVer from './ResolutionVer'
 import HighlightSearchText from './Search/HighlightSearchText'
 import MobileCaseNumberInfo from './Search/MobileCaseNumberInfo'
 import DetailPageInfo from './DetailPageInfo'
-import Youtube from './Youtube'
 import ScrollToTop from './ScrollToTop'
+import DetailLikeBox from './DetailLikeBox'
 
 export {
   HeaderMenuItem,
@@ -48,6 +48,6 @@ export {
   HighlightSearchText,
   MobileCaseNumberInfo,
   DetailPageInfo,
-  Youtube,
   ScrollToTop,
+  DetailLikeBox,
 }

@@ -4,11 +4,12 @@ import { useSnapshot } from 'valtio'
 import ReactPlayer from 'react-player'
 
 //* internal
-import { VALTIO } from '../../constants/valtio'
-import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
-import { Ellipse, HeartIconSmall, YoutubeIcon } from '../../assets/icons'
-import { useMediaQuery } from '../../hooks'
-import Button from './Button'
+import { VALTIO } from '../../../constants/valtio'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
+import { Ellipse, HeartIconSmall, YoutubeIcon } from '../../../assets/icons'
+import { useMediaQuery } from '../../../hooks'
+import Button from '../../atoms/Button'
+import { VideoLikeBox } from '../../molecules/Case'
 
 const Youtube = () => {
   const {
@@ -16,8 +17,6 @@ const Youtube = () => {
     handleName,
     title,
     publishedAt,
-    likesCount,
-    isLiked,
     channelName,
     channelDescription,
     subscriberCount,
@@ -61,11 +60,7 @@ const Youtube = () => {
             <p>YouTube</p>
             <p style={{ color: MAZE_COLOR.GREY500 }}>{date()}</p>
           </YoutubeIconWrapDiv>
-
-          <LikeButton>
-            <HeartIconSmall fill={isLiked ? MAZE_COLOR.MAIN_GREEN : 'none'} />
-            {likesCount}
-          </LikeButton>
+          <VideoLikeBox />
         </FlexDiv>
       </VideoInfoWrapDiv>
       <ChannelInfoWrapDiv>
@@ -138,22 +133,6 @@ const YoutubeIconWrapDiv = styled.div`
     ${MEDIA_QUERY.mobile} {
       font-size: 12px;
     }
-  }
-`
-
-const LikeButton = styled.button`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 8px 16px;
-  border-radius: 100px;
-  ${MAZE_FONT.CAPTION_LG_14B};
-  color: ${MAZE_COLOR.MAIN_GREEN};
-  background-color: rgba(8, 172, 4, 0.05);
-  cursor: pointer;
-
-  ${MEDIA_QUERY.mobile} {
-    font-size: 12px;
   }
 `
 

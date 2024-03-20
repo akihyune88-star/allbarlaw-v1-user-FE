@@ -1,12 +1,16 @@
-import { styled } from 'styled-components'
-import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
+//* external
 import { useSnapshot } from 'valtio'
-import { VALTIO } from '../../constants/valtio'
-import { ChevronRightIcon, HeartIconBig, WhiteHeartIcon } from '../../assets/icons'
-import { useMediaQuery } from '../../hooks'
+import { styled } from 'styled-components'
 
-const DetailPageInfo = ({ imageUrl }) => {
-  const { categoryName, subcategoryName, isLiked, likesCount, title, publishedAt } = useSnapshot(VALTIO.DETAIL_CASE)
+//* internal
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
+import { VALTIO } from '../../constants/valtio'
+import { ChevronRightIcon } from '../../assets/icons'
+import { useMediaQuery } from '../../hooks'
+import DetailLikeBox from './DetailLikeBox'
+
+const DetailPageInfo = () => {
+  const { categoryName, subcategoryName, title, publishedAt, thumbnail } = useSnapshot(VALTIO.DETAIL_CASE)
   const { isMobile } = useMediaQuery()
 
   const date = () => {
@@ -17,17 +21,14 @@ const DetailPageInfo = ({ imageUrl }) => {
     return `${year}.${month.toString().padStart(2, 0)}.${day.toString().padStart(2, 0)}`
   }
   return (
-    <ContainerDiv $imageUrl={imageUrl}>
+    <ContainerDiv $imageUrl={thumbnail}>
       <TextWrapDiv>
         <CategoryTextDiv>
           {categoryName}
           <ChevronRightIcon style={{ width: 25, height: isMobile ? 7 : 10 }} />
           {subcategoryName}
         </CategoryTextDiv>
-        <LikeWrapDiv>
-          <WhiteHeartIcon fill={isLiked ? MAZE_COLOR.WHITE : 'none'} style={{ width: isMobile ? 16 : 24 }} />
-          {likesCount}
-        </LikeWrapDiv>
+        <DetailLikeBox />
         <TitleTextP>{title}</TitleTextP>
         <DateTextP>{date()}</DateTextP>
       </TextWrapDiv>
@@ -37,6 +38,8 @@ const DetailPageInfo = ({ imageUrl }) => {
 
 const ContainerDiv = styled.div`
   background-image: url(${({ $imageUrl }) => $imageUrl});
+  background-size: cover;
+  background-position: center;
   color: ${MAZE_COLOR.WHITE};
   padding: 40px 0;
 
@@ -53,24 +56,12 @@ const TextWrapDiv = styled.div`
 const CategoryTextDiv = styled.div`
   ${MAZE_FONT.BODY_SM_16B}
   color: ${MAZE_COLOR.WHITE};
+  padding-bottom: 24px;
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.CAPTION_SM_12M}
     color: ${MAZE_COLOR.WHITE};
-  }
-`
-
-const LikeWrapDiv = styled.div`
-  ${MAZE_FONT.HEADING_SM_20B}
-  color: ${MAZE_COLOR.WHITE};
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 24px 0;
-
-  ${MEDIA_QUERY.mobile} {
-    font-size: 14px;
-    padding: 20px 0;
+    padding-bottom: 20px;
   }
 `
 
@@ -78,9 +69,11 @@ const TitleTextP = styled.p`
   ${MAZE_FONT.TITLE_LG_36B}
   color: ${MAZE_COLOR.WHITE};
   white-space: break-spaces;
+  padding-top: 24px;
 
   ${MEDIA_QUERY.mobile} {
     font-size: 24px;
+    padding-top: 20px;
   }
 `
 
