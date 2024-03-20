@@ -10,6 +10,7 @@ import {
   detailCaseState,
   detailVideoState,
   searchResultState,
+  loadingState,
 } from '../valtio'
 
 export const VALTIO = {
@@ -24,4 +25,5 @@ export const VALTIO = {
   DETAIL_CASE: detailCaseState,
   DETAIL_VIDEO: detailVideoState,
   SEARCH_RESULT: searchResultState,
+  LOADING: loadingState,
 }

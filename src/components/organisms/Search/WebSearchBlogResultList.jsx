@@ -2,19 +2,21 @@
 import { useEffect } from 'react'
 
 //* external
-import styled from 'styled-components'
+import { keyframes, styled } from 'styled-components'
 import { useSnapshot } from 'valtio'
 
 //* internal
 import { VALTIO } from '../../../constants/valtio'
-import { MAZE_FONT } from '../../../constants'
+import { MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { BlogCard, RecommendCase, RecommendKeyword } from '../../molecules'
 import { GrayButton } from '../../atoms'
 import { searchApi } from '../../../api'
+import { Loader } from '../../../assets/images'
 
 const WebSearchBlogResultList = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   const { blogCases } = useSnapshot(VALTIO.SEARCH_RESULT)
+  const { isLoading } = useSnapshot(VALTIO.LOADING)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -28,6 +30,8 @@ const WebSearchBlogResultList = () => {
   return (
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
+      {isLoading && <LoaderImg src={Loader} alt='Loader' />}
+      {/* { TODO : 추후 총 검색 결과로 분기치기} */}
       {blogCases.length ? (
         <>
           <ResultGridDiv>
@@ -65,6 +69,27 @@ const ContainerDiv = styled.div`
   padding: 0px 110px 80px;
 `
 
+const Animation = keyframes`
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+`
+
+const LoaderImg = styled.img`
+  width: 160px;
+  height: 160px;
+  animation: ${Animation} 1.5s linear infinite;
+
+  ${MEDIA_QUERY.mobile} {
+    width: 120px;
+    height: 120px;
+  }
+`
+
 const CaseNumberDiv = styled.div`
   ${MAZE_FONT.CAPTION_LG_14B}
   padding: 24px 0px;
@@ -78,134 +103,3 @@ const ResultGridDiv = styled.div`
   gap: 20px;
   margin-bottom: 32px;
 `
-
-// const BlogList = [
-//   {
-//     id: 1,
-//     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
-//     aiContent: 'AI로 요약된 내용이 나옵니다',
-//     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-//     thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
-//     isCertified: false,
-//     isLiked: false,
-//     likesCount: 333,
-//     viewCount: 1234,
-//     categoryId: 1,
-//     categoryName: '재산범죄',
-//     subcategoryId: 1,
-//     subcategoryName: '횡령/배임',
-//     publishedAt: '2024-03-07T06:18:38.553Z',
-//   },
-//   {
-//     id: 2,
-//     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
-//     aiContent: 'AI로 요약된 내용이 나옵니다',
-//     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-//     thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
-//     isCertified: false,
-//     isLiked: false,
-//     likesCount: 333,
-//     viewCount: 1234,
-//     categoryId: 1,
-//     categoryName: '재산범죄',
-//     subcategoryId: 1,
-//     subcategoryName: '횡령/배임',
-//     publishedAt: '2024-03-07T06:18:38.553Z',
-//   },
-//   {
-//     id: 3,
-//     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
-//     aiContent: 'AI로 요약된 내용이 나옵니다',
-//     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-//     thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
-//     isCertified: false,
-//     isLiked: false,
-//     likesCount: 333,
-//     viewCount: 1234,
-//     categoryId: 1,
-//     categoryName: '재산범죄',
-//     subcategoryId: 1,
-//     subcategoryName: '횡령/배임',
-//     publishedAt: '2024-03-07T06:18:38.553Z',
-//   },
-//   {
-//     id: 4,
-//     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
-//     aiContent: 'AI로 요약된 내용이 나옵니다',
-//     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-//     thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
-//     isCertified: false,
-//     isLiked: false,
-//     likesCount: 333,
-//     viewCount: 1234,
-//     categoryId: 1,
-//     categoryName: '재산범죄',
-//     subcategoryId: 1,
-//     subcategoryName: '횡령/배임',
-//     publishedAt: '2024-03-07T06:18:38.553Z',
-//   },
-//   {
-//     id: 5,
-//     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
-//     aiContent: 'AI로 요약된 내용이 나옵니다',
-//     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-//     thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
-//     isCertified: false,
-//     isLiked: false,
-//     likesCount: 333,
-//     viewCount: 1234,
-//     categoryId: 1,
-//     categoryName: '재산범죄',
-//     subcategoryId: 1,
-//     subcategoryName: '횡령/배임',
-//     publishedAt: '2024-03-07T06:18:38.553Z',
-//   },
-//   {
-//     id: 6,
-//     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
-//     aiContent: 'AI로 요약된 내용이 나옵니다',
-//     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-//     thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
-//     isCertified: false,
-//     isLiked: false,
-//     likesCount: 333,
-//     viewCount: 1234,
-//     categoryId: 1,
-//     categoryName: '재산범죄',
-//     subcategoryId: 1,
-//     subcategoryName: '횡령/배임',
-//     publishedAt: '2024-03-07T06:18:38.553Z',
-//   },
-//   {
-//     id: 7,
-//     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
-//     aiContent: 'AI로 요약된 내용이 나옵니다',
-//     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-//     thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
-//     isCertified: false,
-//     isLiked: false,
-//     likesCount: 333,
-//     viewCount: 1234,
-//     categoryId: 1,
-//     categoryName: '재산범죄',
-//     subcategoryId: 1,
-//     subcategoryName: '횡령/배임',
-//     publishedAt: '2024-03-07T06:18:38.553Z',
-//   },
-//   {
-//     id: 8,
-//     title: '보이스피싱 인출책에 대한 검찰 단계에서 무혐의 처분을 받아낸 사례',
-//     aiContent: 'AI로 요약된 내용이 나옵니다',
-//     aiContent: '본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다본문입니다',
-//     thumbnail: 'https://d2v80xjmx68n4w.cloudfront.net/gigs/5q5xv1701939924.jpg',
-//     isCertified: false,
-//     isLiked: false,
-//     likesCount: 333,
-//     viewCount: 1234,
-//     categoryId: 1,
-//     categoryName: '재산범죄',
-//     subcategoryId: 1,
-//     subcategoryName: '횡령/배임',
-//     publishedAt: '2024-03-07T06:18:38.553Z',
-//   },
-// ]
