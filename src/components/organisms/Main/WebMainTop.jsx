@@ -10,7 +10,7 @@ import WebCategoryBox from './WebCategoryBox'
 import LegalCase from './LegalCase'
 import { VALTIO } from '../../../constants/valtio'
 
-const WebMainTop = ({ selectedCategory, onCategoryChange, selectedSubCategory, onSubCategoryChange }) => {
+const WebMainTop = () => {
   const [categoryBoxHeight, setCategoryBoxHeight] = useState(561)
   const { legalCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
 
@@ -19,15 +19,9 @@ const WebMainTop = ({ selectedCategory, onCategoryChange, selectedSubCategory, o
   }
 
   return (
-    <div style={{ position: 'relative' }}>
+    <div style={{ position: 'relative', width: '100%' }}>
       <MainGradient />
-      <WebCategoryBox
-        selectedCategory={selectedCategory}
-        onCategoryChange={onCategoryChange}
-        selectedSubCategory={selectedSubCategory}
-        onSubCategoryChange={onSubCategoryChange}
-        onBoxHeightChange={handleBoxHeightChange}
-      />
+      <WebCategoryBox onBoxHeightChange={handleBoxHeightChange} />
       <LegalCase
         categoryBoxHeight={categoryBoxHeight}
         caseInfo={'Allbarlaw Legal Case'}

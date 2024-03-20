@@ -12,11 +12,13 @@ const CategoryGridItem = ({ name, thumbnail, selectedCategory, onClick }) => {
 
   return (
     <ContainerDiv onClick={() => onClick(name)}>
-      {name !== '더보기' ? (
-        <img src={thumbnail} alt='thumbnail' style={{ width: '60px', height: '60px', borderRadius: '60px' }} />
-      ) : (
-        <SeeMoreIcon />
-      )}
+      <IconWrapperDiv>
+        {name !== '더보기' ? (
+          <img src={thumbnail} alt='thumbnail' style={{ width: '36px', height: '36px' }} />
+        ) : (
+          <SeeMoreIcon />
+        )}
+      </IconWrapperDiv>
       <CategoryItemDiv $isSelected={isSelected}>{name}</CategoryItemDiv>
     </ContainerDiv>
   )
@@ -31,6 +33,16 @@ const ContainerDiv = styled.div`
   align-items: center;
   gap: 20px;
   cursor: pointer;
+`
+
+const IconWrapperDiv = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 60px;
+  background-color: ${MAZE_COLOR.GREY50};
 `
 
 const CategoryItemDiv = styled.div`

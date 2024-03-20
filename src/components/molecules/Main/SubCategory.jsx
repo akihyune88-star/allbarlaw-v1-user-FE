@@ -3,18 +3,20 @@
 //* external
 import styled from 'styled-components'
 import { useSnapshot } from 'valtio'
+import { useNavigate } from 'react-router-dom'
 
 //* internal
-import { BREAK_POINT, MAZE_COLOR } from '../../../constants'
+import { BREAK_POINT, MAZE_COLOR, ROUTES } from '../../../constants'
 import { Button } from '../../atoms'
 import { VALTIO } from '../../../constants/valtio'
 
-const SubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryChange }) => {
-  //* TODO : 클릭하면 해당 카테고리/서브 카테고리에 맞는 사례 모음 페이지로 이동해야 함
+const SubCategory = ({ selectedCategory }) => {
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
 
-  const handleSubCategoryClick = subCategory => {
-    onSubCategoryChange(subCategory)
+  const navigate = useNavigate()
+
+  const handleSubCategoryClick = id => {
+    navigate(ROUTES.CASE_LIST, { state: id })
     VALTIO.INPUT_VALUE_RESET.isReset = true
   }
 
@@ -31,8 +33,7 @@ const SubCategory = ({ selectedCategory, selectedSubCategory, onSubCategoryChang
       {subCategories.map(subCategory => (
         <Button
           key={subCategory.subcategoryName + subCategory.id}
-          onClick={() => handleSubCategoryClick(subCategory.subcategoryName)}
-          selected={selectedSubCategory === subCategory.subcategoryName}
+          onClick={() => handleSubCategoryClick(subCategory.id)}
         >
           {subCategory.subcategoryName}
         </Button>

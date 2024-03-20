@@ -10,6 +10,7 @@ import { MobileSearchInput } from '../components/atoms'
 import { MobileRecommendationList } from '../components/molecules'
 import { MobileSearchResultList } from '../components/organisms'
 import { VALTIO } from '../constants/valtio'
+import { useBodyOverflow } from '../hooks'
 
 const MobileSearch = () => {
   const [inputValue, setInputValue] = useState('')
@@ -19,6 +20,8 @@ const MobileSearch = () => {
   const handleChangeSearchValue = value => {
     setInputValue(value)
   }
+
+  useBodyOverflow(true)
 
   return (
     <ContainerDiv>

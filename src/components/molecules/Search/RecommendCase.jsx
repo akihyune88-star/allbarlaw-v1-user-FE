@@ -36,7 +36,18 @@ const RecommendCase = ({ isBlogMobile = false }) => {
                 id={item.id}
               />
             ))
-          : VideoList.map(item => <VideoCard key={item.id} id={item.id} />)}
+          : VideoList.map(item => (
+              <VideoCard
+                key={item.id}
+                categoryName={item.categoryName}
+                subcategoryName={item.subcategoryName}
+                thumbnail={item.thumbnail}
+                isLike={item.isLiked}
+                likesCount={item.likeCount}
+                title={item.title}
+                id={item.id}
+              />
+            ))}
       </RecommendListDiv>
     </RecommendWrapperDiv>
   )

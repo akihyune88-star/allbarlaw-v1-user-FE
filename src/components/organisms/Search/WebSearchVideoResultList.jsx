@@ -13,6 +13,8 @@ import { GrayButton } from '../../atoms'
 
 const WebSearchVideoResultList = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
+  //* TODO : isSearching 여부로 로딩 컴포넌트 보여주기
+  const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -33,11 +35,13 @@ const WebSearchVideoResultList = () => {
             likesCount={item.likesCount}
             title={item.title}
             id={item.id}
+            mustHighlight
+            searchValue={searchValue}
           />
         ))}
       </ResultGridDiv>
       <GrayButton>{`동영상 더보기 (${12}/${50})`}</GrayButton>
-      {/* <RecommendKeyword />
+      {/* <RecommendKeyword style={{ marginTop: '138px' }} />
       <RecommendCase /> */}
     </ContainerDiv>
   )
@@ -71,7 +75,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',
@@ -86,7 +90,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',
@@ -101,7 +105,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',
@@ -116,7 +120,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',
@@ -131,7 +135,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',
@@ -146,7 +150,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',
@@ -161,7 +165,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',
@@ -176,7 +180,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',
@@ -191,7 +195,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',
@@ -206,7 +210,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',
@@ -221,7 +225,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',
@@ -236,7 +240,7 @@ const VideoList = [
       'https://i.ytimg.com/vi/zsihnXyBkoY/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLAYOy8Sp3KZKHcJOFVu3EE4BgJ4PQ',
     isCertified: true,
     isLiked: true,
-    likeCount: 100,
+    likesCount: 100,
     viewCount: 99,
     categoryId: 1,
     categoryName: '재산범죄',

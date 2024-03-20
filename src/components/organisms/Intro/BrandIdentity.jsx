@@ -6,7 +6,7 @@ import styled from 'styled-components'
 //* internal
 import { useMediaQuery } from '../../../hooks'
 import { MEDIA_QUERY, MAZE_FONT, MAZE_COLOR } from '../../../constants'
-import { AllBarLawLogoBig, AllBarLawLogoSuperBig } from '../../../assets/icons'
+import { AllBarLawLogoMid } from '../../../assets/icons'
 
 const BrandIdentity = () => {
   const { isMobile } = useMediaQuery()
@@ -19,7 +19,9 @@ const BrandIdentity = () => {
           올바로 로고 아이덴티티 정보를 여기에 적습니다.
         </div>
       </TextWrapperDiv>
-      <IconWrapperDiv>{isMobile ? <AllBarLawLogoBig /> : <AllBarLawLogoSuperBig />}</IconWrapperDiv>
+      <IconWrapperDiv>
+        <AllBarLawLogoMid width={isMobile ? 176 : 590} height={isMobile ? 64 : 214} />
+      </IconWrapperDiv>
     </ContainerDiv>
   )
 }

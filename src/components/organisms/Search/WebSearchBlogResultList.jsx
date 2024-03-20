@@ -13,6 +13,8 @@ import { GrayButton } from '../../atoms'
 
 const WebSearchBlogResultList = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
+  //* TODO : isSearching 여부로 로딩 컴포넌트 보여주기
+  const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -34,11 +36,13 @@ const WebSearchBlogResultList = () => {
             title={item.title}
             aiContent={item.aiContent}
             id={item.id}
+            mustHighlight
+            searchValue={searchValue}
           />
         ))}
       </ResultGridDiv>
       <GrayButton>{`블로그 더보기 (${12}/${50})`}</GrayButton>
-      {/* <RecommendKeyword />
+      {/* <RecommendKeyword style={{ marginTop: '138px' }} />
       <RecommendCase /> */}
     </ContainerDiv>
   )

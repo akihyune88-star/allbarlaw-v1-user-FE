@@ -8,7 +8,7 @@ import { useSnapshot } from 'valtio'
 
 //* internal
 import { ChevronLeftIcon, CloseCircleIcon, SearchGrayIcon } from '../../assets/icons'
-import { MAZE_COLOR, MAZE_FONT } from '../../constants'
+import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
 import { filterSpecialCharacters } from '../../Helpers'
 
@@ -79,6 +79,7 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
 export default MobileSearchInput
 
 const ContainerDiv = styled.div`
+  width: 100%;
   display: flex;
   align-items: center;
   padding: 24px 24px 24px 8px;
@@ -106,5 +107,9 @@ const Input = styled.input`
 
   &::placeholder {
     color: ${MAZE_COLOR.GREY300};
+  }
+
+  @media (max-width: ${BREAK_POINT.MOBILE_FOLD}px) {
+    width: 100%;
   }
 `

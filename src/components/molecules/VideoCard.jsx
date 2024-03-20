@@ -1,15 +1,31 @@
 //* react core
+import React, { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
 import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useSnapshot } from 'valtio'
 
 //* internal
 import LikeBox from '../atoms/LikeBox'
-import { CategoryTree } from '../atoms'
+import { CategoryTree, HighlightSearchText } from '../atoms'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
+import { VALTIO } from '../../constants/valtio'
+import { useMediaQuery } from '../../hooks'
 
-const VideoCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCount, title, id }) => {
+const VideoCard = ({
+  categoryName,
+  subcategoryName,
+  thumbnail,
+  isLiked,
+  likesCount,
+  title,
+  id,
+  mustHighlight = false,
+  searchValue = '',
+}) => {
+  const [currentSearchValue, setCurrentSearchValue] = useState(searchValue)
+  const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
 
   const clickCardHandler = e => {
@@ -24,12 +40,16 @@ const VideoCard = ({ categoryName, subcategoryName, thumbnail, isLiked, likesCou
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
         <LikeBox isLiked={isLiked} likesCount={likesCount} id={id} isBlog={false} />
       </LikeAndCategoryWrapperDiv>
-      <TitleDiv>{title}</TitleDiv>
+      <TitleDiv>
+        {mustHighlight
+          ? HighlightSearchText(currentSearchValue, title, isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B)
+          : title}
+      </TitleDiv>
     </ContainerDiv>
   )
 }
 
-export default VideoCard
+export default React.memo(VideoCard)
 
 const ContainerDiv = styled.div`
   width: 100%;
@@ -54,7 +74,6 @@ const LikeAndCategoryWrapperDiv = styled.div`
 `
 
 const TitleDiv = styled.div`
-  /* width: 90%; */
   ${MAZE_FONT.CAPTION_LG_14B}
   overflow-x: hidden;
   text-overflow: ellipsis;
