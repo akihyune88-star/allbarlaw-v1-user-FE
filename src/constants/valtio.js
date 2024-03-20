@@ -19,6 +19,8 @@ export const VALTIO = {
   RECOMMAND_CASE: recommandCaseState,
   SEARCH_VALUE: searchValueState,
   INPUT_FOCUS: inputFocusState,
+  IS_SEARCHING: isSearchingState,
+  INPUT_VALUE_RESET: inputValueResetState,
   DETAIL_CASE: detailCaseState,
   DETAIL_VIDEO: detailVideoState,
   IS_SEARCHING: isSearchingState,

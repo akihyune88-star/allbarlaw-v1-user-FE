@@ -8,6 +8,7 @@ import { AccordionMenu, WebSearchVideoResultList } from '../components/organisms
 import { PageInfo } from '../components/atoms'
 import { CaseVideoInfo } from '../assets/images'
 import { MEDIA_QUERY } from '../constants'
+import { VALTIO } from '../constants/valtio'
 import { VideoDetail } from '../components/organisms/CaseVideo'
 import { useSearchParams } from 'react-router-dom'
 import { SubCategoryDetail } from '../components/organisms/CaseList'
