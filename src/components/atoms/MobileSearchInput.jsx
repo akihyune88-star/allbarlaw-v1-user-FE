@@ -104,7 +104,6 @@ const Input = styled.input`
   outline: none;
   padding: 0;
   ${MAZE_FONT.CAPTION_LG_14M}
-
   &::placeholder {
     color: ${MAZE_COLOR.GREY300};
   }
