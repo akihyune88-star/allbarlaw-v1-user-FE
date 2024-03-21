@@ -5,8 +5,8 @@ export const searchApi = async (keyword, type = 'blog', isNextPage = false) => {
   const params = {
     keyword,
     type,
-    cursor: 0,
-    cursorId: 0,
+    cursor: '',
+    cursorId: '',
   }
   if (isNextPage) {
     params.cursor = VALTIO.SEARCH_RESULT.cursor
