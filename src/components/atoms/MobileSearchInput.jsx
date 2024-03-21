@@ -107,7 +107,6 @@ const Input = styled.input`
   &::placeholder {
     color: ${MAZE_COLOR.GREY300};
   }
-
   @media (max-width: ${BREAK_POINT.MOBILE_FOLD}px) {
     width: 100%;
   }
