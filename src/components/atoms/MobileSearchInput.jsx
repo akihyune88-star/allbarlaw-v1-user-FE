@@ -88,6 +88,7 @@ const ContainerDiv = styled.div`
 `
 
 const InputWrapperDiv = styled.div`
+  width: 90%;
   display: flex;
   align-items: center;
   padding: 16px 14px;
@@ -98,8 +99,9 @@ const InputWrapperDiv = styled.div`
 `
 
 const Input = styled.input`
+  width: 100%;
   flex: 1;
-  background-color: ${MAZE_COLOR.GREY50};
+  background-color: transparent;
   border: none;
   outline: none;
   padding: 0;
