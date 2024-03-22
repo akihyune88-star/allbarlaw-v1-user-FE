@@ -22,6 +22,7 @@ export const detailCaseState = proxy({
   title: '',
   source: '',
   aiContent: '',
+  originalContentLength: 0,
   thumbnail: '',
   lawfirmName: '',
   lawyerName: '',
