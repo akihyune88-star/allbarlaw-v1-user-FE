@@ -44,13 +44,16 @@ const ContainerDiv = styled.div`
   padding: 40px 0;
 
   ${MEDIA_QUERY.mobile} {
-    padding: 24px;
+    padding: 24px 0;
   }
 `
 
 const TextWrapDiv = styled.div`
   max-width: 700px;
   margin: 0 auto;
+  ${MEDIA_QUERY.mobile} {
+    padding: 0 24px;
+  }
 `
 
 const CategoryTextDiv = styled.div`
