@@ -1,7 +1,8 @@
 import { VALTIO } from '../constants/valtio'
 import { instance } from '.'
+import _ from 'lodash'
 
-export const searchApi = async (keyword, type = 'blog', isNextPage = false) => {
+export const searchApi = async (keyword, type = '', isNextPage = false) => {
   const params = {
     keyword,
     type,
@@ -19,7 +20,7 @@ export const searchApi = async (keyword, type = 'blog', isNextPage = false) => {
       params,
     })
 
-    console.log('data', data)
+    // console.log('data', data)
     if (isNextPage) {
       const { blogCases, videoCases, nextCursor, nextCursorId } = data
       if (type === 'blog') VALTIO.SEARCH_RESULT.blogCases.push(...blogCases)
@@ -27,12 +28,28 @@ export const searchApi = async (keyword, type = 'blog', isNextPage = false) => {
       VALTIO.SEARCH_RESULT.cursor = nextCursor
       VALTIO.SEARCH_RESULT.cursorId = nextCursorId
     } else {
-      const { blogCases, videoCases, nextCursor, nextCursorId } = data
-      if (type === 'blog') VALTIO.SEARCH_RESULT.blogCases = blogCases
-      if (type === 'video') VALTIO.SEARCH_RESULT.videoCases = videoCases
+      const {
+        blogCases,
+        videoCases,
+        nextCursor,
+        nextCursorId,
+        blogCaseCount,
+        videoCaseCount,
+        recommendedBlogCases,
+        recommendedVideoCases,
+        keywords,
+      } = data
+      VALTIO.SEARCH_RESULT.blogCaseCount = blogCaseCount
+      VALTIO.SEARCH_RESULT.videoCaseCount = videoCaseCount
+      VALTIO.SEARCH_RESULT.keywords = keywords || []
+      VALTIO.SEARCH_RESULT.recommendedBlogCases = recommendedBlogCases || []
+      VALTIO.SEARCH_RESULT.recommendedVideoCases = recommendedVideoCases || []
+      VALTIO.SEARCH_RESULT.blogCases = blogCases
+      VALTIO.SEARCH_RESULT.videoCases = videoCases
       VALTIO.SEARCH_RESULT.cursor = nextCursor
       VALTIO.SEARCH_RESULT.cursorId = nextCursorId
     }
+    VALTIO.TYPE.type = type
     VALTIO.LOADING.isLoading = false
 
     return { isSuccess: true, message: 'success' }

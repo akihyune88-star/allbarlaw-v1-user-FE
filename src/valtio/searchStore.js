@@ -17,3 +17,7 @@ export const isSearchingState = proxy({
 export const inputValueResetState = proxy({
   isReset: false,
 })
+
+export const typeState = proxy({
+  type: 'none',
+})

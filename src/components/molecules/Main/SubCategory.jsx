@@ -36,6 +36,7 @@ const SubCategory = ({ selectedCategory }) => {
       {subCategories.map(subCategory => (
         <Button
           style={{ padding: isMobile ? '8px 24px' : '12px 24px' }}
+          border={isMobile && 'none'}
           key={subCategory.subcategoryName + subCategory.id}
           onClick={() => handleSubCategoryClick(subCategory.id)}
         >

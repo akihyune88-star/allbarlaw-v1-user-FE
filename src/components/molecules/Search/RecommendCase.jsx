@@ -10,10 +10,12 @@ import { BREAK_POINT, MAZE_FONT, ROUTES } from '../../../constants'
 import { useMediaQuery } from '../../../hooks'
 import BlogCard from '../BlogCard'
 import VideoCard from '../VideoCard'
+import { VALTIO } from '../../../constants/valtio'
 
 const RecommendCase = ({ isBlogMobile = false }) => {
-  const { isMobile } = useMediaQuery()
+  const { recommendedBlogCases, recommendedVideoCases } = useSnapshot(VALTIO.SEARCH_RESULT)
 
+  const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
 
   const isBlog = isMobile ? isBlogMobile : pathname === ROUTES.CASE_LIST
@@ -23,7 +25,7 @@ const RecommendCase = ({ isBlogMobile = false }) => {
       <div style={{ ...(isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_LG_18B) }}>이런 사례는 어때요?</div>
       <RecommendListDiv $isBlog={isBlog}>
         {isBlog
-          ? BlogList.map(item => (
+          ? recommendedBlogCases.map(item => (
               <BlogCard
                 key={item.id}
                 categoryName={item.categoryName}
@@ -36,7 +38,7 @@ const RecommendCase = ({ isBlogMobile = false }) => {
                 id={item.id}
               />
             ))
-          : VideoList.map(item => (
+          : recommendedVideoCases.map(item => (
               <VideoCard
                 key={item.id}
                 categoryName={item.categoryName}
