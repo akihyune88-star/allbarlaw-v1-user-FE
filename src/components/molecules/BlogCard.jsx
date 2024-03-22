@@ -23,6 +23,7 @@ const BlogCard = ({
   id,
   mustHighlight = false,
   searchValue = '',
+  likeSubmitHandler,
 }) => {
   const [currentSearchValue, setCurrentSearchValue] = useState(searchValue)
 
@@ -37,7 +38,7 @@ const BlogCard = ({
   return (
     <ContainerDiv onClick={clickCardHandler}>
       <LikeAndCategoryWrapperDiv>
-        <LikeBox isLiked={isLiked} likesCount={likesCount} id={id} isBlog />
+        <LikeBox isLiked={isLiked} likesCount={likesCount} id={id} likeSubmitHandler={likeSubmitHandler} />
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
       </LikeAndCategoryWrapperDiv>
       <BlogWrapperDiv>

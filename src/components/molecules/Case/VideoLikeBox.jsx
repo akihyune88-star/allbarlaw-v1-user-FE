@@ -10,11 +10,11 @@ const VideoLikeBox = () => {
   const { isLiked, likesCount, id } = useSnapshot(VALTIO.DETAIL_VIDEO)
 
   const toggleLike = async () => {
-    const { isSuccess, data } = await setVideoLike(id)
+    const { isSuccess, isLiked } = await setVideoLike(id)
 
     if (isSuccess) {
-      VALTIO.DETAIL_VIDEO.isLiked = data.isLiked
-      VALTIO.DETAIL_VIDEO.likesCount = data.isLiked ? likesCount + 1 : likesCount - 1
+      VALTIO.DETAIL_VIDEO.isLiked = isLiked
+      VALTIO.DETAIL_VIDEO.likesCount = isLiked ? likesCount + 1 : likesCount - 1
     }
   }
   return (

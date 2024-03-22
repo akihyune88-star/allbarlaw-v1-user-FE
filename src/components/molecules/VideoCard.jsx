@@ -23,10 +23,10 @@ const VideoCard = ({
   id,
   mustHighlight = false,
   searchValue = '',
+  likeSubmitHandler,
 }) => {
   const { isMobile } = useMediaQuery()
   const [currentSearchValue, setCurrentSearchValue] = useState(searchValue)
-  const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
 
   const clickCardHandler = e => {
@@ -39,7 +39,7 @@ const VideoCard = ({
       <img src={thumbnail} alt='thumbnail' style={{ width: '100%', borderRadius: '12px', marginBottom: '10px' }} />
       <LikeAndCategoryWrapperDiv>
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
-        <LikeBox isLiked={isLiked} likesCount={likesCount} id={id} isBlog={false} />
+        <LikeBox isLiked={isLiked} likesCount={likesCount} id={id} likeSubmitHandler={likeSubmitHandler} />
       </LikeAndCategoryWrapperDiv>
       <TitleDiv>
         {mustHighlight
@@ -60,7 +60,9 @@ const ContainerDiv = styled.div`
   gap: 10px;
   padding: 24px;
   border-radius: 16px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0px 0px 4px rgba(0, 0, 0, 0.1),
+    0px 4px 6px rgba(0, 0, 0, 0.12);
   cursor: pointer;
 `
 
