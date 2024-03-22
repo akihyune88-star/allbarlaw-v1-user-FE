@@ -30,7 +30,7 @@ const WebSearchVideoResultList = () => {
   return (
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
-      {isLoading && <Loading webSize='140px' mobileSize='100px' style={{ marginTop: '20%', marginLeft: '45%' }} />}
+      {isLoading && <Loading webSize='140px' style={{ marginTop: '30%', marginLeft: '45%' }} />}
       {videoCaseCount > 0 ? (
         <>
           <ResultGridDiv>
@@ -49,9 +49,12 @@ const WebSearchVideoResultList = () => {
               />
             ))}
           </ResultGridDiv>
-          <GrayButton
-            onClick={clickOtherButtonHandler}
-          >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
+          {videoCases.length < videoCaseCount && (
+            <GrayButton
+              style={{ margin: '24px 0px' }}
+              onClick={clickOtherButtonHandler}
+            >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
+          )}
         </>
       ) : (
         <>

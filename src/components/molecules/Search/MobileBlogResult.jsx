@@ -1,25 +1,46 @@
 //* react core
+import { useEffect } from 'react'
 
 //* external
 import _ from 'lodash'
 import styled from 'styled-components'
+import { useSnapshot } from 'valtio'
 
 //* internal
-import { GrayButton, MobileCaseNumberInfo } from '../../atoms'
+import { GrayButton, Loading, MobileCaseNumberInfo } from '../../atoms'
 import CardList from '../CardList'
 import RecommendKeyword from './RecommendKeyword'
 import RecommendCase from './RecommendCase'
+import { VALTIO } from '../../../constants/valtio'
+import { searchApi } from '../../../api'
 
-const MobileBlogResult = ({ blogList = [], blogCaseNumber }) => {
+const MobileBlogResult = () => {
+  const { blogCaseCount, blogCases } = useSnapshot(VALTIO.SEARCH_RESULT)
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
+  const { isLoading } = useSnapshot(VALTIO.LOADING)
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    searchApi(searchValue, 'blog')
+  }, [])
+
+  const clickOtherButtonHandler = () => {
+    searchApi(searchValue, 'blog', true)
+  }
+
   return (
     <>
-      <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseNumber} isBorder={blogCaseNumber === 0} />
-      {blogCaseNumber > 0 && !_.isEmpty(blogList) ? (
+      {isLoading && <Loading mobileSize='60px' style={{ marginTop: '40%', marginLeft: '45%' }} />}
+      <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseCount} isBorder={!blogCaseCount} />
+      {blogCaseCount > 0 ? (
         <div style={{ padding: '0px 24px' }}>
-          <CardList list={blogList} type={'blog'} mustHighlight />
-          <GrayButton style={{ margin: '24px 0px' }} onClick={() => onChangeTab(1)}>{`블로그 사례 ${
-            blogCaseNumber - 3
-          }건 더보기`}</GrayButton>
+          <CardList list={blogCases} type={'blog'} mustHighlight />
+          {blogCases.length < blogCaseCount && (
+            <GrayButton
+              style={{ margin: '24px 0px' }}
+              onClick={clickOtherButtonHandler}
+            >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
+          )}
         </div>
       ) : (
         <RecommendWrapperDiv>
