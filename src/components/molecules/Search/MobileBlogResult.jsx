@@ -30,23 +30,28 @@ const MobileBlogResult = () => {
 
   return (
     <>
-      {isLoading && <Loading mobileSize='60px' style={{ marginTop: '40%', marginLeft: '45%' }} />}
-      <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseCount} isBorder={!blogCaseCount} />
-      {blogCaseCount > 0 ? (
-        <div style={{ padding: '0px 24px' }}>
-          <CardList list={blogCases} type={'blog'} mustHighlight />
-          {blogCases.length < blogCaseCount && (
-            <GrayButton
-              style={{ margin: '24px 0px' }}
-              onClick={clickOtherButtonHandler}
-            >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
-          )}
-        </div>
+      {isLoading ? (
+        <Loading mobileSize='60px' style={{ marginTop: '40%', marginLeft: '45%' }} />
       ) : (
-        <RecommendWrapperDiv>
-          <RecommendKeyword isBorder />
-          <RecommendCase isBlogMobile />
-        </RecommendWrapperDiv>
+        <>
+          <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseCount} isBorder={!blogCaseCount} />
+          {blogCaseCount > 0 ? (
+            <div style={{ padding: '0px 24px' }}>
+              <CardList list={blogCases} type={'blog'} mustHighlight />
+              {blogCases.length < blogCaseCount && (
+                <GrayButton
+                  style={{ margin: '24px 0px' }}
+                  onClick={clickOtherButtonHandler}
+                >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
+              )}
+            </div>
+          ) : (
+            <RecommendWrapperDiv>
+              <RecommendKeyword isBorder />
+              <RecommendCase isBlogMobile />
+            </RecommendWrapperDiv>
+          )}
+        </>
       )}
     </>
   )

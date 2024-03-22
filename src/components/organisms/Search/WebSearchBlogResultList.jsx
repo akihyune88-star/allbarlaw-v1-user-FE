@@ -2,16 +2,15 @@
 import { useEffect } from 'react'
 
 //* external
-import { keyframes, styled } from 'styled-components'
+import { styled } from 'styled-components'
 import { useSnapshot } from 'valtio'
 
 //* internal
 import { VALTIO } from '../../../constants/valtio'
-import { MAZE_FONT, MEDIA_QUERY } from '../../../constants'
+import { MAZE_FONT } from '../../../constants'
 import { BlogCard, RecommendCase, RecommendKeyword } from '../../molecules'
 import { GrayButton, Loading } from '../../atoms'
 import { searchApi } from '../../../api'
-import { Loader } from '../../../assets/images'
 
 const WebSearchBlogResultList = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
@@ -30,37 +29,42 @@ const WebSearchBlogResultList = () => {
   return (
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${blogCaseCount}개 검색결과`}</CaseNumberDiv>
-      {isLoading && <Loading webSize='140px' style={{ marginTop: '30%', marginLeft: '45%' }} />}
-      {blogCaseCount > 0 ? (
-        <>
-          <ResultGridDiv>
-            {blogCases.map(item => (
-              <BlogCard
-                key={item.id}
-                categoryName={item.categoryName}
-                subcategoryName={item.subcategoryName}
-                thumbnail={item.thumbnail}
-                isLike={item.isLiked}
-                likesCount={item.likesCount}
-                title={item.title}
-                aiContent={item.aiContent}
-                id={item.id}
-                mustHighlight
-                searchValue={searchValue}
-              />
-            ))}
-          </ResultGridDiv>
-          {blogCases.length < blogCaseCount && (
-            <GrayButton
-              style={{ margin: '24px 0px' }}
-              onClick={clickOtherButtonHandler}
-            >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
-          )}
-        </>
+      {isLoading ? (
+        <Loading webSize='140px' style={{ marginTop: '20%', marginLeft: '45%' }} />
       ) : (
         <>
-          <RecommendKeyword style={{ marginTop: '138px' }} />
-          <RecommendCase />
+          {blogCaseCount > 0 ? (
+            <>
+              <ResultGridDiv>
+                {blogCases.map(item => (
+                  <BlogCard
+                    key={item.id}
+                    categoryName={item.categoryName}
+                    subcategoryName={item.subcategoryName}
+                    thumbnail={item.thumbnail}
+                    isLike={item.isLiked}
+                    likesCount={item.likesCount}
+                    title={item.title}
+                    aiContent={item.aiContent}
+                    id={item.id}
+                    mustHighlight
+                    searchValue={searchValue}
+                  />
+                ))}
+              </ResultGridDiv>
+              {blogCases.length < blogCaseCount && (
+                <GrayButton
+                  style={{ margin: '24px 0px' }}
+                  onClick={clickOtherButtonHandler}
+                >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
+              )}
+            </>
+          ) : (
+            <>
+              <RecommendKeyword style={{ marginTop: '138px' }} />
+              <RecommendCase />
+            </>
+          )}
         </>
       )}
     </ContainerDiv>
