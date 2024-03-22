@@ -23,6 +23,10 @@ const MobileSearch = () => {
 
   useBodyOverflow(isInputFocused)
 
+  useEffect(() => {
+    VALTIO.SEARCH_VALUE.searchValue = ''
+  }, [])
+
   return (
     <ContainerDiv>
       <MobileSearchInput inputValue={inputValue} onChange={handleChangeSearchValue} />
