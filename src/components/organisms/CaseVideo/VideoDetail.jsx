@@ -2,7 +2,7 @@
 import { useEffect } from 'react'
 
 //* external
-import { useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import { styled } from 'styled-components'
 
 //* internal
@@ -14,8 +14,7 @@ import { Youtube } from './'
 
 const VideoDetail = () => {
   const navigate = useNavigate()
-  const [searchParams, setSearchParams] = useSearchParams()
-  const videoId = searchParams.get('video')
+  const { id: videoId } = useParams()
 
   const getVideoData = async () => {
     const { isSuccess } = await getVideoDetailApi(videoId)
@@ -26,7 +25,7 @@ const VideoDetail = () => {
   }
   useEffect(() => {
     getVideoData()
-  }, [])
+  }, [videoId])
 
   return (
     <ContainerDiv>

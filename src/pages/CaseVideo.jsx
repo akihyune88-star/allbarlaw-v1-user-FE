@@ -7,17 +7,16 @@ import { useMediaQuery } from '../hooks'
 import { AccordionMenu, WebSearchVideoResultList } from '../components/organisms'
 import { PageInfo } from '../components/atoms'
 import { CaseVideoInfo } from '../assets/images'
-import { MEDIA_QUERY } from '../constants'
+import { MEDIA_QUERY, ROUTES } from '../constants'
 import { VALTIO } from '../constants/valtio'
 import { VideoDetail } from '../components/organisms/CaseVideo'
-import { useSearchParams } from 'react-router-dom'
+import { useLocation, useParams, useSearchParams } from 'react-router-dom'
 import { SubCategoryDetail } from '../components/organisms/CaseList'
 
 const CaseVideo = () => {
   const { isSearching } = useSnapshot(VALTIO.IS_SEARCHING)
-  const [searchParams, setSearchParams] = useSearchParams()
-  const videoId = searchParams.toString()
   const { isMobile } = useMediaQuery()
+  const { id: videoId } = useParams()
 
   return (
     <>
@@ -43,7 +42,7 @@ const CaseVideo = () => {
 
 const ContainerDiv = styled.div`
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  /* grid-template-columns: 1fr 2fr; */
   grid-template-rows: repeat(2, auto);
   margin-bottom: 80px;
 

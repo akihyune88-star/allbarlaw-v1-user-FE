@@ -15,7 +15,7 @@ const AccordionItem = ({ title, content, categoryId, isActive, onClick }) => {
   const clickItemHandler = subcategoryId => {
     if (pathname === ROUTES.CASE_LIST) {
       getBlogListApi(subcategoryId)
-    } else if (pathname === ROUTES.CASE_VIDEO) {
+    } else {
       navigate(ROUTES.CASE_VIDEO, { replace: true })
       getBlogVideoApi(subcategoryId)
     }

@@ -27,7 +27,6 @@ const SubCategoryDetail = () => {
   }
 
   useEffect(() => {
-    window.scrollTo(0, 0)
     getListData()
   }, [])
 
