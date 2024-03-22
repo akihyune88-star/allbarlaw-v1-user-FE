@@ -24,6 +24,7 @@ function App() {
           <Route path={ROUTES.CASE_LIST} element={<CaseList />} />
           <Route path={`${ROUTES.CASE_LIST}/:id`} element={<BlogDetail />} />
           <Route path={ROUTES.CASE_VIDEO} element={<CaseVideo />} />
+          <Route path={`${ROUTES.CASE_VIDEO}/:id`} element={<CaseVideo />} />
           <Route path={ROUTES.INTRO} element={<Intro />} />
           <Route path='*' element={<Navigate to='/' />} />
         </Routes>
