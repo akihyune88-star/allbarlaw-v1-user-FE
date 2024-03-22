@@ -49,6 +49,7 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
     if (event.key === 'Enter') {
       if (inputValue.trim() !== '') {
         VALTIO.INPUT_FOCUS.isInputFocused = false
+        event.target.blur()
       }
     }
   }

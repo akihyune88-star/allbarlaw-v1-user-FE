@@ -30,23 +30,28 @@ const MobileVideoResult = () => {
 
   return (
     <>
-      {isLoading && <Loading mobileSize='60px' style={{ marginTop: '40%', marginLeft: '45%' }} />}
-      <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseCount} isBorder={!videoCaseCount} />
-      {videoCaseCount > 0 ? (
-        <div style={{ padding: '0px 24px' }}>
-          <CardList list={videoCases} type={'video'} mustHighlight />
-          {videoCases.length < videoCaseCount && (
-            <GrayButton
-              style={{ margin: '24px 0px' }}
-              onClick={clickOtherButtonHandler}
-            >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
-          )}
-        </div>
+      {isLoading ? (
+        <Loading mobileSize='60px' style={{ marginTop: '40%', marginLeft: '45%' }} />
       ) : (
-        <RecommendWrapperDiv>
-          <RecommendKeyword isBorder />
-          <RecommendCase />
-        </RecommendWrapperDiv>
+        <>
+          <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseCount} isBorder={!videoCaseCount} />
+          {videoCaseCount > 0 ? (
+            <div style={{ padding: '0px 24px' }}>
+              <CardList list={videoCases} type={'video'} mustHighlight />
+              {videoCases.length < videoCaseCount && (
+                <GrayButton
+                  style={{ margin: '24px 0px' }}
+                  onClick={clickOtherButtonHandler}
+                >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
+              )}
+            </div>
+          ) : (
+            <RecommendWrapperDiv>
+              <RecommendKeyword isBorder />
+              <RecommendCase />
+            </RecommendWrapperDiv>
+          )}
+        </>
       )}
     </>
   )
