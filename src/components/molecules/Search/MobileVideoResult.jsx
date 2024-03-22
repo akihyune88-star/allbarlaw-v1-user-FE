@@ -3,23 +3,36 @@
 //* external
 import _ from 'lodash'
 import styled from 'styled-components'
+import { useSnapshot } from 'valtio'
 
 //* internal
-import { GrayButton, MobileCaseNumberInfo } from '../../atoms'
+import { GrayButton, Loading, MobileCaseNumberInfo } from '../../atoms'
 import CardList from '../CardList'
 import RecommendKeyword from './RecommendKeyword'
 import RecommendCase from './RecommendCase'
+import { VALTIO } from '../../../constants/valtio'
+import { searchApi } from '../../../api'
 
-const MobileVideoResult = ({ videoList = [], videoCaseNumber }) => {
+const MobileVideoResult = () => {
+  const { videoCaseCount, videoCases } = useSnapshot(VALTIO.SEARCH_RESULT)
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
+  const { isLoading } = useSnapshot(VALTIO.LOADING)
+
+  const clickOtherButtonHandler = () => {
+    searchApi(searchValue, 'video', true)
+  }
+
   return (
     <>
-      <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseNumber} isBorder={videoCaseNumber === 0} />
-      {videoCaseNumber > 0 && !_.isEmpty(videoList) ? (
+      {isLoading && <Loading mobileSize='60px' style={{ marginTop: '40%', marginLeft: '45%' }} />}
+      <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseCount} isBorder={!videoCaseCount} />
+      {videoCaseCount > 0 && !_.isEmpty(videoCases) ? (
         <div style={{ padding: '0px 24px' }}>
-          <CardList list={videoList} type={'video'} mustHighlight />
-          <GrayButton style={{ margin: '24px 0px' }} onClick={() => onChangeTab(2)}>{`동영상 사례 ${
-            videoCaseNumber - 3
-          }건 더보기`}</GrayButton>
+          <CardList list={videoCases} type={'video'} mustHighlight />
+          <GrayButton
+            style={{ margin: '24px 0px' }}
+            onClick={clickOtherButtonHandler}
+          >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
         </div>
       ) : (
         <RecommendWrapperDiv>
