@@ -1,4 +1,5 @@
 //* react core
+import { useEffect } from 'react'
 
 //* external
 import _ from 'lodash'
@@ -13,6 +14,10 @@ import { VALTIO } from '../../../constants/valtio'
 const MobileTotalResult = ({ onChangeTab }) => {
   const { blogCaseCount, blogCases, videoCaseCount, videoCases } = useSnapshot(VALTIO.SEARCH_RESULT)
   const { isLoading } = useSnapshot(VALTIO.LOADING)
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
 
   return (
     <>

@@ -50,9 +50,12 @@ const WebSearchBlogResultList = () => {
               />
             ))}
           </ResultGridDiv>
-          <GrayButton
-            onClick={clickOtherButtonHandler}
-          >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
+          {blogCases.length < blogCaseCount && (
+            <GrayButton
+              style={{ margin: '24px 0px' }}
+              onClick={clickOtherButtonHandler}
+            >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
+          )}
         </>
       ) : (
         <>
