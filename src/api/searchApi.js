@@ -1,7 +1,7 @@
 import { VALTIO } from '../constants/valtio'
 import { instance } from '.'
 
-export const searchApi = async (keyword, type = 'blog', isNextPage = false) => {
+export const searchApi = async (keyword, type = '', isNextPage = false) => {
   const params = {
     keyword,
     type,
