@@ -30,9 +30,7 @@ const WebSearchBlogResultList = () => {
   return (
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${blogCaseCount}개 검색결과`}</CaseNumberDiv>
-      <div style={{ justifyContent: 'center', alignContent: 'center', width: '100%' }}>
-        {isLoading && <Loading webSize='140px' mobileSize='100px' style={{ marginTop: '20%', marginLeft: '45%' }} />}
-      </div>
+      {isLoading && <Loading webSize='140px' style={{ marginTop: '30%', marginLeft: '45%' }} />}
       {blogCaseCount > 0 ? (
         <>
           <ResultGridDiv>
