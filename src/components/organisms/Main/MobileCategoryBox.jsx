@@ -8,7 +8,7 @@ import { MAZE_COLOR } from '../../../constants'
 import { InfoTextBox } from '../../atoms'
 import { MobileCategoryGrid } from '../../molecules'
 
-const MobileCategoryBox = ({ selectedCategory, onCategoryChange, selectedSubCategory, onSubCategoryChange }) => {
+const MobileCategoryBox = () => {
   return (
     <ContainerDiv>
       <InfoTextBox
@@ -16,15 +16,8 @@ const MobileCategoryBox = ({ selectedCategory, onCategoryChange, selectedSubCate
         caseInfo={'All in Allbarlaw'}
         description={'어떤 사례를 찾으시나요?'}
         style={{ marginBottom: '24px' }}
-        isMobile
       />
-      <MobileCategoryGrid
-        selectedCategory={selectedCategory}
-        onCategoryChange={onCategoryChange}
-        selectedSubCategory={selectedSubCategory}
-        onSubCategoryChange={onSubCategoryChange}
-        isMobile
-      />
+      <MobileCategoryGrid />
     </ContainerDiv>
   )
 }
