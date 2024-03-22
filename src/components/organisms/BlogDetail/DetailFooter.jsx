@@ -59,11 +59,12 @@ const Button = styled.button`
   padding: 8px 12px;
 
   ${MEDIA_QUERY.mobile} {
+    font-size: 18px;
     position: fixed;
     left: 0;
     bottom: 0;
     width: 100%;
-    padding: 8px 0;
+    padding: 22.5px 0;
     border-radius: 0px;
   }
 `
