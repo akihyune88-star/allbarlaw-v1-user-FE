@@ -49,9 +49,12 @@ const WebSearchVideoResultList = () => {
               />
             ))}
           </ResultGridDiv>
-          <GrayButton
-            onClick={clickOtherButtonHandler}
-          >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
+          {videoCases.length < videoCaseCount && (
+            <GrayButton
+              style={{ margin: '24px 0px' }}
+              onClick={clickOtherButtonHandler}
+            >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
+          )}
         </>
       ) : (
         <>

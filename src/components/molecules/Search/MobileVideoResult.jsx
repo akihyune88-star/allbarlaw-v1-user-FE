@@ -1,4 +1,5 @@
 //* react core
+import { useEffect } from 'react'
 
 //* external
 import _ from 'lodash'
@@ -22,6 +23,10 @@ const MobileVideoResult = () => {
     searchApi(searchValue, 'video', true)
   }
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
     <>
       {isLoading && <Loading mobileSize='60px' style={{ marginTop: '40%', marginLeft: '45%' }} />}
@@ -29,10 +34,12 @@ const MobileVideoResult = () => {
       {videoCaseCount > 0 && !_.isEmpty(videoCases) ? (
         <div style={{ padding: '0px 24px' }}>
           <CardList list={videoCases} type={'video'} mustHighlight />
-          <GrayButton
-            style={{ margin: '24px 0px' }}
-            onClick={clickOtherButtonHandler}
-          >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
+          {videoCases.length < videoCaseCount && (
+            <GrayButton
+              style={{ margin: '24px 0px' }}
+              onClick={clickOtherButtonHandler}
+            >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
+          )}
         </div>
       ) : (
         <RecommendWrapperDiv>

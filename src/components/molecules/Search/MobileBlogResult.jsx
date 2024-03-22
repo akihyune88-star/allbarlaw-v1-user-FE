@@ -1,4 +1,5 @@
 //* react core
+import { useEffect } from 'react'
 
 //* external
 import _ from 'lodash'
@@ -22,6 +23,10 @@ const MobileBlogResult = () => {
     searchApi(searchValue, 'blog', true)
   }
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [])
+
   return (
     <>
       {isLoading && <Loading mobileSize='60px' style={{ marginTop: '40%', marginLeft: '45%' }} />}
@@ -29,10 +34,12 @@ const MobileBlogResult = () => {
       {blogCaseCount > 0 && !_.isEmpty(blogCases) ? (
         <div style={{ padding: '0px 24px' }}>
           <CardList list={blogCases} type={'blog'} mustHighlight />
-          <GrayButton
-            style={{ margin: '24px 0px' }}
-            onClick={clickOtherButtonHandler}
-          >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
+          {blogCases.length < blogCaseCount && (
+            <GrayButton
+              style={{ margin: '24px 0px' }}
+              onClick={clickOtherButtonHandler}
+            >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
+          )}
         </div>
       ) : (
         <RecommendWrapperDiv>
