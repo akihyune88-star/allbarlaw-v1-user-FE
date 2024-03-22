@@ -16,7 +16,6 @@ const MobileSearchResultList = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    searchApi(searchValue, '')
   }, [searchValue])
 
   const handleChangeTab = tab => {

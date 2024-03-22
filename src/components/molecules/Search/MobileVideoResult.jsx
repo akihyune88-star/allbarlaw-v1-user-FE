@@ -19,19 +19,20 @@ const MobileVideoResult = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   const { isLoading } = useSnapshot(VALTIO.LOADING)
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    searchApi(searchValue, 'video')
+  }, [])
+
   const clickOtherButtonHandler = () => {
     searchApi(searchValue, 'video', true)
   }
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
 
   return (
     <>
       {isLoading && <Loading mobileSize='60px' style={{ marginTop: '40%', marginLeft: '45%' }} />}
       <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseCount} isBorder={!videoCaseCount} />
-      {videoCaseCount > 0 && !_.isEmpty(videoCases) ? (
+      {videoCaseCount > 0 ? (
         <div style={{ padding: '0px 24px' }}>
           <CardList list={videoCases} type={'video'} mustHighlight />
           {videoCases.length < videoCaseCount && (

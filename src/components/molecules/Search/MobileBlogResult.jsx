@@ -19,19 +19,20 @@ const MobileBlogResult = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   const { isLoading } = useSnapshot(VALTIO.LOADING)
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+    searchApi(searchValue, 'blog')
+  }, [])
+
   const clickOtherButtonHandler = () => {
     searchApi(searchValue, 'blog', true)
   }
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [])
 
   return (
     <>
       {isLoading && <Loading mobileSize='60px' style={{ marginTop: '40%', marginLeft: '45%' }} />}
       <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseCount} isBorder={!blogCaseCount} />
-      {blogCaseCount > 0 && !_.isEmpty(blogCases) ? (
+      {blogCaseCount > 0 ? (
         <div style={{ padding: '0px 24px' }}>
           <CardList list={blogCases} type={'blog'} mustHighlight />
           {blogCases.length < blogCaseCount && (

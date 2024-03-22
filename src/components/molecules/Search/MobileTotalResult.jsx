@@ -10,13 +10,16 @@ import { GrayButton, Loading, MobileCaseNumberInfo } from '../../atoms'
 import CardList from '../CardList'
 import RecommendKeyword from './RecommendKeyword'
 import { VALTIO } from '../../../constants/valtio'
+import { searchApi } from '../../../api'
 
 const MobileTotalResult = ({ onChangeTab }) => {
   const { blogCaseCount, blogCases, videoCaseCount, videoCases } = useSnapshot(VALTIO.SEARCH_RESULT)
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   const { isLoading } = useSnapshot(VALTIO.LOADING)
 
   useEffect(() => {
     window.scrollTo(0, 0)
+    searchApi(searchValue, '')
   }, [])
 
   return (
