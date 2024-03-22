@@ -15,7 +15,7 @@ import { Loader } from '../../../assets/images'
 
 const WebSearchVideoResultList = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
-  const { videoCases } = useSnapshot(VALTIO.SEARCH_RESULT)
+  const { videoCases, videoCaseCount } = useSnapshot(VALTIO.SEARCH_RESULT)
   const { isLoading } = useSnapshot(VALTIO.LOADING)
 
   useEffect(() => {
@@ -30,9 +30,8 @@ const WebSearchVideoResultList = () => {
   return (
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
-      {/* { TODO : 추후 총 검색 결과로 분기치기} */}
-      {isLoading && <Loading webSize='140px' mobileSize='100px' />}
-      {videoCases.length ? (
+      {isLoading && <Loading webSize='140px' mobileSize='100px' style={{ marginTop: '20%', marginLeft: '45%' }} />}
+      {videoCaseCount > 0 ? (
         <>
           <ResultGridDiv>
             {videoCases.map(item => (
@@ -50,12 +49,14 @@ const WebSearchVideoResultList = () => {
               />
             ))}
           </ResultGridDiv>
-          <GrayButton onClick={clickOtherButtonHandler}>{`동영상 더보기 (${videoCases.length}/${50})`}</GrayButton>
+          <GrayButton
+            onClick={clickOtherButtonHandler}
+          >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
         </>
       ) : (
         <>
-          {/* <RecommendKeyword style={{ marginTop: '138px' }} />
-          <RecommendCase /> */}
+          <RecommendKeyword style={{ marginTop: '138px' }} />
+          <RecommendCase />
         </>
       )}
     </ContainerDiv>

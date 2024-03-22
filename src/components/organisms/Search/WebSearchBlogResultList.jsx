@@ -15,7 +15,7 @@ import { Loader } from '../../../assets/images'
 
 const WebSearchBlogResultList = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
-  const { blogCases } = useSnapshot(VALTIO.SEARCH_RESULT)
+  const { blogCases, blogCaseCount } = useSnapshot(VALTIO.SEARCH_RESULT)
   const { isLoading } = useSnapshot(VALTIO.LOADING)
 
   useEffect(() => {
@@ -29,12 +29,11 @@ const WebSearchBlogResultList = () => {
 
   return (
     <ContainerDiv>
-      <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
+      <CaseNumberDiv>{`총 ${blogCaseCount}개 검색결과`}</CaseNumberDiv>
       <div style={{ justifyContent: 'center', alignContent: 'center', width: '100%' }}>
-        {isLoading && <Loading webSize='140px' mobileSize='100px' />}
+        {isLoading && <Loading webSize='140px' mobileSize='100px' style={{ marginTop: '20%', marginLeft: '45%' }} />}
       </div>
-      {/* { TODO : 추후 총 검색 결과로 분기치기} */}
-      {blogCases.length ? (
+      {blogCaseCount > 0 ? (
         <>
           <ResultGridDiv>
             {blogCases.map(item => (
@@ -53,12 +52,14 @@ const WebSearchBlogResultList = () => {
               />
             ))}
           </ResultGridDiv>
-          <GrayButton onClick={clickOtherButtonHandler}>{`블로그 더보기 (${blogCases.length}/${50})`}</GrayButton>
+          <GrayButton
+            onClick={clickOtherButtonHandler}
+          >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
         </>
       ) : (
         <>
-          {/* <RecommendKeyword style={{ marginTop: '138px' }} />
-          <RecommendCase /> */}
+          <RecommendKeyword style={{ marginTop: '138px' }} />
+          <RecommendCase />
         </>
       )}
     </ContainerDiv>
