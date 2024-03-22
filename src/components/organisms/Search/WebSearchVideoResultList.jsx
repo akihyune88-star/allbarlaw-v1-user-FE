@@ -2,16 +2,15 @@
 import { useEffect } from 'react'
 
 //* external
-import { keyframes, styled } from 'styled-components'
+import { styled } from 'styled-components'
 import { useSnapshot } from 'valtio'
 
 //* internal
 import { VALTIO } from '../../../constants/valtio'
-import { MAZE_FONT, MEDIA_QUERY } from '../../../constants'
+import { MAZE_FONT } from '../../../constants'
 import { RecommendCase, RecommendKeyword, VideoCard } from '../../molecules'
 import { GrayButton, Loading } from '../../atoms'
 import { searchApi } from '../../../api'
-import { Loader } from '../../../assets/images'
 
 const WebSearchVideoResultList = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
@@ -30,36 +29,41 @@ const WebSearchVideoResultList = () => {
   return (
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
-      {isLoading && <Loading webSize='140px' style={{ marginTop: '30%', marginLeft: '45%' }} />}
-      {videoCaseCount > 0 ? (
-        <>
-          <ResultGridDiv>
-            {videoCases.map(item => (
-              <VideoCard
-                key={item.id}
-                categoryName={item.categoryName}
-                subcategoryName={item.subcategoryName}
-                thumbnail={item.thumbnail}
-                isLiked={item.isLiked}
-                likesCount={item.likesCount}
-                title={item.title}
-                id={item.id}
-                mustHighlight
-                searchValue={searchValue}
-              />
-            ))}
-          </ResultGridDiv>
-          {videoCases.length < videoCaseCount && (
-            <GrayButton
-              style={{ margin: '24px 0px' }}
-              onClick={clickOtherButtonHandler}
-            >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
-          )}
-        </>
+      {isLoading ? (
+        <Loading webSize='140px' style={{ marginTop: '20%', marginLeft: '45%' }} />
       ) : (
         <>
-          <RecommendKeyword style={{ marginTop: '138px' }} />
-          <RecommendCase />
+          {videoCaseCount > 0 ? (
+            <>
+              <ResultGridDiv>
+                {videoCases.map(item => (
+                  <VideoCard
+                    key={item.id}
+                    categoryName={item.categoryName}
+                    subcategoryName={item.subcategoryName}
+                    thumbnail={item.thumbnail}
+                    isLiked={item.isLiked}
+                    likesCount={item.likesCount}
+                    title={item.title}
+                    id={item.id}
+                    mustHighlight
+                    searchValue={searchValue}
+                  />
+                ))}
+              </ResultGridDiv>
+              {videoCases.length < videoCaseCount && (
+                <GrayButton
+                  style={{ margin: '24px 0px' }}
+                  onClick={clickOtherButtonHandler}
+                >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
+              )}
+            </>
+          ) : (
+            <>
+              <RecommendKeyword style={{ marginTop: '138px' }} />
+              <RecommendCase />
+            </>
+          )}
         </>
       )}
     </ContainerDiv>
