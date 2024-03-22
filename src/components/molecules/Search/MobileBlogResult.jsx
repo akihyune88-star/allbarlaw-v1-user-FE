@@ -21,9 +21,6 @@ const MobileBlogResult = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0)
-    window.addEventListener('keyboardDidHide', () => {
-      window.setTimeout(scrollToTopFn, 100)
-    })
     searchApi(searchValue, 'blog')
   }, [])
 
