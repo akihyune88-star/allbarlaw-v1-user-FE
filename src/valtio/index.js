@@ -5,6 +5,7 @@ import { recommandCaseState } from './recommandCaseStore'
 import { searchValueState, inputFocusState, isSearchingState, inputValueResetState } from './searchStore'
 import { searchResultState } from './searchResultStore'
 import { loadingState } from './loadingStore'
+import { typeState } from './typeStore'
 
 export {
   categoryState,
@@ -19,4 +20,5 @@ export {
   inputValueResetState,
   searchResultState,
   loadingState,
+  typeState,
 }

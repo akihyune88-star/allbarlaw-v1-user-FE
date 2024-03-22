@@ -11,7 +11,7 @@ export const searchApi = async (keyword, type = '', isNextPage = false) => {
   if (isNextPage) {
     params.cursor = VALTIO.SEARCH_RESULT.cursor
     params.cursorId = VALTIO.SEARCH_RESULT.cursorId
-  }
+  } else if (keyword === VALTIO.SEARCH_VALUE.searchValue && type === VALTIO.TYPE.type && !isNextPage) return
 
   try {
     VALTIO.LOADING.isLoading = true
@@ -19,7 +19,7 @@ export const searchApi = async (keyword, type = '', isNextPage = false) => {
       params,
     })
 
-    console.log('data', data)
+    // console.log('data', data)
     if (isNextPage) {
       const { blogCases, videoCases, nextCursor, nextCursorId } = data
       if (type === 'blog') VALTIO.SEARCH_RESULT.blogCases.push(...blogCases)
@@ -33,6 +33,7 @@ export const searchApi = async (keyword, type = '', isNextPage = false) => {
       VALTIO.SEARCH_RESULT.cursor = nextCursor
       VALTIO.SEARCH_RESULT.cursorId = nextCursorId
     }
+    VALTIO.TYPE.type = type
     VALTIO.LOADING.isLoading = false
 
     return { isSuccess: true, message: 'success' }
