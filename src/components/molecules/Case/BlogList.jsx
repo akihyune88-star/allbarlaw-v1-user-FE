@@ -8,6 +8,7 @@ import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { getBlogListApi, getBlogVideoApi } from '../../../api'
 import { useParamValtio } from '../../../hooks'
 import VideoCard from '../VideoCard'
+import { setBlogLikeHandler, setVideoLikeHandler } from '../../../Helpers'
 
 const BlogList = () => {
   const { pathname } = useLocation()
@@ -24,7 +25,7 @@ const BlogList = () => {
       getBlogVideoApi(subcategoryId, sort, true)
     }
   }
-  // console.log('blogCases', blogCases)
+
   return (
     <ContainerDiv $isBlog={isBlog}>
       {blogCases.map(item =>
@@ -39,6 +40,7 @@ const BlogList = () => {
             title={item.title}
             aiContent={item.aiContent}
             id={item.id}
+            likeSubmitHandler={setBlogLikeHandler}
           />
         ) : (
           <VideoCard
@@ -50,6 +52,7 @@ const BlogList = () => {
             likesCount={item.likesCount}
             title={item.title}
             id={item.id}
+            likeSubmitHandler={setVideoLikeHandler}
           />
         )
       )}

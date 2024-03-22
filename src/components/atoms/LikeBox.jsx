@@ -7,16 +7,11 @@ import styled from 'styled-components'
 //* internal
 import { HeartIconSmall } from '../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT } from '../../constants'
-import { setBlogLike, setVideoLike } from '../../api'
 
-const LikeBox = ({ isLiked, likesCount, id, isBlog }) => {
+const LikeBox = ({ isLiked, likesCount, id, likeSubmitHandler }) => {
   const toggleLike = async e => {
     e.stopPropagation()
-    if (isBlog) {
-      setBlogLike(id)
-    } else {
-      setVideoLike(id)
-    }
+    likeSubmitHandler(id)
   }
   return (
     <ContainerButton onClick={toggleLike}>

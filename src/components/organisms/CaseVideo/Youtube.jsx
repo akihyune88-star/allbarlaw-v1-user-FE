@@ -42,6 +42,11 @@ const Youtube = () => {
     }
   }
 
+  const openVideoLink = () => {
+    // window.open(channelSource, '_blank')
+    window.open('https://www.youtube.com/', '_blank')
+  }
+
   return (
     <div>
       <VideoInfoWrapDiv>
@@ -79,11 +84,7 @@ const Youtube = () => {
           </div>
         </TextWrapDiv>
         {isMobile && <p style={{ ...MAZE_FONT.CAPTION_SM_12M, marginBottom: 4 }}>{channelDescription}</p>}
-        <Button
-          onClick={() => window.open(channelSource, '_blank')}
-          selected
-          style={{ fontSize: 14, whiteSpace: 'nowrap' }}
-        >
+        <Button onClick={openVideoLink} selected style={{ fontSize: 14, whiteSpace: 'nowrap' }}>
           채널 바로가기
         </Button>
       </ChannelInfoWrapDiv>

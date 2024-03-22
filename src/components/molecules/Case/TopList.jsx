@@ -7,6 +7,7 @@ import { useParamValtio } from '../../../hooks'
 import { MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import BlogCard from '../BlogCard'
 import VideoCard from '../VideoCard'
+import { setBlogLikeHandler, setVideoLikeHandler } from '../../../Helpers'
 
 const Top3List = () => {
   const { pathname } = useLocation()
@@ -29,6 +30,7 @@ const Top3List = () => {
                 title={item.title}
                 aiContent={item.aiContent}
                 id={item.id}
+                likeSubmitHandler={setBlogLikeHandler}
               />
             ))
           : pickCases.map(item => (
@@ -41,6 +43,7 @@ const Top3List = () => {
                 likesCount={item.likesCount}
                 title={item.title}
                 id={item.id}
+                likeSubmitHandler={setVideoLikeHandler}
               />
             ))}
       </InnerContainerDiv>

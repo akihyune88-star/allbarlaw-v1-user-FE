@@ -14,11 +14,11 @@ const DetailLikeBox = () => {
   const { isMobile } = useMediaQuery()
 
   const toggleLike = async () => {
-    const { isSuccess, data } = await setBlogLike(id)
+    const { isSuccess, isLiked } = await setBlogLike(id)
 
     if (isSuccess) {
-      VALTIO.DETAIL_CASE.isLiked = data.isLiked
-      VALTIO.DETAIL_CASE.likesCount = data.isLiked ? likesCount + 1 : likesCount - 1
+      VALTIO.DETAIL_CASE.isLiked = isLiked
+      VALTIO.DETAIL_CASE.likesCount = isLiked ? likesCount + 1 : likesCount - 1
     }
   }
 

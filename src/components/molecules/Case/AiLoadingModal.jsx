@@ -9,9 +9,12 @@ import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { AllBarLawLogoMid, CloseIcon } from '../../../assets/icons'
 import { useMediaQuery } from '../../../hooks'
 import Loading from '../../atoms/Loading'
+import { useSnapshot } from 'valtio'
+import { VALTIO } from '../../../constants/valtio'
 
 const AiLoadingModal = ({ setIsLoading }) => {
   const { isMobile } = useMediaQuery()
+  const { originalContentLength, aiContent } = useSnapshot(VALTIO.DETAIL_CASE)
 
   const modalClose = () => {
     setIsLoading(false)
@@ -26,6 +29,10 @@ const AiLoadingModal = ({ setIsLoading }) => {
       clearTimeout(modalAutoClose)
     }
   }, [])
+
+  const addCommas = number => {
+    return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
+  }
   return (
     <>
       <BackgroundDiv />
@@ -44,8 +51,8 @@ const AiLoadingModal = ({ setIsLoading }) => {
         <AllBarLawLogoMid color={MAZE_COLOR.MAIN_GREEN} />
         <LogoTextP>당신의 억울함, 올바로!</LogoTextP>
         <p style={MAZE_FONT.CAPTION_LG_14B}>
-          전체 <span style={{ color: MAZE_COLOR.RED }}>3,251자</span>에서{' '}
-          <span style={{ color: MAZE_COLOR.RED }}>350자</span>로 요약하고 있습니다.
+          전체 <span style={{ color: MAZE_COLOR.RED }}>{addCommas(originalContentLength)}자</span>에서{' '}
+          <span style={{ color: MAZE_COLOR.RED }}>{addCommas(aiContent.length)}자</span>로 요약하고 있습니다.
         </p>
         <AnalyzingTextP>블로그 사례 AI 분석 중...</AnalyzingTextP>
         <Loading webSize='160px' mobileSize='120px' />
