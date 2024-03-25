@@ -22,11 +22,11 @@ const HeaderMenuList = () => {
   }
 
   const checkSelected = (id, route) => {
-    if (id < 2) {
+    if (id === 0 || id === 3) {
       return window.location.pathname === route
-    } else if (id === 2) {
+    } else if (id === 1) {
       return window.location.pathname.includes(ROUTES.CASE_LIST)
-    } else if (id === 3) {
+    } else if (id === 2) {
       return window.location.pathname.includes(ROUTES.CASE_VIDEO)
     }
   }
