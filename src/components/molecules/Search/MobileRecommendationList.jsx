@@ -1,9 +1,9 @@
 //* react core
+import { useEffect, useState } from 'react'
 
 //* external
 import _ from 'lodash'
 import styled from 'styled-components'
-import { useSnapshot } from 'valtio'
 
 //* internal
 import { MAZE_FONT } from '../../../constants'
@@ -11,22 +11,28 @@ import { HighlightSearchText } from '../../atoms'
 import { VALTIO } from '../../../constants/valtio'
 import { filterKeywords } from '../../../Helpers'
 
-const MobileRecommendationList = ({ onChange }) => {
-  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
-
-  const filterdKeywords = filterKeywords(searchValue)
+const MobileRecommendationList = ({ inputValue, onChange }) => {
+  const [filterdKeywords, setFilterdKeywords] = useState([])
 
   const handleClick = keyword => {
     onChange(keyword)
     VALTIO.INPUT_FOCUS.isInputFocused = false
   }
 
+  useEffect(() => {
+    if (inputValue.trim() === '') {
+      setFilterdKeywords([])
+    } else {
+      setFilterdKeywords(filterKeywords(inputValue))
+    }
+  }, [inputValue])
+
   return (
     <ContainerDiv>
-      {!_.isEmpty(searchValue.trim()) &&
+      {inputValue.length > 0 &&
         filterdKeywords.map((item, index) => (
           <ItemDiv key={index} onClick={() => handleClick(item)}>
-            {HighlightSearchText(searchValue, item, MAZE_FONT.CAPTION_LG_14M)}
+            {HighlightSearchText(inputValue, item, MAZE_FONT.CAPTION_LG_14M)}
           </ItemDiv>
         ))}
     </ContainerDiv>
