@@ -22,7 +22,7 @@ const MobileVideoResult = () => {
   useEffect(() => {
     window.scrollTo(0, 0)
     searchApi(searchValue, 'video')
-  }, [])
+  }, [searchValue])
 
   const clickOtherButtonHandler = () => {
     searchApi(searchValue, 'video', true)

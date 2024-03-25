@@ -22,7 +22,7 @@ const MobileBlogResult = () => {
   useEffect(() => {
     window.scrollTo(0, 0)
     searchApi(searchValue, 'blog')
-  }, [])
+  }, [searchValue])
 
   const clickOtherButtonHandler = () => {
     searchApi(searchValue, 'blog', true)
