@@ -2,6 +2,7 @@
 import { useEffect } from 'react'
 
 //* external
+import _ from 'lodash'
 import { styled } from 'styled-components'
 import { useSnapshot } from 'valtio'
 
@@ -30,10 +31,10 @@ const WebSearchBlogResultList = () => {
     <ContainerDiv>
       <CaseNumberDiv>{`총 ${blogCaseCount}개 검색결과`}</CaseNumberDiv>
       {isLoading ? (
-        <Loading webSize='140px' style={{ marginTop: '20%', marginLeft: '45%' }} />
+        <Loading webSize='140px' style={{ marginTop: '15%', marginLeft: '45%' }} />
       ) : (
         <>
-          {blogCaseCount > 0 ? (
+          {blogCaseCount > 0 && !_.isEmpty(blogCases) && (
             <>
               <ResultGridDiv>
                 {blogCases.map(item => (
@@ -59,7 +60,8 @@ const WebSearchBlogResultList = () => {
                 >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
               )}
             </>
-          ) : (
+          )}
+          {!blogCaseCount && _.isEmpty(blogCases) && (
             <>
               <RecommendKeyword style={{ marginTop: '138px' }} />
               <RecommendCase />
