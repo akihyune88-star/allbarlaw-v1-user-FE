@@ -1,9 +1,9 @@
 //* react core
 import { useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
 
 //* external
 import styled from 'styled-components'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 //* internal
 import { SearchInput } from '../atoms'
@@ -29,6 +29,10 @@ const Header = () => {
     navigate(ROUTES.SEARCHMOBILE)
   }
 
+  const handleLogoClick = () => {
+    navigate(ROUTES.MAIN)
+  }
+
   if (location.pathname === ROUTES.SEARCHMOBILE) return null
 
   return (
@@ -37,13 +41,19 @@ const Header = () => {
         <>
           {isMobileMenuOpen && <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />}
           <MenuIcon onClick={handleMenuOpen} style={{ cursor: 'pointer' }} />
-          <AllBarLawLogoMid width={74} height={26} color={MAZE_COLOR.MAIN_GREEN} />
+          <AllBarLawLogoMid
+            style={{ cursor: 'pointer' }}
+            width={74}
+            height={26}
+            color={MAZE_COLOR.MAIN_GREEN}
+            onClick={handleLogoClick}
+          />
           <SearchGrayIcon style={{ cursor: 'pointer' }} onClick={handleSearchIconClick} />
         </>
       ) : (
         <>
           <LeftWrapperDiv>
-            <AllBarLawLogoMid color={MAZE_COLOR.MAIN_GREEN} />
+            <AllBarLawLogoMid style={{ cursor: 'pointer' }} color={MAZE_COLOR.MAIN_GREEN} onClick={handleLogoClick} />
             <HeaderMenuList />
           </LeftWrapperDiv>
           <SearchInput />

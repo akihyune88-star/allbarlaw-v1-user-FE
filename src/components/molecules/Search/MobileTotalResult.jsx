@@ -20,7 +20,7 @@ const MobileTotalResult = ({ onChangeTab }) => {
   useEffect(() => {
     window.scrollTo(0, 0)
     searchApi(searchValue, '')
-  }, [])
+  }, [searchValue])
 
   return (
     <>

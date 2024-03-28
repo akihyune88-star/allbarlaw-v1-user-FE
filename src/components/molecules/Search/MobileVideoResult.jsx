@@ -22,7 +22,7 @@ const MobileVideoResult = () => {
   useEffect(() => {
     window.scrollTo(0, 0)
     searchApi(searchValue, 'video')
-  }, [])
+  }, [searchValue])
 
   const clickOtherButtonHandler = () => {
     searchApi(searchValue, 'video', true)
@@ -35,7 +35,7 @@ const MobileVideoResult = () => {
       ) : (
         <>
           <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseCount} isBorder={!videoCaseCount} />
-          {videoCaseCount > 0 ? (
+          {videoCaseCount > 0 && !_.isEmpty(videoCases) && (
             <div style={{ padding: '0px 24px' }}>
               <CardList list={videoCases} type={'video'} mustHighlight />
               {videoCases.length < videoCaseCount && (
@@ -45,7 +45,8 @@ const MobileVideoResult = () => {
                 >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
               )}
             </div>
-          ) : (
+          )}
+          {!videoCaseCount && _.isEmpty(videoCases) && (
             <RecommendWrapperDiv>
               <RecommendKeyword isBorder />
               <RecommendCase />

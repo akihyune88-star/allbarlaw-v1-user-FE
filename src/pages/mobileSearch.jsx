@@ -30,7 +30,11 @@ const MobileSearch = () => {
   return (
     <ContainerDiv>
       <MobileSearchInput inputValue={inputValue} onChange={handleChangeSearchValue} />
-      {isInputFocused ? <MobileRecommendationList onChange={handleChangeSearchValue} /> : <MobileSearchResultList />}
+      {isInputFocused ? (
+        <MobileRecommendationList inputValue={inputValue} onChange={handleChangeSearchValue} />
+      ) : (
+        <MobileSearchResultList />
+      )}
     </ContainerDiv>
   )
 }

@@ -2,6 +2,7 @@
 import { useEffect } from 'react'
 
 //* external
+import _ from 'lodash'
 import { styled } from 'styled-components'
 import { useSnapshot } from 'valtio'
 
@@ -28,12 +29,12 @@ const WebSearchVideoResultList = () => {
 
   return (
     <ContainerDiv>
-      <CaseNumberDiv>{`총 ${465}개 검색결과`}</CaseNumberDiv>
+      <CaseNumberDiv>{`총 ${videoCaseCount}개 검색결과`}</CaseNumberDiv>
       {isLoading ? (
-        <Loading webSize='140px' style={{ marginTop: '20%', marginLeft: '45%' }} />
+        <Loading webSize='140px' style={{ marginTop: '15%', marginLeft: '45%' }} />
       ) : (
         <>
-          {videoCaseCount > 0 ? (
+          {videoCaseCount > 0 && !_.isEmpty(videoCases) && (
             <>
               <ResultGridDiv>
                 {videoCases.map(item => (
@@ -58,7 +59,8 @@ const WebSearchVideoResultList = () => {
                 >{`동영상 더보기 (${videoCases.length}/${videoCaseCount})`}</GrayButton>
               )}
             </>
-          ) : (
+          )}
+          {!videoCaseCount && _.isEmpty(videoCases) && (
             <>
               <RecommendKeyword style={{ marginTop: '138px' }} />
               <RecommendCase />
