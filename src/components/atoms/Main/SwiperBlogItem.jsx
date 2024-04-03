@@ -1,25 +1,55 @@
 //* react core
+import { useEffect, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
-import { useNavigate } from 'react-router-dom'
 
 //* internal
-import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
-import LikeBox from '../LikeBox'
+import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
+import { modalOpen } from '../../../Helpers'
+import { AiLoadingModal } from '../../molecules/Case'
 
-const SwiperBlogItem = ({ categoryName, thumbnail, isLiked, likesCount, title, aiContent, id }) => {
-  const navigate = useNavigate()
+const SwiperBlogItem = ({ categoryName, thumbnail, likesCount, title, aiContent, id, originalContentLength }) => {
+  const [count, setCount] = useState(likesCount)
+  const [popup, setPopup] = useState()
+
+  const clickModalHandler = () => {
+    modalOpen(AiLoadingModal, {
+      aiContent,
+      originalContentLength,
+      id,
+      setPopup,
+    })
+  }
+
+  const getDataFromDetail = e => {
+    if (e.origin !== window.location.origin) return
+
+    const { result } = e.data
+    if (result) {
+      setCount(result.isLiked ? count + 1 : count - 1)
+    }
+  }
+
+  useEffect(() => {
+    if (!popup) return
+    window.addEventListener('message', getDataFromDetail, false)
+
+    return () => {
+      window.removeEventListener('message', getDataFromDetail)
+    }
+  }, [popup])
 
   return (
-    <ContainerDiv onClick={() => navigate(`${ROUTES.CASE_LIST}/${id}`)}>
-      <CategoryDiv>{categoryName}</CategoryDiv>
-      <ImageWrapper>
-        <Image src={thumbnail} alt='thumbnail' />
-      </ImageWrapper>
+    <ContainerDiv onClick={clickModalHandler}>
+      <CategoryP>{categoryName}</CategoryP>
+      <Image src={thumbnail} alt='thumbnail' />
+      <TitleP>{title}</TitleP>
       <ContentWrapperDiv>
-        <LikeBox isLiked={isLiked} likesCount={likesCount} />
-        <TitleDiv>{title}</TitleDiv>
+        <SympathyDiv>
+          <span>공감</span>
+          <span>{count}</span>
+        </SympathyDiv>
         <ContentDiv>{aiContent}</ContentDiv>
       </ContentWrapperDiv>
     </ContainerDiv>
@@ -29,24 +59,29 @@ const SwiperBlogItem = ({ categoryName, thumbnail, isLiked, likesCount, title, a
 export default SwiperBlogItem
 
 const ContainerDiv = styled.div`
+  max-width: 320px;
+  min-width: 250px;
   background-color: ${MAZE_COLOR.WHITE};
-  padding: 32px 24px;
+  padding: 40px 32px;
   border-radius: 32px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0px 0px 4px rgba(0, 0, 0, 0.1),
+    0px 4px 6px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
   gap: 24px;
   cursor: pointer;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     padding: 24px;
     border-radius: 16px;
-    gap: 12px;
+    gap: 20px;
   }
 `
 
-const CategoryDiv = styled.div`
+const CategoryP = styled.p`
   ${MAZE_FONT.HEADING_SM_20B}
   width: 100%;
   text-align: center;
@@ -56,59 +91,38 @@ const CategoryDiv = styled.div`
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     ${MAZE_FONT.CAPTION_SM_12B}
-    padding: 4px 0px;
-  }
-`
-
-const ImageWrapper = styled.div`
-  width: 100%;
-  height: 0;
-  padding-top: calc(220 / 256 * 100%);
-  position: relative;
-
-  @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    padding-top: calc(132 / 202 * 100%);
+    padding: 8px 0px;
   }
 `
 
 const Image = styled.img`
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 12px;
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
 
-  @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    border-radius: 8px;
+  ${MEDIA_QUERY.mobile} {
+    width: 100px;
+    height: 100px;
   }
 `
 
 const ContentWrapperDiv = styled.div`
   display: flex;
   flex-direction: column;
-  flex: 1;
-  width: 100%;
+  align-items: center;
   gap: 12px;
-
-  @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    gap: 8px;
-  }
 `
 
-const TitleDiv = styled.div`
-  ${MAZE_FONT.HEADING_SM_20B}
+const TitleP = styled.p`
+  ${MAZE_FONT.HEADING_LG_24B}
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
-  line-height: 28px;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    ${MAZE_FONT.CAPTION_LG_14B}
-    line-height: 19.6px;
+    ${MAZE_FONT.BODY_SM_16B}
   }
 `
 
@@ -117,10 +131,21 @@ const ContentDiv = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     ${MAZE_FONT.CAPTION_SM_12M}
+  }
+`
+
+const SympathyDiv = styled.div`
+  ${MAZE_FONT.BODY_LG_18B};
+  color: ${MAZE_COLOR.MAIN_GREEN};
+  display: flex;
+  gap: 8px;
+
+  ${MEDIA_QUERY.mobile} {
+    font-size: 14px;
   }
 `

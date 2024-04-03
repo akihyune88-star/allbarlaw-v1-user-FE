@@ -1,4 +1,5 @@
 //* react core
+import { useEffect, useState } from 'react'
 
 //* external
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -13,11 +14,21 @@ import styled from 'styled-components'
 //* internal
 import { SwiperBlogItem } from '../../atoms'
 import { VideoCard } from '../../molecules'
-import { useMediaQuery } from '../../../hooks'
 
 const MobileSwiperBox = ({ list, isVideo }) => {
-  const { isMobileFold } = useMediaQuery()
+  const [width, setWidth] = useState(window.innerWidth)
 
+  const setWidthHandler = () => {
+    setWidth(window.innerWidth)
+  }
+
+  useEffect(() => {
+    window.addEventListener('resize', setWidthHandler)
+
+    return () => {
+      window.removeEventListener('resize', setWidthHandler)
+    }
+  }, [])
   return (
     <ContainerDiv>
       <Swiper
@@ -27,7 +38,7 @@ const MobileSwiperBox = ({ list, isVideo }) => {
         centeredSlides={true}
         loop={false}
         pagination={{ clickable: true }}
-        style={{ height: '100%', padding: isMobileFold ? '0px 40px' : '0px 80px' }}
+        style={{ height: '100%', padding: `0 ${(width - 250) / 2}px` }}
         initialSlide={0}
         onInit={swiper => {
           swiper.slides.forEach((slide, index) => {
@@ -67,6 +78,7 @@ const MobileSwiperBox = ({ list, isVideo }) => {
                 likesCount={item.likesCount}
                 title={item.title}
                 aiContent={item.aiContent}
+                originalContentLength={item.originalContentLength}
               />
             )}
           </SwiperSlide>
@@ -81,6 +93,7 @@ export default MobileSwiperBox
 const ContainerDiv = styled.div`
   margin-top: '32px';
   position: relative;
+
   .swiper {
     width: 100%;
     height: 100%;
@@ -91,7 +104,7 @@ const ContainerDiv = styled.div`
     justify-content: center;
     align-items: center;
     align-self: center;
-    width: 80%;
+    width: auto;
   }
 
   .swiper-button-prev:after,
