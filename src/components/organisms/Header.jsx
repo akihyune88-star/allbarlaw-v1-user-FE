@@ -1,70 +1,107 @@
 //* react core
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 
 //* external
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 //* internal
 import { SearchInput } from '../atoms'
 import { HeaderMenuList, MobileMenu } from '../molecules'
 import { BREAK_POINT, MAZE_COLOR, ROUTES } from '../../constants'
-import { AllBarLawLogoMid, MenuIcon, SearchGrayIcon } from '../../assets/icons'
+import { AllBarLawLogoMid, SearchGrayIcon } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
 import { VALTIO } from '../../constants/valtio'
 
 const Header = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const [isScroll, setIsScroll] = useState(false)
 
   const location = useLocation()
   const navigate = useNavigate()
   const { isMobile } = useMediaQuery()
-
-  const handleMenuOpen = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen)
-  }
 
   const handleSearchIconClick = () => {
     VALTIO.INPUT_FOCUS.isInputFocused = true
     navigate(ROUTES.SEARCHMOBILE)
   }
 
+  const scrollHandler = () => {
+    if (window.scrollY > 10) {
+      setIsScroll(true)
+    } else {
+      setIsScroll(false)
+    }
+  }
+
+  useEffect(() => {
+    document.addEventListener('scroll', scrollHandler)
+
+    return () => {
+      document.removeEventListener('scroll', scrollHandler)
+    }
+  }, [])
+
   if (location.pathname === ROUTES.SEARCHMOBILE) return null
 
   return (
-    <HeaderDiv>
+    <BorderBottomDiv $isScroll={isScroll}>
       {isMobile ? (
         <>
-          {isMobileMenuOpen && <MobileMenu isOpen={isMobileMenuOpen} onClose={() => setIsMobileMenuOpen(false)} />}
-          <MenuIcon onClick={handleMenuOpen} style={{ cursor: 'pointer' }} />
-          <AllBarLawLogoMid width={74} height={26} color={MAZE_COLOR.MAIN_GREEN} />
-          <SearchGrayIcon style={{ cursor: 'pointer' }} onClick={handleSearchIconClick} />
+          <HeaderDiv style={{ padding: '8px 20px' }}>
+            <AllBarLawLogoMid width={74} height={26} color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE} />
+            <SearchGrayIcon
+              style={{ cursor: 'pointer' }}
+              color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE}
+              onClick={handleSearchIconClick}
+            />
+          </HeaderDiv>
+          <MobileMenu isScroll={isScroll} />
         </>
       ) : (
-        <>
-          <LeftWrapperDiv>
-            <AllBarLawLogoMid color={MAZE_COLOR.MAIN_GREEN} />
-            <HeaderMenuList />
-          </LeftWrapperDiv>
-          <SearchInput />
-        </>
+        <HeaderDiv $isScroll={isScroll} style={{ padding: '20px 64px' }}>
+          <>
+            <LeftWrapperDiv>
+              <AllBarLawLogoMid color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE} />
+              <HeaderMenuList isScroll={isScroll} />
+            </LeftWrapperDiv>
+            <SearchInput isScroll={isScroll} />
+          </>
+        </HeaderDiv>
       )}
-    </HeaderDiv>
+    </BorderBottomDiv>
   )
 }
 
 export default Header
 
-const HeaderDiv = styled.div`
+const BorderBottomDiv = styled.div`
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  position: fixed;
+  z-index: 100;
   width: 100%;
+
+  ${({ $isScroll }) =>
+    $isScroll
+      ? css`
+          background-color: ${MAZE_COLOR.WHITE};
+        `
+      : css`
+          background-color: transparent;
+        `}
+`
+
+const HeaderDiv = styled.div`
+  max-width: 1280px;
   display: flex;
-  padding: 20px 6%;
+  margin: 0 auto;
   justify-content: space-between;
   align-items: center;
 
-  @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    padding: 12px 4%;
-  }
+  ${({ $isScroll }) =>
+    !$isScroll &&
+    css`
+      color: ${MAZE_COLOR.WHITE};
+    `}
 `
 
 const LeftWrapperDiv = styled.div`
