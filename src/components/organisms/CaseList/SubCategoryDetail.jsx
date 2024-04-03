@@ -46,15 +46,7 @@ const SubCategoryDetail = () => {
 const ContainerDiv = styled.div`
   padding-left: 40px;
   padding-right: 40px;
-
-  ${({ $isBlogList }) =>
-    $isBlogList
-      ? css`
-          max-width: 680px;
-        `
-      : css`
-          max-width: 980px;
-        `};
+  max-width: 910px;
 
   ${MEDIA_QUERY.mobile} {
     width: 100%;

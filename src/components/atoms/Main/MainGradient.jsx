@@ -9,32 +9,35 @@ import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../../constants'
 
 const MainGradient = () => {
   return (
-    <div style={{ width: '100%' }}>
-      <ImageDiv style={{ color: MAZE_COLOR.WHITE }}>당신의 억울함, 올바로!</ImageDiv>
-    </div>
+    <ImageDiv>
+      <p>당신의 억울함, 올바로!</p>
+    </ImageDiv>
   )
 }
 
 export default MainGradient
 
 const ImageDiv = styled.div`
+  ${MAZE_FONT.TITLE_LG_36R}
   width: 100%;
-  height: 320px;
+  padding-top: 165px;
+  height: 405px;
   background-image: url(${MainBackground});
   display: flex;
   justify-content: center;
-  padding-top: 80px;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-  ${MAZE_FONT.TITLE_LG_36R}
-  text-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
+  text-shadow:
+    0px 0px 4px rgba(0, 0, 0, 0.1),
+    0px 4px 6px rgba(0, 0, 0, 0.12);
+  color: ${MAZE_COLOR.WHITE};
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    ${MAZE_FONT.BODY_SM_16M}
+    font-size: 16px;
     align-items: center;
-    padding-top: 0;
     margin: 0 auto;
-    height: 100px;
+    height: 175px;
+    padding-top: 75px;
   }
 `
