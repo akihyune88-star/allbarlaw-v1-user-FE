@@ -12,6 +12,7 @@ import {
   searchResultState,
   loadingState,
   typeState,
+  modalStore,
 } from '../valtio'
 
 export const VALTIO = {
@@ -28,4 +29,5 @@ export const VALTIO = {
   SEARCH_RESULT: searchResultState,
   LOADING: loadingState,
   TYPE: typeState,
+  MODAL: modalStore,
 }

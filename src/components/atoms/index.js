@@ -24,6 +24,7 @@ import DetailPageInfo from './DetailPageInfo'
 import ScrollToTop from './ScrollToTop'
 import DetailLikeBox from './DetailLikeBox'
 import Loading from './Loading'
+import ShadowBorder from './ShadowBorder'
 
 export {
   HeaderMenuItem,
@@ -52,4 +53,5 @@ export {
   ScrollToTop,
   DetailLikeBox,
   Loading,
+  ShadowBorder,
 }

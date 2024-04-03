@@ -10,12 +10,14 @@ import GlobalStyle from './components/GlobalStyle'
 import { ROUTES } from './constants'
 import { BlogDetail, CaseList, CaseVideo, Main, MobileSearch, Intro } from './pages'
 import { ScrollToTop } from './components/atoms'
+import Modals from './components/atoms/Modal'
 
 function App() {
   return (
     <BrowserRouter>
       <GlobalStyle />
       <ScrollToTop />
+      <Modals />
       <div style={{ minHeight: '65vh' }}>
         <Header />
         <Routes>
