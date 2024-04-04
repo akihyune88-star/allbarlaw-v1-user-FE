@@ -16,9 +16,7 @@ const Main = () => {
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
 
   useEffect(() => {
-    if (_.isEmpty(sessionStorage.getItem('categories'))) {
-      getInitApi()
-    }
+    getInitApi()
   }, [])
   const { isMobile } = useMediaQuery()
 

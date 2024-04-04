@@ -8,6 +8,7 @@ import { useSnapshot } from 'valtio'
 import { MobileBlogResult, MobileTotalResult, MobileVideoResult } from '../../molecules'
 import { MobileTab } from '../../atoms'
 import { VALTIO } from '../../../constants/valtio'
+import { searchApi } from '../../../api'
 
 const MobileSearchResultList = () => {
   const [selectedTab, setSelectedTab] = useState(0)

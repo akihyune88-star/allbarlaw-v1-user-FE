@@ -7,7 +7,7 @@ import _ from 'lodash'
 import { useLocation } from 'react-router-dom'
 
 //* internal
-import { MEDIA_QUERY, ROUTES } from '../../../constants'
+import { MAZE_COLOR, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { BlogList, CaseTitle, HashTag, ListTitle, Top3List } from '../../molecules/Case'
 import { getBlogListApi, getBlogVideoApi, getInitApi } from '../../../api'
 
@@ -32,13 +32,15 @@ const SubCategoryDetail = () => {
 
   return (
     <ContainerDiv $isBlogList={pathname === ROUTES.CASE_LIST}>
-      <CaseTitle />
-      <HashTag />
+      <StickerDiv>
+        <CaseTitle />
+        <HashTag />
+      </StickerDiv>
       <ListWrapDiv>
         <ListTitle />
         <Top3List />
-        <BlogList />
       </ListWrapDiv>
+      <BlogList />
     </ContainerDiv>
   )
 }
@@ -46,15 +48,7 @@ const SubCategoryDetail = () => {
 const ContainerDiv = styled.div`
   padding-left: 40px;
   padding-right: 40px;
-
-  ${({ $isBlogList }) =>
-    $isBlogList
-      ? css`
-          max-width: 680px;
-        `
-      : css`
-          max-width: 980px;
-        `};
+  max-width: 910px;
 
   ${MEDIA_QUERY.mobile} {
     width: 100%;
@@ -63,10 +57,16 @@ const ContainerDiv = styled.div`
   }
 `
 
+const StickerDiv = styled.div`
+  position: sticky;
+  top: 75px;
+  background-color: ${MAZE_COLOR.WHITE};
+  z-index: 1;
+`
+
 const ListWrapDiv = styled.div`
   ${MEDIA_QUERY.mobile} {
-    padding-left: 24px;
-    padding-right: 24px;
+    padding: 0 24px 20px;
   }
 `
 

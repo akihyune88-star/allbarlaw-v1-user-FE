@@ -3,30 +3,24 @@ import React, { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
-import { useNavigate, useSearchParams } from 'react-router-dom'
-import { useSnapshot } from 'valtio'
+import { useNavigate } from 'react-router-dom'
 
 //* internal
-import LikeBox from '../atoms/LikeBox'
-import { CategoryTree, HighlightSearchText } from '../atoms'
-import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
-import { VALTIO } from '../../constants/valtio'
+import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
 import { useMediaQuery } from '../../hooks'
 
 const VideoCard = ({
   categoryName,
   subcategoryName,
   thumbnail,
-  isLiked,
   likesCount,
   title,
   id,
   mustHighlight = false,
   searchValue = '',
-  likeSubmitHandler,
 }) => {
   const { isMobile } = useMediaQuery()
-  const [currentSearchValue, setCurrentSearchValue] = useState(searchValue)
   const navigate = useNavigate()
 
   const clickCardHandler = e => {
@@ -38,14 +32,14 @@ const VideoCard = ({
     <ContainerDiv onClick={clickCardHandler}>
       <img src={thumbnail} alt='thumbnail' style={{ width: '100%', borderRadius: '12px', marginBottom: '10px' }} />
       <LikeAndCategoryWrapperDiv>
+        <Sympathy likesCount={likesCount} />
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
-        <LikeBox isLiked={isLiked} likesCount={likesCount} id={id} likeSubmitHandler={likeSubmitHandler} />
       </LikeAndCategoryWrapperDiv>
-      <TitleDiv>
+      <TitleP>
         {mustHighlight
-          ? HighlightSearchText(currentSearchValue, title, isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B)
+          ? HighlightSearchText(searchValue, title, isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B)
           : title}
-      </TitleDiv>
+      </TitleP>
     </ContainerDiv>
   )
 }
@@ -54,29 +48,36 @@ export default React.memo(VideoCard)
 
 const ContainerDiv = styled.div`
   width: 100%;
+  flex: 1;
   background-color: ${MAZE_COLOR.WHITE};
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 24px;
-  border-radius: 16px;
-  box-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
   cursor: pointer;
+  box-sizing: border-box;
 `
 
 const LikeAndCategoryWrapperDiv = styled.div`
-  width: 100%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
   gap: 20px;
+
+  ${MEDIA_QUERY.mobile} {
+    gap: 12px;
+  }
 `
 
-const TitleDiv = styled.div`
-  ${MAZE_FONT.CAPTION_LG_14B}
-  overflow-x: hidden;
+const TitleP = styled.p`
+  ${MAZE_FONT.HEADING_SM_20B}
+  height: 56px;
+  overflow: hidden;
   text-overflow: ellipsis;
-  white-space: nowrap;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  ${MEDIA_QUERY.mobile} {
+    height: 40px;
+    font-size: 14px;
+  }
 `

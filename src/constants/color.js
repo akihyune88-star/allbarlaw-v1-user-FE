@@ -12,6 +12,7 @@ const MAZE_COLOR = {
 
   //* Theme_Colors
   MAIN_GREEN: '#08AC04',
+  MAIN_GREEN_OPACITY: 'rgba(8, 172, 4, 0.05)',
 
   RED: '#FF003D',
 }

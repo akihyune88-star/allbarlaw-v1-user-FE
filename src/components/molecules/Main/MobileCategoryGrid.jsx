@@ -13,7 +13,6 @@ import { VALTIO } from '../../../constants/valtio'
 const MobileCategoryGrid = () => {
   const [selectedCategory, setSelectedCategory] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
-  const [selectedSubCategory, setSelectedSubCategory] = useState('')
   const [isSubCategoryOpen, setIsSubCategoryOpen] = useState(false)
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
 
@@ -22,14 +21,8 @@ const MobileCategoryGrid = () => {
   const visibleItems = categories.slice(0, currentPage * ITEMS_PER_PAGE)
 
   const handleClick = categoryName => {
-    if (selectedCategory === categoryName) {
-      setSelectedCategory('')
-      setSelectedSubCategory('')
-      setIsSubCategoryOpen(false)
-    } else {
-      setSelectedCategory(categoryName)
-      setIsSubCategoryOpen(true)
-    }
+    setSelectedCategory(categoryName)
+    setIsSubCategoryOpen(true)
   }
 
   const handleLoadMore = () => {
@@ -46,17 +39,14 @@ const MobileCategoryGrid = () => {
         <Fragment key={index}>
           <CategoryGridItem
             name={category.categoryName}
-            thumbnail={category.imageUrl}
+            imageUrl={category.imageUrl}
+            clickedImageUrl={category.clickedImageUrl}
             selectedCategory={selectedCategory}
             onClick={() => handleClick(category.categoryName)}
           />
           {isSubCategoryOpen && selectedCategory === category.categoryName && (
             <SubCategoryContainer $index={index}>
-              <SubCategory
-                selectedCategory={selectedCategory}
-                selectedSubCategory={selectedSubCategory}
-                onSubCategoryClick={handleSubCategoryClick}
-              />
+              <SubCategory selectedCategory={selectedCategory} />
             </SubCategoryContainer>
           )}
         </Fragment>

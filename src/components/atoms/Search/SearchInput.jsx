@@ -2,11 +2,11 @@
 import { useEffect, useState } from 'react'
 
 //* external
-import styled from 'styled-components'
+import styled, { css } from 'styled-components'
 
 //* internal
 import _ from 'lodash'
-import { SearchIconSmall } from '../../../assets/icons'
+import { SearchGrayIcon, SearchIconSmall } from '../../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { WebRecommendationList } from '../../molecules'
 import { useSnapshot } from 'valtio'
@@ -14,7 +14,7 @@ import { VALTIO } from '../../../constants/valtio'
 import { filterSpecialCharacters } from '../../../Helpers'
 import { useLocation, useNavigate } from 'react-router-dom'
 
-const SearchInput = () => {
+const SearchInput = ({ isScroll }) => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   const { isReset } = useSnapshot(VALTIO.INPUT_VALUE_RESET)
   const [inputValue, setInputValue] = useState(searchValue || '')
@@ -75,15 +75,20 @@ const SearchInput = () => {
 
   return (
     <ContainerDiv>
-      <InputWrapper>
+      <InputWrapper $isScroll={isScroll}>
         <Input
           type='text'
           value={inputValue}
           placeholder='찾고 싶은 사례를 입력하세요.'
           onChange={e => handleChangeSearchValue(e.target.value)}
           onKeyDown={handleKeyDown}
+          $isScroll={isScroll}
         />
-        <SearchIconSmall style={{ cursor: 'pointer' }} onClick={handleSearchIconClick} />
+        <SearchGrayIcon
+          style={{ cursor: 'pointer', width: 30, height: 30 }}
+          color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE}
+          onClick={handleSearchIconClick}
+        />
       </InputWrapper>
       {!!searchValue.length && !!inputValue.length && isRecommendationsVisible && (
         <WebRecommendationList
@@ -111,7 +116,17 @@ const InputWrapper = styled.div`
   padding: 16px 24px;
   margin-bottom: 4px;
   border-radius: 60px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
+
+  ${({ $isScroll }) =>
+    $isScroll
+      ? css`
+          box-shadow:
+            0px 0px 4px rgba(0, 0, 0, 0.1),
+            0px 4px 6px rgba(0, 0, 0, 0.12);
+        `
+      : css`
+          border: 1px solid ${MAZE_COLOR.WHITE};
+        `}
 `
 
 const Input = styled.input`
@@ -120,8 +135,23 @@ const Input = styled.input`
   border: none;
   outline: none;
   padding: 0;
-
+  background-color: transparent;
+  ${({ $isScroll }) =>
+    $isScroll
+      ? css`
+          color: ${MAZE_COLOR.BLACK};
+        `
+      : css`
+          color: ${MAZE_COLOR.WHITE};
+        `}
   &::placeholder {
-    color: ${MAZE_COLOR.GREY300};
+    ${({ $isScroll }) =>
+      $isScroll
+        ? css`
+            color: ${MAZE_COLOR.GREY300};
+          `
+        : css`
+            color: ${MAZE_COLOR.WHITE};
+          `}
   }
 `

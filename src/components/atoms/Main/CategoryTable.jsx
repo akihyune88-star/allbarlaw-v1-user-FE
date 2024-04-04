@@ -30,7 +30,7 @@ const CategoryTable = ({ onClose, contentref }) => {
       <table>
         <tbody>
           {categories.map((category, idx) => (
-            <tr key={idx}>
+            <tr key={category.id}>
               <td>{category.categoryName}</td>
               <td>
                 <ul>
@@ -56,31 +56,29 @@ const CategoryTable = ({ onClose, contentref }) => {
 export default CategoryTable
 
 const ContainerDiv = styled.div`
-  width: 100%;
   height: calc(100% - 60px);
   overflow-y: scroll;
+  border-collapse: collapse;
+  position: relative;
+  top: -1px;
 
   table {
-    /* border-collapse: collapse; */
+    border: 1px solid ${MAZE_COLOR.GREY50};
     width: 100%;
-    height: 100%;
-    /* border: 1px solid ${MAZE_COLOR.GREY50}; */
   }
 
   td {
-    border-bottom: 1px solid ${MAZE_COLOR.GREY50};
-    padding: 0;
+    border: 1px solid ${MAZE_COLOR.GREY50};
   }
 
   td:first-child {
     width: 40%;
     ${MAZE_FONT.CAPTION_LG_14B}
-    font-weight: 700;
-    border-right: 1px solid ${MAZE_COLOR.GREY50};
     padding-left: 20px;
   }
 
   ul {
+    /* border: 1px solid ${MAZE_COLOR.GREY50}; */
     margin: 0;
     padding: 0;
     list-style-type: none;
@@ -99,7 +97,7 @@ const StyledLi = styled.li`
   border-bottom: 1px solid ${MAZE_COLOR.GREY50};
   cursor: pointer;
 
-  background-color: ${({ $selected }) => ($selected ? '#08AC040D' : 'transparent')};
+  background-color: ${({ $selected }) => ($selected ? MAZE_COLOR.MAIN_GREEN_OPACITY : 'transparent')};
   color: ${({ $selected }) => ($selected ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.BLACK)};
   font-weight: ${({ $selected }) => ($selected ? '700' : '500')};
 `

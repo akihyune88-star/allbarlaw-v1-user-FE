@@ -4,17 +4,17 @@
 import styled from 'styled-components'
 
 //* internal
-import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { SeeMoreIcon } from '../../../assets/icons'
 
-const CategoryGridItem = ({ name, thumbnail, selectedCategory, onClick }) => {
+const CategoryGridItem = ({ name, clickedImageUrl, imageUrl, selectedCategory, onClick }) => {
   const isSelected = selectedCategory === name
 
   return (
     <ContainerDiv onClick={() => onClick(name)}>
-      <IconWrapperDiv>
+      <IconWrapperDiv $isSelected={isSelected && name !== '더보기'}>
         {name !== '더보기' ? (
-          <img src={thumbnail} alt='thumbnail' style={{ width: '36px', height: '36px' }} />
+          <img src={isSelected ? clickedImageUrl : imageUrl} alt='imageUrl' style={{ width: '36px', height: '36px' }} />
         ) : (
           <SeeMoreIcon />
         )}
@@ -34,7 +34,7 @@ const ContainerDiv = styled.div`
   gap: 20px;
   cursor: pointer;
 
-  @media (max-width: ${BREAK_POINT.MOBILE}px) {
+  ${MEDIA_QUERY.mobile} {
     gap: 8px;
   }
 `
@@ -46,15 +46,14 @@ const IconWrapperDiv = styled.div`
   width: 60px;
   height: 60px;
   border-radius: 60px;
-  background-color: ${MAZE_COLOR.GREY50};
+  background-color: ${({ $isSelected }) => ($isSelected ? MAZE_COLOR.MAIN_GREEN_OPACITY : MAZE_COLOR.GREY50)};
 `
 
 const CategoryItemDiv = styled.div`
   ${props => (props.$isSelected ? MAZE_FONT.BODY_LG_18B : MAZE_FONT.BODY_LG_18M)};
   color: ${props => (props.$isSelected ? MAZE_COLOR.MAIN_GREEN : 'inherit')};
 
-  @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    ${props => (props.$isSelected ? MAZE_FONT.CAPTION_SM_12B : MAZE_FONT.CAPTION_SM_12M)};
-    color: ${props => (props.$isSelected ? MAZE_COLOR.MAIN_GREEN : 'inherit')};
+  ${MEDIA_QUERY.mobile} {
+    font-size: 14px;
   }
 `

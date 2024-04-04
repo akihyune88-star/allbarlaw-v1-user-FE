@@ -11,27 +11,48 @@ import 'swiper/css/scrollbar'
 
 //* internal
 import { NextIcon, PreviousIcon } from '../../../assets/icons'
-import { SwiperBlogItem } from '../../atoms'
+import { ShadowBorder, SwiperBlogItem } from '../../atoms'
 import styled from 'styled-components'
 import { VideoCard } from '../../molecules'
+import { useEffect, useState } from 'react'
+import { useMediaQuery } from '../../../hooks'
 
 const WebSwiperBox = ({ list, isVideo }) => {
+  const [width, setWidth] = useState(window.innerWidth)
+  const { isTablet } = useMediaQuery()
+
+  const setWidthHandler = () => {
+    setWidth(window.innerWidth)
+  }
+
+  useEffect(() => {
+    window.addEventListener('resize', setWidthHandler)
+
+    return () => {
+      window.removeEventListener('resize', setWidthHandler)
+    }
+  }, [])
+
   return (
-    <ContainerDiv>
-      <div
-        className={
-          isVideo ? 'swiper-button-video image-swiper-button-next-video' : 'swiper-button image-swiper-button-next'
-        }
-      >
-        <NextIcon />
-      </div>
-      <div
-        className={
-          isVideo ? 'swiper-button-video image-swiper-button-prev-video' : 'swiper-button image-swiper-button-prev'
-        }
-      >
-        <PreviousIcon />
-      </div>
+    <ContainerDiv $innerWidth={width}>
+      {!isTablet && (
+        <>
+          <div
+            className={
+              isVideo ? 'swiper-button-video image-swiper-button-next-video' : 'swiper-button image-swiper-button-next'
+            }
+          >
+            <NextIcon />
+          </div>
+          <div
+            className={
+              isVideo ? 'swiper-button-video image-swiper-button-prev-video' : 'swiper-button image-swiper-button-prev'
+            }
+          >
+            <PreviousIcon />
+          </div>
+        </>
+      )}
       <Swiper
         modules={[Navigation]}
         spaceBetween={20}
@@ -42,7 +63,7 @@ const WebSwiperBox = ({ list, isVideo }) => {
           nextEl: isVideo ? '.image-swiper-button-next-video' : '.image-swiper-button-next',
           prevEl: isVideo ? '.image-swiper-button-prev-video' : '.image-swiper-button-prev',
         }}
-        style={{ height: '100%', padding: '0px 120px' }}
+        style={{ height: '100%', padding: `5px ${(width - 1000) / 2}px` }}
         initialSlide={1}
         onInit={swiper => {
           swiper.slides.forEach((slide, index) => {
@@ -63,25 +84,26 @@ const WebSwiperBox = ({ list, isVideo }) => {
         {list.map((item, idx) => (
           <SwiperSlide key={idx}>
             {isVideo ? (
-              <VideoCard
-                key={item.id}
-                categoryName={item.categoryName}
-                subcategoryName={item.subcategoryName}
-                thumbnail={item.thumbnail}
-                isLiked={item.isLiked}
-                likesCount={item.likesCount}
-                title={item.title}
-                id={item.id}
-              />
+              <ShadowBorder>
+                <VideoCard
+                  categoryName={item.categoryName}
+                  subcategoryName={item.subcategoryName}
+                  thumbnail={item.thumbnail}
+                  isLiked={item.isLiked}
+                  likesCount={item.likesCount}
+                  title={item.title}
+                  id={item.id}
+                />
+              </ShadowBorder>
             ) : (
               <SwiperBlogItem
                 id={item.id}
                 categoryName={item.categoryName}
                 thumbnail={item.thumbnail}
-                isLike={item.isLiked}
                 likesCount={item.likesCount}
                 title={item.title}
                 aiContent={item.aiContent}
+                originalContentLength={item.originalContentLength}
               />
             )}
           </SwiperSlide>
@@ -117,9 +139,8 @@ const ContainerDiv = styled.div`
 
   .swiper-button,
   .swiper-button-video {
-    display: flex;
     position: absolute;
-    top: calc(45%);
+    top: 45%;
     z-index: 10;
     cursor: pointer;
   }
@@ -132,12 +153,14 @@ const ContainerDiv = styled.div`
 
   .image-swiper-button-prev,
   .image-swiper-button-prev-video {
-    left: 50px;
+    left: 50%;
+    transform: translateX(-580px);
   }
 
   .image-swiper-button-next,
   .image-swiper-button-next-video {
-    right: 50px;
+    right: 50%;
+    transform: translateX(570px);
   }
 
   .swiper-button-disabled,

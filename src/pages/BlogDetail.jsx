@@ -1,5 +1,5 @@
 //* react core
-import React, { useEffect, useState } from 'react'
+import React, { useEffect } from 'react'
 
 //* external
 import { useNavigate, useParams } from 'react-router-dom'
@@ -7,12 +7,9 @@ import { useNavigate, useParams } from 'react-router-dom'
 //* internal
 import { DetailPageInfo } from '../components/atoms'
 import { getBlogDetailApi } from '../api'
-import { Content, DetailFooter } from '../components/organisms/BlogDetail'
-import { AiLoadingModal } from '../components/molecules/Case'
-import { useBodyOverflow } from '../hooks'
+import { AiGradient, Content, DetailFooter } from '../components/organisms/BlogDetail'
 
 const BlogDetail = () => {
-  const [isLoading, setIsLoading] = useState(false)
   const { id: caseId } = useParams()
   const navigate = useNavigate()
 
@@ -22,22 +19,16 @@ const BlogDetail = () => {
       navigate(-1)
     }
   }
-  useBodyOverflow(isLoading)
 
   useEffect(() => {
     getDetailData()
-
-    if (Math.random() > 0.5) {
-      setIsLoading(true)
-    }
-  }, [caseId])
+  }, [])
   return (
     <div style={{ minHeight: '100%' }}>
+      <AiGradient />
       <DetailPageInfo />
       <Content />
       <DetailFooter />
-
-      {isLoading && <AiLoadingModal setIsLoading={setIsLoading} />}
     </div>
   )
 }

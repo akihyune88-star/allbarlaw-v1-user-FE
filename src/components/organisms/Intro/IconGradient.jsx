@@ -26,9 +26,9 @@ const ContainerDiv = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 66px 0px;
+  padding: 154px 0px 66px 0px;
 
   ${MEDIA_QUERY.mobile} {
-    padding: 31.75px 0px;
+    padding: 106px 0px 31.75px;
   }
 `

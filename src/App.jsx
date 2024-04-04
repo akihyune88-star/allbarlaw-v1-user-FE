@@ -10,19 +10,21 @@ import GlobalStyle from './components/GlobalStyle'
 import { ROUTES } from './constants'
 import { BlogDetail, CaseList, CaseVideo, Main, MobileSearch, Intro } from './pages'
 import { ScrollToTop } from './components/atoms'
+import Modals from './components/atoms/Modal'
 
 function App() {
   return (
     <BrowserRouter>
       <GlobalStyle />
       <ScrollToTop />
+      <Modals />
       <div style={{ minHeight: '65vh' }}>
         <Header />
         <Routes>
           <Route path={ROUTES.MAIN} element={<Main />} />
           <Route path={ROUTES.SEARCHMOBILE} element={<MobileSearch />} />
           <Route path={ROUTES.CASE_LIST} element={<CaseList />} />
-          <Route path={`${ROUTES.CASE_LIST}/:id`} element={<BlogDetail />} />
+          <Route path={`${ROUTES.CASE_DETAIL}/:id`} element={<BlogDetail />} />
           <Route path={ROUTES.CASE_VIDEO} element={<CaseVideo />} />
           <Route path={`${ROUTES.CASE_VIDEO}/:id`} element={<CaseVideo />} />
           <Route path={ROUTES.INTRO} element={<Intro />} />

@@ -2,15 +2,16 @@
 
 //* external
 import styled from 'styled-components'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 //* internal
 import { HeaderMenuItem } from '../atoms'
 import { BREAK_POINT, MENU, ROUTES } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
 
-const HeaderMenuList = () => {
+const HeaderMenuList = ({ isScroll }) => {
   const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   const handleMenuClick = menuitem => {
     navigate(menuitem.route)
@@ -21,23 +22,14 @@ const HeaderMenuList = () => {
     }
   }
 
-  const checkSelected = (id, route) => {
-    if (id === 0 || id === 3) {
-      return window.location.pathname === route
-    } else if (id === 1) {
-      return window.location.pathname.includes(ROUTES.CASE_LIST)
-    } else if (id === 2) {
-      return window.location.pathname.includes(ROUTES.CASE_VIDEO)
-    }
-  }
-
   return (
     <HeaderMenuListDiv>
       {MENU.map(menuitem => (
         <HeaderMenuItem
           key={menuitem.name}
+          isScroll={isScroll}
           itemName={menuitem.name}
-          selected={checkSelected(menuitem.id, menuitem.route)}
+          selected={pathname === menuitem.route}
           onClick={() => {
             handleMenuClick(menuitem)
           }}
@@ -53,7 +45,7 @@ const HeaderMenuListDiv = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 40px;
+  gap: 20px;
 
   @media (max-width: ${BREAK_POINT.PC_1280}px) {
     gap: 20px;
