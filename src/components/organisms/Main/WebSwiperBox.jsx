@@ -84,7 +84,7 @@ const WebSwiperBox = ({ list, isVideo }) => {
         {list.map((item, idx) => (
           <SwiperSlide key={idx}>
             {isVideo ? (
-              <ShadowBorder>
+              <ShadowBorder style={{ padding: '24px' }}>
                 <VideoCard
                   categoryName={item.categoryName}
                   subcategoryName={item.subcategoryName}
