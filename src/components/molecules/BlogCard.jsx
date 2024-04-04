@@ -1,64 +1,97 @@
 //* react core
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
-import { useNavigate } from 'react-router-dom'
 
 //* internal
 import _ from 'lodash'
-import LikeBox from '../atoms/LikeBox'
-import { BREAK_POINT, MAZE_FONT, ROUTES } from '../../constants'
-import { CategoryTree, HighlightSearchText } from '../atoms'
+import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
+import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
 import { useMediaQuery } from '../../hooks'
+import { AiLoadingModal } from './Case'
+import { VALTIO } from '../../constants/valtio'
+import { modalOpen } from '../../Helpers'
 
 const BlogCard = ({
   categoryName,
   subcategoryName,
   thumbnail,
-  isLiked,
   likesCount,
   title,
   aiContent,
   id,
   mustHighlight = false,
   searchValue = '',
-  likeSubmitHandler,
+  originalContentLength,
 }) => {
-  const [currentSearchValue, setCurrentSearchValue] = useState(searchValue)
+  const [popup, setPopup] = useState()
 
-  const navigate = useNavigate()
   const { isMobile } = useMediaQuery()
 
-  const clickCardHandler = e => {
-    e.stopPropagation()
-    navigate(`${ROUTES.CASE_LIST}/${id}`)
+  const clickModalHandler = () => {
+    modalOpen(AiLoadingModal, {
+      aiContent,
+      originalContentLength,
+      id,
+      setPopup,
+    })
   }
 
+  const getDataFromDetail = e => {
+    if (e.origin !== window.location.origin) return
+
+    const { result } = e.data
+    if (result) {
+      const { blogId, isLiked } = result
+
+      VALTIO.CASE_LIST.pickCases?.map(pickCase => {
+        if (pickCase.id === blogId) {
+          pickCase.likesCount = isLiked ? pickCase.likesCount + 1 : pickCase.likesCount - 1
+        }
+        return pickCase
+      })
+
+      VALTIO.CASE_LIST.blogCases?.map(blogCase => {
+        if (blogCase.id === blogId) {
+          blogCase.likesCount = isLiked ? blogCase.likesCount + 1 : blogCase.likesCount - 1
+        }
+        return blogCase
+      })
+    }
+  }
+
+  useEffect(() => {
+    if (!popup) return
+    window.addEventListener('message', getDataFromDetail, false)
+
+    return () => {
+      window.removeEventListener('message', getDataFromDetail)
+    }
+  }, [popup])
+
   return (
-    <ContainerDiv onClick={clickCardHandler}>
-      <LikeAndCategoryWrapperDiv>
-        <LikeBox isLiked={isLiked} likesCount={likesCount} id={id} likeSubmitHandler={likeSubmitHandler} />
-        <CategoryTree category={categoryName} specificCategory={subcategoryName} />
-      </LikeAndCategoryWrapperDiv>
-      <BlogWrapperDiv>
-        <ContentWrapperDiv>
-          <TitleDiv>
-            {mustHighlight
-              ? HighlightSearchText(
-                  currentSearchValue,
-                  title,
-                  isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B
-                )
-              : title}
-          </TitleDiv>
-          <ContentDiv>
-            {mustHighlight ? HighlightSearchText(currentSearchValue, aiContent, MAZE_FONT.CAPTION_SM_12M) : aiContent}
-          </ContentDiv>
-        </ContentWrapperDiv>
-        <img src={thumbnail} alt='thumbnail' />
-      </BlogWrapperDiv>
-    </ContainerDiv>
+    <>
+      <ContainerDiv onClick={clickModalHandler}>
+        <LikeAndCategoryWrapperDiv>
+          <Sympathy likesCount={likesCount} />
+          <CategoryTree category={categoryName} specificCategory={subcategoryName} />
+        </LikeAndCategoryWrapperDiv>
+        <BlogWrapperDiv>
+          <ContentWrapperDiv>
+            <TitleDiv>
+              {mustHighlight
+                ? HighlightSearchText(searchValue, title, isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B)
+                : title}
+            </TitleDiv>
+            <ContentDiv>
+              {mustHighlight ? HighlightSearchText(searchValue, aiContent, MAZE_FONT.CAPTION_SM_12M) : aiContent}
+            </ContentDiv>
+          </ContentWrapperDiv>
+          <img src={thumbnail} alt='thumbnail' />
+        </BlogWrapperDiv>
+      </ContainerDiv>
+    </>
   )
 }
 
@@ -70,11 +103,7 @@ const ContainerDiv = styled.div`
   flex-direction: column;
   align-items: flex-start;
   padding: 24px;
-  gap: 12px;
-  border-radius: 16px;
-  box-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
+  gap: 13.5px;
   cursor: pointer;
 `
 
@@ -106,7 +135,7 @@ const ContentWrapperDiv = styled.div`
 `
 
 const TitleDiv = styled.div`
-  ${MAZE_FONT.BODY_SM_16B}
+  ${MAZE_FONT.HEADING_SM_20B}
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -114,16 +143,20 @@ const TitleDiv = styled.div`
   -webkit-box-orient: vertical;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    ${MAZE_FONT.CAPTION_LG_14B}
+    ${MAZE_FONT.BODY_SM_16B}
     line-height: 19.6px;
   }
 `
 
 const ContentDiv = styled.div`
-  ${MAZE_FONT.CAPTION_SM_12M};
+  ${MAZE_FONT.BODY_SM_16M};
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+
+  ${MEDIA_QUERY.mobile} {
+    ${MAZE_FONT.CAPTION_SM_12M}
+  }
 `

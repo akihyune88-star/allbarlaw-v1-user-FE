@@ -3,48 +3,53 @@ import { css, styled } from 'styled-components'
 import { useLocation } from 'react-router-dom'
 
 //* internal
-import { useParamValtio } from '../../../hooks'
-import { MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
+import { useMediaQuery, useParamValtio } from '../../../hooks'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import BlogCard from '../BlogCard'
 import VideoCard from '../VideoCard'
 import { setBlogLikeHandler, setVideoLikeHandler } from '../../../Helpers'
+import { Fragment } from 'react'
 
 const Top3List = () => {
   const { pathname } = useLocation()
+  const { isMobile } = useMediaQuery()
   const { pickCases } = useParamValtio()
   const isBlog = pathname === ROUTES.CASE_LIST
 
   return (
-    <ContainerDiv>
-      <InnerContainerDiv style={{ margin: 20 }} $isBlog={isBlog}>
-        <TitleP>올바로 엄선 사례 TOP3</TitleP>
+    <ContainerDiv $isBlog={isBlog}>
+      <TitleP>올바로 엄선 사례</TitleP>
+      <InnerContainerDiv $isBlog={isBlog}>
         {isBlog
-          ? pickCases.map(item => (
-              <BlogCard
-                key={item.id}
-                categoryName={item.categoryName}
-                subcategoryName={item.subcategoryName}
-                thumbnail={item.thumbnail}
-                isLiked={item.isLiked}
-                likesCount={item.likesCount}
-                title={item.title}
-                aiContent={item.aiContent}
-                id={item.id}
-                likeSubmitHandler={setBlogLikeHandler}
-              />
+          ? pickCases.map((item, idx) => (
+              <Fragment key={item.id}>
+                <BlogCard
+                  categoryName={item.categoryName}
+                  subcategoryName={item.subcategoryName}
+                  thumbnail={item.thumbnail}
+                  likesCount={item.likesCount}
+                  title={item.title}
+                  aiContent={item.aiContent}
+                  id={item.id}
+                  originalContentLength={item.originalContentLength}
+                />
+                {idx !== pickCases.length - 1 && <SparatorDiv />}
+              </Fragment>
             ))
-          : pickCases.map(item => (
-              <VideoCard
-                key={item.id}
-                categoryName={item.categoryName}
-                subcategoryName={item.subcategoryName}
-                thumbnail={item.thumbnail}
-                isLiked={item.isLiked}
-                likesCount={item.likesCount}
-                title={item.title}
-                id={item.id}
-                likeSubmitHandler={setVideoLikeHandler}
-              />
+          : pickCases.map((item, idx) => (
+              <Fragment key={item.id}>
+                <VideoCard
+                  categoryName={item.categoryName}
+                  subcategoryName={item.subcategoryName}
+                  thumbnail={item.thumbnail}
+                  isLiked={item.isLiked}
+                  likesCount={item.likesCount}
+                  title={item.title}
+                  id={item.id}
+                  likeSubmitHandler={setVideoLikeHandler}
+                />
+                {isMobile && idx !== pickCases.length - 1 && <SparatorDiv />}
+              </Fragment>
             ))}
       </InnerContainerDiv>
     </ContainerDiv>
@@ -52,23 +57,27 @@ const Top3List = () => {
 }
 
 const ContainerDiv = styled.div`
-  border: 1px solid transparent;
-  background-image: linear-gradient(#fff, #fff), linear-gradient(315.1deg, #86e983 0.01%, #15bdc8 100%);
+  border: 1px solid ${MAZE_COLOR.GREY100};
+  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.08);
   border-radius: 16px;
-  background-origin: border-box;
-  background-clip: content-box, border-box;
-`
-const TitleP = styled.p`
-  ${MAZE_FONT.CAPTION_LG_14B};
-  grid-column: 1 / 4;
+  overflow: hidden;
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.CAPTION_SM_12B};
+    margin-top: 12px;
+  }
+`
+const TitleP = styled.p`
+  ${MAZE_FONT.BODY_SM_16B};
+  padding: 24px;
+  border-bottom: 1px solid ${MAZE_COLOR.GREY100};
+
+  ${MEDIA_QUERY.mobile} {
+    ${MAZE_FONT.CAPTION_LG_14B};
+    padding: 16px 24px;
   }
 `
 
 const InnerContainerDiv = styled.div`
-  margin: 20px;
   ${({ $isBlog }) =>
     $isBlog
       ? css`
@@ -78,14 +87,22 @@ const InnerContainerDiv = styled.div`
       : css`
           display: grid;
           grid-template-columns: 1fr 1fr 1fr;
+          gap: 16px;
+          padding: 24px;
         `}
-  gap: 16px;
 
   ${MEDIA_QUERY.mobile} {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0px;
   }
+`
+
+const SparatorDiv = styled.div`
+  width: calc(100% - 48px);
+  height: 1px;
+  background-color: ${MAZE_COLOR.GREY100};
+  margin: 0 auto;
 `
 
 export default Top3List

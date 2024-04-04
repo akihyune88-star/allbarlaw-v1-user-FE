@@ -1,8 +1,8 @@
 import React from 'react'
 import { styled } from 'styled-components'
 
-const ShadowBorder = ({ children }) => {
-  return <ContainerDiv>{children}</ContainerDiv>
+const ShadowBorder = ({ children, style }) => {
+  return <ContainerDiv style={style}>{children}</ContainerDiv>
 }
 
 const ContainerDiv = styled.div`

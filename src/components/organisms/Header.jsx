@@ -1,6 +1,6 @@
 //* react core
 import { useEffect, useState } from 'react'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 
 //* external
 import styled, { css } from 'styled-components'
@@ -8,15 +8,15 @@ import styled, { css } from 'styled-components'
 //* internal
 import { SearchInput } from '../atoms'
 import { HeaderMenuList, MobileMenu } from '../molecules'
-import { BREAK_POINT, MAZE_COLOR, ROUTES } from '../../constants'
+import { BREAK_POINT, MAZE_COLOR, MEDIA_QUERY, ROUTES } from '../../constants'
 import { AllBarLawLogoMid, SearchGrayIcon } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
 import { VALTIO } from '../../constants/valtio'
 
 const Header = () => {
   const [isScroll, setIsScroll] = useState(false)
-
-  const location = useLocation()
+  const { pathname } = useLocation()
+  const params = useParams()
   const navigate = useNavigate()
   const { isMobile } = useMediaQuery()
 
@@ -38,6 +38,9 @@ const Header = () => {
   }
 
   useEffect(() => {
+    if (pathname.slice(0, pathname.lastIndexOf('/')) === ROUTES.CASE_DETAIL) {
+      return setIsScroll(true)
+    }
     document.addEventListener('scroll', scrollHandler)
 
     return () => {
@@ -45,7 +48,7 @@ const Header = () => {
     }
   }, [])
 
-  if (location.pathname === ROUTES.SEARCHMOBILE) return null
+  if (pathname === ROUTES.SEARCHMOBILE) return null
 
   return (
     <BorderBottomDiv $isScroll={isScroll}>
@@ -85,7 +88,7 @@ export default Header
 
 const BorderBottomDiv = styled.div`
   position: fixed;
-  z-index: 100;
+  z-index: 50;
   width: 100%;
 
   ${({ $isScroll }) =>
@@ -101,6 +104,7 @@ const BorderBottomDiv = styled.div`
 
 const HeaderDiv = styled.div`
   max-width: 1280px;
+  height: 88px;
   display: flex;
   margin: 0 auto;
   justify-content: space-between;
@@ -111,6 +115,10 @@ const HeaderDiv = styled.div`
     css`
       color: ${MAZE_COLOR.WHITE};
     `}
+
+  ${MEDIA_QUERY.mobile} {
+    height: 42px;
+  }
 `
 
 const LeftWrapperDiv = styled.div`

@@ -17,7 +17,6 @@ const AccordionMenu = () => {
   const toggleAccordion = id => {
     setActiveId(id)
   }
-
   return (
     <AccordionWrapperDiv>
       {categories.map(item => (
@@ -39,6 +38,9 @@ const AccordionWrapperDiv = styled.div`
   background-color: ${MAZE_COLOR.WHITE};
   padding: 32px;
   justify-self: flex-end;
+  position: sticky;
+  top: 100px;
+  align-self: flex-start;
 `
 
 export default AccordionMenu
