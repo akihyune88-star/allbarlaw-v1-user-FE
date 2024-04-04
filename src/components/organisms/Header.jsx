@@ -25,6 +25,10 @@ const Header = () => {
     navigate(ROUTES.SEARCHMOBILE)
   }
 
+  const goMainHandler = () => {
+    navigate(ROUTES.MAIN)
+  }
+
   const scrollHandler = () => {
     if (window.scrollY > 10) {
       setIsScroll(true)
@@ -48,7 +52,12 @@ const Header = () => {
       {isMobile ? (
         <>
           <HeaderDiv style={{ padding: '8px 20px' }}>
-            <AllBarLawLogoMid width={74} height={26} color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE} />
+            <AllBarLawLogoMid
+              width={74}
+              height={26}
+              color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE}
+              onClick={goMainHandler}
+            />
             <SearchGrayIcon
               style={{ cursor: 'pointer' }}
               color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE}
@@ -61,7 +70,7 @@ const Header = () => {
         <HeaderDiv $isScroll={isScroll} style={{ padding: '20px 64px' }}>
           <>
             <LeftWrapperDiv>
-              <AllBarLawLogoMid color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE} />
+              <AllBarLawLogoMid color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE} onClick={goMainHandler} />
               <HeaderMenuList isScroll={isScroll} />
             </LeftWrapperDiv>
             <SearchInput isScroll={isScroll} />
@@ -75,7 +84,6 @@ const Header = () => {
 export default Header
 
 const BorderBottomDiv = styled.div`
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
   position: fixed;
   z-index: 100;
   width: 100%;
@@ -87,6 +95,7 @@ const BorderBottomDiv = styled.div`
         `
       : css`
           background-color: transparent;
+          border-bottom: 1px solid rgba(255, 255, 255, 0.2);
         `}
 `
 
@@ -108,5 +117,5 @@ const LeftWrapperDiv = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 80px;
+  gap: 40px;
 `
