@@ -44,6 +44,8 @@ const makeRegexByCho = (search = '') => {
 }
 
 const filterKeywords = searchValue => {
+  if (searchValue.length === 0) return []
+
   const filteredItems = []
 
   const searchKeywords = searchValue.split(' ')

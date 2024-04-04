@@ -9,7 +9,6 @@ import { useSnapshot } from 'valtio'
 import { CategoryGridItem } from '../../atoms'
 import { SubCategory } from '../../molecules'
 import { VALTIO } from '../../../constants/valtio'
-import { set } from 'lodash'
 
 const MobileCategoryGrid = () => {
   const [selectedCategory, setSelectedCategory] = useState('')
@@ -28,6 +27,10 @@ const MobileCategoryGrid = () => {
 
   const handleLoadMore = () => {
     setCurrentPage(currentPage + 1)
+  }
+
+  const handleSubCategoryClick = subCategoryName => {
+    setSelectedSubCategory(subCategoryName)
   }
 
   return (
