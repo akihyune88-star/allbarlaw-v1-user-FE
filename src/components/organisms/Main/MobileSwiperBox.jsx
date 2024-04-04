@@ -12,7 +12,7 @@ import 'swiper/css/scrollbar'
 import styled from 'styled-components'
 
 //* internal
-import { SwiperBlogItem } from '../../atoms'
+import { ShadowBorder, SwiperBlogItem } from '../../atoms'
 import { VideoCard } from '../../molecules'
 
 const MobileSwiperBox = ({ list, isVideo }) => {
@@ -59,16 +59,17 @@ const MobileSwiperBox = ({ list, isVideo }) => {
         {list.map((item, idx) => (
           <SwiperSlide key={idx}>
             {isVideo ? (
-              <VideoCard
-                key={item.id}
-                categoryName={item.categoryName}
-                subcategoryName={item.subcategoryName}
-                thumbnail={item.thumbnail}
-                isLiked={item.isLiked}
-                likesCount={item.likesCount}
-                title={item.title}
-                id={item.id}
-              />
+              <ShadowBorder key={item.id}>
+                <VideoCard
+                  categoryName={item.categoryName}
+                  subcategoryName={item.subcategoryName}
+                  thumbnail={item.thumbnail}
+                  isLiked={item.isLiked}
+                  likesCount={item.likesCount}
+                  title={item.title}
+                  id={item.id}
+                />
+              </ShadowBorder>
             ) : (
               <SwiperBlogItem
                 id={item.id}

@@ -7,14 +7,14 @@ import styled from 'styled-components'
 import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { SeeMoreIcon } from '../../../assets/icons'
 
-const CategoryGridItem = ({ name, thumbnail, selectedCategory, onClick }) => {
+const CategoryGridItem = ({ name, clickedImageUrl, imageUrl, selectedCategory, onClick }) => {
   const isSelected = selectedCategory === name
 
   return (
     <ContainerDiv onClick={() => onClick(name)}>
       <IconWrapperDiv $isSelected={isSelected && name !== '더보기'}>
         {name !== '더보기' ? (
-          <img src={thumbnail} alt='thumbnail' style={{ width: '36px', height: '36px' }} />
+          <img src={isSelected ? clickedImageUrl : imageUrl} alt='imageUrl' style={{ width: '36px', height: '36px' }} />
         ) : (
           <SeeMoreIcon />
         )}
@@ -54,6 +54,6 @@ const CategoryItemDiv = styled.div`
   color: ${props => (props.$isSelected ? MAZE_COLOR.MAIN_GREEN : 'inherit')};
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 12px;
+    font-size: 14px;
   }
 `

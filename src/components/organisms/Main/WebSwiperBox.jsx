@@ -11,7 +11,7 @@ import 'swiper/css/scrollbar'
 
 //* internal
 import { NextIcon, PreviousIcon } from '../../../assets/icons'
-import { SwiperBlogItem } from '../../atoms'
+import { ShadowBorder, SwiperBlogItem } from '../../atoms'
 import styled from 'styled-components'
 import { VideoCard } from '../../molecules'
 import { useEffect, useState } from 'react'
@@ -63,7 +63,7 @@ const WebSwiperBox = ({ list, isVideo }) => {
           nextEl: isVideo ? '.image-swiper-button-next-video' : '.image-swiper-button-next',
           prevEl: isVideo ? '.image-swiper-button-prev-video' : '.image-swiper-button-prev',
         }}
-        style={{ height: '100%', padding: `0 ${(width - 1000) / 2}px` }}
+        style={{ height: '100%', padding: `5px ${(width - 1000) / 2}px` }}
         initialSlide={1}
         onInit={swiper => {
           swiper.slides.forEach((slide, index) => {
@@ -84,16 +84,17 @@ const WebSwiperBox = ({ list, isVideo }) => {
         {list.map((item, idx) => (
           <SwiperSlide key={idx}>
             {isVideo ? (
-              <VideoCard
-                key={item.id}
-                categoryName={item.categoryName}
-                subcategoryName={item.subcategoryName}
-                thumbnail={item.thumbnail}
-                isLiked={item.isLiked}
-                likesCount={item.likesCount}
-                title={item.title}
-                id={item.id}
-              />
+              <ShadowBorder>
+                <VideoCard
+                  categoryName={item.categoryName}
+                  subcategoryName={item.subcategoryName}
+                  thumbnail={item.thumbnail}
+                  isLiked={item.isLiked}
+                  likesCount={item.likesCount}
+                  title={item.title}
+                  id={item.id}
+                />
+              </ShadowBorder>
             ) : (
               <SwiperBlogItem
                 id={item.id}
@@ -138,7 +139,6 @@ const ContainerDiv = styled.div`
 
   .swiper-button,
   .swiper-button-video {
-    /* display: flex; */
     position: absolute;
     top: 45%;
     z-index: 10;

@@ -32,7 +32,8 @@ const WebCategoryGrid = () => {
         <Fragment key={item.id}>
           <CategoryGridItem
             name={item.categoryName}
-            thumbnail={item.imageUrl}
+            imageUrl={item.imageUrl}
+            clickedImageUrl={item.clickedImageUrl}
             selectedCategory={selectedCategory}
             onClick={handleCategoryChange}
           />

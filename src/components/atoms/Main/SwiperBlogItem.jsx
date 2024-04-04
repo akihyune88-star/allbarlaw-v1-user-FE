@@ -44,7 +44,9 @@ const SwiperBlogItem = ({ categoryName, thumbnail, likesCount, title, aiContent,
     <ContainerDiv onClick={clickModalHandler}>
       <CategoryP>{categoryName}</CategoryP>
       <Image src={thumbnail} alt='thumbnail' />
-      <TitleP>{title}</TitleP>
+      <TitleWrapperDiv>
+        <TitleP>{title}</TitleP>
+      </TitleWrapperDiv>
       <ContentWrapperDiv>
         <SympathyDiv>
           <span>공감</span>
@@ -113,12 +115,23 @@ const ContentWrapperDiv = styled.div`
   gap: 12px;
 `
 
+const TitleWrapperDiv = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 68px;
+
+  ${MEDIA_QUERY.mobile} {
+    height: 45px;
+  }
+`
+
 const TitleP = styled.p`
   ${MAZE_FONT.HEADING_LG_24B}
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {

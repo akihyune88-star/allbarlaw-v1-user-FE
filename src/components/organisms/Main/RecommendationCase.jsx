@@ -73,7 +73,7 @@ const RecomendationCase = () => {
       </ListContainerDiv>
       <Button
         selected
-        style={{ width: isMobile ? 'calc(100% - 48px)' : '100%', maxWidth: 1000, padding: '4px 12px' }}
+        style={{ width: isMobile ? 'calc(100% - 48px)' : '100%', maxWidth: 1000, padding: '7.5px' }}
         onClick={handleClick}
       >
         <p style={{ fontSize: 12 }}>올바른 사례 모음 더 알아보기</p>

@@ -39,6 +39,8 @@ const DrawerContainerDiv = styled.div`
   display: flex;
   justify-content: space-around;
   align-items: center;
+  position: relative;
+  bottom: -1px;
 `
 
 const MenuItemDiv = styled.div`

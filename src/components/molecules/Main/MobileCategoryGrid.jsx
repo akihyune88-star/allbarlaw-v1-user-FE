@@ -36,7 +36,8 @@ const MobileCategoryGrid = () => {
         <Fragment key={index}>
           <CategoryGridItem
             name={category.categoryName}
-            thumbnail={category.imageUrl}
+            imageUrl={category.imageUrl}
+            clickedImageUrl={category.clickedImageUrl}
             selectedCategory={selectedCategory}
             onClick={() => handleClick(category.categoryName)}
           />
