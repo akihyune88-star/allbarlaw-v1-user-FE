@@ -1,38 +1,36 @@
 //* react core
-import React, { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 //* external
-import { styled } from 'styled-components'
+import { css, styled } from 'styled-components'
 
 //* internal
-import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
-import { AllBarLawLogoMid, CloseIcon } from '../../../assets/icons'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
+import { AllBarLawLogoMid, CheckCircleIcon, CloseIcon } from '../../../assets/icons'
 import { useMediaQuery } from '../../../hooks'
 import Loading from '../../atoms/Loading'
-import { useSnapshot } from 'valtio'
-import { VALTIO } from '../../../constants/valtio'
+import { Button } from '../../atoms'
 
-const AiLoadingModal = ({ setIsLoading }) => {
+const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, setPopup }) => {
   const { isMobile } = useMediaQuery()
-  const { originalContentLength, aiContent } = useSnapshot(VALTIO.DETAIL_CASE)
-
-  const modalClose = () => {
-    setIsLoading(false)
-  }
-
-  useEffect(() => {
-    const modalAutoClose = setTimeout(() => {
-      modalClose()
-    }, 2000)
-
-    return () => {
-      clearTimeout(modalAutoClose)
-    }
-  }, [])
+  const [isLoading, setIsLoading] = useState(true)
 
   const addCommas = number => {
     return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
   }
+
+  const newWindowOpen = e => {
+    const newWindow = window.open(`${ROUTES.CASE_DETAIL}/${id}`, '_blank')
+    setPopup(newWindow)
+    onClose()
+  }
+
+  useEffect(() => {
+    setTimeout(() => {
+      setIsLoading(false)
+    }, 1500)
+  }, [])
+
   return (
     <>
       <BackgroundDiv />
@@ -46,16 +44,30 @@ const AiLoadingModal = ({ setIsLoading }) => {
             height: isMobile ? 20 : 40,
             cursor: 'pointer',
           }}
-          onClick={modalClose}
+          onClick={onClose}
         />
         <AllBarLawLogoMid color={MAZE_COLOR.MAIN_GREEN} />
         <LogoTextP>당신의 억울함, 올바로!</LogoTextP>
         <p style={MAZE_FONT.CAPTION_LG_14B}>
           전체 <span style={{ color: MAZE_COLOR.RED }}>{addCommas(originalContentLength)}자</span>에서{' '}
-          <span style={{ color: MAZE_COLOR.RED }}>{addCommas(aiContent.length)}자</span>로 요약하고 있습니다.
+          <span style={{ color: MAZE_COLOR.RED }}>{addCommas(aiContent.length)}자</span>로 요약
+          {isLoading ? '하고 있습니다.' : '했습니다.'}
         </p>
-        <AnalyzingTextP>블로그 사례 AI 분석 중...</AnalyzingTextP>
-        <Loading webSize='160px' mobileSize='120px' />
+        {isLoading ? (
+          <>
+            {' '}
+            <AnalyzingTextP>블로그 사례 AI 분석 중...</AnalyzingTextP>
+            <Loading webSize='160px' mobileSize='120px' />
+          </>
+        ) : (
+          <>
+            <AnalyzingTextP>블로그 사례 AI 분석 완료</AnalyzingTextP>
+            <CheckCircleIcon style={{ margin: isMobile ? 30 : 40 }} width={isMobile ? 120 : 160} />
+            <Button onClick={newWindowOpen} selected style={{ width: isMobile ? 240 : 320 }}>
+              결과 보러 가기
+            </Button>
+          </>
+        )}
       </ContainerDiv>
     </>
   )
@@ -69,12 +81,15 @@ const BackgroundDiv = styled.div`
   left: 0;
   width: 100%;
   height: 100%;
+  z-index: 100;
 `
 
 const ContainerDiv = styled.div`
   width: 600px;
   height: 600px;
   background-color: ${MAZE_COLOR.WHITE};
+  cursor: default;
+  z-index: 100;
 
   position: fixed;
   top: 50%;
