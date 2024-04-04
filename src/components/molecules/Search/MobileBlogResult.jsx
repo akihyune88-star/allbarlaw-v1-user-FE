@@ -36,7 +36,6 @@ const MobileBlogResult = () => {
         <>
           <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseCount} isBorder={!blogCaseCount} />
           {blogCaseCount > 0 && !_.isEmpty(blogCases) && (
-
             <div style={{ padding: '0px 24px' }}>
               <CardList list={blogCases} type={'blog'} mustHighlight />
               {blogCases.length < blogCaseCount && (
@@ -46,6 +45,7 @@ const MobileBlogResult = () => {
                 >{`블로그 더보기 (${blogCases.length}/${blogCaseCount})`}</GrayButton>
               )}
             </div>
+          )}
           {!blogCaseCount && _.isEmpty(blogCases) && (
             <RecommendWrapperDiv>
               <RecommendKeyword isBorder />
