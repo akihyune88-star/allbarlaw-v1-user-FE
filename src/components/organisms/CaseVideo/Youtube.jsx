@@ -6,10 +6,11 @@ import ReactPlayer from 'react-player'
 //* internal
 import { VALTIO } from '../../../constants/valtio'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
-import { Ellipse, HeartIconSmall, YoutubeIcon } from '../../../assets/icons'
+import { Ellipse } from '../../../assets/icons'
 import { useMediaQuery } from '../../../hooks'
 import Button from '../../atoms/Button'
-import { VideoLikeBox } from '../../molecules/Case'
+import { setVideoLike } from '../../../api'
+import { Sympathy } from '../../atoms'
 
 const Youtube = () => {
   const {
@@ -22,6 +23,9 @@ const Youtube = () => {
     subscriberCount,
     channelThumbnail,
     channelSource,
+    isLiked,
+    likesCount,
+    id,
   } = useSnapshot(VALTIO.DETAIL_VIDEO)
   const { isMobile } = useMediaQuery()
 
@@ -47,6 +51,15 @@ const Youtube = () => {
     window.open('https://www.youtube.com/', '_blank')
   }
 
+  const toggleLike = async () => {
+    const { isSuccess, isLiked } = await setVideoLike(id)
+
+    if (isSuccess) {
+      VALTIO.DETAIL_VIDEO.isLiked = isLiked
+      VALTIO.DETAIL_VIDEO.likesCount = isLiked ? likesCount + 1 : likesCount - 1
+    }
+  }
+
   return (
     <div>
       <VideoInfoWrapDiv>
@@ -60,31 +73,36 @@ const Youtube = () => {
         </VideoWrapDiv>
         <TitleP>{title}</TitleP>
         <FlexDiv>
-          <YoutubeIconWrapDiv>
-            <YoutubeIcon style={{ width: isMobile ? 18 : 24 }} />
-            <p>YouTube</p>
-            <p style={{ color: MAZE_COLOR.GREY500 }}>{date()}</p>
-          </YoutubeIconWrapDiv>
-          <VideoLikeBox />
+          <Sympathy likesCount={likesCount} />
+          <Button
+            style={{
+              borderRadius: 4,
+              padding: '8px 12px',
+              border: `1px solid ${isLiked ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.GREY50}`,
+            }}
+            onClick={toggleLike}
+          >
+            {isLiked ? '공감 취소' : '공감하기'}
+          </Button>
         </FlexDiv>
       </VideoInfoWrapDiv>
       <ChannelInfoWrapDiv>
         <TextWrapDiv>
           <ChannelImage src={channelThumbnail} alt='channelThumbnail' />
-          <div>
+          <div style={{ overflow: 'hidden' }}>
             <p style={isMobile ? MAZE_FONT.BODY_SM_16B : MAZE_FONT.HEADING_SM_20B}>{channelName}</p>
             <ChannelIdDiv>
               <span style={isMobile ? MAZE_FONT.CAPTION_SM_12M : MAZE_FONT.CAPTION_LG_14M}>{handleName}</span>
               <Ellipse fill={MAZE_COLOR.GREY500} />
               <span style={isMobile ? MAZE_FONT.CAPTION_SM_12M : MAZE_FONT.CAPTION_LG_14M}>
-                {convertSubscribers(subscriberCount)}
+                구독자 {convertSubscribers(subscriberCount)}
               </span>
             </ChannelIdDiv>
-            {isMobile || <p style={MAZE_FONT.CAPTION_LG_14M}>{channelDescription}</p>}
+            {isMobile || <ChannelDescDiv>{channelDescription}</ChannelDescDiv>}
           </div>
         </TextWrapDiv>
-        {isMobile && <p style={{ ...MAZE_FONT.CAPTION_SM_12M, marginBottom: 4 }}>{channelDescription}</p>}
-        <Button onClick={openVideoLink} selected style={{ fontSize: 14, whiteSpace: 'nowrap' }}>
+        {isMobile && <ChannelDescDiv>{channelDescription}</ChannelDescDiv>}
+        <Button onClick={openVideoLink} selected style={{ fontSize: 14, whiteSpace: 'nowrap', padding: '8px 20px' }}>
           채널 바로가기
         </Button>
       </ChannelInfoWrapDiv>
@@ -139,9 +157,9 @@ const YoutubeIconWrapDiv = styled.div`
 
 const ChannelInfoWrapDiv = styled.div`
   display: flex;
+  flex-direction: column;
   padding: 20px 0;
-  align-items: flex-start;
-  gap: 32px;
+  gap: 20px;
   border-top: 1px solid ${MAZE_COLOR.GREY100};
   border-bottom: 1px solid ${MAZE_COLOR.GREY100};
 
@@ -175,6 +193,25 @@ const TextWrapDiv = styled.div`
     align-items: center;
     justify-content: flex-start;
     gap: 8px;
+  }
+`
+
+const ChannelDescDiv = styled.div`
+  ${MAZE_FONT.CAPTION_LG_14M};
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+
+  ${MEDIA_QUERY.mobile} {
+    font-size: 12px;
+    margin-bottom: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
   }
 `
 

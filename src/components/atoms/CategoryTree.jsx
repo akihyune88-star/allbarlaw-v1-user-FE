@@ -10,7 +10,7 @@ import { MAZE_FONT, MAZE_COLOR, MEDIA_QUERY } from '../../constants'
 const CategoryTree = ({ category, specificCategory }) => {
   return (
     <ContainerDiv>
-      <span>{category}</span>
+      <p>{category}</p>
       <ChevronRightIcon width={20} height={10} />
       <p>{specificCategory}</p>
     </ContainerDiv>
@@ -22,14 +22,13 @@ const ContainerDiv = styled.div`
   color: ${MAZE_COLOR.GREY500};
   display: flex;
   align-items: center;
-  overflow-x: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow: hidden;
 
   p {
     overflow-x: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
+    /* white-space: nowrap; */
+    word-break: break-all;
   }
 
   ${MEDIA_QUERY.mobile} {
