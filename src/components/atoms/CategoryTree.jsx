@@ -27,7 +27,7 @@ const ContainerDiv = styled.div`
   p {
     overflow-x: hidden;
     text-overflow: ellipsis;
-    /* white-space: nowrap; */
+    white-space: nowrap;
     word-break: break-all;
   }
 
