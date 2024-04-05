@@ -37,7 +37,7 @@ const Top3List = () => {
               </Fragment>
             ))
           : pickCases.map((item, idx) => (
-              <Fragment key={item.id}>
+              <div key={item.id} style={{ paddingBottom: idx !== pickCases.length - 1 ? 24 : 0 }}>
                 <VideoCard
                   categoryName={item.categoryName}
                   subcategoryName={item.subcategoryName}
@@ -49,7 +49,7 @@ const Top3List = () => {
                   likeSubmitHandler={setVideoLikeHandler}
                 />
                 {isMobile && idx !== pickCases.length - 1 && <SparatorDiv />}
-              </Fragment>
+              </div>
             ))}
       </InnerContainerDiv>
     </ContainerDiv>

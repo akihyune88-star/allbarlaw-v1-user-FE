@@ -49,7 +49,7 @@ const ContainerDiv = styled.div`
   border-radius: 16px;
 
   ${MEDIA_QUERY.mobile} {
-    margin-top: 20px;
+    margin: 20px 20px 0;
   }
 `
 

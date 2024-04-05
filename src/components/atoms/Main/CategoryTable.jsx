@@ -56,7 +56,7 @@ const CategoryTable = ({ onClose, contentref }) => {
 export default CategoryTable
 
 const ContainerDiv = styled.div`
-  height: calc(100% - 60px);
+  height: calc(100% - 105px);
   overflow-y: scroll;
   border-collapse: collapse;
   position: relative;
