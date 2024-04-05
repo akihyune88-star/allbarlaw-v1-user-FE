@@ -2,9 +2,9 @@ import React from 'react'
 import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 
-const Sympathy = ({ likesCount }) => {
+const Sympathy = ({ likesCount, style }) => {
   return (
-    <ContainerDiv>
+    <ContainerDiv style={style}>
       <span>공감</span>
       <span>{likesCount}</span>
     </ContainerDiv>
