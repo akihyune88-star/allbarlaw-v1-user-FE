@@ -22,10 +22,12 @@ const MobileCategoryModal = ({ isOpen, onClose }) => {
       <BackdropDiv $isOpen={isOpen} onClick={onClose} />
       <ModalContainerDiv $isOpen={isOpen}>
         <HeaderWrapperDiv>
-          <div style={MAZE_FONT.CAPTION_LG_14B}>분야를 선택하세요.</div>
-          <CloseIcon onClick={onClose} style={{ cursor: 'pointer' }} />
+          <p style={MAZE_FONT.CAPTION_LG_14B}>분야를 선택하세요.</p>
         </HeaderWrapperDiv>
         <CategoryTable onClose={onClose} contentref={contentref} />
+        <CloseButton onClick={onClose} style={{ cursor: 'pointer' }}>
+          닫기
+        </CloseButton>
       </ModalContainerDiv>
     </>
   )
@@ -99,13 +101,16 @@ const ModalContainerDiv = styled.div`
 `
 
 const HeaderWrapperDiv = styled.div`
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+  text-align: center;
   padding: 16px 20px;
   position: sticky;
   top: 0;
   background-color: ${MAZE_COLOR.WHITE};
   border-bottom: 1px solid ${MAZE_COLOR.GREY50};
+`
+
+const CloseButton = styled.button`
+  ${MAZE_FONT.CAPTION_LG_14B};
+  width: 100%;
+  padding: 16px;
 `
