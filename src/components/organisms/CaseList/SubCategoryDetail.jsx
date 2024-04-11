@@ -36,10 +36,8 @@ const SubCategoryDetail = () => {
         <CaseTitle />
         <HashTag />
       </StickerDiv>
-      <ListWrapDiv>
-        <ListTitle />
-        <Top3List />
-      </ListWrapDiv>
+      <ListTitle />
+      <Top3List />
       <BlogList />
     </ContainerDiv>
   )
@@ -59,14 +57,12 @@ const ContainerDiv = styled.div`
 
 const StickerDiv = styled.div`
   position: sticky;
-  top: 75px;
+  top: 64px;
   background-color: ${MAZE_COLOR.WHITE};
   z-index: 1;
-`
 
-const ListWrapDiv = styled.div`
   ${MEDIA_QUERY.mobile} {
-    padding: 0 24px 20px;
+    top: 78px;
   }
 `
 

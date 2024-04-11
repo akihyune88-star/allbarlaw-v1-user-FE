@@ -17,20 +17,18 @@ const CardList = ({ list, type, style, mustHighlight }) => {
       {list.map(item => {
         return type === 'blog' ? (
           <Fragment key={item.id}>
-            <BlogCardWrapDiv key={item.id}>
-              <BlogCard
-                categoryName={item.categoryName}
-                subcategoryName={item.subcategoryName}
-                thumbnail={item.thumbnail}
-                isLike={item.isLiked}
-                likesCount={item.likesCount}
-                title={item.title}
-                aiContent={item.aiContent}
-                id={item.id}
-                mustHighlight={mustHighlight}
-                searchValue={searchValue}
-              />
-            </BlogCardWrapDiv>
+            <BlogCard
+              categoryName={item.categoryName}
+              subcategoryName={item.subcategoryName}
+              thumbnail={item.thumbnail}
+              isLike={item.isLiked}
+              likesCount={item.likesCount}
+              title={item.title}
+              aiContent={item.aiContent}
+              id={item.id}
+              mustHighlight={mustHighlight}
+              searchValue={searchValue}
+            />
             <SeparatorDiv />
           </Fragment>
         ) : (

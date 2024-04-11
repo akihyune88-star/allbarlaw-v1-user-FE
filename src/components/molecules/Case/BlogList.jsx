@@ -60,9 +60,12 @@ const BlogList = () => {
             </Fragment>
           ))}
       {otherBlogCasesLength !== 0 && (
-        <OtherButton onClick={clickOtherButtonHandler}>
-          {isBlog ? '블로그' : '동영상'} 더보기 ({blogCases.length}/{totalCaseCount})
-        </OtherButton>
+        <ButtonWrapDiv>
+          <OtherButton onClick={clickOtherButtonHandler}>
+            {isBlog ? '블로그' : '동영상'} 더보기 ({blogCases.length}/{totalCaseCount})
+          </OtherButton>
+          {!isMobile && <ButtonSparatorDiv />}
+        </ButtonWrapDiv>
       )}
     </ContainerDiv>
   )
@@ -77,34 +80,61 @@ const ContainerDiv = styled.div`
     $isBlog
       ? css`
           ${MEDIA_QUERY.mobile} {
-            padding: 0;
+            padding: 0 24px;
           }
         `
       : css`
           display: grid;
           grid-template-columns: repeat(3, 1fr);
           gap: 16px;
+          margin: 24px 0;
 
           ${MEDIA_QUERY.mobile} {
             display: flex;
             padding: 16px 24px 0;
             gap: 16px;
+            margin: 20px 0;
           }
         `}
+`
+
+const ButtonWrapDiv = styled.div`
+  width: 100%;
+  grid-column: 1/4;
+  justify-self: center;
+  margin-top: 24px;
+
+  ${MEDIA_QUERY.mobile} {
+    margin-top: 0px;
+  }
 `
 
 const OtherButton = styled.button`
   ${MAZE_FONT.CAPTION_SM_12M};
   color: ${MAZE_COLOR.GREY500};
   background-color: ${MAZE_COLOR.GREY50};
-  padding: 8px;
+  padding: 8px 24px;
   border-radius: 100px;
-  grid-column: 1/4;
-  margin-top: 24px;
+  z-index: 2;
+  width: fit-content;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
 
   ${MEDIA_QUERY.mobile} {
-    margin: 20px 24px 0;
+    width: 100%;
   }
+`
+
+const ButtonSparatorDiv = styled.div`
+  height: 1px;
+  background-color: ${MAZE_COLOR.GREY50};
+  width: 100%;
+  max-width: 1000px;
+  position: relative;
+  left: 0;
+  right: 0;
+  top: -15px;
 `
 
 const SparatorDiv = styled.div`
