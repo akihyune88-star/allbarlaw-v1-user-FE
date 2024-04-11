@@ -6,18 +6,27 @@ import { css, styled } from 'styled-components'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
-import { AllBarLawLogoMid, CheckCircleIcon, CloseIcon } from '../../../assets/icons'
-import { useMediaQuery } from '../../../hooks'
+import { AllBarLawLogoMid, CheckCircleIcon, CheckIcon, CloseIcon, SeeMoreIcon } from '../../../assets/icons'
+import { useInterval, useMediaQuery } from '../../../hooks'
 import Loading from '../../atoms/Loading'
 import { Button } from '../../atoms'
 
 const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, setPopup }) => {
   const { isMobile } = useMediaQuery()
-  const [isLoading, setIsLoading] = useState(true)
+  const [renderTextArr, setRenderTextArr] = useState([])
 
   const addCommas = number => {
     return number.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',')
   }
+
+  const textArr = [
+    '해당 블로그의 포스팅 글을 분석 중입니다.',
+    `블로그 포스팅의 원본 글 ${addCommas(originalContentLength)}자를 찾았습니다.`,
+    `AI가 ${addCommas(aiContent.length)}자로 요약하고 있습니다.`,
+    `AI가 블로그 포스팅을 요약 중입니다.`,
+    `포스팅 글 AI 요약 완료.`,
+    `총 ${addCommas(originalContentLength)}자의 원본 글을 ${addCommas(aiContent.length)}자로 요약 완료.`,
+  ]
 
   const newWindowOpen = e => {
     const newWindow = window.open(`${ROUTES.CASE_DETAIL}/${id}`, '_blank')
@@ -25,15 +34,17 @@ const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, set
     onClose()
   }
 
-  useEffect(() => {
-    setTimeout(() => {
-      setIsLoading(false)
-    }, 1500)
-  }, [])
+  useInterval(
+    () => {
+      setRenderTextArr(textArray => [...textArray, textArr[textArray.length]])
+    },
+    800,
+    renderTextArr >= textArr
+  )
 
   return (
     <>
-      <BackgroundDiv />
+      <BackgroundDiv onClick={onClose} />
       <ContainerDiv>
         <CloseIcon
           style={{
@@ -48,22 +59,29 @@ const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, set
         />
         <AllBarLawLogoMid color={MAZE_COLOR.MAIN_GREEN} />
         <LogoTextP>당신의 억울함, 올바로!</LogoTextP>
-        <p style={MAZE_FONT.CAPTION_LG_14B}>
-          전체 <span style={{ color: MAZE_COLOR.RED }}>{addCommas(originalContentLength)}자</span>에서{' '}
-          <span style={{ color: MAZE_COLOR.RED }}>{addCommas(aiContent.length)}자</span>로 요약
-          {isLoading ? '하고 있습니다.' : '했습니다.'}
-        </p>
-        {isLoading ? (
-          <>
-            {' '}
-            <AnalyzingTextP>블로그 사례 AI 분석 중...</AnalyzingTextP>
-            <Loading webSize='160px' mobileSize='120px' />
-          </>
+
+        <div style={{ height: 165 }}>
+          {renderTextArr.map((text, index) =>
+            index !== renderTextArr.length - 1 ? (
+              <AnalyzingTextDiv key={index}>
+                <SeeMoreIcon width={16} style={{ margin: 4 }} color={MAZE_COLOR.GREY300} />
+                <p style={{ color: MAZE_COLOR.GREY300 }}>{text}</p>
+              </AnalyzingTextDiv>
+            ) : (
+              <AnalyzingTextDiv key={index}>
+                <CheckIcon />
+                <p>{text}</p>
+              </AnalyzingTextDiv>
+            )
+          )}
+        </div>
+
+        {renderTextArr.length !== textArr.length ? (
+          <Loading webSize='100px' mobileSize='100px' />
         ) : (
           <>
-            <AnalyzingTextP>블로그 사례 AI 분석 완료</AnalyzingTextP>
-            <CheckCircleIcon style={{ margin: isMobile ? 30 : 40 }} width={isMobile ? 120 : 160} />
-            <Button onClick={newWindowOpen} selected style={{ width: isMobile ? 240 : 320 }}>
+            <CheckCircleIcon style={{ margin: 30 }} width={120} />
+            <Button onClick={newWindowOpen} selected style={{ width: 240 }}>
               결과 보러 가기
             </Button>
           </>
@@ -100,35 +118,30 @@ const ContainerDiv = styled.div`
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 60px 0;
+  padding: 60px 0 55px;
 
   ${MEDIA_QUERY.mobile} {
-    width: 312px;
-    height: 458px;
+    width: calc(100% - 48px);
     justify-content: flex-start;
-    padding: 40px 0;
+    padding: 48px 0;
   }
 `
 
 const LogoTextP = styled.p`
-  ${MAZE_FONT.BODY_SM_16B};
+  ${MAZE_FONT.CAPTION_LG_14B};
   color: ${MAZE_COLOR.MAIN_GREEN};
   margin-top: 8px;
-  margin-bottom: 60px;
-
-  ${MEDIA_QUERY.mobile} {
-    font-size: 14px;
-    margin-bottom: 40px;
-  }
+  margin-bottom: 32px;
 `
 
-const AnalyzingTextP = styled.p`
-  ${MAZE_FONT.TITLE_SM_30B};
-  margin-top: 8px;
-
-  ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.HEADING_LG_24B};
-  }
+const AnalyzingTextDiv = styled.div`
+  width: 310px;
+  ${MAZE_FONT.CAPTION_LG_14M};
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+  padding: 3.5px;
 `
 
 export default AiLoadingModal
