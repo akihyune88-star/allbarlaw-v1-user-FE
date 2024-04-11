@@ -20,7 +20,7 @@ const SubCategory = ({ selectedCategory }) => {
 
   const handleSubCategoryClick = id => {
     navigate(ROUTES.CASE_LIST, { state: id })
-    VALTIO.INPUT_VALUE_RESET.isReset = true
+    VALTIO.SEARCH_VALUE.searchValue = ''
   }
 
   const getSubCategoriesByCategory = selectedCategory => {

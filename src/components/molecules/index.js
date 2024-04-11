@@ -9,9 +9,9 @@ import WebCategoryGrid from './Main/WebCategoryGrid'
 import SubCategory from './Main/SubCategory'
 import MobileCategoryGrid from './Main/MobileCategoryGrid'
 import WebRecommendationList from './Search/WebRecommendationList'
-import MobileTotalResult from './Search/MobileTotalResult'
-import MobileBlogResult from './Search/MobileBlogResult'
-import MobileVideoResult from './Search/MobileVideoResult'
+import TotalSearchResult from './Search/TotalSearchResult'
+import BlogSearchResult from './Search/BlogSearchResult'
+import VideoSearchResult from './Search/VideoSearchResult'
 import RecommendKeyword from './Search/RecommendKeyword'
 import RecommendCase from './Search/RecommendCase'
 
@@ -27,9 +27,9 @@ export {
   SubCategory,
   MobileCategoryGrid,
   WebRecommendationList,
-  MobileTotalResult,
-  MobileBlogResult,
-  MobileVideoResult,
+  TotalSearchResult,
+  BlogSearchResult,
+  VideoSearchResult,
   RecommendKeyword,
   RecommendCase,
 }

@@ -71,27 +71,26 @@ const BlogCard = ({
   }, [popup])
 
   return (
-    <>
-      <ContainerDiv onClick={clickModalHandler}>
+    <ContainerDiv>
+      <BlogWrapperDiv onClick={clickModalHandler}>
         <LikeAndCategoryWrapperDiv>
           <Sympathy likesCount={likesCount} />
           <CategoryTree category={categoryName} specificCategory={subcategoryName} />
         </LikeAndCategoryWrapperDiv>
-        <BlogWrapperDiv>
-          <ContentWrapperDiv>
-            <TitleDiv>
-              {mustHighlight
-                ? HighlightSearchText(searchValue, title, isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B)
-                : title}
-            </TitleDiv>
-            <ContentDiv>
-              {mustHighlight ? HighlightSearchText(searchValue, aiContent, MAZE_FONT.CAPTION_SM_12M) : aiContent}
-            </ContentDiv>
-          </ContentWrapperDiv>
-          <img src={thumbnail} alt='thumbnail' />
-        </BlogWrapperDiv>
-      </ContainerDiv>
-    </>
+        <ContentWrapperDiv>
+          <TitleDiv>
+            {mustHighlight
+              ? HighlightSearchText(searchValue, title, isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B)
+              : title}
+          </TitleDiv>
+          <ContentDiv>
+            {mustHighlight ? HighlightSearchText(searchValue, aiContent, MAZE_FONT.CAPTION_SM_12M) : aiContent}
+          </ContentDiv>
+        </ContentWrapperDiv>
+        {/* </BlogWrapperDiv> */}
+      </BlogWrapperDiv>
+      <Image src={thumbnail} alt='thumbnail' />
+    </ContainerDiv>
   )
 }
 
@@ -100,9 +99,15 @@ export default React.memo(BlogCard)
 const ContainerDiv = styled.div`
   width: 100%;
   display: flex;
+  align-items: center;
+  gap: 12px;
+`
+
+const BlogWrapperDiv = styled.div`
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding: 24px;
+  /* padding: 24px; */
   gap: 13.5px;
   cursor: pointer;
 `
@@ -113,25 +118,16 @@ const LikeAndCategoryWrapperDiv = styled.div`
   gap: 20px;
 `
 
-const BlogWrapperDiv = styled.div`
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-
-  img {
-    width: 80px;
-    height: 80px;
-    border-radius: 12px;
-  }
+const Image = styled.img`
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
 `
 
 const ContentWrapperDiv = styled.div`
   display: flex;
   flex-direction: column;
   gap: 12px;
-  flex: 1;
-  width: 70%;
 `
 
 const TitleDiv = styled.div`

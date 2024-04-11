@@ -8,7 +8,7 @@ import './assets/fonts/pretendard.css'
 import { Footer, Header } from './components/organisms'
 import GlobalStyle from './components/GlobalStyle'
 import { ROUTES } from './constants'
-import { BlogDetail, CaseList, CaseVideo, Main, MobileSearch, Intro } from './pages'
+import { BlogDetail, CaseList, CaseVideo, Main, Search, Intro } from './pages'
 import { ScrollToTop } from './components/atoms'
 import Modals from './components/atoms/Modal'
 
@@ -22,7 +22,7 @@ function App() {
         <Header />
         <Routes>
           <Route path={ROUTES.MAIN} element={<Main />} />
-          <Route path={ROUTES.SEARCHMOBILE} element={<MobileSearch />} />
+          <Route path={ROUTES.SEARCH} element={<Search />} />
           <Route path={ROUTES.CASE_LIST} element={<CaseList />} />
           <Route path={`${ROUTES.CASE_DETAIL}/:id`} element={<BlogDetail />} />
           <Route path={ROUTES.CASE_VIDEO} element={<CaseVideo />} />

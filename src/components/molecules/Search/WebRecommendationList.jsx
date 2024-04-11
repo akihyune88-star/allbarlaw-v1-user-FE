@@ -14,17 +14,13 @@ import { VALTIO } from '../../../constants/valtio'
 const WebRecommendationList = ({ searchValue, setInputValue, setRecommendationsVisible }) => {
   const filterdKeywords = filterKeywords(searchValue)
 
-  const location = useLocation()
   const navigate = useNavigate()
 
   const handleClick = keyword => {
     setInputValue(keyword)
     VALTIO.IS_SEARCHING.isSearching = true
     setRecommendationsVisible(false)
-
-    if (location.pathname === ROUTES.MAIN || location.pathname === ROUTES.INTRO) {
-      navigate(ROUTES.CASE_LIST)
-    }
+    navigate(ROUTES.SEARCH)
   }
 
   return (
@@ -53,7 +49,9 @@ const RecommendListDiv = styled.div`
   margin-top: 5px;
   background-color: ${MAZE_COLOR.WHITE};
   border-radius: 8px;
-  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow:
+    0px 0px 4px rgba(0, 0, 0, 0.1),
+    0px 4px 6px rgba(0, 0, 0, 0.12);
   padding: 12px 0px;
 `
 

@@ -4,7 +4,7 @@ const ROUTES = {
   CASE_DETAIL: '/casedetail',
   CASE_VIDEO: '/casevideo',
   INTRO: '/intro',
-  SEARCHMOBILE: '/searchmobile',
+  SEARCH: '/search',
 }
 
 export default ROUTES

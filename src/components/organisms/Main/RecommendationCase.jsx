@@ -40,44 +40,24 @@ const RecomendationCase = () => {
       <ListContainerDiv>
         {blogCases.map(item => (
           <Fragment key={item.id}>
-            {isMobile ? (
-              <Fragment>
-                <BlogCard
-                  categoryName={item.categoryName}
-                  originalContentLength={item.originalContentLength}
-                  subcategoryName={item.subcategoryName}
-                  thumbnail={item.thumbnail}
-                  likesCount={item.likesCount}
-                  title={item.title}
-                  aiContent={item.aiContent}
-                  id={item.id}
-                />
-                <SparatorDiv />
-              </Fragment>
-            ) : (
-              <ShadowBorder key={item.id}>
-                <BlogCard
-                  categoryName={item.categoryName}
-                  originalContentLength={item.originalContentLength}
-                  subcategoryName={item.subcategoryName}
-                  thumbnail={item.thumbnail}
-                  likesCount={item.likesCount}
-                  title={item.title}
-                  aiContent={item.aiContent}
-                  id={item.id}
-                />
-              </ShadowBorder>
-            )}
+            <BlogCard
+              categoryName={item.categoryName}
+              originalContentLength={item.originalContentLength}
+              subcategoryName={item.subcategoryName}
+              thumbnail={item.thumbnail}
+              likesCount={item.likesCount}
+              title={item.title}
+              aiContent={item.aiContent}
+              id={item.id}
+            />
+            <SparatorDiv />
           </Fragment>
         ))}
       </ListContainerDiv>
-      <Button
-        selected
-        style={{ width: isMobile ? 'calc(100% - 48px)' : '100%', maxWidth: 1000, padding: '7.5px' }}
-        onClick={handleClick}
-      >
+      <Button selected style={{ padding: '4px 24px', zIndex: 10, marginTop: 20 }} onClick={handleClick}>
         <p style={{ fontSize: 12 }}>올바른 사례 모음 더 알아보기</p>
       </Button>
+      <ButtonSparatorDiv />
     </ContainerDiv>
   )
 }
@@ -116,4 +96,13 @@ const SparatorDiv = styled.div`
   height: 1px;
   background-color: ${MAZE_COLOR.GREY50};
   width: calc(100% - 48px);
+`
+
+const ButtonSparatorDiv = styled.div`
+  height: 1px;
+  background-color: ${MAZE_COLOR.MAIN_GREEN};
+  width: 100%;
+  max-width: 1000px;
+  position: relative;
+  top: -16px;
 `
