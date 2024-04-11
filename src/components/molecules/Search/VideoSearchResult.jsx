@@ -29,7 +29,7 @@ const VideoSearchResult = () => {
 
   return (
     <>
-      <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseCount} isBorder={!videoCaseCount} />
+      <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseCount ?? 0} isBorder={!videoCaseCount} />
       {videoCaseCount > 0 && !_.isEmpty(videoCases) && (
         <>
           <CardList list={videoCases} type={'video'} mustHighlight />
@@ -42,10 +42,10 @@ const VideoSearchResult = () => {
         </>
       )}
       {!videoCaseCount && _.isEmpty(videoCases) && (
-        <div>
+        <>
           <RecommendKeyword isBorder />
-          <RecommendCase />
-        </div>
+          {/* <RecommendCase /> */}
+        </>
       )}
     </>
   )

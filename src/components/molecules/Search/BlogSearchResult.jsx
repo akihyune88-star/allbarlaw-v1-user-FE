@@ -29,7 +29,7 @@ const BlogSearchResult = () => {
 
   return (
     <>
-      <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseCount} isBorder={!blogCaseCount} />
+      <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseCount ?? 0} isBorder={!blogCaseCount} />
       {blogCaseCount > 0 && !_.isEmpty(blogCases) && (
         <>
           <CardList list={blogCases} type={'blog'} mustHighlight />
@@ -42,17 +42,13 @@ const BlogSearchResult = () => {
         </>
       )}
       {!blogCaseCount && _.isEmpty(blogCases) && (
-        <RecommendWrapperDiv>
+        <>
           <RecommendKeyword isBorder />
-          <RecommendCase isBlogMobile />
-        </RecommendWrapperDiv>
+          {/* <RecommendCase isBlogMobile /> */}
+        </>
       )}
     </>
   )
 }
 
 export default BlogSearchResult
-
-const RecommendWrapperDiv = styled.div`
-  padding: 0px 24px;
-`

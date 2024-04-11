@@ -5,7 +5,7 @@ import { useSnapshot } from 'valtio'
 
 //* internal
 import styled from 'styled-components'
-import { BREAK_POINT, MAZE_COLOR, ROUTES } from '../../../constants'
+import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { Button, InfoTextBox, ShadowBorder } from '../../atoms'
 import { BlogCard } from '../../molecules'
 import { useMediaQuery } from '../../../hooks'
@@ -54,10 +54,8 @@ const RecomendationCase = () => {
           </Fragment>
         ))}
       </ListContainerDiv>
-      <Button selected style={{ padding: '4px 24px', zIndex: 10, marginTop: 20 }} onClick={handleClick}>
-        <p style={{ fontSize: 12 }}>올바른 사례 모음 더 알아보기</p>
-      </Button>
-      <ButtonSparatorDiv />
+      <OtherButton onClick={handleClick}>올바른 사례 모음 더 알아보기</OtherButton>
+      {!isMobile && <ButtonSparatorDiv />}
     </ContainerDiv>
   )
 }
@@ -83,13 +81,12 @@ const ListContainerDiv = styled.div`
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 20px;
   padding-bottom: 20px;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     width: 100%;
     gap: 0;
-    padding-bottom: 24px;
+    padding: 0 24px 24px;
   }
 `
 const SparatorDiv = styled.div`
@@ -98,11 +95,26 @@ const SparatorDiv = styled.div`
   width: calc(100% - 48px);
 `
 
+const OtherButton = styled.button`
+  ${MAZE_FONT.CAPTION_SM_12M};
+  color: ${MAZE_COLOR.WHITE};
+  background-color: ${MAZE_COLOR.MAIN_GREEN};
+  padding: 4px 24px;
+  border-radius: 100px;
+  margin-top: 20px;
+  z-index: 2;
+
+  ${MEDIA_QUERY.mobile} {
+    width: calc(100% - 48px);
+    margin-top: 0px;
+  }
+`
+
 const ButtonSparatorDiv = styled.div`
   height: 1px;
   background-color: ${MAZE_COLOR.MAIN_GREEN};
   width: 100%;
   max-width: 1000px;
   position: relative;
-  top: -16px;
+  top: -15px;
 `
