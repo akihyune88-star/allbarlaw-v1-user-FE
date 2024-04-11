@@ -50,11 +50,11 @@ const MenuItemDiv = styled.div`
   ${({ $isSelected }) =>
     $isSelected
       ? css`
-          ${MAZE_FONT.CAPTION_SM_12B};
+          ${MAZE_FONT.CAPTION_LG_14B};
           border-bottom: 1px solid;
         `
       : css`
-          ${MAZE_FONT.CAPTION_SM_12M};
+          ${MAZE_FONT.CAPTION_LG_14M};
         `}
 
   color: ${({ $isScroll }) => !$isScroll && MAZE_COLOR.WHITE};

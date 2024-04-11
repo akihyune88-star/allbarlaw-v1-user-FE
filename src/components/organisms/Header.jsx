@@ -16,13 +16,12 @@ import { VALTIO } from '../../constants/valtio'
 const Header = () => {
   const [isScroll, setIsScroll] = useState(false)
   const { pathname } = useLocation()
-  const params = useParams()
   const navigate = useNavigate()
   const { isMobile } = useMediaQuery()
 
   const handleSearchIconClick = () => {
     VALTIO.INPUT_FOCUS.isInputFocused = true
-    navigate(ROUTES.SEARCHMOBILE)
+    navigate(ROUTES.SEARCH)
   }
 
   const goMainHandler = () => {
@@ -38,17 +37,19 @@ const Header = () => {
   }
 
   useEffect(() => {
-    if (pathname.slice(0, pathname.lastIndexOf('/')) === ROUTES.CASE_DETAIL) {
+    if (pathname.slice(0, pathname.lastIndexOf('/')) === ROUTES.CASE_DETAIL || pathname === ROUTES.SEARCH) {
       return setIsScroll(true)
-    }
-    document.addEventListener('scroll', scrollHandler)
+    } else {
+      setIsScroll(false)
+      document.addEventListener('scroll', scrollHandler)
 
-    return () => {
-      document.removeEventListener('scroll', scrollHandler)
+      return () => {
+        document.removeEventListener('scroll', scrollHandler)
+      }
     }
-  }, [])
+  }, [pathname])
 
-  if (pathname === ROUTES.SEARCHMOBILE) return null
+  if (pathname === ROUTES.SEARCH && isMobile) return null
 
   return (
     <BorderBottomDiv $isScroll={isScroll}>
@@ -90,6 +91,7 @@ const BorderBottomDiv = styled.div`
   position: fixed;
   z-index: 50;
   width: 100%;
+  border-bottom: 1px solid ${MAZE_COLOR.GREY100};
 
   ${({ $isScroll }) =>
     $isScroll
@@ -104,7 +106,7 @@ const BorderBottomDiv = styled.div`
 
 const HeaderDiv = styled.div`
   max-width: 1280px;
-  height: 88px;
+  height: 64px;
   display: flex;
   margin: 0 auto;
   justify-content: space-between;
