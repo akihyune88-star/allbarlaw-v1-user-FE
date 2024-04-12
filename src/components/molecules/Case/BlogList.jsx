@@ -46,7 +46,7 @@ const BlogList = () => {
             </Fragment>
           ))
         : blogCases.map(item => (
-            <Fragment key={item.id}>
+            <div key={item.id} style={{ width: isMobile ? '100%' : 260 }}>
               <VideoCard
                 key={item.id}
                 categoryName={item.categoryName}
@@ -57,7 +57,7 @@ const BlogList = () => {
                 id={item.id}
               />
               {isMobile && <SparatorDiv style={{ width: '100%' }} />}
-            </Fragment>
+            </div>
           ))}
       {otherBlogCasesLength !== 0 && (
         <ButtonWrapDiv>

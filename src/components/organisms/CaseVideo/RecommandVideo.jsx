@@ -7,7 +7,6 @@ import _ from 'lodash'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { VALTIO } from '../../../constants/valtio'
 import { VideoCard } from '../../molecules'
-import { setVideoLike } from '../../../api'
 import { useMediaQuery } from '../../../hooks'
 import { Fragment } from 'react'
 
@@ -23,7 +22,7 @@ const RecommandVideo = () => {
           <VideoCardWrapDiv>
             {RecommendedVideoCase.map((item, idx) => {
               return (
-                <Fragment key={item.id}>
+                <div key={item.id} style={{ width: isMobile ? '100%' : 280 }}>
                   <VideoCard
                     categoryName={item.categoryName}
                     subcategoryName={item.subcategoryName}
@@ -33,7 +32,7 @@ const RecommandVideo = () => {
                     id={item.id}
                   />
                   {isMobile && idx !== RecommendedVideoCase.length - 1 && <SparatorDiv />}
-                </Fragment>
+                </div>
               )
             })}
           </VideoCardWrapDiv>
@@ -44,21 +43,15 @@ const RecommandVideo = () => {
 }
 
 const ContainerDiv = styled.div`
-  border: 1px solid ${MAZE_COLOR.GREY100};
-  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.08);
-  border-radius: 16px;
-
   ${MEDIA_QUERY.mobile} {
     margin: 20px 20px 0;
   }
 `
 
 const VideoCardWrapDiv = styled.div`
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
   gap: 24px;
-  padding: 24px;
-  box-sizing: border-box;
+  padding: 24px 0;
 
   ${MEDIA_QUERY.mobile} {
     display: flex;
@@ -67,7 +60,7 @@ const VideoCardWrapDiv = styled.div`
 `
 const TitleP = styled.p`
   ${MAZE_FONT.BODY_SM_16B};
-  padding: 20px 24px;
+  padding: 20px 0;
   border-bottom: 1px solid ${MAZE_COLOR.GREY100};
 `
 const SparatorDiv = styled.div`
