@@ -10,9 +10,11 @@ import { useLocation } from 'react-router-dom'
 import { MAZE_COLOR, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { BlogList, CaseTitle, HashTag, ListTitle, Top3List } from '../../molecules/Case'
 import { getBlogListApi, getBlogVideoApi, getInitApi } from '../../../api'
+import { useParamValtio } from '../../../hooks'
 
 const SubCategoryDetail = () => {
   const { pathname, state } = useLocation()
+  const { tags } = useParamValtio()
 
   const getListData = async () => {
     if (_.isEmpty(sessionStorage.getItem('categories'))) {
@@ -34,7 +36,7 @@ const SubCategoryDetail = () => {
     <ContainerDiv $isBlogList={pathname === ROUTES.CASE_LIST}>
       <StickerDiv>
         <CaseTitle />
-        <HashTag />
+        <HashTag tags={tags} />
       </StickerDiv>
       <ListTitle />
       <Top3List />

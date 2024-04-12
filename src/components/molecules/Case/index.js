@@ -4,5 +4,6 @@ import BlogList from './BlogList'
 import CaseTitle from './CaseTitle'
 import HashTag from './HashTag'
 import AiLoadingModal from './AiLoadingModal'
+import LawyerInfo from './LawyerInfo'
 
-export { ListTitle, Top3List, BlogList, CaseTitle, HashTag, AiLoadingModal }
+export { ListTitle, Top3List, BlogList, CaseTitle, HashTag, AiLoadingModal, LawyerInfo }

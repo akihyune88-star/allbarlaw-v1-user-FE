@@ -17,10 +17,10 @@ const AiGradient = () => {
 }
 
 const ContainerDiv = styled.div`
-  padding-top: 88px;
+  padding-top: 64px;
 
   ${MEDIA_QUERY.mobile} {
-    padding-top: 75px;
+    padding-top: 78px;
   }
 `
 
