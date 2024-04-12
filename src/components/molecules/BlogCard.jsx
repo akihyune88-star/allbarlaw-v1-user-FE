@@ -95,6 +95,7 @@ const ContainerDiv = styled.div`
   width: 100%;
   display: grid;
   grid-template-columns: auto 140px;
+  grid-template-rows: 1fr 1fr auto;
   gap: 12px;
   padding: 24px 0;
   cursor: pointer;

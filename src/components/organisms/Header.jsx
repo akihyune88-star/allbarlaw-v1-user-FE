@@ -61,6 +61,7 @@ const Header = () => {
               height={26}
               color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE}
               onClick={goMainHandler}
+              style={{ cursor: 'pointer' }}
             />
             <SearchGrayIcon
               style={{ cursor: 'pointer' }}
@@ -74,7 +75,11 @@ const Header = () => {
         <HeaderDiv $isScroll={isScroll} style={{ padding: '20px 64px' }}>
           <>
             <LeftWrapperDiv>
-              <AllBarLawLogoMid color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE} onClick={goMainHandler} />
+              <AllBarLawLogoMid
+                color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE}
+                onClick={goMainHandler}
+                style={{ cursor: 'pointer' }}
+              />
               <HeaderMenuList isScroll={isScroll} />
             </LeftWrapperDiv>
             <SearchInput isScroll={isScroll} />
