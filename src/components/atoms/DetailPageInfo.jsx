@@ -7,11 +7,9 @@ import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
 import { ChevronRightIcon } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
-import DetailLikeBox from './DetailLikeBox'
-import Sympathy from './Sympathy'
 
 const DetailPageInfo = () => {
-  const { categoryName, subcategoryName, title, publishedAt, thumbnail, likesCount } = useSnapshot(VALTIO.DETAIL_CASE)
+  const { categoryName, subcategoryName, title, publishedAt, thumbnail } = useSnapshot(VALTIO.DETAIL_CASE)
   const { isMobile } = useMediaQuery()
 
   const date = () => {
@@ -29,7 +27,6 @@ const DetailPageInfo = () => {
           <ChevronRightIcon style={{ width: 25, height: isMobile ? 7 : 10 }} />
           {subcategoryName}
         </CategoryTextDiv>
-        <Sympathy style={{ color: MAZE_COLOR.WHITE }} likesCount={likesCount} />
         <TitleTextP>{title}</TitleTextP>
       </TextWrapDiv>
     </ContainerDiv>
@@ -59,12 +56,10 @@ const TextWrapDiv = styled.div`
 const CategoryTextDiv = styled.div`
   ${MAZE_FONT.BODY_SM_16B}
   color: ${MAZE_COLOR.WHITE};
-  padding-bottom: 24px;
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.CAPTION_SM_12M}
     color: ${MAZE_COLOR.WHITE};
-    padding-bottom: 20px;
   }
 `
 

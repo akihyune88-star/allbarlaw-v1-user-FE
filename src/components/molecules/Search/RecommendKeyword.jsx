@@ -51,7 +51,6 @@ export default RecommendKeyword
 
 const KeywordWrapperDiv = styled.div`
   padding: 40px 0px;
-  border-top: 1px solid ${MAZE_COLOR.GREY100};
   border-bottom: 1px solid ${MAZE_COLOR.GREY100};
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {

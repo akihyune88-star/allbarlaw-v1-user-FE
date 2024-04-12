@@ -3,8 +3,6 @@ import { styled } from 'styled-components'
 import { MAZE_COLOR } from '../../constants'
 
 const ShadowBorder = ({ numb, children, style }) => {
-  console.log('numb', numb)
-  console.log('style', style)
   return <ContainerDiv style={style}>{children}</ContainerDiv>
 }
 

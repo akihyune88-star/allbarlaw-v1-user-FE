@@ -6,7 +6,7 @@ import styled from 'styled-components'
 
 //* internal
 import _ from 'lodash'
-import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
+import { BREAK_POINT, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
 import { useMediaQuery } from '../../hooks'
 import { AiLoadingModal } from './Case'
@@ -71,27 +71,21 @@ const BlogCard = ({
   }, [popup])
 
   return (
-    <>
-      <ContainerDiv onClick={clickModalHandler}>
-        <LikeAndCategoryWrapperDiv>
-          <Sympathy likesCount={likesCount} />
-          <CategoryTree category={categoryName} specificCategory={subcategoryName} />
-        </LikeAndCategoryWrapperDiv>
-        <BlogWrapperDiv>
-          <ContentWrapperDiv>
-            <TitleDiv>
-              {mustHighlight
-                ? HighlightSearchText(searchValue, title, isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B)
-                : title}
-            </TitleDiv>
-            <ContentDiv>
-              {mustHighlight ? HighlightSearchText(searchValue, aiContent, MAZE_FONT.CAPTION_SM_12M) : aiContent}
-            </ContentDiv>
-          </ContentWrapperDiv>
-          <img src={thumbnail} alt='thumbnail' />
-        </BlogWrapperDiv>
-      </ContainerDiv>
-    </>
+    <ContainerDiv onClick={clickModalHandler}>
+      <LikeAndCategoryWrapperDiv>
+        <Sympathy likesCount={likesCount} />
+        <CategoryTree category={categoryName} specificCategory={subcategoryName} />
+      </LikeAndCategoryWrapperDiv>
+      <TitleDiv>
+        {mustHighlight
+          ? HighlightSearchText(searchValue, title, isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B)
+          : title}
+      </TitleDiv>
+      <ContentDiv>
+        {mustHighlight ? HighlightSearchText(searchValue, aiContent, MAZE_FONT.CAPTION_SM_12M) : aiContent}
+      </ContentDiv>
+      <Image src={thumbnail} alt='thumbnail' />
+    </ContainerDiv>
   )
 }
 
@@ -99,12 +93,15 @@ export default React.memo(BlogCard)
 
 const ContainerDiv = styled.div`
   width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 24px;
-  gap: 13.5px;
+  display: grid;
+  grid-template-columns: auto 140px;
+  gap: 12px;
+  padding: 24px 0;
   cursor: pointer;
+
+  ${MEDIA_QUERY.mobile} {
+    grid-template-columns: auto 80px;
+  }
 `
 
 const LikeAndCategoryWrapperDiv = styled.div`
@@ -113,25 +110,16 @@ const LikeAndCategoryWrapperDiv = styled.div`
   gap: 20px;
 `
 
-const BlogWrapperDiv = styled.div`
+const Image = styled.img`
   width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  height: 100%;
+  border-radius: 12px;
+  grid-column: 2/3;
+  grid-row: 1/4;
 
-  img {
-    width: 80px;
-    height: 80px;
-    border-radius: 12px;
+  ${MEDIA_QUERY.mobile} {
+    grid-row: 2/4;
   }
-`
-
-const ContentWrapperDiv = styled.div`
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
-  width: 70%;
 `
 
 const TitleDiv = styled.div`
@@ -141,6 +129,7 @@ const TitleDiv = styled.div`
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
+  grid-row: 2/3;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     ${MAZE_FONT.BODY_SM_16B}
@@ -155,6 +144,7 @@ const ContentDiv = styled.div`
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
+  grid-row: 3/4;
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.CAPTION_SM_12M}

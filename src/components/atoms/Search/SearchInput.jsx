@@ -6,21 +6,19 @@ import styled, { css } from 'styled-components'
 
 //* internal
 import _ from 'lodash'
-import { SearchGrayIcon, SearchIconSmall } from '../../../assets/icons'
+import { SearchGrayIcon } from '../../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { WebRecommendationList } from '../../molecules'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
 import { filterSpecialCharacters } from '../../../Helpers'
-import { useLocation, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
+import { searchApi } from '../../../api'
 
 const SearchInput = ({ isScroll }) => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
-  const { isReset } = useSnapshot(VALTIO.INPUT_VALUE_RESET)
-  const [inputValue, setInputValue] = useState(searchValue || '')
-  const [isRecommendationsVisible, setRecommendationsVisible] = useState(true)
-
-  const location = useLocation()
+  const [inputValue, setInputValue] = useState(searchValue ?? '')
+  const [isRecommendationsVisible, setRecommendationsVisible] = useState(false)
   const navigate = useNavigate()
 
   const handleChangeSearchValue = value => {
@@ -32,56 +30,39 @@ const SearchInput = ({ isScroll }) => {
     if (filteredValue.length > 0) {
       setInputValue(filteredValue)
       VALTIO.SEARCH_VALUE.searchValue = filteredValue
+      sessionStorage.setItem('searchValue', filteredValue)
     } else {
       setInputValue('')
       VALTIO.SEARCH_VALUE.searchValue = ''
     }
   }
 
-  const handleKeyDown = event => {
-    if (event.key === 'Enter') {
-      if (inputValue.trim() !== '') {
-        setRecommendationsVisible(false)
-        VALTIO.IS_SEARCHING.isSearching = true
-
-        if (location.pathname === ROUTES.MAIN || location.pathname === ROUTES.INTRO) {
-          navigate(ROUTES.CASE_LIST)
-        }
-      }
-    }
-  }
-
-  const handleSearchIconClick = () => {
+  const handleSearchIconClick = e => {
+    e.preventDefault()
     if (inputValue.trim() !== '') {
+      searchApi(inputValue)
+      sessionStorage.setItem('searchValue', inputValue)
       setRecommendationsVisible(false)
       VALTIO.IS_SEARCHING.isSearching = true
-
-      if (location.pathname === ROUTES.MAIN || location.pathname === ROUTES.INTRO) {
-        navigate(ROUTES.CASE_LIST)
-      }
+      VALTIO.INPUT_FOCUS.isInputFocused = false
+      navigate(ROUTES.SEARCH)
+      e.target.blur()
     }
   }
-
-  useEffect(() => {
-    if (VALTIO.INPUT_VALUE_RESET.isReset) {
-      setInputValue('')
-      VALTIO.INPUT_VALUE_RESET.isReset = false
-    }
-  }, [isReset])
 
   useEffect(() => {
     setInputValue(searchValue)
   }, [searchValue])
 
   return (
-    <ContainerDiv>
+    <ContainerDiv onSubmit={handleSearchIconClick}>
       <InputWrapper $isScroll={isScroll}>
         <Input
           type='text'
           value={inputValue}
           placeholder='찾고 싶은 사례를 입력하세요.'
           onChange={e => handleChangeSearchValue(e.target.value)}
-          onKeyDown={handleKeyDown}
+          onFocus={() => setRecommendationsVisible(true)}
           $isScroll={isScroll}
         />
         <SearchGrayIcon
@@ -103,7 +84,7 @@ const SearchInput = ({ isScroll }) => {
 
 export default SearchInput
 
-const ContainerDiv = styled.div`
+const ContainerDiv = styled.form`
   position: relative;
   width: 340px;
 `
@@ -113,20 +94,16 @@ const InputWrapper = styled.div`
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  padding: 16px 24px;
-  margin-bottom: 4px;
+  height: 47px;
+  padding: 12px 24px;
   border-radius: 60px;
+  border: 1px solid ${MAZE_COLOR.GREY100};
 
   ${({ $isScroll }) =>
-    $isScroll
-      ? css`
-          box-shadow:
-            0px 0px 4px rgba(0, 0, 0, 0.1),
-            0px 4px 6px rgba(0, 0, 0, 0.12);
-        `
-      : css`
-          border: 1px solid ${MAZE_COLOR.WHITE};
-        `}
+    !$isScroll &&
+    css`
+      border: 1px solid ${MAZE_COLOR.WHITE};
+    `}
 `
 
 const Input = styled.input`

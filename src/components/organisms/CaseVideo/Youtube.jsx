@@ -1,23 +1,23 @@
 //* external
-import { styled } from 'styled-components'
+import { css, styled } from 'styled-components'
 import { useSnapshot } from 'valtio'
 import ReactPlayer from 'react-player'
 
 //* internal
 import { VALTIO } from '../../../constants/valtio'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
-import { Ellipse } from '../../../assets/icons'
+import { Ellipse, EmailIcon, LocationIcon, PhoneIcon, WhiteHeartIcon } from '../../../assets/icons'
 import { useMediaQuery } from '../../../hooks'
 import Button from '../../atoms/Button'
 import { setVideoLike } from '../../../api'
 import { Sympathy } from '../../atoms'
+import { HashTag, LawyerInfo } from '../../molecules/Case'
 
 const Youtube = () => {
   const {
     source,
     handleName,
     title,
-    publishedAt,
     channelName,
     channelDescription,
     subscriberCount,
@@ -26,15 +26,13 @@ const Youtube = () => {
     isLiked,
     likesCount,
     id,
+    tags,
+    lawfirmName,
+    lawyerContact,
+    lawyerEmail,
+    lawyerName,
   } = useSnapshot(VALTIO.DETAIL_VIDEO)
   const { isMobile } = useMediaQuery()
-
-  const date = () => {
-    const date = new Date(publishedAt)
-    const month = date.getMonth() + 1
-    const day = date.getDate()
-    return `${date.getFullYear()}.${month.toString().padStart(2, '0')}.${day.toString().padStart(2, '0')}`
-  }
 
   const convertSubscribers = number => {
     if (number >= 10000) {
@@ -60,6 +58,15 @@ const Youtube = () => {
     }
   }
 
+  const contactInfo = [
+    // { id: 1, svg: LocationIcon, content: lawfirmName },
+    { id: 1, svg: LocationIcon, content: '강남' },
+    // { id: 2, svg: EmailIcon, content: lawyerEmail },
+    { id: 2, svg: EmailIcon, content: 'saffw@naver.com' },
+    // { id: 3, svg: PhoneIcon, content: lawyerContact },
+    { id: 3, svg: PhoneIcon, content: '01012345678' },
+  ]
+
   return (
     <div>
       <VideoInfoWrapDiv>
@@ -72,20 +79,42 @@ const Youtube = () => {
           />
         </VideoWrapDiv>
         <TitleP>{title}</TitleP>
-        <FlexDiv>
-          <Sympathy likesCount={likesCount} />
-          <Button
-            style={{
-              borderRadius: 4,
-              padding: '8px 12px',
-              border: `1px solid ${isLiked ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.GREY50}`,
-            }}
-            onClick={toggleLike}
-          >
-            {isLiked ? '공감 취소' : '공감하기'}
-          </Button>
-        </FlexDiv>
+
+        <div>
+          <p style={MAZE_FONT.CAPTION_SM_12M}>3가지 버튼 중에 골라주시면 감사하겠습니다.</p>
+          <div style={{ display: 'flex', gap: 20 }}>
+            <Button1 onClick={toggleLike} $isLiked={isLiked}>
+              {isLiked ? '공감 취소' : '공감하기'}
+            </Button1>
+            <Button2 onClick={toggleLike} $isLiked={isLiked}>
+              {isLiked ? (
+                <>
+                  <WhiteHeartIcon style={{ width: 20, height: 20 }} fill={MAZE_COLOR.WHITE} />
+                  공감 {likesCount}
+                </>
+              ) : (
+                <>
+                  <WhiteHeartIcon style={{ width: 20, height: 20 }} />
+                  공감 {likesCount}
+                </>
+              )}
+            </Button2>
+
+            <Button2 onClick={toggleLike} $isLiked={isLiked}>
+              공감 {likesCount}
+            </Button2>
+          </div>
+        </div>
       </VideoInfoWrapDiv>
+
+      <HashTag tags={tags} />
+
+      <LawyerInfo
+        lawfirmName={lawfirmName}
+        lawyerContact={lawyerContact}
+        lawyerEmail={lawyerEmail}
+        lawyerName={lawyerName}
+      />
       <ChannelInfoWrapDiv>
         <TextWrapDiv>
           <ChannelImage src={channelThumbnail} alt='channelThumbnail' />
@@ -157,7 +186,7 @@ const YoutubeIconWrapDiv = styled.div`
 
 const ChannelInfoWrapDiv = styled.div`
   display: flex;
-  flex-direction: column;
+  align-items: center;
   padding: 20px 0;
   gap: 20px;
   border-top: 1px solid ${MAZE_COLOR.GREY100};
@@ -225,6 +254,42 @@ const ChannelIdDiv = styled.div`
   ${MEDIA_QUERY.mobile} {
     gap: 8px;
   }
+`
+
+const ChannelButton = styled.button`
+  ${MAZE_FONT.CAPTION_LG_14M};
+  color: ${MAZE_COLOR.WHITE};
+  padding: 8px 20px;
+  background-color: ${MAZE_COLOR.MAIN_GREEN};
+  border-radius: 100px;
+  white-space: nowrap;
+`
+
+const Button1 = styled.button`
+  padding: 8px 12px;
+  border-radius: 4px;
+  border: ${({ $isLiked }) => ($isLiked ? `1px solid ${MAZE_COLOR.MAIN_GREEN}` : `1px solid ${MAZE_COLOR.GREY100}`)};
+  align-self: flex-start;
+`
+
+const Button2 = styled.button`
+  padding: 8px 20px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  ${({ $isLiked }) =>
+    $isLiked
+      ? css`
+          background-color: ${MAZE_COLOR.MAIN_GREEN};
+          border: 1px solid ${MAZE_COLOR.MAIN_GREEN};
+          color: ${MAZE_COLOR.WHITE};
+        `
+      : css`
+          border: 1px solid ${MAZE_COLOR.GREY100};
+        `};
+  align-self: flex-start;
 `
 
 export default Youtube

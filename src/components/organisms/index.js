@@ -1,7 +1,7 @@
 import Header from './Header'
 import Footer from './Footer'
 import AccordionMenu from './AccordionMenu'
-import MobileSearchResultList from './Search/MobileSearchResultList'
+import SearchResultList from './Search/SearchResultList'
 import WebCategoryBox from './Main/WebCategoryBox'
 import LegalCase from './Main/LegalCase'
 import WebSwiperBox from './Main/WebSwiperBox'
@@ -22,7 +22,7 @@ export {
   Header,
   Footer,
   AccordionMenu,
-  MobileSearchResultList,
+  SearchResultList,
   WebCategoryBox,
   LegalCase,
   WebSwiperBox,

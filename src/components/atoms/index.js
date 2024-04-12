@@ -12,7 +12,7 @@ import GrayButton from './GrayButton'
 import CategoryTree from './CategoryTree'
 import CategoryTable from './Main/CategoryTable'
 import MobileSearchInput from './MobileSearchInput'
-import MobileTab from './MobileTab'
+import Tab from './Tab'
 import CategoryGridItem from './Main/CategoryGridItem'
 import InfoTextBox from './Main/InfoTextBox'
 import SwiperBlogItem from './Main/SwiperBlogItem'
@@ -42,7 +42,7 @@ export {
   CategoryTree,
   CategoryTable,
   MobileSearchInput,
-  MobileTab,
+  Tab,
   CategoryGridItem,
   InfoTextBox,
   SwiperBlogItem,

@@ -37,7 +37,10 @@ const Top3List = () => {
               </Fragment>
             ))
           : pickCases.map((item, idx) => (
-              <div key={item.id} style={{ paddingBottom: idx !== pickCases.length - 1 ? 24 : 0 }}>
+              <div
+                key={item.id}
+                style={{ paddingBottom: idx !== pickCases.length - 1 ? 24 : 0, width: isMobile ? '100%' : 260 }}
+              >
                 <VideoCard
                   categoryName={item.categoryName}
                   subcategoryName={item.subcategoryName}
@@ -57,23 +60,21 @@ const Top3List = () => {
 }
 
 const ContainerDiv = styled.div`
-  border: 1px solid ${MAZE_COLOR.GREY100};
-  box-shadow: 0px 2px 4px 0px rgba(0, 0, 0, 0.08);
-  border-radius: 16px;
-  overflow: hidden;
+  border-top: 1px solid ${MAZE_COLOR.BLACK};
+  border-bottom: 1px solid ${MAZE_COLOR.BLACK};
 
   ${MEDIA_QUERY.mobile} {
-    margin-top: 12px;
+    margin: 12px 24px 0;
   }
 `
 const TitleP = styled.p`
   ${MAZE_FONT.BODY_SM_16B};
-  padding: 24px;
+  padding: 24px 0;
   border-bottom: 1px solid ${MAZE_COLOR.GREY100};
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.CAPTION_LG_14B};
-    padding: 16px 24px;
+    padding: 16px 0;
   }
 `
 
@@ -88,7 +89,7 @@ const InnerContainerDiv = styled.div`
           display: grid;
           grid-template-columns: 1fr 1fr 1fr;
           gap: 16px;
-          padding: 24px;
+          padding-top: 24px;
         `}
 
   ${MEDIA_QUERY.mobile} {
@@ -103,6 +104,10 @@ const SparatorDiv = styled.div`
   height: 1px;
   background-color: ${MAZE_COLOR.GREY100};
   margin: 0 auto;
+
+  ${MEDIA_QUERY.mobile} {
+    width: 100%;
+  }
 `
 
 export default Top3List

@@ -16,9 +16,9 @@ const HeaderMenuList = ({ isScroll }) => {
   const handleMenuClick = menuitem => {
     navigate(menuitem.route)
 
-    if (!window.location.pathname.includes(ROUTES.CASE_VIDEO) && menuitem.route !== ROUTES.CASE_LIST) {
+    if (!pathname.includes(ROUTES.CASE_VIDEO) && menuitem.route !== ROUTES.CASE_LIST) {
       VALTIO.IS_SEARCHING.isSearching = false
-      VALTIO.INPUT_VALUE_RESET.isReset = true
+      VALTIO.SEARCH_VALUE.searchValue = ''
     }
   }
 

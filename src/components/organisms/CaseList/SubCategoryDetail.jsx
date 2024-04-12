@@ -10,9 +10,11 @@ import { useLocation } from 'react-router-dom'
 import { MAZE_COLOR, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { BlogList, CaseTitle, HashTag, ListTitle, Top3List } from '../../molecules/Case'
 import { getBlogListApi, getBlogVideoApi, getInitApi } from '../../../api'
+import { useParamValtio } from '../../../hooks'
 
 const SubCategoryDetail = () => {
   const { pathname, state } = useLocation()
+  const { tags } = useParamValtio()
 
   const getListData = async () => {
     if (_.isEmpty(sessionStorage.getItem('categories'))) {
@@ -34,12 +36,10 @@ const SubCategoryDetail = () => {
     <ContainerDiv $isBlogList={pathname === ROUTES.CASE_LIST}>
       <StickerDiv>
         <CaseTitle />
-        <HashTag />
+        <HashTag tags={tags} />
       </StickerDiv>
-      <ListWrapDiv>
-        <ListTitle />
-        <Top3List />
-      </ListWrapDiv>
+      <ListTitle />
+      <Top3List />
       <BlogList />
     </ContainerDiv>
   )
@@ -59,14 +59,12 @@ const ContainerDiv = styled.div`
 
 const StickerDiv = styled.div`
   position: sticky;
-  top: 75px;
+  top: 64px;
   background-color: ${MAZE_COLOR.WHITE};
   z-index: 1;
-`
 
-const ListWrapDiv = styled.div`
   ${MEDIA_QUERY.mobile} {
-    padding: 0 24px 20px;
+    top: 78px;
   }
 `
 

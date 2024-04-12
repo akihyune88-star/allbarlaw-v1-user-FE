@@ -9,12 +9,7 @@ import { LegalCase, RecomendationCase, WebMainTop } from '../components/organism
 import { VALTIO } from '../constants/valtio'
 
 const WebMain = () => {
-  // const [selectedCategory, setSelectedCategory] = useState(VALTIO.CATEGOTY?.categories[0].categoryName)
   const { videoCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
-
-  // const handleCategoryChange = category => {
-  //   setSelectedCategory(category)
-  // }
 
   return (
     <div style={{ width: '100%' }}>

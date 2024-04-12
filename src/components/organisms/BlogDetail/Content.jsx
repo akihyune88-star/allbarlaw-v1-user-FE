@@ -1,15 +1,17 @@
 import React, { useEffect } from 'react'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
-import { styled } from 'styled-components'
+import { css, styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
-import { EmailIcon, LocationIcon, PhoneIcon } from '../../../assets/icons'
+import { EmailIcon, LocationIcon, PhoneIcon, WhiteHeartIcon } from '../../../assets/icons'
 import { useMediaQuery } from '../../../hooks'
 import { setBlogLike } from '../../../api'
+import { HashTag } from '../../molecules/Case'
+import { LawyerInfo } from '../../molecules/Case'
 
 const Content = () => {
   const { isMobile } = useMediaQuery()
-  const { lawfirmName, lawyerContact, lawyerEmail, lawyerName, aiContent, isLiked, id, likesCount } = useSnapshot(
+  const { lawfirmName, lawyerContact, lawyerEmail, lawyerName, aiContent, isLiked, id, likesCount, tags } = useSnapshot(
     VALTIO.DETAIL_CASE
   )
 
@@ -46,7 +48,6 @@ const Content = () => {
   useEffect(() => {
     const result = { blogId: id, isLiked }
 
-    // popup을 연 부모 window에 데이터 메시지 전송
     window.opener.postMessage({ result }, window.location.origin)
     console.log('window.opener', window.opener)
   }, [isLiked])
@@ -54,20 +55,40 @@ const Content = () => {
   return (
     <ContainerDiv>
       <DescTextP>{aiContent}</DescTextP>
-      <Button onClick={toggleLike} $isLiked={isLiked}>
-        {isLiked ? '공감 취소' : '공감하기'}
-      </Button>
-      <ContactWrapDiv>
-        <LawyerNameP>{lawyerName} 변호사</LawyerNameP>
-        <ContactInfoDiv>
-          {contactInfo.map(item => (
-            <div style={{ display: 'flex', gap: 8 }} key={item.id}>
-              <item.svg style={{ width: isMobile ? 18 : 24, height: isMobile ? 18 : 24 }} />
-              <ContactInfoP>{item.content}</ContactInfoP>
-            </div>
-          ))}
-        </ContactInfoDiv>
-      </ContactWrapDiv>
+      <FooterDiv>
+        <HashTag tags={tags} />
+        <div>
+          3가지 버튼 중에 골라주시면 감사하겠습니다.
+          <div style={{ display: 'flex', gap: 20 }}>
+            <Button1 onClick={toggleLike} $isLiked={isLiked}>
+              {isLiked ? '공감 취소' : '공감하기'}
+            </Button1>
+            <Button2 onClick={toggleLike} $isLiked={isLiked}>
+              {isLiked ? (
+                <>
+                  <WhiteHeartIcon style={{ width: 20, height: 20 }} fill={MAZE_COLOR.WHITE} />
+                  공감 {likesCount}
+                </>
+              ) : (
+                <>
+                  <WhiteHeartIcon style={{ width: 20, height: 20 }} />
+                  공감 {likesCount}
+                </>
+              )}
+            </Button2>
+
+            <Button2 onClick={toggleLike} $isLiked={isLiked}>
+              공감 {likesCount}
+            </Button2>
+          </div>
+        </div>
+        <LawyerInfo
+          lawfirmName={lawfirmName}
+          lawyerContact={lawyerContact}
+          lawyerEmail={lawyerEmail}
+          lawyerName={lawyerName}
+        />
+      </FooterDiv>
     </ContainerDiv>
   )
 }
@@ -130,10 +151,36 @@ const ContactInfoP = styled.p`
   }
 `
 
-const Button = styled.button`
+const FooterDiv = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+`
+
+const Button1 = styled.button`
   padding: 8px 12px;
   border-radius: 4px;
-  border: ${({ $isLiked }) => ($isLiked ? `1px solid ${MAZE_COLOR.MAIN_GREEN}` : `1px solid ${MAZE_COLOR.GREY50}`)};
+  border: ${({ $isLiked }) => ($isLiked ? `1px solid ${MAZE_COLOR.MAIN_GREEN}` : `1px solid ${MAZE_COLOR.GREY100}`)};
+  align-self: flex-start;
+`
+
+const Button2 = styled.button`
+  padding: 8px 20px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  ${({ $isLiked }) =>
+    $isLiked
+      ? css`
+          background-color: ${MAZE_COLOR.MAIN_GREEN};
+          border: 1px solid ${MAZE_COLOR.MAIN_GREEN};
+          color: ${MAZE_COLOR.WHITE};
+        `
+      : css`
+          border: 1px solid ${MAZE_COLOR.GREY100};
+        `};
   align-self: flex-start;
 `
 

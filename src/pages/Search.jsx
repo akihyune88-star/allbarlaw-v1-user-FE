@@ -8,13 +8,14 @@ import { useSnapshot } from 'valtio'
 //* internal
 import { MobileSearchInput } from '../components/atoms'
 import { MobileRecommendationList } from '../components/molecules'
-import { MobileSearchResultList } from '../components/organisms'
+import { SearchResultList } from '../components/organisms'
 import { VALTIO } from '../constants/valtio'
-import { useBodyOverflow } from '../hooks'
+import { useBodyOverflow, useMediaQuery } from '../hooks'
+import { MEDIA_QUERY } from '../constants'
 
-const MobileSearch = () => {
-  const [inputValue, setInputValue] = useState('')
-
+const Search = () => {
+  const [inputValue, setInputValue] = useState(VALTIO.SEARCH_VALUE.searchValue || '')
+  const { isMobile } = useMediaQuery()
   const { isInputFocused } = useSnapshot(VALTIO.INPUT_FOCUS)
 
   const handleChangeSearchValue = value => {
@@ -24,23 +25,28 @@ const MobileSearch = () => {
   useBodyOverflow(isInputFocused)
 
   useEffect(() => {
-    VALTIO.SEARCH_VALUE.searchValue = ''
+    return () => (VALTIO.SEARCH_VALUE.searchValue = '')
   }, [])
 
   return (
     <ContainerDiv>
-      <MobileSearchInput inputValue={inputValue} onChange={handleChangeSearchValue} />
+      {isMobile && <MobileSearchInput inputValue={inputValue} onChange={handleChangeSearchValue} />}
       {isInputFocused ? (
         <MobileRecommendationList inputValue={inputValue} onChange={handleChangeSearchValue} />
       ) : (
-        <MobileSearchResultList />
+        <SearchResultList />
       )}
     </ContainerDiv>
   )
 }
 
-export default MobileSearch
+export default Search
 
 const ContainerDiv = styled.div`
   min-height: 100%;
+  padding-top: 64px;
+
+  ${MEDIA_QUERY.mobile} {
+    padding-top: 0px;
+  }
 `

@@ -11,10 +11,9 @@ import { ChevronLeftIcon, CloseCircleIcon, SearchGrayIcon } from '../../assets/i
 import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
 import { filterSpecialCharacters } from '../../Helpers'
+import { searchApi } from '../../api'
 
 const MobileSearchInput = ({ inputValue, onChange }) => {
-  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
-
   const navigate = useNavigate()
 
   const handleChangeSearchValue = value => {
@@ -25,6 +24,7 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
     if (filteredValue.length > 0) {
       onChange(filteredValue)
       VALTIO.SEARCH_VALUE.searchValue = filteredValue
+      sessionStorage.setItem('searchValue', filteredValue)
     } else {
       onChange('')
     }
@@ -32,6 +32,7 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
 
   const handleBack = () => {
     VALTIO.SEARCH_VALUE.searchValue = ''
+    sessionStorage.removeItem('searchValue')
     navigate(-1)
   }
 
@@ -41,27 +42,25 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
 
   const handleClose = () => {
     VALTIO.SEARCH_VALUE.searchValue = ''
+    sessionStorage.removeItem('searchValue')
     onChange('')
     VALTIO.INPUT_FOCUS.isInputFocused = true
   }
 
   const handleKeyDown = event => {
-    if (event.key === 'Enter') {
-      if (inputValue.trim() !== '') {
-        VALTIO.INPUT_FOCUS.isInputFocused = false
-        event.target.blur()
-      }
+    event.preventDefault()
+    if (inputValue.trim() !== '') {
+      VALTIO.INPUT_FOCUS.isInputFocused = false
+      searchApi(inputValue)
+      sessionStorage.setItem('searchValue', inputValue)
+      event.target.blur()
     }
   }
-
-  useEffect(() => {
-    onChange(searchValue)
-  }, [searchValue])
 
   return (
     <ContainerDiv>
       <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={handleBack} />
-      <InputWrapperDiv>
+      <InputWrapperForm onSubmit={handleKeyDown}>
         <SearchGrayIcon />
         <Input
           type='text'
@@ -69,10 +68,9 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
           onChange={e => handleChangeSearchValue(e.target.value)}
           placeholder='찾고 싶은 사례를 입력하세요.'
           onFocus={handleFocus}
-          onKeyDown={handleKeyDown}
         />
         {!!inputValue.length && <CloseCircleIcon style={{ cursor: 'pointer' }} onClick={handleClose} />}
-      </InputWrapperDiv>
+      </InputWrapperForm>
     </ContainerDiv>
   )
 }
@@ -88,7 +86,7 @@ const ContainerDiv = styled.div`
   gap: 8px;
 `
 
-const InputWrapperDiv = styled.div`
+const InputWrapperForm = styled.form`
   width: 90%;
   display: flex;
   align-items: center;

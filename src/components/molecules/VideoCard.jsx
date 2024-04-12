@@ -30,7 +30,7 @@ const VideoCard = ({
 
   return (
     <ContainerDiv onClick={clickCardHandler}>
-      <img src={thumbnail} alt='thumbnail' style={{ width: '100%', borderRadius: '12px', marginBottom: '10px' }} />
+      <Image src={thumbnail} alt='thumbnail' />
       <LikeAndCategoryWrapperDiv>
         <Sympathy likesCount={likesCount} />
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
@@ -48,13 +48,19 @@ export default React.memo(VideoCard)
 
 const ContainerDiv = styled.div`
   width: 100%;
-  flex: 1;
   background-color: ${MAZE_COLOR.WHITE};
   display: flex;
   flex-direction: column;
   gap: 10px;
   cursor: pointer;
   box-sizing: border-box;
+`
+
+const Image = styled.img`
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 10px;
 `
 
 const LikeAndCategoryWrapperDiv = styled.div`
