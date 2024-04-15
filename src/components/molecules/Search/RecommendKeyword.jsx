@@ -18,6 +18,7 @@ const RecommendKeyword = ({ isBorder, style }) => {
 
   const handlekeywordClick = keyword => {
     VALTIO.SEARCH_VALUE.searchValue = keyword
+    searchApi(keyword)
   }
 
   return (
@@ -54,7 +55,7 @@ const KeywordWrapperDiv = styled.div`
   border-bottom: 1px solid ${MAZE_COLOR.GREY100};
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    padding: 24px 0px;
+    padding: 24px 24px;
     border-top: none;
     border-bottom: ${({ $isBorder }) => ($isBorder ? `1px solid ${MAZE_COLOR.GREY100}` : 'none')};
   }

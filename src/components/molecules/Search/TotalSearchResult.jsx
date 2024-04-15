@@ -11,12 +11,14 @@ import CardList from '../CardList'
 import RecommendKeyword from './RecommendKeyword'
 import { VALTIO } from '../../../constants/valtio'
 import { styled } from 'styled-components'
-import { MAZE_FONT } from '../../../constants'
+import { MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { searchApi } from '../../../api'
+import { useMediaQuery } from '../../../hooks'
 
 const TotalSearchResult = ({ selectedTab, onChangeTab }) => {
   const { blogCaseCount = 0, blogCases, videoCaseCount = 0, videoCases } = useSnapshot(VALTIO.SEARCH_RESULT)
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
+  const { isMobile } = useMediaQuery()
 
   useEffect(() => {
     window.scrollTo(0, 0)
@@ -31,13 +33,13 @@ const TotalSearchResult = ({ selectedTab, onChangeTab }) => {
 
   return (
     <>
-      <TotalCaseNumberP>{`총 ${blogCaseCount + videoCaseCount}개 검색결과 (불로그 ${blogCaseCount}건, 동영상 ${videoCaseCount}건)`}</TotalCaseNumberP>
+      <TotalCaseNumberP>{`총 ${blogCaseCount + videoCaseCount}개 검색결과 (블로그 ${blogCaseCount}건, 동영상 ${videoCaseCount}건)`}</TotalCaseNumberP>
       <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseCount} />
       {blogCaseCount > 0 && !_.isEmpty(blogCases) && (
         <OtherBlogCaseButtonDiv>
           <CardList list={blogCases} type={'blog'} mustHighlight />
           <GrayButton
-            style={{ marginTop: '24px' }}
+            style={{ margin: isMobile ? '24px 24px 0' : '24px 0 0' }}
             onClick={() => onChangeTab(1)}
           >{`블로그 사례 ${blogCaseCount}건 더보기`}</GrayButton>
         </OtherBlogCaseButtonDiv>
@@ -47,7 +49,7 @@ const TotalSearchResult = ({ selectedTab, onChangeTab }) => {
         <>
           <CardList list={videoCases} type={'video'} mustHighlight />
           <GrayButton
-            style={{ margin: '24px 0px' }}
+            style={{ margin: isMobile ? '24px 24px 0' : '24px 0px' }}
             onClick={() => onChangeTab(2)}
           >{`동영상 사례 ${videoCaseCount}건 더보기`}</GrayButton>
         </>
@@ -60,6 +62,10 @@ const TotalSearchResult = ({ selectedTab, onChangeTab }) => {
 const TotalCaseNumberP = styled.p`
   ${MAZE_FONT.CAPTION_LG_14B}
   padding: 16px 0;
+
+  ${MEDIA_QUERY.mobile} {
+    padding: 16px 24px;
+  }
 `
 
 const OtherBlogCaseButtonDiv = styled.div`

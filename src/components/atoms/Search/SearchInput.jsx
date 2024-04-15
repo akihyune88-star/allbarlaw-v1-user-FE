@@ -2,22 +2,22 @@
 import { useEffect, useState } from 'react'
 
 //* external
+import _ from 'lodash'
 import styled, { css } from 'styled-components'
+import { useSnapshot } from 'valtio'
+import { useNavigate } from 'react-router-dom'
 
 //* internal
-import _ from 'lodash'
 import { SearchGrayIcon } from '../../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { WebRecommendationList } from '../../molecules'
-import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
 import { filterSpecialCharacters } from '../../../Helpers'
-import { useNavigate } from 'react-router-dom'
 import { searchApi } from '../../../api'
 
 const SearchInput = ({ isScroll }) => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
-  const [inputValue, setInputValue] = useState(searchValue ?? '')
+  const [inputValue, setInputValue] = useState(searchValue || '')
   const [isRecommendationsVisible, setRecommendationsVisible] = useState(false)
   const navigate = useNavigate()
 
@@ -27,21 +27,14 @@ const SearchInput = ({ isScroll }) => {
     setRecommendationsVisible(true)
     const filteredValue = filterSpecialCharacters(value)
 
-    if (filteredValue.length > 0) {
-      setInputValue(filteredValue)
-      VALTIO.SEARCH_VALUE.searchValue = filteredValue
-      sessionStorage.setItem('searchValue', filteredValue)
-    } else {
-      setInputValue('')
-      VALTIO.SEARCH_VALUE.searchValue = ''
-    }
+    setInputValue(filteredValue)
+    VALTIO.SEARCH_VALUE.searchValue = filteredValue
   }
 
   const handleSearchIconClick = e => {
     e.preventDefault()
     if (inputValue.trim() !== '') {
       searchApi(inputValue)
-      sessionStorage.setItem('searchValue', inputValue)
       setRecommendationsVisible(false)
       VALTIO.IS_SEARCHING.isSearching = true
       VALTIO.INPUT_FOCUS.isInputFocused = false
@@ -71,7 +64,7 @@ const SearchInput = ({ isScroll }) => {
           onClick={handleSearchIconClick}
         />
       </InputWrapper>
-      {!!searchValue.length && !!inputValue.length && isRecommendationsVisible && (
+      {!!searchValue?.length && !!inputValue?.length && isRecommendationsVisible && (
         <WebRecommendationList
           searchValue={searchValue}
           setInputValue={setInputValue}

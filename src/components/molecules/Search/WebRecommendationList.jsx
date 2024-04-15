@@ -10,6 +10,7 @@ import { filterKeywords } from '../../../Helpers'
 import { HighlightSearchText } from '../../atoms'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { VALTIO } from '../../../constants/valtio'
+import { searchApi } from '../../../api'
 
 const WebRecommendationList = ({ searchValue, setInputValue, setRecommendationsVisible }) => {
   const filterdKeywords = filterKeywords(searchValue)
@@ -21,6 +22,7 @@ const WebRecommendationList = ({ searchValue, setInputValue, setRecommendationsV
     VALTIO.IS_SEARCHING.isSearching = true
     setRecommendationsVisible(false)
     navigate(ROUTES.SEARCH)
+    searchApi(keyword)
   }
 
   return (

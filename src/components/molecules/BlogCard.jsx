@@ -9,7 +9,6 @@ import _ from 'lodash'
 import { BREAK_POINT, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
 import { AiLoadingModal } from './Case'
-import { VALTIO } from '../../constants/valtio'
 import { modalOpen, setHistory } from '../../Helpers'
 
 const BlogCard = ({
@@ -70,13 +69,13 @@ const BlogCard = ({
 export default React.memo(BlogCard)
 
 const ContainerDiv = styled.div`
-  width: 100%;
   display: grid;
   grid-template-columns: auto 140px;
   grid-template-rows: auto 1fr auto;
   gap: 12px;
   padding: 24px 0;
   cursor: pointer;
+  box-sizing: border-box;
 
   ${MEDIA_QUERY.mobile} {
     grid-template-columns: auto 80px;
@@ -87,6 +86,10 @@ const LikeAndCategoryWrapperDiv = styled.div`
   display: flex;
   align-items: center;
   gap: 20px;
+
+  @media (max-width: 720px) {
+    width: calc(100vw - 140px);
+  }
 `
 
 const Image = styled.img`

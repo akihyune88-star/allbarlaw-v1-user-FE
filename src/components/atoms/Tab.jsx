@@ -2,7 +2,7 @@
 
 //* external
 import styled, { css } from 'styled-components'
-import { MAZE_COLOR, MAZE_FONT } from '../../constants'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 
 //* internal
 
@@ -35,6 +35,12 @@ const TabOptionsDiv = styled.div`
   justify-content: space-evenly;
   align-items: center;
   gap: 60px;
+
+  ${MEDIA_QUERY.mobile} {
+    margin: 0;
+    padding: 0 48px;
+    gap: 50px;
+  }
 `
 
 const TabItemButton = styled.button`
@@ -55,4 +61,9 @@ const TabItemButton = styled.button`
           color: ${MAZE_COLOR.GREY300};
           border-bottom: 2px solid transparent;
         `}
+
+  ${MEDIA_QUERY.mobile} {
+    padding: 8px;
+    white-space: nowrap;
+  }
 `

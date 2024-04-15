@@ -14,28 +14,15 @@ import { useBodyOverflow, useMediaQuery } from '../hooks'
 import { MEDIA_QUERY } from '../constants'
 
 const Search = () => {
-  const [inputValue, setInputValue] = useState(VALTIO.SEARCH_VALUE.searchValue || '')
   const { isMobile } = useMediaQuery()
   const { isInputFocused } = useSnapshot(VALTIO.INPUT_FOCUS)
 
-  const handleChangeSearchValue = value => {
-    setInputValue(value)
-  }
-
   useBodyOverflow(isInputFocused)
-
-  useEffect(() => {
-    return () => (VALTIO.SEARCH_VALUE.searchValue = '')
-  }, [])
 
   return (
     <ContainerDiv>
-      {isMobile && <MobileSearchInput inputValue={inputValue} onChange={handleChangeSearchValue} />}
-      {isInputFocused ? (
-        <MobileRecommendationList inputValue={inputValue} onChange={handleChangeSearchValue} />
-      ) : (
-        <SearchResultList />
-      )}
+      {isMobile && <MobileSearchInput />}
+      {isInputFocused ? <MobileRecommendationList /> : <SearchResultList />}
     </ContainerDiv>
   )
 }

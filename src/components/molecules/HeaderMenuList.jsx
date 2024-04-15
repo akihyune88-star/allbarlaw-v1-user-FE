@@ -16,9 +16,10 @@ const HeaderMenuList = ({ isScroll }) => {
   const handleMenuClick = menuitem => {
     navigate(menuitem.route)
 
-    if (!pathname.includes(ROUTES.CASE_VIDEO) && menuitem.route !== ROUTES.CASE_LIST) {
+    if (menuitem !== ROUTES.SEARCH) {
       VALTIO.IS_SEARCHING.isSearching = false
       VALTIO.SEARCH_VALUE.searchValue = ''
+      sessionStorage.removeItem('searchValue')
     }
   }
 
