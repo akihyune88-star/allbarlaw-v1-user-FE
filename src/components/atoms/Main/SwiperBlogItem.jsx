@@ -6,7 +6,7 @@ import styled from 'styled-components'
 
 //* internal
 import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
-import { modalOpen } from '../../../Helpers'
+import { modalOpen, setHistory } from '../../../Helpers'
 import { AiLoadingModal } from '../../molecules/Case'
 
 const SwiperBlogItem = ({ categoryName, thumbnail, likesCount, title, aiContent, id, originalContentLength }) => {
@@ -25,9 +25,11 @@ const SwiperBlogItem = ({ categoryName, thumbnail, likesCount, title, aiContent,
   const getDataFromDetail = e => {
     if (e.origin !== window.location.origin) return
 
-    const { result } = e.data
-    if (result) {
-      setCount(result.isLiked ? count + 1 : count - 1)
+    const { history } = e.data
+
+    if (history) {
+      const { type, pathname, title } = history
+      setHistory(type, pathname, title)
     }
   }
 
