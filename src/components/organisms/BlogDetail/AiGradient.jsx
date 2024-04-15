@@ -9,7 +9,7 @@ const AiGradient = () => {
   return (
     <ContainerDiv>
       <GradintDiv>
-        <AllBarLawIcon width={isMobile ? 14 : 20} height={isMobile ? 14 : 20} />
+        <AllBarLawIcon width={isMobile ? 14 : 20} height={isMobile ? 14 : 20} color={MAZE_COLOR.WHITE} />
         <TextP>블로그 AI 요약</TextP>
       </GradintDiv>
     </ContainerDiv>
