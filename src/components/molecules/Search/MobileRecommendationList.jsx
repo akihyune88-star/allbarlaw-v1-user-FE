@@ -10,29 +10,33 @@ import { MAZE_FONT } from '../../../constants'
 import { HighlightSearchText } from '../../atoms'
 import { VALTIO } from '../../../constants/valtio'
 import { filterKeywords } from '../../../Helpers'
+import { searchApi } from '../../../api'
+import { useSnapshot } from 'valtio'
 
-const MobileRecommendationList = ({ inputValue, onChange }) => {
+const MobileRecommendationList = () => {
   const [filterdKeywords, setFilterdKeywords] = useState([])
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
 
   const handleClick = keyword => {
-    onChange(keyword)
+    searchApi(keyword)
+    VALTIO.SEARCH_VALUE.searchValue = keyword
     VALTIO.INPUT_FOCUS.isInputFocused = false
   }
 
   useEffect(() => {
-    if (inputValue.trim() === '') {
+    if (searchValue.trim() === '') {
       setFilterdKeywords([])
     } else {
-      setFilterdKeywords(filterKeywords(inputValue))
+      setFilterdKeywords(filterKeywords(searchValue))
     }
-  }, [inputValue])
+  }, [searchValue])
 
   return (
     <ContainerDiv>
-      {inputValue.length > 0 &&
+      {searchValue.length > 0 &&
         filterdKeywords.map((item, index) => (
           <ItemDiv key={index} onClick={() => handleClick(item)}>
-            {HighlightSearchText(inputValue, item, MAZE_FONT.CAPTION_LG_14M)}
+            {HighlightSearchText(searchValue, item)}
           </ItemDiv>
         ))}
     </ContainerDiv>

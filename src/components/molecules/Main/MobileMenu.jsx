@@ -15,6 +15,7 @@ const MobileMenu = ({ isScroll }) => {
 
   const handleMenuClick = route => {
     VALTIO.SEARCH_VALUE.searchValue = ''
+    sessionStorage.removeItem('searchValue')
     navigate(route)
   }
 

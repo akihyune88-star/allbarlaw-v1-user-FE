@@ -1,6 +1,6 @@
 //* react core
 import { useNavigate } from 'react-router-dom'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -13,7 +13,10 @@ import { VALTIO } from '../../constants/valtio'
 import { filterSpecialCharacters } from '../../Helpers'
 import { searchApi } from '../../api'
 
-const MobileSearchInput = ({ inputValue, onChange }) => {
+const MobileSearchInput = () => {
+  const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
+  const [inputValue, setInputValue] = useState(searchValue)
+
   const navigate = useNavigate()
 
   const handleChangeSearchValue = value => {
@@ -22,18 +25,11 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
     const filteredValue = filterSpecialCharacters(value)
 
     if (filteredValue.length > 0) {
-      onChange(filteredValue)
+      setInputValue(filteredValue)
       VALTIO.SEARCH_VALUE.searchValue = filteredValue
-      sessionStorage.setItem('searchValue', filteredValue)
     } else {
-      onChange('')
+      setInputValue('')
     }
-  }
-
-  const handleBack = () => {
-    VALTIO.SEARCH_VALUE.searchValue = ''
-    sessionStorage.removeItem('searchValue')
-    navigate(-1)
   }
 
   const handleFocus = () => {
@@ -43,7 +39,7 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
   const handleClose = () => {
     VALTIO.SEARCH_VALUE.searchValue = ''
     sessionStorage.removeItem('searchValue')
-    onChange('')
+    setInputValue('')
     VALTIO.INPUT_FOCUS.isInputFocused = true
   }
 
@@ -52,14 +48,17 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
     if (inputValue.trim() !== '') {
       VALTIO.INPUT_FOCUS.isInputFocused = false
       searchApi(inputValue)
-      sessionStorage.setItem('searchValue', inputValue)
       event.target.blur()
     }
   }
 
+  useEffect(() => {
+    setInputValue(searchValue)
+  }, [searchValue])
+
   return (
     <ContainerDiv>
-      <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={handleBack} />
+      <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={() => navigate(-1)} />
       <InputWrapperForm onSubmit={handleKeyDown}>
         <SearchGrayIcon />
         <Input
@@ -69,7 +68,7 @@ const MobileSearchInput = ({ inputValue, onChange }) => {
           placeholder='찾고 싶은 사례를 입력하세요.'
           onFocus={handleFocus}
         />
-        {!!inputValue.length && <CloseCircleIcon style={{ cursor: 'pointer' }} onClick={handleClose} />}
+        {!!inputValue?.length && <CloseCircleIcon style={{ cursor: 'pointer' }} onClick={handleClose} />}
       </InputWrapperForm>
     </ContainerDiv>
   )

@@ -3,6 +3,8 @@ import { instance } from '.'
 import _ from 'lodash'
 
 export const searchApi = async (keyword, type = '', isNextPage = false) => {
+  sessionStorage.setItem('searchValue', keyword)
+
   const params = {
     keyword,
     type,
