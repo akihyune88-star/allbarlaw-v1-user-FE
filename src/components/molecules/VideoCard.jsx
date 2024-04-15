@@ -20,7 +20,6 @@ const VideoCard = ({
   mustHighlight = false,
   searchValue = '',
 }) => {
-  const { isMobile } = useMediaQuery()
   const navigate = useNavigate()
 
   const clickCardHandler = e => {
@@ -35,11 +34,7 @@ const VideoCard = ({
         <Sympathy likesCount={likesCount} />
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
       </LikeAndCategoryWrapperDiv>
-      <TitleP>
-        {mustHighlight
-          ? HighlightSearchText(searchValue, title, isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B)
-          : title}
-      </TitleP>
+      <TitleP>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleP>
     </ContainerDiv>
   )
 }

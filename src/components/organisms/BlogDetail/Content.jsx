@@ -3,23 +3,16 @@ import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
 import { css, styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
-import { EmailIcon, LocationIcon, PhoneIcon, WhiteHeartIcon } from '../../../assets/icons'
-import { useMediaQuery } from '../../../hooks'
+import { WhiteHeartIcon } from '../../../assets/icons'
 import { setBlogLike } from '../../../api'
 import { HashTag } from '../../molecules/Case'
 import { LawyerInfo } from '../../molecules/Case'
+import { useLocation } from 'react-router-dom'
 
 const Content = () => {
-  const { isMobile } = useMediaQuery()
-  const { lawfirmName, lawyerContact, lawyerEmail, lawyerName, aiContent, isLiked, id, likesCount, tags } = useSnapshot(
-    VALTIO.DETAIL_CASE
-  )
-
-  const contactInfo = [
-    { id: 1, svg: LocationIcon, content: lawfirmName },
-    { id: 2, svg: EmailIcon, content: lawyerEmail },
-    { id: 3, svg: PhoneIcon, content: lawyerContact },
-  ]
+  const { lawfirmName, lawyerContact, lawyerEmail, lawyerName, aiContent, isLiked, id, likesCount, tags, title } =
+    useSnapshot(VALTIO.DETAIL_CASE)
+  const { pathname } = useLocation()
 
   const toggleLike = async () => {
     const { isSuccess, isLiked } = await setBlogLike(id)
@@ -46,11 +39,10 @@ const Content = () => {
   }
 
   useEffect(() => {
-    const result = { blogId: id, isLiked }
+    const history = { pathname, title, type: 'blog' }
 
-    window.opener.postMessage({ result }, window.location.origin)
-    console.log('window.opener', window.opener)
-  }, [isLiked])
+    window.opener?.postMessage({ history }, window.location.origin)
+  }, [title])
 
   return (
     <ContainerDiv>

@@ -17,6 +17,7 @@ import ContactUs from './Intro/ContactUs'
 import RecomendationCase from './Main/RecommendationCase'
 import WebSearchBlogResultList from './Search/WebSearchBlogResultList'
 import WebSearchVideoResultList from './Search/WebSearchVideoResultList'
+import HistoryBox from './HistoryBox'
 
 export {
   Header,
@@ -38,4 +39,5 @@ export {
   RecomendationCase,
   WebSearchBlogResultList,
   WebSearchVideoResultList,
+  HistoryBox,
 }

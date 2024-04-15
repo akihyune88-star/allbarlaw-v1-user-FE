@@ -113,4 +113,7 @@ const CloseButton = styled.button`
   ${MAZE_FONT.CAPTION_LG_14B};
   width: 100%;
   padding: 16px;
+  border-top: 1px solid ${MAZE_COLOR.GREY50};
+  position: relative;
+  top: -2px;
 `
