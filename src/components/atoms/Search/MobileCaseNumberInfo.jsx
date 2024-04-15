@@ -4,12 +4,13 @@
 import styled from 'styled-components'
 
 //* internal
-import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 
 const MobileCaseNumberInfo = ({ caseName, caseNumber }) => {
   return (
     <CaseNumberDiv>
-      {caseName} <span>{`${caseNumber}건`}</span>
+      {caseName}
+      <span>{`${caseNumber}건`}</span>
     </CaseNumberDiv>
   )
 }
@@ -23,5 +24,10 @@ const CaseNumberDiv = styled.div`
 
   span {
     color: ${MAZE_COLOR.MAIN_GREEN};
+    margin-left: 8px;
+  }
+
+  ${MEDIA_QUERY.mobile} {
+    padding: 16px 24px;
   }
 `

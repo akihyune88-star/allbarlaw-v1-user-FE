@@ -7,7 +7,7 @@ import { useSnapshot } from 'valtio'
 //* internal
 import { BlogCard, VideoCard } from '../molecules'
 import { VALTIO } from '../../constants/valtio'
-import { MAZE_COLOR } from '../../constants'
+import { MAZE_COLOR, MEDIA_QUERY } from '../../constants'
 import { Fragment } from 'react'
 
 const CardList = ({ list, type, style, mustHighlight }) => {
@@ -62,11 +62,17 @@ const ContainerDiv = styled.div`
       grid-template-columns: repeat(2, 1fr);
       gap: 20px;
       padding-top: 20px;
-    `}
-`
 
-const BlogCardWrapDiv = styled.div`
-  padding: 24px 0;
+      ${MEDIA_QUERY.mobile} {
+        display: flex;
+        flex-direction: column;
+      }
+    `}
+
+  ${MEDIA_QUERY.mobile} {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
 `
 
 const SeparatorDiv = styled.div`

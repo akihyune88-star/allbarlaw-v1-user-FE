@@ -9,6 +9,7 @@ import { BlogSearchResult, TotalSearchResult, VideoSearchResult } from '../../mo
 import { Tab } from '../../atoms'
 import { VALTIO } from '../../../constants/valtio'
 import { styled } from 'styled-components'
+import { MEDIA_QUERY } from '../../../constants'
 
 const SearchResultList = () => {
   const [selectedTab, setSelectedTab] = useState(0)
