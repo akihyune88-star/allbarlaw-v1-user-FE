@@ -1,24 +1,30 @@
+//* react core
+import { useEffect } from 'react'
+
 //* external
 import { useSnapshot } from 'valtio'
 import { styled } from 'styled-components'
+import { useLocation } from 'react-router-dom'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
 import { ChevronRightIcon } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
+import { setHistory } from '../../Helpers'
 
 const DetailPageInfo = () => {
-  const { categoryName, subcategoryName, title, publishedAt, thumbnail } = useSnapshot(VALTIO.DETAIL_CASE)
+  const { categoryName, subcategoryName, title, thumbnail } = useSnapshot(VALTIO.DETAIL_CASE)
   const { isMobile } = useMediaQuery()
 
-  const date = () => {
-    const date = new Date(publishedAt)
-    const year = date.getFullYear()
-    const month = date.getMonth() + 1
-    const day = date.getDate()
-    return `${year}.${month.toString().padStart(2, 0)}.${day.toString().padStart(2, 0)}`
-  }
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    if (title) {
+      setHistory('blog', pathname, title)
+    }
+  }, [title])
+
   return (
     <ContainerDiv $imageUrl={thumbnail}>
       <TextWrapDiv>

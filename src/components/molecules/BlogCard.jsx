@@ -8,10 +8,9 @@ import styled from 'styled-components'
 import _ from 'lodash'
 import { BREAK_POINT, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
-import { useMediaQuery } from '../../hooks'
 import { AiLoadingModal } from './Case'
 import { VALTIO } from '../../constants/valtio'
-import { modalOpen } from '../../Helpers'
+import { modalOpen, setHistory } from '../../Helpers'
 
 const BlogCard = ({
   categoryName,
@@ -27,8 +26,6 @@ const BlogCard = ({
 }) => {
   const [popup, setPopup] = useState()
 
-  const { isMobile } = useMediaQuery()
-
   const clickModalHandler = () => {
     modalOpen(AiLoadingModal, {
       aiContent,
@@ -37,27 +34,14 @@ const BlogCard = ({
       setPopup,
     })
   }
-
   const getDataFromDetail = e => {
     if (e.origin !== window.location.origin) return
 
-    const { result } = e.data
-    if (result) {
-      const { blogId, isLiked } = result
+    const { history } = e.data
 
-      VALTIO.CASE_LIST.pickCases?.map(pickCase => {
-        if (pickCase.id === blogId) {
-          pickCase.likesCount = isLiked ? pickCase.likesCount + 1 : pickCase.likesCount - 1
-        }
-        return pickCase
-      })
-
-      VALTIO.CASE_LIST.blogCases?.map(blogCase => {
-        if (blogCase.id === blogId) {
-          blogCase.likesCount = isLiked ? blogCase.likesCount + 1 : blogCase.likesCount - 1
-        }
-        return blogCase
-      })
+    if (history) {
+      const { type, pathname, title } = history
+      setHistory(type, pathname, title)
     }
   }
 
@@ -76,14 +60,8 @@ const BlogCard = ({
         <Sympathy likesCount={likesCount} />
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
       </LikeAndCategoryWrapperDiv>
-      <TitleDiv>
-        {mustHighlight
-          ? HighlightSearchText(searchValue, title, isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_SM_16B)
-          : title}
-      </TitleDiv>
-      <ContentDiv>
-        {mustHighlight ? HighlightSearchText(searchValue, aiContent, MAZE_FONT.CAPTION_SM_12M) : aiContent}
-      </ContentDiv>
+      <TitleDiv>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleDiv>
+      <ContentDiv>{mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}</ContentDiv>
       <Image src={thumbnail} alt='thumbnail' />
     </ContainerDiv>
   )
@@ -95,7 +73,7 @@ const ContainerDiv = styled.div`
   width: 100%;
   display: grid;
   grid-template-columns: auto 140px;
-  grid-template-rows: 1fr 1fr auto;
+  grid-template-rows: auto 1fr auto;
   gap: 12px;
   padding: 24px 0;
   cursor: pointer;

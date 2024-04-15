@@ -1,7 +1,11 @@
+//* react core
+import { useEffect } from 'react'
+
 //* external
 import { css, styled } from 'styled-components'
 import { useSnapshot } from 'valtio'
 import ReactPlayer from 'react-player'
+import { useLocation } from 'react-router-dom'
 
 //* internal
 import { VALTIO } from '../../../constants/valtio'
@@ -10,8 +14,8 @@ import { Ellipse, EmailIcon, LocationIcon, PhoneIcon, WhiteHeartIcon } from '../
 import { useMediaQuery } from '../../../hooks'
 import Button from '../../atoms/Button'
 import { setVideoLike } from '../../../api'
-import { Sympathy } from '../../atoms'
 import { HashTag, LawyerInfo } from '../../molecules/Case'
+import { setHistory } from '../../../Helpers'
 
 const Youtube = () => {
   const {
@@ -33,6 +37,7 @@ const Youtube = () => {
     lawyerName,
   } = useSnapshot(VALTIO.DETAIL_VIDEO)
   const { isMobile } = useMediaQuery()
+  const { pathname } = useLocation()
 
   const convertSubscribers = number => {
     if (number >= 10000) {
@@ -66,6 +71,12 @@ const Youtube = () => {
     // { id: 3, svg: PhoneIcon, content: lawyerContact },
     { id: 3, svg: PhoneIcon, content: '01012345678' },
   ]
+
+  useEffect(() => {
+    if (title) {
+      setHistory('video', pathname, title)
+    }
+  }, [title])
 
   return (
     <div>

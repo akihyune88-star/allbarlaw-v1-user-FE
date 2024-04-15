@@ -2,7 +2,7 @@
 import React, { useEffect } from 'react'
 
 //* external
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 
 //* internal
 import { DetailPageInfo } from '../components/atoms'
@@ -12,6 +12,7 @@ import { AiGradient, Content, DetailFooter } from '../components/organisms/BlogD
 const BlogDetail = () => {
   const { id: caseId } = useParams()
   const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   const getDetailData = async () => {
     const { isSuccess } = await getBlogDetailApi(caseId)
@@ -22,7 +23,7 @@ const BlogDetail = () => {
 
   useEffect(() => {
     getDetailData()
-  }, [])
+  }, [pathname])
   return (
     <div style={{ minHeight: '100%' }}>
       <AiGradient />

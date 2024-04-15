@@ -5,7 +5,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 
 //* internal
 import './assets/fonts/pretendard.css'
-import { Footer, Header } from './components/organisms'
+import { Footer, Header, HistoryBox } from './components/organisms'
 import GlobalStyle from './components/GlobalStyle'
 import { ROUTES } from './constants'
 import { BlogDetail, CaseList, CaseVideo, Main, Search, Intro } from './pages'
@@ -31,6 +31,7 @@ function App() {
           <Route path='*' element={<Navigate to='/' />} />
         </Routes>
       </div>
+      <HistoryBox />
       <Footer />
     </BrowserRouter>
   )

@@ -6,6 +6,7 @@ import { searchValueState, inputFocusState, isSearchingState, typeState } from '
 import { searchResultState } from './searchResultStore'
 import { loadingState } from './loadingStore'
 import { modalStore } from './modalStore'
+import { historyState } from './historyStore'
 
 export {
   categoryState,
@@ -21,4 +22,5 @@ export {
   loadingState,
   typeState,
   modalStore,
+  historyState,
 }
