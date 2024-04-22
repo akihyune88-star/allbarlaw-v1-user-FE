@@ -11,7 +11,7 @@ export const caseListState = proxy({
   blogCases: [],
   cursor: '',
   cursorId: '',
-  // latest, likesCount, viewCount
+  // latest, likesCount, recommended
   sort: '',
   totalCaseCount: 0,
   tags: [],
@@ -31,7 +31,7 @@ export const detailCaseState = proxy({
   isCertified: false,
   isLiked: false,
   likesCount: 0,
-  viewCount: 0,
+  recommended: 0,
   categoryId: 0,
   categoryName: '',
   subcategoryId: 0,

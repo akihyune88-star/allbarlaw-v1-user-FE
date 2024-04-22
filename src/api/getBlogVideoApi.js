@@ -1,7 +1,7 @@
 import { VALTIO } from '../constants/valtio'
 import instance from './instance'
 
-export const getBlogVideoApi = async (subcategoryId, sort = 'viewCount', isNextPage = false) => {
+export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNextPage = false) => {
   const params = {
     sort,
     cursor: '',
