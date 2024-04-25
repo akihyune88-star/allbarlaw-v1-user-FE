@@ -18,7 +18,7 @@ const ListTitle = () => {
   }
 
   const sortOption = [
-    { name: 'viewCount', desc: '추천순' },
+    { name: 'recommended', desc: '추천순' },
     { name: 'likesCount', desc: '공감순' },
     { name: 'latest', desc: '최신순' },
   ]

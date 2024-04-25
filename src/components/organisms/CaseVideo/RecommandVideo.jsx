@@ -22,7 +22,7 @@ const RecommandVideo = () => {
           <VideoCardWrapDiv>
             {RecommendedVideoCase.map((item, idx) => {
               return (
-                <div key={item.id} style={{ width: isMobile ? '100%' : 280 }}>
+                <div key={item.id}>
                   <VideoCard
                     categoryName={item.categoryName}
                     subcategoryName={item.subcategoryName}
@@ -52,6 +52,7 @@ const VideoCardWrapDiv = styled.div`
   display: flex;
   gap: 24px;
   padding: 24px 0;
+  justify-content: space-between;
 
   ${MEDIA_QUERY.mobile} {
     display: flex;

@@ -44,7 +44,7 @@ const ContainerDiv = styled.div`
   display: grid;
   /* grid-template-columns: 1fr 2fr; */
   grid-template-rows: repeat(2, auto);
-  margin-bottom: 80px;
+  margin-bottom: 70px;
 
   ${MEDIA_QUERY.mobile} {
     display: flex;

@@ -18,9 +18,10 @@ const MainGradient = () => {
 export default MainGradient
 
 const ImageDiv = styled.div`
-  ${MAZE_FONT.TITLE_LG_36R}
+  ${MAZE_FONT.TITLE_LG_36B}
+  font-size: 50px;
   width: 100%;
-  padding-top: 165px;
+  padding-top: 150px;
   height: 405px;
   background-image: url(${MainBackground});
   display: flex;

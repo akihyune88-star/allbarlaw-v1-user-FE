@@ -63,7 +63,7 @@ const MobileSearchInput = () => {
         <SearchGrayIcon />
         <Input
           type='text'
-          value={inputValue}
+          value={inputValue || ''}
           onChange={e => handleChangeSearchValue(e.target.value)}
           placeholder='찾고 싶은 사례를 입력하세요.'
           onFocus={handleFocus}

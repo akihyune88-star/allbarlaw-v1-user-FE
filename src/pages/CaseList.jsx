@@ -32,7 +32,7 @@ const CaseList = () => {
 const ContainerDiv = styled.div`
   display: grid;
   grid-template-rows: repeat(2, auto);
-  margin-bottom: 80px;
+  margin-bottom: 70px;
   position: relative;
 
   ${MEDIA_QUERY.mobile} {

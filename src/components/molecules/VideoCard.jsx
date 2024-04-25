@@ -54,6 +54,7 @@ const ContainerDiv = styled.div`
 const Image = styled.img`
   width: 100%;
   object-fit: cover;
+  aspect-ratio: 16/9;
   border-radius: 12px;
   margin-bottom: 10px;
 `

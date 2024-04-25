@@ -110,10 +110,10 @@ const ButtonWrapDiv = styled.div`
 `
 
 const OtherButton = styled.button`
-  ${MAZE_FONT.CAPTION_SM_12M};
+  ${MAZE_FONT.BODY_SM_16M};
   color: ${MAZE_COLOR.GREY500};
   background-color: ${MAZE_COLOR.GREY50};
-  padding: 8px 24px;
+  padding: 10px 50px;
   border-radius: 100px;
   z-index: 2;
   width: fit-content;
@@ -134,7 +134,7 @@ const ButtonSparatorDiv = styled.div`
   position: relative;
   left: 0;
   right: 0;
-  top: -15px;
+  top: -20px;
 `
 
 const SparatorDiv = styled.div`

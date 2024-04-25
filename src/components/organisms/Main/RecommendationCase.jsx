@@ -96,15 +96,16 @@ const SparatorDiv = styled.div`
 `
 
 const OtherButton = styled.button`
-  ${MAZE_FONT.CAPTION_SM_12M};
+  ${MAZE_FONT.BODY_SM_16M};
   color: ${MAZE_COLOR.WHITE};
   background-color: ${MAZE_COLOR.MAIN_GREEN};
-  padding: 4px 24px;
+  padding: 10px 30px;
   border-radius: 100px;
   margin-top: 20px;
   z-index: 2;
 
   ${MEDIA_QUERY.mobile} {
+    font-size: 14px;
     width: calc(100% - 48px);
     margin-top: 0px;
   }
