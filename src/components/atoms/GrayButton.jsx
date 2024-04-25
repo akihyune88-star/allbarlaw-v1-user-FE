@@ -14,7 +14,6 @@ const GrayButton = props => {
       onClick={onClick}
       style={{
         ...style,
-        ...MAZE_FONT.CAPTION_SM_12M,
         backgroundColor: MAZE_COLOR.GREY50,
         color: MAZE_COLOR.GREY500,
       }}
@@ -27,10 +26,11 @@ const GrayButton = props => {
 export default GrayButton
 
 const ButtonWrapperDiv = styled.div`
+  ${MAZE_FONT.BODY_SM_16M}
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 8px 20px;
+  padding: 10px 20px;
   border-radius: 60px;
   cursor: pointer;
 `

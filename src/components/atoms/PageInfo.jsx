@@ -13,7 +13,7 @@ const PageInfo = ({ imageUrl, titleText, descText, style }) => {
 
 const ContainerDiv = styled.div`
   width: 100%;
-  height: 354px;
+  height: 300px;
   display: flex;
   flex-direction: column;
   justify-content: center;

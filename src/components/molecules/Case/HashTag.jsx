@@ -34,10 +34,14 @@ const HashTag = ({ tags }) => {
           {(isSlice ? newTagList : tags).map((item, idx) => (
             <p key={idx}>#{item}</p>
           ))}
-          {!isMobile && isSlice && (
+          {!isMobile && isSlice ? (
             <div>
               <span>...</span>
               <button onClick={handleSlice}>더보기</button>
+            </div>
+          ) : (
+            <div style={{ marginLeft: 'auto' }}>
+              <button onClick={handleSlice}>닫기</button>
             </div>
           )}
         </TagWrapDiv>
