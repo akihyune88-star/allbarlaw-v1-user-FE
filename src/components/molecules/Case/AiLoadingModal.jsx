@@ -10,6 +10,7 @@ import { AllBarLawLogoMid, CheckCircleIcon, CheckIcon, CloseIcon, SeeMoreIcon } 
 import { useInterval, useMediaQuery } from '../../../hooks'
 import Loading from '../../atoms/Loading'
 import { Button } from '../../atoms'
+import { logoEnDefault } from '../../../assets/images'
 
 const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, setPopup }) => {
   const { isMobile } = useMediaQuery()
@@ -57,10 +58,9 @@ const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, set
           }}
           onClick={onClose}
         />
-        <AllBarLawLogoMid color={MAZE_COLOR.MAIN_GREEN} />
-        <LogoTextP>당신의 억울함, 올바로!</LogoTextP>
+        <LogoImage src={logoEnDefault} alt='logo' />
 
-        <div style={{ height: 165 }}>
+        <div style={{ height: 180 }}>
           {renderTextArr.map((text, index) =>
             index !== renderTextArr.length - 1 ? (
               <AnalyzingTextDiv key={index}>
@@ -80,7 +80,7 @@ const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, set
           <Loading webSize='100px' mobileSize='100px' />
         ) : (
           <>
-            <CheckCircleIcon style={{ margin: 30 }} width={120} />
+            <CheckCircleIcon style={{ margin: 20 }} width={130} />
             <Button onClick={newWindowOpen} selected style={{ width: 240 }}>
               결과 보러 가기
             </Button>
@@ -124,24 +124,33 @@ const ContainerDiv = styled.div`
     width: calc(100% - 48px);
     justify-content: flex-start;
     padding: 48px 0;
+    height: 550px;
   }
 `
 
-const LogoTextP = styled.p`
-  ${MAZE_FONT.CAPTION_LG_14B};
-  color: ${MAZE_COLOR.MAIN_GREEN};
-  margin-top: 8px;
-  margin-bottom: 32px;
+const LogoImage = styled.img`
+  width: 300px;
+  margin-bottom: 50px;
+
+  ${MEDIA_QUERY.mobile} {
+    width: 200px;
+    margin-bottom: 40px;
+  }
 `
 
 const AnalyzingTextDiv = styled.div`
-  width: 310px;
-  ${MAZE_FONT.CAPTION_LG_14M};
+  width: 350px;
+  ${MAZE_FONT.BODY_SM_16M};
   display: flex;
   align-items: center;
   gap: 12px;
   margin-bottom: 4px;
   padding: 3.5px;
+
+  ${MEDIA_QUERY.mobile} {
+    ${MAZE_FONT.CAPTION_LG_14M};
+    width: 300px;
+  }
 `
 
 export default AiLoadingModal
