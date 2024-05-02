@@ -34,7 +34,7 @@ const VideoSearchResult = () => {
       <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseCount ?? 0} isBorder={!videoCaseCount} />
       {videoCaseCount > 0 && !_.isEmpty(videoCases) && (
         <>
-          <CardList list={videoCases} type={'video'} mustHighlight />
+          <CardList list={videoCases} type={'video'} mustHighlight valtio={VALTIO.SEARCH_RESULT} />
           {videoCases.length < videoCaseCount && (
             <GrayButton
               style={{ margin: isMobile ? 24 : '24px 0px' }}

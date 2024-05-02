@@ -18,7 +18,7 @@ const CaseTitle = () => {
     <div>
       <TitleWrapDiv>
         {categoryName}
-        <ChevronRightIcon style={{ width: 20, height: 8 }} />
+        <ChevronRightIcon style={{ width: isMobile ? 20 : 30, height: isMobile ? 15 : 25 }} />
         {subcategoryName}
         {isMobile && <SelectCategoryButton onClick={() => setModalOpen(true)}>분야 선택</SelectCategoryButton>}
       </TitleWrapDiv>
@@ -28,17 +28,19 @@ const CaseTitle = () => {
 }
 
 const TitleWrapDiv = styled.div`
-  ${MAZE_FONT.BODY_SM_16B}
+  ${MAZE_FONT.TITLE_SM_30B}
   padding-top: 32px;
   padding-bottom: 32px;
   display: flex;
   align-items: center;
+  gap: 8px;
   position: relative;
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.CAPTION_SM_12B}
+    ${MAZE_FONT.HEADING_SM_20B}
     padding: 15.5px 24px;
     border-bottom: 1px solid ${MAZE_COLOR.GREY50};
+    gap: 5px;
   }
 `
 const SelectCategoryButton = styled.button`

@@ -8,7 +8,7 @@ export const caseVideoState = proxy({
   categoryId: categories[0]?.id || 1,
   categoryName: categories[0]?.categoryName || '',
   pickCases: [],
-  blogCases: [],
+  videoCases: [],
   cursor: '',
   cursorId: '',
   // latest, likesCount, recommended

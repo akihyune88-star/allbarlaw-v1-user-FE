@@ -16,6 +16,8 @@ import styled from 'styled-components'
 import { VideoCard } from '../../molecules'
 import { useEffect, useState } from 'react'
 import { useMediaQuery } from '../../../hooks'
+import { setBlogLikeHandler, setVideoLikeHandler } from '../../../Helpers'
+import { VALTIO } from '../../../constants/valtio'
 
 const WebSwiperBox = ({ list, isVideo }) => {
   const [width, setWidth] = useState(window.innerWidth)
@@ -57,14 +59,15 @@ const WebSwiperBox = ({ list, isVideo }) => {
         modules={[Navigation]}
         spaceBetween={20}
         slidesPerView={3}
-        slidesPerGroup={3}
+        slidesPerGroup={1}
+        initialSlide={Math.round(list.length / 2)}
+        loop={true}
         pagination={{ clickable: true }}
         navigation={{
           nextEl: isVideo ? '.image-swiper-button-next-video' : '.image-swiper-button-next',
           prevEl: isVideo ? '.image-swiper-button-prev-video' : '.image-swiper-button-prev',
         }}
         style={{ height: '100%', padding: `5px ${(width - 1000) / 2}px` }}
-        initialSlide={1}
         onInit={swiper => {
           swiper.slides.forEach((slide, index) => {
             const isVisible = index < 3
@@ -93,6 +96,7 @@ const WebSwiperBox = ({ list, isVideo }) => {
                   likesCount={item.likesCount}
                   title={item.title}
                   id={item.id}
+                  clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
                 />
               </ShadowBorder>
             ) : (
@@ -104,6 +108,7 @@ const WebSwiperBox = ({ list, isVideo }) => {
                 title={item.title}
                 aiContent={item.aiContent}
                 originalContentLength={item.originalContentLength}
+                clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
               />
             )}
           </SwiperSlide>

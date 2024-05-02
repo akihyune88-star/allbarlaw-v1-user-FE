@@ -16,16 +16,19 @@ const BlogCard = ({
   subcategoryName,
   thumbnail,
   likesCount,
+  isLiked,
   title,
   aiContent,
   id,
   mustHighlight = false,
   searchValue = '',
   originalContentLength,
+  clickLikeFn,
 }) => {
   const [popup, setPopup] = useState()
 
-  const clickModalHandler = () => {
+  const clickModalHandler = e => {
+    e.stopPropagation()
     modalOpen(AiLoadingModal, {
       aiContent,
       originalContentLength,
@@ -56,12 +59,12 @@ const BlogCard = ({
   return (
     <ContainerDiv onClick={clickModalHandler}>
       <LikeAndCategoryWrapperDiv>
-        <Sympathy likesCount={likesCount} />
+        <Sympathy likesCount={likesCount} isLiked={isLiked} clickLikeFn={clickLikeFn} />
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
       </LikeAndCategoryWrapperDiv>
       <TitleDiv>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleDiv>
       <ContentDiv>{mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}</ContentDiv>
-      <Image src={thumbnail} alt='thumbnail' />
+      <Image src={thumbnail} alt='thumbnail' referrerPolicy='no-referrer' />
     </ContainerDiv>
   )
 }
@@ -70,7 +73,7 @@ export default React.memo(BlogCard)
 
 const ContainerDiv = styled.div`
   display: grid;
-  grid-template-columns: auto 140px;
+  grid-template-columns: auto 160px;
   grid-template-rows: auto 1fr auto;
   gap: 12px;
   padding: 24px 0;
@@ -78,7 +81,7 @@ const ContainerDiv = styled.div`
   box-sizing: border-box;
 
   ${MEDIA_QUERY.mobile} {
-    grid-template-columns: auto 80px;
+    grid-template-columns: auto 100px;
   }
 `
 
@@ -86,9 +89,13 @@ const LikeAndCategoryWrapperDiv = styled.div`
   display: flex;
   align-items: center;
   gap: 20px;
+  grid-column: 1/2;
+  grid-row: 1;
 
   @media (max-width: 720px) {
-    width: calc(100vw - 140px);
+    grid-column: 1/3;
+    grid-row: 1;
+    width: 90vw;
   }
 `
 
@@ -98,14 +105,17 @@ const Image = styled.img`
   border-radius: 12px;
   grid-column: 2/3;
   grid-row: 1/4;
+  max-height: 160px;
 
   ${MEDIA_QUERY.mobile} {
     grid-row: 2/4;
+    max-height: 100px;
   }
 `
 
 const TitleDiv = styled.div`
   ${MAZE_FONT.HEADING_SM_20B}
+  font-size: 22px;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -113,14 +123,13 @@ const TitleDiv = styled.div`
   -webkit-box-orient: vertical;
   grid-row: 2/3;
 
-  @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    ${MAZE_FONT.BODY_SM_16B}
-    line-height: 19.6px;
+  ${MEDIA_QUERY.mobile} {
+    ${MAZE_FONT.BODY_LG_18B}
   }
 `
 
 const ContentDiv = styled.div`
-  ${MAZE_FONT.BODY_SM_16M};
+  ${MAZE_FONT.BODY_LG_18M};
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -129,6 +138,6 @@ const ContentDiv = styled.div`
   grid-row: 3/4;
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.CAPTION_SM_12M}
+    ${MAZE_FONT.CAPTION_LG_14M}
   }
 `

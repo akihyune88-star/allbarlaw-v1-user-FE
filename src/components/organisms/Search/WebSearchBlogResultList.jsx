@@ -12,6 +12,7 @@ import { MAZE_FONT } from '../../../constants'
 import { BlogCard, RecommendCase, RecommendKeyword } from '../../molecules'
 import { GrayButton, Loading } from '../../atoms'
 import { searchApi } from '../../../api'
+import { setBlogLikeHandler } from '../../../Helpers'
 
 const WebSearchBlogResultList = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
@@ -43,13 +44,14 @@ const WebSearchBlogResultList = () => {
                     categoryName={item.categoryName}
                     subcategoryName={item.subcategoryName}
                     thumbnail={item.thumbnail}
-                    isLike={item.isLiked}
+                    isLiked={item.isLiked}
                     likesCount={item.likesCount}
                     title={item.title}
                     aiContent={item.aiContent}
                     id={item.id}
                     mustHighlight
                     searchValue={searchValue}
+                    clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.SEARCH_RESULT)}
                   />
                 ))}
               </ResultGridDiv>
@@ -80,7 +82,7 @@ const ContainerDiv = styled.div`
 `
 
 const CaseNumberDiv = styled.div`
-  ${MAZE_FONT.CAPTION_LG_14B}
+  ${MAZE_FONT.BODY_SM_16B}
   padding: 24px 0px;
 `
 

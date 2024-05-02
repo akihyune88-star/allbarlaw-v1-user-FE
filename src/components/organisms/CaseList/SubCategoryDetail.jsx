@@ -61,7 +61,7 @@ const StickerDiv = styled.div`
   position: sticky;
   top: 64px;
   background-color: ${MAZE_COLOR.WHITE};
-  z-index: 1;
+  z-index: 2;
 
   ${MEDIA_QUERY.mobile} {
     top: 78px;

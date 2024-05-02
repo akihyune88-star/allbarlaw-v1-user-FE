@@ -9,13 +9,16 @@ import { getBlogListApi, getBlogVideoApi } from '../../../api'
 import { useMediaQuery, useParamValtio } from '../../../hooks'
 import VideoCard from '../VideoCard'
 import { Fragment } from 'react'
+import { setBlogLikeHandler, setVideoLikeHandler } from '../../../Helpers'
+import { VALTIO } from '../../../constants/valtio'
 
 const BlogList = () => {
   const { pathname } = useLocation()
-  const { blogCases, totalCaseCount, subcategoryId, sort } = useParamValtio()
+  const { blogCases, videoCases, totalCaseCount, subcategoryId, sort } = useParamValtio()
   const { isMobile } = useMediaQuery()
 
-  const otherBlogCasesLength = totalCaseCount - blogCases.length
+  const listLength = pathname === ROUTES.CASE_LIST ? blogCases.length : videoCases.length
+  const otherBlogCasesLength = totalCaseCount - listLength
 
   const isBlog = pathname === ROUTES.CASE_LIST
 
@@ -37,15 +40,17 @@ const BlogList = () => {
                 subcategoryName={item.subcategoryName}
                 thumbnail={item.thumbnail}
                 likesCount={item.likesCount}
+                isLiked={item.isLiked}
                 title={item.title}
                 aiContent={item.aiContent}
                 id={item.id}
                 originalContentLength={item.originalContentLength}
+                clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.CASE_LIST)}
               />
               {!isMobile && <SparatorDiv />}
             </Fragment>
           ))
-        : blogCases.map(item => (
+        : videoCases.map(item => (
             <div key={item.id} style={{ width: isMobile ? '100%' : 260 }}>
               <VideoCard
                 key={item.id}
@@ -53,8 +58,10 @@ const BlogList = () => {
                 subcategoryName={item.subcategoryName}
                 thumbnail={item.thumbnail}
                 likesCount={item.likesCount}
+                isLiked={item.isLiked}
                 title={item.title}
                 id={item.id}
+                clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.CASE_VIDEO)}
               />
               {isMobile && <SparatorDiv style={{ width: '100%' }} />}
             </div>
@@ -62,7 +69,7 @@ const BlogList = () => {
       {otherBlogCasesLength !== 0 && (
         <ButtonWrapDiv>
           <OtherButton onClick={clickOtherButtonHandler}>
-            {isBlog ? '블로그' : '동영상'} 더보기 ({blogCases.length}/{totalCaseCount})
+            {isBlog ? '블로그' : '동영상'} 더보기 ({listLength}/{totalCaseCount})
           </OtherButton>
           {!isMobile && <ButtonSparatorDiv />}
         </ButtonWrapDiv>
@@ -115,7 +122,7 @@ const OtherButton = styled.button`
   background-color: ${MAZE_COLOR.GREY50};
   padding: 10px 50px;
   border-radius: 100px;
-  z-index: 2;
+  z-index: 1;
   width: fit-content;
   position: relative;
   left: 50%;

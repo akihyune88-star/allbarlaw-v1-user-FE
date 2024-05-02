@@ -1,11 +1,11 @@
 import { setBlogLike, setVideoLike } from '../api'
 import { VALTIO } from '../constants/valtio'
 
-const setBlogLikeHandler = async blogId => {
+const setBlogLikeHandler = async (blogId, valtio) => {
   const { isSuccess, isLiked } = await setBlogLike(blogId)
 
   if (isSuccess) {
-    VALTIO.CASE_LIST.pickCases.map(pickCase => {
+    valtio.pickCases?.map(pickCase => {
       if (pickCase.id === blogId) {
         pickCase.isLiked = isLiked
         pickCase.likesCount = isLiked ? pickCase.likesCount + 1 : pickCase.likesCount - 1
@@ -13,7 +13,23 @@ const setBlogLikeHandler = async blogId => {
       return pickCase
     })
 
-    VALTIO.CASE_LIST.blogCases.map(blogCase => {
+    valtio.blogCases?.map(blogCase => {
+      if (blogCase.id === blogId) {
+        blogCase.isLiked = isLiked
+        blogCase.likesCount = isLiked ? blogCase.likesCount + 1 : blogCase.likesCount - 1
+      }
+      return blogCase
+    })
+
+    valtio.recommendedBlogCases?.map(blogCase => {
+      if (blogCase.id === blogId) {
+        blogCase.isLiked = isLiked
+        blogCase.likesCount = isLiked ? blogCase.likesCount + 1 : blogCase.likesCount - 1
+      }
+      return blogCase
+    })
+
+    valtio.legalCases?.map(blogCase => {
       if (blogCase.id === blogId) {
         blogCase.isLiked = isLiked
         blogCase.likesCount = isLiked ? blogCase.likesCount + 1 : blogCase.likesCount - 1
@@ -23,11 +39,11 @@ const setBlogLikeHandler = async blogId => {
   }
 }
 
-const setVideoLikeHandler = async videoId => {
+const setVideoLikeHandler = async (videoId, valtio) => {
   const { isSuccess, isLiked } = await setVideoLike(videoId)
 
   if (isSuccess) {
-    VALTIO.CASE_VIDEO.pickCases.map(pickCase => {
+    valtio.pickCases?.map(pickCase => {
       if (pickCase.id === videoId) {
         pickCase.isLiked = isLiked
         pickCase.likesCount = isLiked ? pickCase.likesCount + 1 : pickCase.likesCount - 1
@@ -35,12 +51,28 @@ const setVideoLikeHandler = async videoId => {
       return pickCase
     })
 
-    VALTIO.CASE_VIDEO.blogCases.map(blogCase => {
-      if (blogCase.id === videoId) {
-        blogCase.isLiked = isLiked
-        blogCase.likesCount = isLiked ? blogCase.likesCount + 1 : blogCase.likesCount - 1
+    valtio.videoCases?.map(videoCase => {
+      if (videoCase.id === videoId) {
+        videoCase.isLiked = isLiked
+        videoCase.likesCount = isLiked ? videoCase.likesCount + 1 : videoCase.likesCount - 1
       }
-      return blogCase
+      return videoCase
+    })
+
+    valtio.recommendedVideoCases?.map(videoCase => {
+      if (videoCase.id === videoId) {
+        videoCase.isLiked = isLiked
+        videoCase.likesCount = isLiked ? videoCase.likesCount + 1 : videoCase.likesCount - 1
+      }
+      return videoCase
+    })
+
+    valtio.legalCases?.map(videoCase => {
+      if (videoCase.id === videoId) {
+        videoCase.isLiked = isLiked
+        videoCase.likesCount = isLiked ? videoCase.likesCount + 1 : videoCase.likesCount - 1
+      }
+      return videoCase
     })
   }
 }

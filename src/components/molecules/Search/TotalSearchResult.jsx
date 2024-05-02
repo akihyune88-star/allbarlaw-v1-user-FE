@@ -37,7 +37,7 @@ const TotalSearchResult = ({ selectedTab, onChangeTab }) => {
       <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseCount} />
       {blogCaseCount > 0 && !_.isEmpty(blogCases) && (
         <OtherBlogCaseButtonDiv>
-          <CardList list={blogCases} type={'blog'} mustHighlight />
+          <CardList list={blogCases} type={'blog'} mustHighlight valtio={VALTIO.SEARCH_RESULT} />
           <GrayButton
             style={{ margin: isMobile ? '24px 24px 0' : '24px 0 0' }}
             onClick={() => onChangeTab(1)}
@@ -47,7 +47,7 @@ const TotalSearchResult = ({ selectedTab, onChangeTab }) => {
       <MobileCaseNumberInfo caseName={'동영상 사례'} caseNumber={videoCaseCount} />
       {videoCaseCount > 0 && !_.isEmpty(videoCases) && (
         <>
-          <CardList list={videoCases} type={'video'} mustHighlight />
+          <CardList list={videoCases} type={'video'} mustHighlight valtio={VALTIO.SEARCH_RESULT} />
           <GrayButton
             style={{ margin: isMobile ? '24px 24px 0' : '24px 0px' }}
             onClick={() => onChangeTab(2)}
@@ -60,7 +60,7 @@ const TotalSearchResult = ({ selectedTab, onChangeTab }) => {
 }
 
 const TotalCaseNumberP = styled.p`
-  ${MAZE_FONT.CAPTION_LG_14B}
+  ${MAZE_FONT.BODY_SM_16B}
   padding: 16px 0;
 
   ${MEDIA_QUERY.mobile} {
