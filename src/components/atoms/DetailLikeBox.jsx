@@ -44,7 +44,6 @@ const DetailLikeBox = () => {
 
     // popup을 연 부모 window에 데이터 메시지 전송
     window.opener.postMessage({ result }, window.location.origin)
-    console.log('window.opener', window.opener)
   }, [isLiked])
 
   return (

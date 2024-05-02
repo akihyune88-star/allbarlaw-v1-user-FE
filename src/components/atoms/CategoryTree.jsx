@@ -18,7 +18,7 @@ const CategoryTree = ({ category, specificCategory }) => {
 }
 
 const ContainerDiv = styled.div`
-  ${MAZE_FONT.BODY_SM_16M};
+  ${MAZE_FONT.BODY_LG_18M};
   color: ${MAZE_COLOR.GREY500};
   overflow: hidden;
   white-space: nowrap;
@@ -26,7 +26,7 @@ const ContainerDiv = styled.div`
   word-break: break-all;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 14px;
+    font-size: 16px;
   }
 `
 

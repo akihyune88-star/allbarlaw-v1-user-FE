@@ -11,7 +11,7 @@ const HeaderMenuItem = ({ itemName, selected, onClick, isScroll }) => {
       <p
         style={{
           padding: '13px 24px',
-          ...(selected ? MAZE_FONT.BODY_SM_16B : MAZE_FONT.BODY_SM_16M),
+          ...(selected ? MAZE_FONT.BODY_LG_18B : MAZE_FONT.BODY_LG_18R),
           color: `${!isScroll ? MAZE_COLOR.WHITE : selected ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.BLACK}`,
         }}
       >

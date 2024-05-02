@@ -13,14 +13,14 @@ const PageInfo = ({ imageUrl, titleText, descText, style }) => {
 
 const ContainerDiv = styled.div`
   width: 100%;
-  height: 300px;
+  height: 240px;
   display: flex;
   flex-direction: column;
   justify-content: center;
 
   background-image: url(${({ $imageUrl }) => $imageUrl});
   background-size: cover;
-  padding-top: 88px;
+  padding-top: 60px;
 
   ${MEDIA_QUERY.mobile} {
     height: 222px;
@@ -34,7 +34,7 @@ const TitleP = styled.p`
   text-align: center;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 18px;
+    font-size: 20px;
   }
 `
 
@@ -46,7 +46,7 @@ const DescP = styled.p`
   white-space: pre-wrap;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 12px;
+    font-size: 14px;
     margin-top: 8px;
   }
 `

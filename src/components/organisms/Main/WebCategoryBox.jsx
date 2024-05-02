@@ -38,7 +38,7 @@ const WebCategoryBox = ({ onBoxHeightChange }) => {
         <p style={{ ...(isMobile ? MAZE_FONT.CAPTION_SM_12M : MAZE_FONT.BODY_SM_16M), marginBottom: 8 }}>
           All in Allbarlaw
         </p>
-        <p style={isMobile ? MAZE_FONT.BODY_SM_16B : MAZE_FONT.HEADING_LG_24B}>어떤 사례를 찾으시나요?</p>
+        <p style={isMobile ? MAZE_FONT.BODY_LG_18B : MAZE_FONT.TITLE_SM_30B}>어떤 사례를 찾으시나요?</p>
       </CategoryTitleDiv>
       <WebCategoryGrid />
     </ContainerDiv>

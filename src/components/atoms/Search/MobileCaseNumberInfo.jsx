@@ -18,7 +18,7 @@ const MobileCaseNumberInfo = ({ caseName, caseNumber }) => {
 export default MobileCaseNumberInfo
 
 const CaseNumberDiv = styled.div`
-  ${MAZE_FONT.BODY_SM_16B}
+  ${MAZE_FONT.HEADING_SM_20B}
   padding: 16px 0;
   border-bottom: 1px solid ${MAZE_COLOR.GREY100};
 
