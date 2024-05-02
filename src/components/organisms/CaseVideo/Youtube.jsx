@@ -128,7 +128,7 @@ const Youtube = () => {
       />
       <ChannelInfoWrapDiv>
         <TextWrapDiv>
-          <ChannelImage src={channelThumbnail} alt='channelThumbnail' />
+          <ChannelImage src={channelThumbnail} alt='channelThumbnail' referrerPolicy='no-referrer' />
           <div style={{ overflow: 'hidden' }}>
             <p style={isMobile ? MAZE_FONT.BODY_SM_16B : MAZE_FONT.HEADING_SM_20B}>{channelName}</p>
             <ChannelIdDiv>
