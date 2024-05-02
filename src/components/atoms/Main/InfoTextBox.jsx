@@ -12,12 +12,10 @@ const InfoTextBox = ({ color, caseInfo, description, style }) => {
 
   return (
     <TextWrapperDiv style={style}>
-      <div style={{ ...(!isMobile ? MAZE_FONT.HEADING_SM_20M : MAZE_FONT.CAPTION_SM_12M), color: color }}>
+      <div style={{ ...(!isMobile ? MAZE_FONT.HEADING_SM_20M : MAZE_FONT.CAPTION_LG_14M), color: color }}>
         {caseInfo}
       </div>
-      <div style={{ ...(!isMobile ? MAZE_FONT.TITLE_LG_36B : MAZE_FONT.BODY_SM_16B), color: color, fontWeight: '700' }}>
-        {description}
-      </div>
+      <div style={{ ...(!isMobile ? MAZE_FONT.TITLE_LG_36B : MAZE_FONT.BODY_LG_18B), color: color }}>{description}</div>
     </TextWrapperDiv>
   )
 }

@@ -44,8 +44,6 @@ const FooterBottomMobile = () => {
 export default FooterBottomMobile
 
 const ContainerDiv = styled.div`
-  font-family: Pretendard;
+  ${MAZE_FONT.CAPTION_LG_14R}
   color: ${MAZE_COLOR.WHITE};
-  font-size: 10px;
-  line-height: 14px;
 `

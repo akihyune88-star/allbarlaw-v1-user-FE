@@ -4,7 +4,7 @@
 import styled, { css } from 'styled-components'
 
 //* internal
-import { MAZE_COLOR } from '../../../constants'
+import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import { AllBarLawIcon } from '../../../assets/icons'
 import { BREAK_POINT } from '../../../constants'
 
@@ -92,31 +92,29 @@ const StyledResponsiveAllBarLawIcon = styled(AllBarLawIcon)`
 `
 
 const CompanyNameP = styled.p`
-  font-size: 30px;
-  font-weight: 700;
-  margin: 0;
+  ${MAZE_FONT.TITLE_SM_30B}
+  color: ${MAZE_COLOR.WHITE};
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    font-size: 14px;
+    font-size: 16px;
   }
 `
 
 const CompanyInfoP = styled.p`
-  font-size: 24px;
-  font-weight: 500;
-  margin: 0;
+  ${MAZE_FONT.HEADING_LG_24M}
+  color: ${MAZE_COLOR.WHITE};
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    font-size: 12px;
+    font-size: 14px;
     margin-top: 8px;
   }
 `
 const IntroP = styled.p`
-  font-size: 20px;
-  font-weight: 500;
+  ${MAZE_FONT.HEADING_LG_24M}
+  color: ${MAZE_COLOR.WHITE};
   margin: 0;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    font-size: 10px;
+    font-size: 12px;
   }
 `

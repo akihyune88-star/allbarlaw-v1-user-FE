@@ -158,17 +158,6 @@ const ContentDiv = styled.div`
   -webkit-box-orient: vertical;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    ${MAZE_FONT.CAPTION_SM_12M}
-  }
-`
-
-const SympathyDiv = styled.div`
-  ${MAZE_FONT.BODY_LG_18B};
-  color: ${MAZE_COLOR.MAIN_GREEN};
-  display: flex;
-  gap: 8px;
-
-  ${MEDIA_QUERY.mobile} {
-    font-size: 14px;
+    ${MAZE_FONT.CAPTION_LG_14M}
   }
 `
