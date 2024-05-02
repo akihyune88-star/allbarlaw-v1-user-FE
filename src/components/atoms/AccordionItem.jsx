@@ -22,7 +22,7 @@ const AccordionItem = ({ title, content, categoryId, isActive, onClick }) => {
   }
   return (
     <ContainerDiv>
-      <TitleDiv style={{ ...MAZE_FONT.BODY_SM_16B }} onClick={onClick}>
+      <TitleDiv style={{ ...MAZE_FONT.HEADING_SM_20B }} onClick={onClick}>
         {title}
         {isActive && (
           <ContentDiv>
@@ -30,7 +30,7 @@ const AccordionItem = ({ title, content, categoryId, isActive, onClick }) => {
               <ContentItemDiv
                 key={item.id}
                 style={{
-                  ...MAZE_FONT.CAPTION_LG_14M,
+                  ...MAZE_FONT.BODY_LG_18M,
                   color: subcategoryId === item.id ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.BLACK,
                 }}
                 onClick={() => clickItemHandler(item.id, item.subcategoryName, categoryId, title)}

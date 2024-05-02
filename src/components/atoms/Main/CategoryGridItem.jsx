@@ -14,7 +14,12 @@ const CategoryGridItem = ({ name, clickedImageUrl, imageUrl, selectedCategory, o
     <ContainerDiv onClick={() => onClick(name)}>
       <IconWrapperDiv $isSelected={isSelected && name !== '더보기'}>
         {name !== '더보기' ? (
-          <img src={isSelected ? clickedImageUrl : imageUrl} alt='imageUrl' style={{ width: '36px', height: '36px' }} />
+          <img
+            src={isSelected ? clickedImageUrl : imageUrl}
+            alt='imageUrl'
+            referrerPolicy='no-referrer'
+            style={{ width: '36px', height: '36px' }}
+          />
         ) : (
           <SeeMoreIcon />
         )}

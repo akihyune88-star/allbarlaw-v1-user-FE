@@ -8,13 +8,14 @@ import { useNavigate } from 'react-router-dom'
 //* internal
 import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
-import { useMediaQuery } from '../../hooks'
 
 const VideoCard = ({
   categoryName,
   subcategoryName,
   thumbnail,
   likesCount,
+  isLiked,
+  clickLikeFn,
   title,
   id,
   mustHighlight = false,
@@ -26,12 +27,11 @@ const VideoCard = ({
     e.stopPropagation()
     navigate(`${ROUTES.CASE_VIDEO}/${id}`)
   }
-
   return (
     <ContainerDiv onClick={clickCardHandler}>
-      <Image src={thumbnail} alt='thumbnail' />
+      <Image src={thumbnail} alt='thumbnail' referrerPolicy='no-referrer' />
       <LikeAndCategoryWrapperDiv>
-        <Sympathy likesCount={likesCount} />
+        <Sympathy likesCount={likesCount} isLiked={isLiked} clickLikeFn={clickLikeFn} />
         <CategoryTree category={categoryName} specificCategory={subcategoryName} />
       </LikeAndCategoryWrapperDiv>
       <TitleP>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleP>
@@ -70,7 +70,7 @@ const LikeAndCategoryWrapperDiv = styled.div`
 `
 
 const TitleP = styled.p`
-  ${MAZE_FONT.HEADING_SM_20B}
+  ${MAZE_FONT.HEADING_LG_24B}
   height: 56px;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -80,6 +80,6 @@ const TitleP = styled.p`
 
   ${MEDIA_QUERY.mobile} {
     height: 40px;
-    font-size: 14px;
+    font-size: 20px;
   }
 `

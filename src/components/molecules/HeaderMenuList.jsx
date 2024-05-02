@@ -47,8 +47,4 @@ const HeaderMenuListDiv = styled.div`
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-
-  @media (max-width: ${BREAK_POINT.PC_1280}px) {
-    gap: 20px;
-  }
 `

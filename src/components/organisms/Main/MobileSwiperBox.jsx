@@ -14,6 +14,8 @@ import styled from 'styled-components'
 //* internal
 import { ShadowBorder, SwiperBlogItem } from '../../atoms'
 import { VideoCard } from '../../molecules'
+import { setBlogLikeHandler, setVideoLikeHandler } from '../../../Helpers'
+import { VALTIO } from '../../../constants/valtio'
 
 const MobileSwiperBox = ({ list, isVideo }) => {
   const [width, setWidth] = useState(window.innerWidth)
@@ -35,11 +37,10 @@ const MobileSwiperBox = ({ list, isVideo }) => {
         modules={[Navigation]}
         spaceBetween={20}
         slidesPerView={1}
-        centeredSlides={true}
-        loop={false}
+        loop={true}
         pagination={{ clickable: true }}
         style={{ height: '100%', padding: `0 ${(width - 250) / 2}px` }}
-        initialSlide={0}
+        initialSlide={Math.round(list.length / 2) - 1}
         onInit={swiper => {
           swiper.slides.forEach((slide, index) => {
             const isVisible = index === 0
@@ -65,8 +66,10 @@ const MobileSwiperBox = ({ list, isVideo }) => {
                   subcategoryName={item.subcategoryName}
                   thumbnail={item.thumbnail}
                   likesCount={item.likesCount}
+                  isLiked={item.isLiked}
                   title={item.title}
                   id={item.id}
+                  clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
                 />
               </ShadowBorder>
             ) : (
@@ -75,9 +78,11 @@ const MobileSwiperBox = ({ list, isVideo }) => {
                 categoryName={item.categoryName}
                 thumbnail={item.thumbnail}
                 likesCount={item.likesCount}
+                isLiked={item.isLiked}
                 title={item.title}
                 aiContent={item.aiContent}
                 originalContentLength={item.originalContentLength}
+                clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
               />
             )}
           </SwiperSlide>

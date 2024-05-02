@@ -9,6 +9,7 @@ import BlogCard from '../BlogCard'
 import VideoCard from '../VideoCard'
 import { setBlogLikeHandler, setVideoLikeHandler } from '../../../Helpers'
 import { Fragment } from 'react'
+import { VALTIO } from '../../../constants/valtio'
 
 const Top3List = () => {
   const { pathname } = useLocation()
@@ -28,10 +29,12 @@ const Top3List = () => {
                   subcategoryName={item.subcategoryName}
                   thumbnail={item.thumbnail}
                   likesCount={item.likesCount}
+                  isLiked={item.isLiked}
                   title={item.title}
                   aiContent={item.aiContent}
                   id={item.id}
                   originalContentLength={item.originalContentLength}
+                  clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.CASE_LIST)}
                 />
                 {idx !== pickCases.length - 1 && <SparatorDiv />}
               </Fragment>
@@ -49,7 +52,7 @@ const Top3List = () => {
                   likesCount={item.likesCount}
                   title={item.title}
                   id={item.id}
-                  likeSubmitHandler={setVideoLikeHandler}
+                  clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.CASE_VIDEO)}
                 />
                 {isMobile && idx !== pickCases.length - 1 && <SparatorDiv />}
               </div>
@@ -68,12 +71,12 @@ const ContainerDiv = styled.div`
   }
 `
 const TitleP = styled.p`
-  ${MAZE_FONT.BODY_SM_16B};
+  ${MAZE_FONT.BODY_LG_18B};
   padding: 24px 0;
   border-bottom: 1px solid ${MAZE_COLOR.GREY100};
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.CAPTION_LG_14B};
+    ${MAZE_FONT.BODY_SM_16B};
     padding: 16px 0;
   }
 `

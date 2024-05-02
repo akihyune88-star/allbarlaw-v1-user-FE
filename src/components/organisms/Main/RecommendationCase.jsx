@@ -12,6 +12,7 @@ import { useMediaQuery } from '../../../hooks'
 import { useNavigate } from 'react-router-dom'
 import { VALTIO } from '../../../constants/valtio'
 import { Fragment } from 'react'
+import { setBlogLikeHandler } from '../../../Helpers'
 
 const RecomendationCase = () => {
   const { blogCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
@@ -45,10 +46,12 @@ const RecomendationCase = () => {
               originalContentLength={item.originalContentLength}
               subcategoryName={item.subcategoryName}
               thumbnail={item.thumbnail}
+              isLiked={item.isLiked}
               likesCount={item.likesCount}
               title={item.title}
               aiContent={item.aiContent}
               id={item.id}
+              clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
             />
             <SparatorDiv />
           </Fragment>

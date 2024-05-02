@@ -8,8 +8,19 @@ import styled from 'styled-components'
 import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { modalOpen, setHistory } from '../../../Helpers'
 import { AiLoadingModal } from '../../molecules/Case'
+import Sympathy from '../Sympathy'
 
-const SwiperBlogItem = ({ categoryName, thumbnail, likesCount, title, aiContent, id, originalContentLength }) => {
+const SwiperBlogItem = ({
+  categoryName,
+  thumbnail,
+  likesCount,
+  isLiked,
+  title,
+  aiContent,
+  id,
+  originalContentLength,
+  clickLikeFn,
+}) => {
   const [count, setCount] = useState(likesCount)
   const [popup, setPopup] = useState()
 
@@ -45,15 +56,12 @@ const SwiperBlogItem = ({ categoryName, thumbnail, likesCount, title, aiContent,
   return (
     <ContainerDiv onClick={clickModalHandler}>
       <CategoryP>{categoryName}</CategoryP>
-      <Image src={thumbnail} alt='thumbnail' />
+      <Image src={thumbnail} alt='thumbnail' referrerPolicy='no-referrer' />
       <TitleWrapperDiv>
         <TitleP>{title}</TitleP>
       </TitleWrapperDiv>
       <ContentWrapperDiv>
-        <SympathyDiv>
-          <span>공감</span>
-          <span>{count}</span>
-        </SympathyDiv>
+        <Sympathy clickLikeFn={clickLikeFn} isLiked={isLiked} likesCount={likesCount} />
         <ContentDiv>{aiContent}</ContentDiv>
       </ContentWrapperDiv>
     </ContainerDiv>

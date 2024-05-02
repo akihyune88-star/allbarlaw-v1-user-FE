@@ -37,7 +37,7 @@ const TabOptionsDiv = styled.div`
   gap: 60px;
 
   ${MEDIA_QUERY.mobile} {
-    margin: 0;
+    margin: 0 auto;
     padding: 0 48px;
     gap: 50px;
   }

@@ -11,6 +11,7 @@ import { useMediaQuery } from '../../../hooks'
 import BlogCard from '../BlogCard'
 import VideoCard from '../VideoCard'
 import { VALTIO } from '../../../constants/valtio'
+import { setBlogLikeHandler, setVideoLikeHandler } from '../../../Helpers'
 
 const RecommendCase = ({ isBlogMobile = false }) => {
   const { recommendedBlogCases, recommendedVideoCases } = useSnapshot(VALTIO.SEARCH_RESULT)
@@ -19,7 +20,6 @@ const RecommendCase = ({ isBlogMobile = false }) => {
   const { pathname } = useLocation()
 
   const isBlog = isMobile ? isBlogMobile : pathname === ROUTES.CASE_LIST
-
   return (
     <RecommendWrapperDiv>
       <div style={{ ...(isMobile ? MAZE_FONT.CAPTION_LG_14B : MAZE_FONT.BODY_LG_18B) }}>이런 사례는 어때요?</div>
@@ -31,11 +31,12 @@ const RecommendCase = ({ isBlogMobile = false }) => {
                 categoryName={item.categoryName}
                 subcategoryName={item.subcategoryName}
                 thumbnail={item.thumbnail}
-                isLike={item.isLiked}
+                isLiked={item.isLiked}
                 likesCount={item.likesCount}
                 title={item.title}
                 aiContent={item.aiContent}
                 id={item.id}
+                clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.SEARCH_RESULT)}
               />
             ))
           : recommendedVideoCases.map(item => (
@@ -44,10 +45,11 @@ const RecommendCase = ({ isBlogMobile = false }) => {
                 categoryName={item.categoryName}
                 subcategoryName={item.subcategoryName}
                 thumbnail={item.thumbnail}
-                isLike={item.isLiked}
+                isLiked={item.isLiked}
                 likesCount={item.likeCount}
                 title={item.title}
                 id={item.id}
+                clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.SEARCH_RESULT)}
               />
             ))}
       </RecommendListDiv>

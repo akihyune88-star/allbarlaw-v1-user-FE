@@ -12,6 +12,7 @@ import { MAZE_FONT } from '../../../constants'
 import { RecommendCase, RecommendKeyword, VideoCard } from '../../molecules'
 import { GrayButton, Loading } from '../../atoms'
 import { searchApi } from '../../../api'
+import { setVideoLikeHandler } from '../../../Helpers'
 
 const WebSearchVideoResultList = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
@@ -49,6 +50,7 @@ const WebSearchVideoResultList = () => {
                     id={item.id}
                     mustHighlight
                     searchValue={searchValue}
+                    clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.SEARCH_RESULT)}
                   />
                 ))}
               </ResultGridDiv>
@@ -80,7 +82,7 @@ const ContainerDiv = styled.div`
 `
 
 const CaseNumberDiv = styled.div`
-  ${MAZE_FONT.CAPTION_LG_14B}
+  ${MAZE_FONT.BODY_SM_16B}
   padding: 24px 0px;
 `
 

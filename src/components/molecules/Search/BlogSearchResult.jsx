@@ -34,7 +34,7 @@ const BlogSearchResult = () => {
       <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseCount ?? 0} isBorder={!blogCaseCount} />
       {blogCaseCount > 0 && !_.isEmpty(blogCases) && (
         <>
-          <CardList list={blogCases} type={'blog'} mustHighlight />
+          <CardList list={blogCases} type={'blog'} mustHighlight valtio={VALTIO.SEARCH_RESULT} />
           {blogCases.length < blogCaseCount && (
             <GrayButton
               style={{ margin: isMobile ? 24 : '24px 0px' }}

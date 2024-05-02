@@ -33,4 +33,5 @@ const ButtonWrapperDiv = styled.div`
   padding: 10px 20px;
   border-radius: 60px;
   cursor: pointer;
+  z-index: -10;
 `

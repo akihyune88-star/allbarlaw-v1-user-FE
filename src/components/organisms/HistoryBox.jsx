@@ -1,31 +1,30 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
 
 //* external
 import { useSnapshot } from 'valtio'
 import { useNavigate } from 'react-router-dom'
+import _ from 'lodash'
 
 //* internal
 import { AllBarLawIcon } from '../../assets/icons'
-import { styled } from 'styled-components'
+import { css, keyframes, styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
-import _ from 'lodash'
 import { useMediaQuery } from '../../hooks'
 
 const HistoryBox = () => {
   const [isClicked, setIsClicked] = useState(false)
-  const ref = useRef()
   const { isMobile } = useMediaQuery()
   const { history } = useSnapshot(VALTIO.HISTORY)
   const navigate = useNavigate()
 
   const handleModalClick = e => {
-    e.stopPropagation()
+    // e.stopPropagation()
     setIsClicked(!isClicked)
   }
 
   const handleHistoryClick = (e, pathname) => {
-    e.stopPropagation()
+    // e.stopPropagation()
     navigate(pathname)
     handleModalClick()
   }
@@ -38,23 +37,23 @@ const HistoryBox = () => {
     <>
       <BackgroundDiv onClick={handleOutsideClick} $isClicked={isClicked} />
       <ModalContentDiv>
-        {isClicked && (
-          <HistoryContentDiv>
-            <HistoryTitleP>최근 방문한 페이지</HistoryTitleP>
-            {_.isEmpty(history) ? (
-              <p>없음</p>
-            ) : (
-              history.map((item, idx) => {
-                return (
-                  <HistoryItemDiv key={idx} onClick={e => handleHistoryClick(e, item.pathname)}>
-                    <p style={{ color: MAZE_COLOR.MAIN_GREEN }}>{item.type === 'blog' ? '블로그' : '영상'}</p>
-                    <p>{item.title}</p>
-                  </HistoryItemDiv>
-                )
-              })
-            )}
-          </HistoryContentDiv>
-        )}
+        <HistoryContentDiv $isClicked={isClicked}>
+          <HistoryTitleP>최근 방문한 페이지</HistoryTitleP>
+          {_.isEmpty(history) ? (
+            <p>없음</p>
+          ) : (
+            history.map((item, idx) => {
+              return (
+                <HistoryItemDiv key={idx} onClick={e => handleHistoryClick(e, item.pathname)}>
+                  <span style={{ color: MAZE_COLOR.MAIN_GREEN, width: 60 }}>
+                    {item.type === 'blog' ? '블로그' : '영상'}
+                  </span>
+                  <CaseTitleP>{item.title}</CaseTitleP>
+                </HistoryItemDiv>
+              )
+            })
+          )}
+        </HistoryContentDiv>
         <IconWrapDiv>
           <AllBarLawIcon
             onClick={handleModalClick}
@@ -90,37 +89,77 @@ const ModalContentDiv = styled.div`
   }
 `
 const IconWrapDiv = styled.div`
+  position: relative;
   border-radius: 50%;
   background-color: ${MAZE_COLOR.WHITE};
   display: flex;
   box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.3);
   width: fit-content;
   float: right;
+  z-index: 60;
 `
 
 const HistoryTitleP = styled.p`
-  ${MAZE_FONT.BODY_LG_18B};
+  ${MAZE_FONT.HEADING_LG_24B};
   padding-bottom: 10px;
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.CAPTION_LG_14B};
+    ${MAZE_FONT.HEADING_SM_20B};
     padding-bottom: 5px;
+  }
+`
+
+const bottomToTop = keyframes`
+  0% {
+    top: 20px;
+    opacity: 0;
+  }
+  100% {
+    top: -30px;
+    opacity: 1;
+  }
+`
+
+const TopToBottom = keyframes`
+  0% {
+    top: -30px;
+    opacity: 1;
+  }
+  100% {
+    top: 20px;
+    opacity: 0;
   }
 `
 
 const HistoryContentDiv = styled.div`
   position: relative;
-  top: -10px;
+  top: -30px;
   background-color: ${MAZE_COLOR.WHITE};
-  width: 300px;
-  padding: 20px;
+  /* width: 300px; */
+  padding: 30px;
   border: 1px solid ${MAZE_COLOR.MAIN_GREEN};
   border-radius: 20px;
+  z-index: 50;
+  box-shadow:
+    0px 0px 4px 0px rgba(0, 0, 0, 0.1),
+    0px 4px 6px 0px rgba(0, 0, 0, 0.12);
+  transition: visibility 0.5s ease-out;
+  ${({ $isClicked }) =>
+    $isClicked
+      ? css`
+          animation: ${bottomToTop} 0.5s ease-in-out;
+          /* visibility: visible; */
+          display: block;
+        `
+      : css`
+          animation: ${TopToBottom} 0.5s ease-in-out;
+          /* visibility: hidden; */
+          display: none;
+        `}
 
   ${MEDIA_QUERY.mobile} {
-    top: -10px;
-    padding: 16px;
-    width: 200px;
+    top: -30px;
+    padding: 20px;
   }
 `
 
@@ -130,17 +169,17 @@ const HistoryItemDiv = styled.div`
   align-items: center;
   gap: 10px;
   cursor: pointer;
-  padding: 3px 0;
-
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  overflow: hidden;
-  word-break: break-all;
+  padding: 10px 0;
+  vertical-align: top;
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.CAPTION_SM_12M};
+    ${MAZE_FONT.BODY_SM_16M};
     gap: 5px;
   }
+`
+
+const CaseTitleP = styled.p`
+  max-width: 180px;
 `
 
 export default HistoryBox

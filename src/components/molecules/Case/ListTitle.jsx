@@ -53,7 +53,8 @@ const ContainerDiv = styled.div`
   ${MEDIA_QUERY.mobile} {
     padding: 12px 24px;
     position: sticky;
-    top: 163px;
+    top: 187px;
+    z-index: 1;
     background-color: ${MAZE_COLOR.WHITE};
   }
 `
@@ -61,11 +62,12 @@ const ContainerDiv = styled.div`
 const ListTitleWrapDiv = styled.div`
   display: flex;
   align-items: center;
-  ${MAZE_FONT.CAPTION_LG_14B};
+  ${MAZE_FONT.BODY_LG_18B};
   gap: 12px;
+  white-space: nowrap;
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.CAPTION_SM_12B};
+    ${MAZE_FONT.BODY_SM_16B};
     gap: 8px;
   }
 `
@@ -75,7 +77,7 @@ const TotalCountP = styled.p`
   color: ${MAZE_COLOR.MAIN_GREEN};
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 12px;
+    font-size: 14px;
   }
 `
 
@@ -84,6 +86,7 @@ const SortButtonWrapDiv = styled.div`
   gap: 16px;
   ${MEDIA_QUERY.mobile} {
     gap: 8px;
+    white-space: nowrap;
   }
 `
 
@@ -91,16 +94,16 @@ const SortButton = styled.button`
   ${({ $isClicked }) =>
     $isClicked
       ? css`
-          ${MAZE_FONT.CAPTION_LG_14B};
+          ${MAZE_FONT.BODY_LG_18B};
           ${MEDIA_QUERY.mobile} {
-            ${MAZE_FONT.CAPTION_SM_12B};
+            ${MAZE_FONT.BODY_SM_16B};
           }
         `
       : css`
-          ${MAZE_FONT.CAPTION_LG_14M};
+          ${MAZE_FONT.BODY_LG_18M};
           color: rgba(0, 0, 0, 0.3);
           ${MEDIA_QUERY.mobile} {
-            ${MAZE_FONT.CAPTION_SM_12M};
+            ${MAZE_FONT.BODY_SM_16M};
             color: rgba(0, 0, 0, 0.3);
           }
         `};

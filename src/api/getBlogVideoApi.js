@@ -37,7 +37,7 @@ export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNex
         pickCases,
         videoCases,
       } = data
-      VALTIO.CASE_VIDEO.blogCases = videoCases
+      VALTIO.CASE_VIDEO.videoCases = videoCases
       VALTIO.CASE_VIDEO.pickCases = pickCases
       VALTIO.CASE_VIDEO.cursor = nextCursor
       VALTIO.CASE_VIDEO.cursorId = nextCursorId

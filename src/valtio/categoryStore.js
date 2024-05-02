@@ -10,4 +10,5 @@ export const categoryState = proxy({
         return acc.concat(newSubcategories)
       }, [])
     : [],
+  ads: [],
 })

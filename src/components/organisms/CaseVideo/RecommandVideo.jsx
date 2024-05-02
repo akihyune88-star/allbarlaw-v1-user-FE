@@ -8,7 +8,7 @@ import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { VALTIO } from '../../../constants/valtio'
 import { VideoCard } from '../../molecules'
 import { useMediaQuery } from '../../../hooks'
-import { Fragment } from 'react'
+import { setVideoLikeHandler } from '../../../Helpers'
 
 const RecommandVideo = () => {
   const { RecommendedVideoCase } = useSnapshot(VALTIO.DETAIL_VIDEO)
@@ -28,8 +28,10 @@ const RecommandVideo = () => {
                     subcategoryName={item.subcategoryName}
                     thumbnail={item.thumbnail}
                     likesCount={item.likesCount}
+                    isLiked={item.isLiked}
                     title={item.title}
                     id={item.id}
+                    clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.DETAIL_VIDEO)}
                   />
                   {isMobile && idx !== RecommendedVideoCase.length - 1 && <SparatorDiv />}
                 </div>

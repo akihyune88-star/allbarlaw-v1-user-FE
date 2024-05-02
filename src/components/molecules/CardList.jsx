@@ -1,4 +1,5 @@
 //* react core
+import { Fragment } from 'react'
 
 //* external
 import styled, { css } from 'styled-components'
@@ -8,9 +9,9 @@ import { useSnapshot } from 'valtio'
 import { BlogCard, VideoCard } from '../molecules'
 import { VALTIO } from '../../constants/valtio'
 import { MAZE_COLOR, MEDIA_QUERY } from '../../constants'
-import { Fragment } from 'react'
+import { setBlogLikeHandler, setVideoLikeHandler } from '../../Helpers'
 
-const CardList = ({ list, type, style, mustHighlight }) => {
+const CardList = ({ list, type, style, mustHighlight, valtio }) => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   return (
     <ContainerDiv style={{ ...style }} $isBlog={type === 'blog'}>
@@ -21,13 +22,14 @@ const CardList = ({ list, type, style, mustHighlight }) => {
               categoryName={item.categoryName}
               subcategoryName={item.subcategoryName}
               thumbnail={item.thumbnail}
-              isLike={item.isLiked}
+              isLiked={item.isLiked}
               likesCount={item.likesCount}
               title={item.title}
               aiContent={item.aiContent}
               id={item.id}
               mustHighlight={mustHighlight}
               searchValue={searchValue}
+              clickLikeFn={() => setBlogLikeHandler(item.id, valtio)}
             />
             <SeparatorDiv />
           </Fragment>
@@ -43,6 +45,7 @@ const CardList = ({ list, type, style, mustHighlight }) => {
             id={item.id}
             mustHighlight={mustHighlight}
             searchValue={searchValue}
+            clickLikeFn={() => setVideoLikeHandler(item.id, valtio)}
           />
         )
       })}

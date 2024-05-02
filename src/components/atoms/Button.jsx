@@ -16,7 +16,7 @@ const Button = props => {
     <ButtonWrapperDiv
       onClick={onClick}
       style={{
-        ...(isMobile ? MAZE_FONT.CAPTION_LG_14M : MAZE_FONT.BODY_SM_16M),
+        ...(isMobile ? MAZE_FONT.BODY_SM_16M : MAZE_FONT.BODY_LG_18M),
         border: border ? border : selected ? 'none' : `1px solid ${MAZE_COLOR.GREY100}`,
         backgroundColor: selected ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE,
         color: selected ? MAZE_COLOR.WHITE : MAZE_COLOR.BLACK,
