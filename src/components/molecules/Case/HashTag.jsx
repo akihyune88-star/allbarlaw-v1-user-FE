@@ -3,18 +3,21 @@ import { useEffect, useState } from 'react'
 
 //* external
 import { styled } from 'styled-components'
+import { useNavigate } from 'react-router-dom'
 import _ from 'lodash'
 
 //* internal
-import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { useMediaQuery, useParamValtio } from '../../../hooks'
+import { VALTIO } from '../../../constants/valtio'
 
 const HashTag = ({ tags }) => {
+  const navigate = useNavigate()
   const [isSlice, setIsSlice] = useState(false)
   const { isMobile } = useMediaQuery()
 
   const stringTagList = tags.map(tag => `#${tag}`).join('')
-  const tagList = stringTagList.slice(0, 160).split('#')
+  const tagList = stringTagList.slice(0, 125).split('#')
   const newTagList = tagList.slice(1, tagList.length - 1)
 
   const handleSlice = () => {
@@ -22,26 +25,33 @@ const HashTag = ({ tags }) => {
   }
 
   useEffect(() => {
-    if (stringTagList.length > 160) {
+    if (stringTagList.length > 125) {
       setIsSlice(true)
     }
   }, [stringTagList])
+
+  const clickTag = tag => {
+    VALTIO.SEARCH_VALUE.searchValue = tag
+    navigate(ROUTES.SEARCH)
+  }
 
   return (
     <div>
       {!_.isEmpty(tags) && (
         <TagWrapDiv>
           {(isSlice ? newTagList : tags).map((item, idx) => (
-            <p key={idx}>#{item}</p>
+            <TagP key={idx} onClick={() => clickTag(item)}>
+              #{item}
+            </TagP>
           ))}
           {!isMobile && isSlice ? (
             <div>
               <span>...</span>
-              <button onClick={handleSlice}>더보기</button>
+              <MoreButton onClick={handleSlice}>더보기</MoreButton>
             </div>
           ) : (
             <div style={{ marginLeft: 'auto' }}>
-              <button onClick={handleSlice}>닫기</button>
+              <MoreButton onClick={handleSlice}>닫기</MoreButton>
             </div>
           )}
         </TagWrapDiv>
@@ -51,24 +61,20 @@ const HashTag = ({ tags }) => {
 }
 
 const TagWrapDiv = styled.div`
-  ${MAZE_FONT.CAPTION_LG_14R};
   display: flex;
   flex-wrap: wrap;
   padding: 20px 24px;
   background: rgba(8, 172, 4, 0.05);
-  gap: 10px;
+  gap: 12px;
   color: ${MAZE_COLOR.MAIN_GREEN};
   border-radius: 8px;
+  transition: all 0.5s linear;
 
   div {
     display: flex;
     align-items: center;
     gap: 8px;
     cursor: pointer;
-  }
-
-  button {
-    color: ${MAZE_COLOR.MAIN_GREEN};
   }
 
   ${MEDIA_QUERY.mobile} {
@@ -78,6 +84,32 @@ const TagWrapDiv = styled.div`
     white-space: nowrap;
     border-radius: 0px;
     padding: 12px 24px;
+  }
+`
+
+const TagP = styled.p`
+  ${MAZE_FONT.BODY_LG_18R};
+  color: ${MAZE_COLOR.MAIN_GREEN};
+  cursor: pointer;
+
+  &:hover {
+    transform: scale(1.1);
+    text-decoration: underline;
+  }
+
+  ${MEDIA_QUERY.mobile} {
+    font-size: 16px;
+  }
+`
+
+const MoreButton = styled.button`
+  ${MAZE_FONT.BODY_LG_18R};
+  color: ${MAZE_COLOR.MAIN_GREEN};
+  cursor: pointer;
+  margin-left: auto;
+
+  &:hover {
+    transform: scale(1.1);
   }
 `
 
