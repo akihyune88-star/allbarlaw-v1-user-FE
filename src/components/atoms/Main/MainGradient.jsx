@@ -2,15 +2,21 @@
 
 //* external
 import styled from 'styled-components'
+import { ReactTyped } from 'react-typed'
 
 //* internal
 import { MainBackground } from '../../../assets/images'
-import { BREAK_POINT, MAZE_COLOR, MAZE_FONT } from '../../../constants'
+import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
+import { useSnapshot } from 'valtio'
+import { VALTIO } from '../../../constants/valtio'
 
 const MainGradient = () => {
+  const { ads } = useSnapshot(VALTIO.CATEGOTY)
   return (
     <ImageDiv>
-      <p>당신의 억울함, 올바로!</p>
+      <ReactTyped strings={ads.map(textArr => textArr.text)} typeSpeed={60} backSpeed={50} attr='placeholder' loop>
+        <input type='text' readOnly />
+      </ReactTyped>
     </ImageDiv>
   )
 }
@@ -18,8 +24,6 @@ const MainGradient = () => {
 export default MainGradient
 
 const ImageDiv = styled.div`
-  ${MAZE_FONT.TITLE_LG_36B}
-  font-size: 50px;
   width: 100%;
   padding-top: 150px;
   height: 405px;
@@ -32,10 +36,26 @@ const ImageDiv = styled.div`
   text-shadow:
     0px 0px 4px rgba(0, 0, 0, 0.1),
     0px 4px 6px rgba(0, 0, 0, 0.12);
-  color: ${MAZE_COLOR.WHITE};
+  /* color: ${MAZE_COLOR.WHITE}; */
+
+  input {
+    ${MAZE_FONT.TITLE_LG_36B}
+    background: transparent;
+    border: none;
+    outline: none;
+    caret-color: transparent;
+
+    &::placeholder {
+      color: ${MAZE_COLOR.BLACK};
+      text-align: center;
+    }
+
+    ${MEDIA_QUERY.mobile} {
+      font-size: 18px;
+    }
+  }
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
-    font-size: 16px;
     align-items: center;
     margin: 0 auto;
     height: 175px;

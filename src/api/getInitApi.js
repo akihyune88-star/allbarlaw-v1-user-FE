@@ -4,13 +4,14 @@ import { instance } from './'
 const getInitApi = async () => {
   try {
     const { data } = await instance.get('/initialize')
-    const { blogCases, categories, keyword, legalCases, videoCases } = data
+    const { blogCases, categories, keyword, legalCases, videoCases, ads } = data
     VALTIO.CATEGOTY.categories = categories
     VALTIO.CATEGOTY.keyword = keyword
     VALTIO.CATEGOTY.subcategories = categories.reduce((acc, cur) => {
       const newSubcategories = cur.subcategories.map(item => ({ ...item, categoryName: cur.categoryName }))
       return acc.concat(newSubcategories)
     }, [])
+    VALTIO.CATEGOTY.ads = ads
 
     VALTIO.RECOMMAND_CASE.blogCases = blogCases
     VALTIO.RECOMMAND_CASE.legalCases = legalCases
@@ -25,6 +26,7 @@ const getInitApi = async () => {
     sessionStorage.setItem('legalCases', JSON.stringify(legalCases))
     sessionStorage.setItem('blogCases', JSON.stringify(blogCases))
     sessionStorage.setItem('videoCases', JSON.stringify(videoCases))
+    sessionStorage.setItem('ads', JSON.stringify(ads))
 
     return { isSuccess: true, message: 'success' }
   } catch (error) {
