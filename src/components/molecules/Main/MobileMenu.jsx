@@ -46,16 +46,17 @@ const DrawerContainerDiv = styled.div`
 
 const MenuItemDiv = styled.div`
   cursor: pointer;
-  padding: 8px;
+  padding: 10px 30px;
+  white-space: nowrap;
 
   ${({ $isSelected }) =>
     $isSelected
       ? css`
-          ${MAZE_FONT.CAPTION_LG_14B};
+          ${MAZE_FONT.BODY_SM_16B};
           border-bottom: 1px solid;
         `
       : css`
-          ${MAZE_FONT.CAPTION_LG_14M};
+          ${MAZE_FONT.BODY_SM_16M};
         `}
 
   color: ${({ $isScroll }) => !$isScroll && MAZE_COLOR.WHITE};

@@ -10,7 +10,7 @@ import { AllBarLawLogoMid, CheckCircleIcon, CheckIcon, CloseIcon, SeeMoreIcon } 
 import { useInterval, useMediaQuery } from '../../../hooks'
 import Loading from '../../atoms/Loading'
 import { Button } from '../../atoms'
-import { logoEnDefault } from '../../../assets/images'
+import { logoEnDefault, logoKoGreen } from '../../../assets/images'
 
 const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, setPopup }) => {
   const { isMobile } = useMediaQuery()
@@ -58,30 +58,34 @@ const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, set
           }}
           onClick={onClose}
         />
-        <LogoImage src={logoEnDefault} alt='logo' />
+        <LogoImage src={logoKoGreen} alt='logo' />
 
-        <div style={{ height: 180 }}>
+        <TextWrapper>
           {renderTextArr.map((text, index) =>
             index !== renderTextArr.length - 1 ? (
               <AnalyzingTextDiv key={index}>
-                <SeeMoreIcon width={16} style={{ margin: 4 }} color={MAZE_COLOR.GREY300} />
+                <div style={{ width: 16, margin: 4 }}>
+                  <SeeMoreIcon width={16} style={{ margin: 4 }} color={MAZE_COLOR.GREY300} />
+                </div>
                 <p style={{ color: MAZE_COLOR.GREY300 }}>{text}</p>
               </AnalyzingTextDiv>
             ) : (
               <AnalyzingTextDiv key={index}>
-                <CheckIcon />
+                <div style={{ width: 16, margin: 4 }}>
+                  <CheckIcon />
+                </div>
                 <p>{text}</p>
               </AnalyzingTextDiv>
             )
           )}
-        </div>
+        </TextWrapper>
 
         {renderTextArr.length !== textArr.length ? (
           <Loading webSize='100px' mobileSize='100px' />
         ) : (
           <>
             <CheckCircleIcon style={{ margin: 20 }} width={130} />
-            <Button onClick={newWindowOpen} selected style={{ width: 240 }}>
+            <Button onClick={newWindowOpen} selected style={{ maxWidth: 300, width: 'calc(100% - 24px)' }}>
               결과 보러 가기
             </Button>
           </>
@@ -121,25 +125,33 @@ const ContainerDiv = styled.div`
   padding: 60px 0 55px;
 
   ${MEDIA_QUERY.mobile} {
-    width: calc(100% - 48px);
+    max-width: 500px;
+    width: 80%;
     justify-content: flex-start;
     padding: 48px 0;
-    height: 550px;
   }
 `
 
 const LogoImage = styled.img`
-  width: 300px;
-  margin-bottom: 50px;
+  width: 200px;
+  margin-bottom: 40px;
 
   ${MEDIA_QUERY.mobile} {
-    width: 200px;
-    margin-bottom: 40px;
+    width: 150px;
+    margin-bottom: 10px;
+  }
+`
+
+const TextWrapper = styled.div`
+  height: 180px;
+
+  ${MEDIA_QUERY.mobile} {
+    padding: 0 12px;
+    height: 250px;
   }
 `
 
 const AnalyzingTextDiv = styled.div`
-  width: 350px;
   ${MAZE_FONT.BODY_SM_16M};
   display: flex;
   align-items: center;
@@ -149,7 +161,6 @@ const AnalyzingTextDiv = styled.div`
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.CAPTION_LG_14M};
-    width: 300px;
   }
 `
 

@@ -24,7 +24,7 @@ const ContainerDiv = styled.div`
 
   ${MEDIA_QUERY.mobile} {
     height: 222px;
-    padding-top: 75px;
+    padding-top: 90px;
   }
 `
 
