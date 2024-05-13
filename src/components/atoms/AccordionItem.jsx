@@ -22,7 +22,7 @@ const AccordionItem = ({ title, content, categoryId, isActive, onClick }) => {
   }
   return (
     <ContainerDiv>
-      <TitleDiv style={{ ...MAZE_FONT.HEADING_SM_20B }} onClick={onClick}>
+      <TitleDiv style={{ ...MAZE_FONT.BODY_LG_18B }} onClick={onClick}>
         {title}
         {isActive && (
           <ContentDiv>
