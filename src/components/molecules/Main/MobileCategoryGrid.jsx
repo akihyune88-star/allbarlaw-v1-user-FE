@@ -12,13 +12,13 @@ import { VALTIO } from '../../../constants/valtio'
 
 const MobileCategoryGrid = () => {
   const [selectedCategory, setSelectedCategory] = useState('')
-  const [currentPage, setCurrentPage] = useState(1)
+  const [isMorePage, setIsMorePage] = useState(false)
   const [isSubCategoryOpen, setIsSubCategoryOpen] = useState(false)
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
 
   const ITEMS_PER_PAGE = 8
 
-  const visibleItems = categories.slice(0, currentPage * ITEMS_PER_PAGE)
+  const visibleItems = isMorePage ? categories : categories.slice(0, ITEMS_PER_PAGE)
 
   const handleClick = categoryName => {
     setSelectedCategory(categoryName)
@@ -26,11 +26,7 @@ const MobileCategoryGrid = () => {
   }
 
   const handleLoadMore = () => {
-    setCurrentPage(currentPage + 1)
-  }
-
-  const handleSubCategoryClick = subCategoryName => {
-    setSelectedSubCategory(subCategoryName)
+    setIsMorePage(pre => !pre)
   }
 
   return (
@@ -51,7 +47,7 @@ const MobileCategoryGrid = () => {
           )}
         </Fragment>
       ))}
-      {categories.length > currentPage * ITEMS_PER_PAGE && (
+      {categories.length > ITEMS_PER_PAGE && !isMorePage && (
         <CategoryGridItem name={'더보기'} onClick={handleLoadMore} />
       )}
     </GridContainerDiv>

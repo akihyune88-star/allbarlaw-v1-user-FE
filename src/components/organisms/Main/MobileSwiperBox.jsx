@@ -60,19 +60,20 @@ const MobileSwiperBox = ({ list, isVideo }) => {
         {list.map(item => (
           <SwiperSlide key={item.id}>
             {isVideo ? (
-              <ShadowBorder style={{ padding: '24px' }}>
-                <VideoCard
-                  categoryName={item.categoryName}
-                  subcategoryName={item.subcategoryName}
-                  thumbnail={item.thumbnail}
-                  likesCount={item.likesCount}
-                  isLiked={item.isLiked}
-                  title={item.title}
-                  id={item.id}
-                  clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
-                />
-              </ShadowBorder>
+              // <ShadowBorder style={{ padding: '24px' }}>
+              <VideoCard
+                categoryName={item.categoryName}
+                subcategoryName={item.subcategoryName}
+                thumbnail={item.thumbnail}
+                likesCount={item.likesCount}
+                isLiked={item.isLiked}
+                title={item.title}
+                id={item.id}
+                isPadding
+                clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
+              />
             ) : (
+              // </ShadowBorder>
               <SwiperBlogItem
                 id={item.id}
                 categoryName={item.categoryName}

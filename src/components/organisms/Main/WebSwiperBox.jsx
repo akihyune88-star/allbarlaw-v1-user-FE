@@ -87,7 +87,7 @@ const WebSwiperBox = ({ list, isVideo }) => {
         {list.map((item, idx) => (
           <SwiperSlide key={idx}>
             {isVideo ? (
-              <ShadowBorder style={{ padding: '24px', width: 320 }}>
+              <ShadowBorder style={{ width: 320 }}>
                 <VideoCard
                   categoryName={item.categoryName}
                   subcategoryName={item.subcategoryName}
@@ -96,6 +96,7 @@ const WebSwiperBox = ({ list, isVideo }) => {
                   likesCount={item.likesCount}
                   title={item.title}
                   id={item.id}
+                  isPadding
                   clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
                 />
               </ShadowBorder>

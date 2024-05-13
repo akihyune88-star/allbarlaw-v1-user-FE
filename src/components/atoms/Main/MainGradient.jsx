@@ -57,14 +57,14 @@ const ImageDiv = styled.div`
     }
 
     ${MEDIA_QUERY.mobile} {
-      font-size: 18px;
+      font-size: 16px;
     }
   }
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     align-items: center;
-    padding-top: 110px;
+    padding-top: 120px;
     margin: 0 auto;
-    height: 175px;
+    height: 180px;
   }
 `
