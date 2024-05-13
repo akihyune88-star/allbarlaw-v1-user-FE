@@ -21,10 +21,11 @@ export const getBlogListApi = async (subcategoryId, sort = 'recommended', isNext
 
     // 페이지네이션
     if (isNextPage) {
-      const { blogCases, nextCursor, nextCursorId } = data
+      const { blogCases, nextCursor, nextCursorId, tags } = data
       VALTIO.CASE_LIST.blogCases.push(...blogCases)
       VALTIO.CASE_LIST.cursor = nextCursor
       VALTIO.CASE_LIST.cursorId = nextCursorId
+      VALTIO.CASE_LIST.tags.concat(tags)
     } else {
       const {
         sortedBy,
