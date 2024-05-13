@@ -12,7 +12,7 @@ import { MAZE_COLOR, MEDIA_QUERY, ROUTES } from '../../constants'
 import { SearchGrayIcon } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
 import { VALTIO } from '../../constants/valtio'
-import { logoEnDefault, logoEnWhite } from '../../assets/images'
+import { logoKoGreen, logoKoWhite } from '../../assets/images'
 
 const Header = () => {
   const [isScroll, setIsScroll] = useState(false)
@@ -57,7 +57,7 @@ const Header = () => {
       {isMobile ? (
         <>
           <HeaderDiv style={{ padding: '8px 20px' }}>
-            <LogoImage src={isScroll ? logoEnDefault : logoEnWhite} alt='logo-image' onClick={goMainHandler} />
+            <LogoImage src={isScroll ? logoKoGreen : logoKoWhite} alt='logo-image' onClick={goMainHandler} />
             <SearchGrayIcon
               style={{ cursor: 'pointer' }}
               color={isScroll ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE}
@@ -70,7 +70,7 @@ const Header = () => {
         <HeaderDiv $isScroll={isScroll} style={{ padding: '20px 64px' }}>
           <>
             <LeftWrapperDiv>
-              <LogoImage src={isScroll ? logoEnDefault : logoEnWhite} alt='logo-image' onClick={goMainHandler} />
+              <LogoImage src={isScroll ? logoKoGreen : logoKoWhite} alt='logo-image' onClick={goMainHandler} />
 
               <HeaderMenuList isScroll={isScroll} />
             </LeftWrapperDiv>
@@ -116,13 +116,12 @@ const HeaderDiv = styled.div`
     `}
 
   ${MEDIA_QUERY.mobile} {
-    height: 42px;
+    height: 50px;
   }
 `
 
 const LogoImage = styled.img`
-  /* width: 74px; */
-  height: 26px;
+  width: 90px;
   cursor: pointer;
 `
 

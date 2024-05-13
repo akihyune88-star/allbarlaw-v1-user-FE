@@ -21,10 +21,11 @@ export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNex
 
     // 페이지네이션
     if (sort === VALTIO.CASE_VIDEO.sort && subcategoryId === VALTIO.CASE_VIDEO.subcategoryId) {
-      const { videoCases, nextCursor, nextCursorId } = data
+      const { videoCases, nextCursor, nextCursorId, tags } = data
       VALTIO.CASE_VIDEO.blogCases.push(...videoCases)
       VALTIO.CASE_VIDEO.cursor = nextCursor
       VALTIO.CASE_VIDEO.cursorId = nextCursorId
+      VALTIO.CASE_VIDEO.tags.concat(tags)
     } else {
       const {
         sortedBy,

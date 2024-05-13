@@ -14,7 +14,14 @@ const MainGradient = () => {
   const { ads } = useSnapshot(VALTIO.CATEGOTY)
   return (
     <ImageDiv>
-      <ReactTyped strings={ads.map(textArr => textArr.text)} typeSpeed={60} backSpeed={50} attr='placeholder' loop>
+      <ReactTyped
+        strings={ads.map(textArr => textArr.text)}
+        backDelay={3000}
+        typeSpeed={60}
+        backSpeed={50}
+        attr='placeholder'
+        loop
+      >
         <input type='text' readOnly />
       </ReactTyped>
     </ImageDiv>
@@ -28,15 +35,13 @@ const ImageDiv = styled.div`
   padding-top: 150px;
   height: 405px;
   background-image: url(${MainBackground});
-  display: flex;
-  justify-content: center;
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
   text-shadow:
     0px 0px 4px rgba(0, 0, 0, 0.1),
     0px 4px 6px rgba(0, 0, 0, 0.12);
-  /* color: ${MAZE_COLOR.WHITE}; */
+  color: ${MAZE_COLOR.WHITE};
 
   input {
     ${MAZE_FONT.TITLE_LG_36B}
@@ -44,9 +49,10 @@ const ImageDiv = styled.div`
     border: none;
     outline: none;
     caret-color: transparent;
+    width: 100%;
 
     &::placeholder {
-      color: ${MAZE_COLOR.BLACK};
+      color: ${MAZE_COLOR.WHITE};
       text-align: center;
     }
 
@@ -57,8 +63,8 @@ const ImageDiv = styled.div`
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     align-items: center;
+    padding-top: 110px;
     margin: 0 auto;
     height: 175px;
-    padding-top: 75px;
   }
 `
