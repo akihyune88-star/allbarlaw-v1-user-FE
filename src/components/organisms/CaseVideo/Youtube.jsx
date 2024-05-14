@@ -16,6 +16,7 @@ import Button from '../../atoms/Button'
 import { setVideoLike } from '../../../api'
 import { HashTag, LawyerInfo } from '../../molecules/Case'
 import { setHistory } from '../../../Helpers'
+import { Sympathy } from '../../atoms'
 
 const Youtube = () => {
   const {
@@ -63,15 +64,6 @@ const Youtube = () => {
     }
   }
 
-  const contactInfo = [
-    // { id: 1, svg: LocationIcon, content: lawfirmName },
-    { id: 1, svg: LocationIcon, content: '강남' },
-    // { id: 2, svg: EmailIcon, content: lawyerEmail },
-    { id: 2, svg: EmailIcon, content: 'saffw@naver.com' },
-    // { id: 3, svg: PhoneIcon, content: lawyerContact },
-    { id: 3, svg: PhoneIcon, content: '01012345678' },
-  ]
-
   useEffect(() => {
     if (title) {
       setHistory('video', pathname, title)
@@ -90,32 +82,7 @@ const Youtube = () => {
           />
         </VideoWrapDiv>
         <TitleP>{title}</TitleP>
-
-        <div>
-          <p style={MAZE_FONT.CAPTION_SM_12M}>3가지 버튼 중에 골라주시면 감사하겠습니다.</p>
-          <div style={{ display: 'flex', gap: 20 }}>
-            <Button1 onClick={toggleLike} $isLiked={isLiked}>
-              {isLiked ? '공감 취소' : '공감하기'}
-            </Button1>
-            <Button2 onClick={toggleLike} $isLiked={isLiked}>
-              {isLiked ? (
-                <>
-                  <WhiteHeartIcon style={{ width: 20, height: 20 }} fill={MAZE_COLOR.WHITE} />
-                  공감 {likesCount}
-                </>
-              ) : (
-                <>
-                  <WhiteHeartIcon style={{ width: 20, height: 20 }} />
-                  공감 {likesCount}
-                </>
-              )}
-            </Button2>
-
-            <Button2 onClick={toggleLike} $isLiked={isLiked}>
-              공감 {likesCount}
-            </Button2>
-          </div>
-        </div>
+        <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />
       </VideoInfoWrapDiv>
 
       <HashTag tags={tags} />

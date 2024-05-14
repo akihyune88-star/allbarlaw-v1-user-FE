@@ -8,6 +8,7 @@ import { setBlogLike } from '../../../api'
 import { HashTag } from '../../molecules/Case'
 import { LawyerInfo } from '../../molecules/Case'
 import { useLocation } from 'react-router-dom'
+import { Sympathy } from '../../atoms'
 
 const Content = () => {
   const { lawfirmName, lawyerContact, lawyerEmail, lawyerName, aiContent, isLiked, id, likesCount, tags, title } =
@@ -49,31 +50,7 @@ const Content = () => {
       <DescTextP>{aiContent}</DescTextP>
       <FooterDiv>
         <HashTag tags={tags} />
-        <div>
-          3가지 버튼 중에 골라주시면 감사하겠습니다.
-          <div style={{ display: 'flex', gap: 20 }}>
-            <Button1 onClick={toggleLike} $isLiked={isLiked}>
-              {isLiked ? '공감 취소' : '공감하기'}
-            </Button1>
-            <Button2 onClick={toggleLike} $isLiked={isLiked}>
-              {isLiked ? (
-                <>
-                  <WhiteHeartIcon style={{ width: 20, height: 20 }} fill={MAZE_COLOR.WHITE} />
-                  공감 {likesCount}
-                </>
-              ) : (
-                <>
-                  <WhiteHeartIcon style={{ width: 20, height: 20 }} />
-                  공감 {likesCount}
-                </>
-              )}
-            </Button2>
-
-            <Button2 onClick={toggleLike} $isLiked={isLiked}>
-              공감 {likesCount}
-            </Button2>
-          </div>
-        </div>
+        <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />
         <LawyerInfo
           lawfirmName={lawfirmName}
           lawyerContact={lawyerContact}
@@ -105,75 +82,10 @@ const DescTextP = styled.p`
   }
 `
 
-const ContactWrapDiv = styled.div`
-  padding: 24px 0;
-  border-top: 1px solid ${MAZE_COLOR.GREY100};
-
-  ${MEDIA_QUERY.mobile} {
-    padding: 24px;
-  }
-`
-
-const LawyerNameP = styled.p`
-  ${MAZE_FONT.HEADING_SM_20B};
-  padding-bottom: 16px;
-
-  ${MEDIA_QUERY.mobile} {
-    font-size: 16px;
-  }
-`
-
-const ContactInfoDiv = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 24px;
-
-  ${MEDIA_QUERY.mobile} {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-`
-
-const ContactInfoP = styled.p`
-  ${MAZE_FONT.BODY_SM_16M};
-
-  ${MEDIA_QUERY.mobile} {
-    font-size: 12px;
-  }
-`
-
 const FooterDiv = styled.div`
   display: flex;
   flex-direction: column;
   gap: 40px;
-`
-
-const Button1 = styled.button`
-  padding: 8px 12px;
-  border-radius: 4px;
-  border: ${({ $isLiked }) => ($isLiked ? `1px solid ${MAZE_COLOR.MAIN_GREEN}` : `1px solid ${MAZE_COLOR.GREY100}`)};
-  align-self: flex-start;
-`
-
-const Button2 = styled.button`
-  padding: 8px 20px;
-  border-radius: 100px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  ${({ $isLiked }) =>
-    $isLiked
-      ? css`
-          background-color: ${MAZE_COLOR.MAIN_GREEN};
-          border: 1px solid ${MAZE_COLOR.MAIN_GREEN};
-          color: ${MAZE_COLOR.WHITE};
-        `
-      : css`
-          border: 1px solid ${MAZE_COLOR.GREY100};
-        `};
-  align-self: flex-start;
 `
 
 export default Content

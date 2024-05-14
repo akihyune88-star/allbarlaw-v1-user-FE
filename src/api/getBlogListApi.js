@@ -25,7 +25,9 @@ export const getBlogListApi = async (subcategoryId, sort = 'recommended', isNext
       VALTIO.CASE_LIST.blogCases.push(...blogCases)
       VALTIO.CASE_LIST.cursor = nextCursor
       VALTIO.CASE_LIST.cursorId = nextCursorId
-      VALTIO.CASE_LIST.tags.concat(tags)
+
+      const newTags = new Set([...VALTIO.CASE_LIST.tags, ...tags])
+      VALTIO.CASE_LIST.tags = [...newTags]
     } else {
       const {
         sortedBy,
