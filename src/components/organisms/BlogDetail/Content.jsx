@@ -8,6 +8,7 @@ import { setBlogLike } from '../../../api'
 import { HashTag } from '../../molecules/Case'
 import { LawyerInfo } from '../../molecules/Case'
 import { useLocation } from 'react-router-dom'
+import { Sympathy } from '../../atoms'
 
 const Content = () => {
   const { lawfirmName, lawyerContact, lawyerEmail, lawyerName, aiContent, isLiked, id, likesCount, tags, title } =
@@ -49,31 +50,7 @@ const Content = () => {
       <DescTextP>{aiContent}</DescTextP>
       <FooterDiv>
         <HashTag tags={tags} />
-        <div>
-          3가지 버튼 중에 골라주시면 감사하겠습니다.
-          <div style={{ display: 'flex', gap: 20 }}>
-            <Button1 onClick={toggleLike} $isLiked={isLiked}>
-              {isLiked ? '공감 취소' : '공감하기'}
-            </Button1>
-            <Button2 onClick={toggleLike} $isLiked={isLiked}>
-              {isLiked ? (
-                <>
-                  <WhiteHeartIcon style={{ width: 20, height: 20 }} fill={MAZE_COLOR.WHITE} />
-                  공감 {likesCount}
-                </>
-              ) : (
-                <>
-                  <WhiteHeartIcon style={{ width: 20, height: 20 }} />
-                  공감 {likesCount}
-                </>
-              )}
-            </Button2>
-
-            <Button2 onClick={toggleLike} $isLiked={isLiked}>
-              공감 {likesCount}
-            </Button2>
-          </div>
-        </div>
+        <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />
         <LawyerInfo
           lawfirmName={lawfirmName}
           lawyerContact={lawyerContact}
