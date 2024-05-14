@@ -108,7 +108,7 @@ const BackgroundDiv = styled.div`
 
 const ContainerDiv = styled.div`
   width: 600px;
-  height: 600px;
+  /* height: 600px; */
   background-color: ${MAZE_COLOR.WHITE};
   cursor: default;
   z-index: 100;
@@ -143,7 +143,7 @@ const LogoImage = styled.img`
 `
 
 const TextWrapper = styled.div`
-  height: 180px;
+  height: 260px;
 
   ${MEDIA_QUERY.mobile} {
     padding: 0 12px;
@@ -156,8 +156,7 @@ const AnalyzingTextDiv = styled.div`
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 4px;
-  padding: 3.5px;
+  padding: 5px;
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.CAPTION_LG_14M};

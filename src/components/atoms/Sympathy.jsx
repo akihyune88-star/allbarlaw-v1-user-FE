@@ -22,6 +22,7 @@ const ContainerDiv = styled.div`
   border-radius: 16px;
   box-sizing: content-box;
   height: 28px;
+  width: fit-content;
 
   ${MEDIA_QUERY.mobile} {
     font-size: 14px;
