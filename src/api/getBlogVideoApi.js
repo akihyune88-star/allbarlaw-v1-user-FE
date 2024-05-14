@@ -25,7 +25,9 @@ export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNex
       VALTIO.CASE_VIDEO.videoCases.push(...videoCases)
       VALTIO.CASE_VIDEO.cursor = nextCursor
       VALTIO.CASE_VIDEO.cursorId = nextCursorId
-      VALTIO.CASE_VIDEO.tags.concat(tags)
+
+      const newTags = new Set([...VALTIO.CASE_VIDEO.tags, ...tags])
+      VALTIO.CASE_VIDEO.tags = [...newTags]
     } else {
       const {
         sortedBy,
