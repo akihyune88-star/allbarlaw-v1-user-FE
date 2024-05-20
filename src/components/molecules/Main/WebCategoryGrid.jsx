@@ -1,11 +1,11 @@
 //* react core
-import { Fragment, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 
 //* external
+import _ from 'lodash'
 import styled from 'styled-components'
 
 //* internal
-// import { CATEGORY } from '../../../constants'
 import { CategoryGridItem } from '../../atoms'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
@@ -13,22 +13,24 @@ import SubCategory from './SubCategory'
 
 const WebCategoryGrid = () => {
   const [selectedCategory, setSelectedCategory] = useState('')
-  const [currentPage, setCurrentPage] = useState(1)
+  const [isMorePage, setIsMorePage] = useState(null)
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
 
   const ITEMS_PER_PAGE = 13
 
-  const visibleCategories = categories.slice(0, currentPage * ITEMS_PER_PAGE)
-
   const handleLoadMore = () => {
-    setCurrentPage(currentPage + 1)
+    setIsMorePage(pre => !pre)
   }
   const handleCategoryChange = category => {
     setSelectedCategory(pre => (pre === category ? '' : category))
   }
+
+  useEffect(() => {
+    if (categories.length > ITEMS_PER_PAGE) setIsMorePage(false)
+  }, [])
   return (
     <GridContainerDiv>
-      {visibleCategories.map((item, index) => (
+      {(isMorePage ? categories : categories.slice(0, 13)).map((item, index) => (
         <Fragment key={item.id}>
           <CategoryGridItem
             name={item.categoryName}
@@ -45,7 +47,9 @@ const WebCategoryGrid = () => {
         </Fragment>
       ))}
 
-      {categories.length > currentPage * ITEMS_PER_PAGE && (
+      {!_.isNull(isMorePage) && isMorePage ? (
+        <CategoryGridItem name={'닫기'} onClick={handleLoadMore} />
+      ) : (
         <CategoryGridItem name={'더보기'} onClick={handleLoadMore} />
       )}
     </GridContainerDiv>

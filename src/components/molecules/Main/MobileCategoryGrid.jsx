@@ -1,9 +1,10 @@
 //* react core
-import { Fragment, useState } from 'react'
+import { Fragment, useEffect, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
 import { useSnapshot } from 'valtio'
+import _ from 'lodash'
 
 //* internal
 import { CategoryGridItem } from '../../atoms'
@@ -12,7 +13,7 @@ import { VALTIO } from '../../../constants/valtio'
 
 const MobileCategoryGrid = () => {
   const [selectedCategory, setSelectedCategory] = useState('')
-  const [isMorePage, setIsMorePage] = useState(false)
+  const [isMorePage, setIsMorePage] = useState(null)
   const [isSubCategoryOpen, setIsSubCategoryOpen] = useState(false)
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
 
@@ -29,6 +30,9 @@ const MobileCategoryGrid = () => {
     setIsMorePage(pre => !pre)
   }
 
+  useEffect(() => {
+    if (categories.length > ITEMS_PER_PAGE) setIsMorePage(false)
+  }, [])
   return (
     <GridContainerDiv>
       {visibleItems.map((category, index) => (
@@ -47,7 +51,9 @@ const MobileCategoryGrid = () => {
           )}
         </Fragment>
       ))}
-      {categories.length > ITEMS_PER_PAGE && !isMorePage && (
+      {!_.isNull(isMorePage) && isMorePage ? (
+        <CategoryGridItem name={'닫기'} onClick={handleLoadMore} />
+      ) : (
         <CategoryGridItem name={'더보기'} onClick={handleLoadMore} />
       )}
     </GridContainerDiv>
