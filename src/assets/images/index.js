@@ -1,4 +1,4 @@
-import MainBackground from './MainBackground.webp'
+import MainBackground from './MainBackground.jpg'
 import BlogImg from './BlogImg.jpg'
 import VideoImg from './VideoImg.jpg'
 import CaseListInfo from './CaseListInfo.webp'
