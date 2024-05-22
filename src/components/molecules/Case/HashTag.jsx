@@ -13,7 +13,7 @@ import { VALTIO } from '../../../constants/valtio'
 
 const HashTag = ({ tags }) => {
   const navigate = useNavigate()
-  const [isSlice, setIsSlice] = useState(false)
+  const [isSlice, setIsSlice] = useState(null)
   const { isMobile } = useMediaQuery()
 
   const stringTagList = tags.map(tag => `#${tag}`).join('')
@@ -25,7 +25,7 @@ const HashTag = ({ tags }) => {
   }
 
   useEffect(() => {
-    if (stringTagList.length > 125) {
+    if (stringTagList.length > 150) {
       setIsSlice(true)
     }
   }, [stringTagList])
@@ -44,16 +44,18 @@ const HashTag = ({ tags }) => {
               #{item}
             </TagP>
           ))}
-          {!isMobile && isSlice ? (
-            <div>
-              <span>...</span>
-              <MoreButton onClick={handleSlice}>더보기</MoreButton>
-            </div>
-          ) : (
-            <div style={{ marginLeft: 'auto' }}>
-              <MoreButton onClick={handleSlice}>닫기</MoreButton>
-            </div>
-          )}
+          {!isMobile &&
+            !_.isNull(isSlice) &&
+            (isSlice ? (
+              <div>
+                <span>...</span>
+                <MoreButton onClick={handleSlice}>더보기</MoreButton>
+              </div>
+            ) : (
+              <div style={{ marginLeft: 'auto' }}>
+                <MoreButton onClick={handleSlice}>닫기</MoreButton>
+              </div>
+            ))}
         </TagWrapDiv>
       )}
     </div>
@@ -88,7 +90,7 @@ const TagWrapDiv = styled.div`
 `
 
 const TagP = styled.p`
-  ${MAZE_FONT.BODY_LG_18R};
+  ${MAZE_FONT.BODY_SM_16R};
   color: ${MAZE_COLOR.MAIN_GREEN};
   cursor: pointer;
 
@@ -98,12 +100,12 @@ const TagP = styled.p`
   }
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 16px;
+    font-size: 14px;
   }
 `
 
 const MoreButton = styled.button`
-  ${MAZE_FONT.BODY_LG_18R};
+  ${MAZE_FONT.BODY_SM_16R};
   color: ${MAZE_COLOR.MAIN_GREEN};
   cursor: pointer;
   margin-left: auto;
