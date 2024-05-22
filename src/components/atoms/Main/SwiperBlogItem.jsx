@@ -94,7 +94,7 @@ const ContainerDiv = styled.div`
 `
 
 const CategoryP = styled.p`
-  ${MAZE_FONT.HEADING_SM_20B}
+  ${MAZE_FONT.BODY_LG_18B}
   width: 100%;
   text-align: center;
   padding: 10px 0px;
@@ -129,15 +129,15 @@ const TitleWrapperDiv = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 68px;
+  height: 50px;
 
   ${MEDIA_QUERY.mobile} {
-    height: 45px;
+    height: 30px;
   }
 `
 
 const TitleP = styled.p`
-  ${MAZE_FONT.HEADING_LG_24B}
+  ${MAZE_FONT.HEADING_SM_20B}
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;

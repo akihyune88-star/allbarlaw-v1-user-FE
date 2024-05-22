@@ -60,7 +60,7 @@ const BlogCard = ({
     <ContainerDiv onClick={clickModalHandler}>
       <LikeAndCategoryWrapperDiv>
         <Sympathy likesCount={likesCount} isLiked={isLiked} clickLikeFn={clickLikeFn} />
-        <CategoryTree category={categoryName} specificCategory={subcategoryName} />
+        {/* <CategoryTree category={categoryName} specificCategory={subcategoryName} /> */}
       </LikeAndCategoryWrapperDiv>
       <TitleDiv>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleDiv>
       <ContentDiv>{mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}</ContentDiv>
@@ -114,8 +114,7 @@ const Image = styled.img`
 `
 
 const TitleDiv = styled.div`
-  ${MAZE_FONT.HEADING_SM_20B}
-  font-size: 22px;
+  ${MAZE_FONT.BODY_LG_18B}
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -124,12 +123,12 @@ const TitleDiv = styled.div`
   grid-row: 2/3;
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.BODY_LG_18B}
+    ${MAZE_FONT.BODY_SM_16B}
   }
 `
 
 const ContentDiv = styled.div`
-  ${MAZE_FONT.BODY_LG_18M};
+  ${MAZE_FONT.BODY_SM_16M};
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;

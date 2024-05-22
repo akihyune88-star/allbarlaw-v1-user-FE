@@ -40,10 +40,7 @@ const Top3List = () => {
               </Fragment>
             ))
           : pickCases.map((item, idx) => (
-              <div
-                key={item.id}
-                style={{ paddingBottom: idx !== pickCases.length - 1 ? 24 : 0, width: isMobile ? '100%' : 260 }}
-              >
+              <div key={item.id} style={{ width: isMobile ? '100%' : 260 }}>
                 <VideoCard
                   categoryName={item.categoryName}
                   subcategoryName={item.subcategoryName}

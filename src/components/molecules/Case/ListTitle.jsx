@@ -94,16 +94,16 @@ const SortButton = styled.button`
   ${({ $isClicked }) =>
     $isClicked
       ? css`
-          ${MAZE_FONT.BODY_LG_18B};
+          ${MAZE_FONT.BODY_SM_16B};
           ${MEDIA_QUERY.mobile} {
-            ${MAZE_FONT.BODY_SM_16B};
+            ${MAZE_FONT.CAPTION_LG_14B};
           }
         `
       : css`
-          ${MAZE_FONT.BODY_LG_18M};
+          ${MAZE_FONT.BODY_SM_16M};
           color: rgba(0, 0, 0, 0.3);
           ${MEDIA_QUERY.mobile} {
-            ${MAZE_FONT.BODY_SM_16M};
+            ${MAZE_FONT.CAPTION_LG_14M};
             color: rgba(0, 0, 0, 0.3);
           }
         `};
