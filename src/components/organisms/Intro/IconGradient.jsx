@@ -29,6 +29,6 @@ const ContainerDiv = styled.div`
   padding: 154px 0px 66px 0px;
 
   ${MEDIA_QUERY.mobile} {
-    padding: 106px 0px 31.75px;
+    padding: 140px 0px 31.75px;
   }
 `

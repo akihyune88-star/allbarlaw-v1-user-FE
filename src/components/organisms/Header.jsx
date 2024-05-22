@@ -56,7 +56,7 @@ const Header = () => {
     <BorderBottomDiv $isScroll={isScroll}>
       {isMobile ? (
         <>
-          <HeaderDiv style={{ padding: '8px 20px' }}>
+          <HeaderDiv>
             <LogoImage src={isScroll ? logoKoGreen : logoKoWhite} alt='logo-image' onClick={goMainHandler} />
             <SearchGrayIcon
               style={{ cursor: 'pointer' }}
@@ -67,7 +67,7 @@ const Header = () => {
           <MobileMenu isScroll={isScroll} />
         </>
       ) : (
-        <HeaderDiv $isScroll={isScroll} style={{ padding: '20px 64px' }}>
+        <HeaderDiv $isScroll={isScroll}>
           <>
             <LeftWrapperDiv>
               <LogoImage src={isScroll ? logoKoGreen : logoKoWhite} alt='logo-image' onClick={goMainHandler} />
@@ -108,15 +108,16 @@ const HeaderDiv = styled.div`
   margin: 0 auto;
   justify-content: space-between;
   align-items: center;
+  padding: 20px 64px;
 
   ${({ $isScroll }) =>
     !$isScroll &&
     css`
       color: ${MAZE_COLOR.WHITE};
     `}
-
   ${MEDIA_QUERY.mobile} {
-    height: 50px;
+    height: 70px;
+    padding: 10px 20px;
   }
 `
 
