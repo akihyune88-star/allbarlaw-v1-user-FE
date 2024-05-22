@@ -29,6 +29,7 @@ const CardList = ({ list, type, style, mustHighlight, valtio }) => {
               id={item.id}
               mustHighlight={mustHighlight}
               searchValue={searchValue}
+              originalContentLength={item.originalContentLength}
               clickLikeFn={() => setBlogLikeHandler(item.id, valtio)}
             />
             <SeparatorDiv />
