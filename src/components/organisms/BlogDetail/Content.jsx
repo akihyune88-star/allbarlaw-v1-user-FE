@@ -63,7 +63,7 @@ const Content = () => {
 }
 
 const ContainerDiv = styled.div`
-  max-width: 700px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -75,6 +75,7 @@ const DescTextP = styled.p`
   ${MAZE_FONT.BODY_SM_16M};
   padding: 40px 0;
   line-height: 200%;
+  white-space: pre-wrap;
 
   ${MEDIA_QUERY.mobile} {
     font-size: 12px;

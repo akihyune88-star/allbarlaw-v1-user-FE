@@ -51,10 +51,11 @@ const ContainerDiv = styled.div`
 `
 
 const VideoCardWrapDiv = styled.div`
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   padding: 24px 0;
-  justify-content: space-between;
+  /* justify-content: space-between; */
 
   ${MEDIA_QUERY.mobile} {
     display: flex;

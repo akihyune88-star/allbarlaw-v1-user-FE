@@ -63,8 +63,8 @@ const ImageDiv = styled.div`
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     align-items: center;
-    padding-top: 120px;
+    padding-top: 140px;
     margin: 0 auto;
-    height: 180px;
+    height: 200px;
   }
 `

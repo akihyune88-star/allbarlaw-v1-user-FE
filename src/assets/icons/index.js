@@ -23,6 +23,7 @@ import WhiteHeartIcon from './WhiteHeart.svg?react'
 import YoutubeIcon from './YoutubeIcon.svg?react'
 import CheckCircleIcon from './CheckCircle.svg?react'
 import CheckIcon from './Check.svg?react'
+import Minimize from './minimize.svg?react'
 
 export {
   AllBarLawLogoMid,
@@ -50,4 +51,5 @@ export {
   YoutubeIcon,
   CheckCircleIcon,
   CheckIcon,
+  Minimize,
 }

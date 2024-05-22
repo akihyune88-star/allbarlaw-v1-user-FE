@@ -48,7 +48,7 @@ const SubCategoryDetail = () => {
 const ContainerDiv = styled.div`
   padding-left: 40px;
   padding-right: 40px;
-  max-width: 910px;
+  width: 910px;
 
   ${MEDIA_QUERY.mobile} {
     width: 100%;

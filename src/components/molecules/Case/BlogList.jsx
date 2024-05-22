@@ -66,7 +66,7 @@ const BlogList = () => {
               {isMobile && <SparatorDiv style={{ width: '100%' }} />}
             </div>
           ))}
-      {otherBlogCasesLength !== 0 && (
+      {otherBlogCasesLength > 0 && (
         <ButtonWrapDiv>
           <OtherButton onClick={clickOtherButtonHandler}>
             {isBlog ? '블로그' : '동영상'} 더보기 ({listLength}/{totalCaseCount})

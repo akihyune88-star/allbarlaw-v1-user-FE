@@ -5,15 +5,17 @@ import styled from 'styled-components'
 
 //* internal
 import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
-import { SeeMoreIcon } from '../../../assets/icons'
+import { Minimize, SeeMoreIcon } from '../../../assets/icons'
 
 const CategoryGridItem = ({ name, clickedImageUrl, imageUrl, selectedCategory, onClick }) => {
   const isSelected = selectedCategory === name
 
   return (
     <ContainerDiv onClick={() => onClick(name)}>
-      <IconWrapperDiv $isSelected={isSelected && name !== '더보기'}>
-        {name !== '더보기' ? (
+      <IconWrapperDiv $isSelected={isSelected && name !== ('더보기' || '닫기')}>
+        {name === '닫기' ? (
+          <Minimize />
+        ) : name !== '더보기' ? (
           <img
             src={isSelected ? clickedImageUrl : imageUrl}
             alt='imageUrl'
@@ -57,8 +59,14 @@ const IconWrapperDiv = styled.div`
 const CategoryItemDiv = styled.div`
   ${props => (props.$isSelected ? MAZE_FONT.BODY_LG_18B : MAZE_FONT.BODY_LG_18M)};
   color: ${props => (props.$isSelected ? MAZE_COLOR.MAIN_GREEN : 'inherit')};
+  width: 110px;
+  text-align: center;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
 
   ${MEDIA_QUERY.mobile} {
     font-size: 14px;
+    width: 100px;
   }
 `

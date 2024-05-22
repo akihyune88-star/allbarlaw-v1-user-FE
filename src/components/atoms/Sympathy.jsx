@@ -25,16 +25,15 @@ const ContainerDiv = styled.div`
   width: fit-content;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 14px;
-    height: 22px;
+    height: 20px;
   }
 `
 
 const TextSpan = styled.span`
-  ${MAZE_FONT.BODY_LG_18B};
+  ${MAZE_FONT.BODY_SM_16B};
   position: relative;
   top: -1px;
-  padding: 2px 10px;
+  padding: 2px 8px;
   border-radius: 14px;
   height: 30px;
 
@@ -54,18 +53,19 @@ const TextSpan = styled.span`
   border-left: 0;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 14px;
-    height: 24px;
+    font-size: 12px;
+    height: 22px;
   }
 `
 
 const CountText = styled.span`
-  ${MAZE_FONT.BODY_LG_18M};
-  padding: 2px 10px 2px 6px;
+  ${MAZE_FONT.BODY_SM_16M};
+  padding: 3px 8px 2px 4px;
   color: ${MAZE_COLOR.MAIN_GREEN};
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 14px;
+    font-size: 12px;
+    height: 22px;
   }
 `
 

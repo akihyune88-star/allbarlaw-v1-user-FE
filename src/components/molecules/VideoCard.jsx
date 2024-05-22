@@ -25,7 +25,6 @@ const VideoCard = ({
   const navigate = useNavigate()
 
   const clickCardHandler = e => {
-    e.stopPropagation()
     navigate(`${ROUTES.CASE_VIDEO}/${id}`)
   }
   return (
@@ -33,7 +32,7 @@ const VideoCard = ({
       <Image src={thumbnail} alt='thumbnail' referrerPolicy='no-referrer' />
       <LikeAndCategoryWrapperDiv $isPadding={isPadding}>
         <Sympathy likesCount={likesCount} isLiked={isLiked} clickLikeFn={clickLikeFn} />
-        <CategoryTree category={categoryName} specificCategory={subcategoryName} />
+        {/* <CategoryTree category={categoryName} specificCategory={subcategoryName} /> */}
       </LikeAndCategoryWrapperDiv>
       <TitleP $isPadding={isPadding}>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleP>
     </ContainerDiv>
@@ -74,8 +73,8 @@ const LikeAndCategoryWrapperDiv = styled.div`
 `
 
 const TitleP = styled.p`
-  ${MAZE_FONT.HEADING_LG_24B}
-  height: 70px;
+  ${MAZE_FONT.BODY_LG_18B}
+  height: 50px;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -84,7 +83,7 @@ const TitleP = styled.p`
   padding: ${({ $isPadding }) => ($isPadding ? '0 24px' : '0')};
 
   ${MEDIA_QUERY.mobile} {
-    height: 60px;
-    font-size: 20px;
+    height: 45px;
+    font-size: 16px;
   }
 `

@@ -52,7 +52,7 @@ const ContainerDiv = styled.div`
 `
 
 const TextWrapDiv = styled.div`
-  max-width: 700px;
+  max-width: 1200px;
   margin: 0 auto;
   ${MEDIA_QUERY.mobile} {
     padding: 0 24px;

@@ -31,7 +31,7 @@ const ContainerDiv = styled.div`
 
 const ContentDiv = styled.div`
   display: flex;
-  max-width: 700px;
+  max-width: 1200px;
   margin: 0 auto;
   justify-content: space-between;
   padding: 24px 0;
@@ -42,12 +42,12 @@ const ContentDiv = styled.div`
 `
 
 const DescriptionTextP = styled.p`
-  ${MAZE_FONT.CAPTION_SM_12M}
+  ${MAZE_FONT.CAPTION_LG_14M}
   color: ${MAZE_COLOR.GREY500};
   white-space: pre;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 10px;
+    font-size: 12px;
   }
 `
 
