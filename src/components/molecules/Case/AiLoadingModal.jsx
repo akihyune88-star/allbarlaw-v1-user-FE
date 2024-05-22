@@ -60,6 +60,12 @@ const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, set
         />
         <LogoImage src={logoKoGreen} alt='logo' />
 
+        {renderTextArr.length !== textArr.length ? (
+          <Loading webSize='100px' mobileSize='100px' />
+        ) : (
+          <CheckCircleIcon style={{ margin: 20 }} width={150} height={140} />
+        )}
+
         <TextWrapper>
           {renderTextArr.map((text, index) =>
             index !== renderTextArr.length - 1 ? (
@@ -80,15 +86,10 @@ const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, set
           )}
         </TextWrapper>
 
-        {renderTextArr.length !== textArr.length ? (
-          <Loading webSize='100px' mobileSize='100px' />
-        ) : (
-          <>
-            <CheckCircleIcon style={{ margin: 20 }} width={130} />
-            <Button onClick={newWindowOpen} selected style={{ maxWidth: 300, width: 'calc(100% - 24px)' }}>
-              결과 보러 가기
-            </Button>
-          </>
+        {renderTextArr.length === textArr.length && (
+          <Button onClick={newWindowOpen} selected style={{ maxWidth: 300, width: 'calc(100% - 24px)' }}>
+            결과 보러 가기
+          </Button>
         )}
       </ContainerDiv>
     </>
