@@ -105,6 +105,7 @@ const WebSwiperBox = ({ list, isVideo }) => {
                 id={item.id}
                 categoryName={item.categoryName}
                 thumbnail={item.thumbnail}
+                isLiked={item.isLiked}
                 likesCount={item.likesCount}
                 title={item.title}
                 aiContent={item.aiContent}
