@@ -9,18 +9,19 @@ import { MAZE_COLOR, MAZE_FONT } from '../../../constants'
 import { CloseIcon } from '../../../assets/icons'
 import { CategoryTable } from '../../atoms'
 import { useBodyOverflow } from '../../../hooks'
+import { VALTIO } from '../../../constants/valtio'
 
-const MobileCategoryModal = ({ isOpen, onClose }) => {
-  useBodyOverflow(isOpen)
+const MobileCategoryModal = ({ onClose }) => {
+  useBodyOverflow(true)
 
   const contentref = useRef(null)
   useEffect(() => {
     contentref.current.scrollTop = -100
-  }, [isOpen])
+  }, [])
   return (
     <>
-      <BackdropDiv $isOpen={isOpen} onClick={onClose} />
-      <ModalContainerDiv $isOpen={isOpen}>
+      <BackdropDiv onClick={onClose} />
+      <ModalContainerDiv>
         <HeaderWrapperDiv>
           <p style={MAZE_FONT.CAPTION_LG_14B}>분야를 선택하세요.</p>
         </HeaderWrapperDiv>
@@ -45,14 +46,7 @@ const BackdropDiv = styled.div`
   height: 100%;
   overflow: hidden;
   z-index: 100;
-  ${({ $isOpen }) =>
-    $isOpen
-      ? css`
-          visibility: visible;
-        `
-      : css`
-          visibility: hidden;
-        `}
+  visibility: visible;
   transition: visibility 0.4s ease-out;
 `
 
@@ -62,15 +56,6 @@ const bottomToTop = keyframes`
   }
   to {
     bottom: 0;
-  }
-`
-
-const TopToBottom = keyframes`
-  from {
-    bottom: 0;
-  }
-  to {
-    bottom: -100%;
   }
 `
 
@@ -87,17 +72,8 @@ const ModalContainerDiv = styled.div`
   background-color: ${MAZE_COLOR.WHITE};
   z-index: 1000;
   transition: visibility 0.5s ease-out;
-
-  ${({ $isOpen }) =>
-    $isOpen
-      ? css`
-          animation: ${bottomToTop} 0.5s ease-in-out;
-          visibility: visible;
-        `
-      : css`
-          animation: ${TopToBottom} 0.5s ease-in-out;
-          visibility: hidden;
-        `}
+  animation: ${bottomToTop} 0.5s ease-in-out;
+  visibility: visible;
 `
 
 const HeaderWrapperDiv = styled.div`
