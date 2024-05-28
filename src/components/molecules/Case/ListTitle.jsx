@@ -53,7 +53,7 @@ const ContainerDiv = styled.div`
   ${MEDIA_QUERY.mobile} {
     padding: 12px 24px;
     position: sticky;
-    top: 187px;
+    top: 210px;
     z-index: 1;
     background-color: ${MAZE_COLOR.WHITE};
   }
