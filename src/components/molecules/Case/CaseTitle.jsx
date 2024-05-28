@@ -9,20 +9,26 @@ import { useMediaQuery, useParamValtio } from '../../../hooks'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { ChevronRightIcon } from '../../../assets/icons'
 import MobileCategoryModal from '../Main/MobileCategoryModal'
+import { VALTIO } from '../../../constants/valtio'
+import { modalClose, modalOpen } from '../../../Helpers'
 
 const CaseTitle = () => {
-  const [modalOpen, setModalOpen] = useState(false)
   const { categoryName, subcategoryName } = useParamValtio()
   const { isMobile } = useMediaQuery()
+
+  const clickModalHandler = () => {
+    modalOpen(MobileCategoryModal, {
+      onClose: () => modalClose(MobileCategoryModal),
+    })
+  }
   return (
     <div>
       <TitleWrapDiv>
         {categoryName}
         <ChevronRightIcon />
         {subcategoryName}
-        {isMobile && <SelectCategoryButton onClick={() => setModalOpen(true)}>분야 선택</SelectCategoryButton>}
+        {isMobile && <SelectCategoryButton onClick={clickModalHandler}>분야 선택</SelectCategoryButton>}
       </TitleWrapDiv>
-      <MobileCategoryModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </div>
   )
 }

@@ -64,7 +64,7 @@ const StickerDiv = styled.div`
   z-index: 2;
 
   ${MEDIA_QUERY.mobile} {
-    top: 78px;
+    top: 113px;
   }
 `
 
