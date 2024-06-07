@@ -50,7 +50,9 @@ const Content = () => {
       <DescTextP>{aiContent}</DescTextP>
       <FooterDiv>
         <HashTag tags={tags} />
-        <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />
+        <SympathyWrapperDiv>
+          <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />
+        </SympathyWrapperDiv>
         <LawyerInfo
           lawfirmName={lawfirmName}
           lawyerContact={lawyerContact}
@@ -80,6 +82,12 @@ const DescTextP = styled.p`
   ${MEDIA_QUERY.mobile} {
     font-size: 12px;
     padding: 24px;
+  }
+`
+
+const SympathyWrapperDiv = styled.div`
+  ${MEDIA_QUERY.mobile} {
+    padding: 0 24px;
   }
 `
 

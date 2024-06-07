@@ -38,4 +38,5 @@ export const detailCaseState = proxy({
   subcategoryName: '',
   tags: [],
   publishedAt: '',
+  order: 'DESC',
 })
