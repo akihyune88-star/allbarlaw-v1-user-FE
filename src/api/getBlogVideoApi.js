@@ -1,18 +1,22 @@
 import { VALTIO } from '../constants/valtio'
 import instance from './instance'
 
-export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNextPage = false) => {
+export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNextPage = false, order = 'DESC') => {
   const params = {
     sort,
     cursor: '',
     cursorId: '',
+    order,
   }
   if (isNextPage) {
     params.cursor = VALTIO.CASE_VIDEO.cursor
     params.cursorId = VALTIO.CASE_VIDEO.cursorId
   }
   // 동일요청 방지
-  else if (subcategoryId === VALTIO.CASE_VIDEO.subcategoryId && sort === VALTIO.CASE_VIDEO.sort && !isNextPage) return
+  else if (subcategoryId === VALTIO.CASE_VIDEO.subcategoryId && sort === VALTIO.CASE_VIDEO.sort && !isNextPage) {
+    params.order = VALTIO.CASE_VIDEO.order === 'ASC' ? 'DESC' : 'ASC'
+    VALTIO.CASE_VIDEO.order = params.order
+  }
 
   try {
     const { data } = await instance.get(`/categories/${subcategoryId}/video`, {
@@ -20,7 +24,7 @@ export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNex
     })
 
     // 페이지네이션
-    if (sort === VALTIO.CASE_VIDEO.sort && subcategoryId === VALTIO.CASE_VIDEO.subcategoryId) {
+    if (isNextPage) {
       const { videoCases, nextCursor, nextCursorId, tags } = data
       VALTIO.CASE_VIDEO.videoCases.push(...videoCases)
       VALTIO.CASE_VIDEO.cursor = nextCursor

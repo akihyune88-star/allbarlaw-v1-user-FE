@@ -15,6 +15,7 @@ export const caseVideoState = proxy({
   sort: '',
   totalCaseCount: 0,
   tags: [],
+  order: 'DESC',
 })
 
 export const detailVideoState = proxy({

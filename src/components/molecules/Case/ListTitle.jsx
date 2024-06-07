@@ -1,11 +1,11 @@
 //* external
 import { css, styled } from 'styled-components'
+import { useLocation } from 'react-router-dom'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { Ellipse } from '../../../assets/icons'
 import { useParamValtio } from '../../../hooks'
-import { useLocation } from 'react-router-dom'
 import { getBlogListApi, getBlogVideoApi } from '../../../api'
 
 const ListTitle = () => {
@@ -21,6 +21,7 @@ const ListTitle = () => {
     { name: 'recommended', desc: '추천순' },
     { name: 'likesCount', desc: '공감순' },
     { name: 'latest', desc: '최신순' },
+    { name: 'isCertified', desc: '인증순' },
   ]
 
   return (
@@ -57,6 +58,12 @@ const ContainerDiv = styled.div`
     z-index: 1;
     background-color: ${MAZE_COLOR.WHITE};
   }
+
+  @media screen and (max-width: 430px) {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
 `
 
 const ListTitleWrapDiv = styled.div`
@@ -84,9 +91,11 @@ const TotalCountP = styled.p`
 const SortButtonWrapDiv = styled.div`
   display: flex;
   gap: 16px;
+
   ${MEDIA_QUERY.mobile} {
     gap: 8px;
     white-space: nowrap;
+    /* margin-left: auto; */
   }
 `
 
