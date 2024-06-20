@@ -9,7 +9,7 @@ const FooterBottomWeb = () => {
   return (
     <div>
       <div style={{ ...MAZE_FONT.BODY_SM_16M, color: MAZE_COLOR.WHITE, marginBottom: '25px' }}>
-        사업자등록번호 : 000-00-00000 | 대표이사 : 이현이 | 주소 : 서울시 서초구 서초동 123, 2층
+        사업자등록번호 : 495-35-01382 | 대표이사 : 이현이
       </div>
       <div
         style={{
@@ -17,14 +17,10 @@ const FooterBottomWeb = () => {
           ...MAZE_FONT.BODY_SM_16M,
           color: MAZE_COLOR.WHITE,
           marginBottom: '40px',
-          lineHeight: 1,
+          lineHeight: 1.6,
         }}
       >
-        {`본 사이트는 포털사이트에 공개된 컨텐츠를 기반으로 전제된 정보를 전달하기 위해 운영중 입니다. 해당 정보는 법률적 자문이나 해석을 위하여 제공되는 것이 아닙니다.\n 
-        사이트에서 취득한 정보로 통해 사건 해결 사례를 보여주는 것이며, 해당 해결 사례가 항상 동일하지 않음을 유의하시기 바랍니다.\n 
-        본사이트의 해결사례를 통해 직접 또는 간접적인 손해를 입었다 하더라도, ㈜올바로는 어떠한 법적 책임을 지지 않습니다.\n 
-        정확한 사건 해결을 위해서는 변호사와 직접 상담을 진행하시고 해결하시기 바랍니다.\n
-        컨텐츠 제휴 문의 : master@allbalaw.co.kr | 이용약관 | 고객문의 : cs@allbalaw.co.kr`}
+        {`본 웹사이트는 일반적인 정보 제공 목적으로 제작 및 운영되고 있는 것이며, 법률적 자문이나 해석을 위한 목적이 아닙니다.\n본 웹사이트에서 취득한 정보를 바탕으로 특정 조치를 취하시기 전 반드시 법률전문가와 상담을 진행하시기를 권유 드립니다.\n본 웹사이트에서 취득한 정보로 인해 직간접적인 손해를 입었다고 하더라도 올바로는 어떠한 법적 책임을 지지 않습니다.`}
       </div>
       <div style={{ ...MAZE_FONT.BODY_SM_16M, color: MAZE_COLOR.WHITE, marginBottom: '3px' }}></div>
       <div style={{ ...MAZE_FONT.BODY_SM_16M, color: MAZE_COLOR.WHITE, margin: 0 }}>@Allbarolaw Corp.</div>
