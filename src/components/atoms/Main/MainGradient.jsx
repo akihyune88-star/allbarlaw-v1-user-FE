@@ -9,20 +9,23 @@ import { MainBackground } from '../../../assets/images'
 import { BREAK_POINT, MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
+import _ from 'lodash'
 
 const MainGradient = () => {
   const { ads } = useSnapshot(VALTIO.CATEGOTY)
+
+  const advertisement = _.isEmpty(ads) ? [{ text: '당신의 법률문제 올바로' }] : ads
   return (
     <ImageDiv>
       <ReactTyped
-        strings={ads.map(textArr => textArr.text)}
+        strings={advertisement.map(textArr => textArr.text)}
         backDelay={3000}
         typeSpeed={60}
         backSpeed={50}
         attr='placeholder'
         loop
       >
-        <input type='text' readOnly />
+        <input type='text' readOnly style={{ cursor: 'auto' }} />
       </ReactTyped>
     </ImageDiv>
   )
@@ -38,9 +41,7 @@ const ImageDiv = styled.div`
   background-size: cover;
   background-repeat: no-repeat;
   background-position: center;
-  text-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
+  text-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
   color: ${MAZE_COLOR.WHITE};
 
   input {
