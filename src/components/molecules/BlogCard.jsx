@@ -5,8 +5,7 @@ import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
 
 //* internal
-import _ from 'lodash'
-import { BREAK_POINT, MAZE_FONT, MEDIA_QUERY } from '../../constants'
+import { MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
 import { AiLoadingModal } from './Case'
 import { modalOpen, setHistory } from '../../Helpers'
@@ -60,7 +59,7 @@ const BlogCard = ({
     <ContainerDiv onClick={clickModalHandler}>
       <LikeAndCategoryWrapperDiv>
         <Sympathy likesCount={likesCount} isLiked={isLiked} clickLikeFn={clickLikeFn} />
-        {/* <CategoryTree category={categoryName} specificCategory={subcategoryName} /> */}
+        <CategoryTree category={categoryName} specificCategory={subcategoryName} />
       </LikeAndCategoryWrapperDiv>
       <TitleDiv>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleDiv>
       <ContentDiv>{mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}</ContentDiv>
