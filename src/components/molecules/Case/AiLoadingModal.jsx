@@ -21,11 +21,10 @@ const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, set
   }
 
   const textArr = [
-    '해당 블로그의 포스팅 글을 분석 중입니다.',
+    'AI가 해당 블로그의 포스팅 글을 분석 중입니다.',
     `블로그 포스팅의 원본 글 ${addCommas(originalContentLength)}자를 찾았습니다.`,
-    `AI가 ${addCommas(aiContent.length)}자로 요약하고 있습니다.`,
-    `AI가 블로그 포스팅을 요약 중입니다.`,
-    `포스팅 글 AI 요약 완료.`,
+    `AI가 블로그 포스팅을 ${addCommas(aiContent.length)}자로 요약하고 있습니다.`,
+    `AI가 포스팅 글을 요약 완료하였습니다.`,
     `총 ${addCommas(originalContentLength)}자의 원본 글을 ${addCommas(aiContent.length)}자로 요약 완료.`,
   ]
 
@@ -88,7 +87,7 @@ const AiLoadingModal = ({ onClose, aiContent, originalContentLength = 0, id, set
 
         {renderTextArr.length === textArr.length && (
           <Button onClick={newWindowOpen} selected style={{ maxWidth: 300, width: 'calc(100% - 24px)' }}>
-            결과 보러 가기
+            AI 요약 보러 가기
           </Button>
         )}
       </ContainerDiv>

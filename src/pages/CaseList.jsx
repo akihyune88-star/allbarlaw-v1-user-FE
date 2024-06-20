@@ -17,8 +17,8 @@ const CaseList = () => {
     <ContainerDiv>
       <PageInfo
         imageUrl={CaseListInfo}
-        titleText='정제된 법률정보 사례 모음'
-        descText={`올바로에서 엄선한 유사사례 입니다.\n나와 비슷한 사례를 찾아보고 해결방법을 확인하세요`}
+        titleText='변호사의 글'
+        descText={`변호사가 작성한 글을 읽고\n내 법률 문제의 해결방법을 찾으세요.`}
         style={{
           gridColumn: '1 / 3',
         }}

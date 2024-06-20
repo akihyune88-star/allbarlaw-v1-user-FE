@@ -20,8 +20,8 @@ const CaseVideo = () => {
     <ContainerDiv>
       <PageInfo
         imageUrl={CaseVideoInfo}
-        titleText='정제된 법률정보 사례 영상'
-        descText={`법률정보, 유사한 사례영상으로 확인하고 올바른 정보 확인하세요.\n나와 비슷한 사례를 찾아보고 해결방법을 확인하세요`}
+        titleText='변호사의 영상'
+        descText={`변호사의 영상을 보고\n내 법률 문제의 해결방법을 찾으세요.`}
         style={{
           gridColumn: '1 / 3',
         }}
