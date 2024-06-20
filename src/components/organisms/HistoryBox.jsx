@@ -6,7 +6,7 @@ import { useNavigate } from 'react-router-dom'
 import _ from 'lodash'
 
 //* internal
-import { AllBarLawIcon } from '../../assets/icons'
+import { AllBarLawIcon, CloseIcon } from '../../assets/icons'
 import { css, keyframes, styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
@@ -14,17 +14,14 @@ import { useMediaQuery } from '../../hooks'
 
 const HistoryBox = () => {
   const [isClicked, setIsClicked] = useState(false)
-  const { isMobile } = useMediaQuery()
   const { history } = useSnapshot(VALTIO.HISTORY)
   const navigate = useNavigate()
-
   const handleModalClick = e => {
     // e.stopPropagation()
     setIsClicked(!isClicked)
   }
 
   const handleHistoryClick = (e, pathname) => {
-    // e.stopPropagation()
     navigate(pathname)
     handleModalClick()
   }
@@ -33,12 +30,18 @@ const HistoryBox = () => {
     setIsClicked(false)
   }
 
+  const handleDeleteClick = (e, path) => {
+    e.stopPropagation()
+    const newHistory = history.filter(item => item.pathname !== path)
+    VALTIO.HISTORY.history = newHistory
+    localStorage.setItem('history', JSON.stringify(newHistory))
+  }
+
   return (
     <>
       <BackgroundDiv onClick={handleOutsideClick} $isClicked={isClicked} />
       <ModalContentDiv>
         <HistoryContentDiv $isClicked={isClicked}>
-          <HistoryTitleP>최근 방문한 페이지</HistoryTitleP>
           {_.isEmpty(history) ? (
             <p>없음</p>
           ) : (
@@ -49,18 +52,15 @@ const HistoryBox = () => {
                     {item.type === 'blog' ? '블로그' : '영상'}
                   </span>
                   <CaseTitleP>{item.title}</CaseTitleP>
+                  <CaseDeleteButton onClick={e => handleDeleteClick(e, item.pathname)}>
+                    <CloseIcon width={25} />
+                  </CaseDeleteButton>
                 </HistoryItemDiv>
               )
             })
           )}
         </HistoryContentDiv>
-        <IconWrapDiv>
-          <AllBarLawIcon
-            onClick={handleModalClick}
-            color={MAZE_COLOR.MAIN_GREEN}
-            style={{ width: isMobile ? 40 : 60, height: isMobile ? 40 : 60, cursor: 'pointer' }}
-          />
-        </IconWrapDiv>
+        <ModalButtonDiv onClick={handleModalClick}>최근 확인한 페이지</ModalButtonDiv>
       </ModalContentDiv>
     </>
   )
@@ -88,15 +88,19 @@ const ModalContentDiv = styled.div`
     right: 20px;
   }
 `
-const IconWrapDiv = styled.div`
+const ModalButtonDiv = styled.div`
+  ${MAZE_FONT.BODY_SM_16B};
   position: relative;
-  border-radius: 50%;
-  background-color: ${MAZE_COLOR.WHITE};
+  border-radius: 100px;
+  background-color: ${MAZE_COLOR.MAIN_GREEN};
+  color: ${MAZE_COLOR.WHITE};
   display: flex;
   box-shadow: 0px 4px 6px 0px rgba(0, 0, 0, 0.3);
   width: fit-content;
   float: right;
   z-index: 60;
+  cursor: pointer;
+  padding: 10px 20px;
 `
 
 const HistoryTitleP = styled.p`
@@ -135,25 +139,20 @@ const HistoryContentDiv = styled.div`
   position: relative;
   top: -30px;
   background-color: ${MAZE_COLOR.WHITE};
-  /* width: 300px; */
-  padding: 30px;
+  padding: 15px 30px;
   border: 1px solid ${MAZE_COLOR.MAIN_GREEN};
   border-radius: 20px;
   z-index: 50;
-  box-shadow:
-    0px 0px 4px 0px rgba(0, 0, 0, 0.1),
-    0px 4px 6px 0px rgba(0, 0, 0, 0.12);
+  box-shadow: 0px 0px 4px 0px rgba(0, 0, 0, 0.1), 0px 4px 6px 0px rgba(0, 0, 0, 0.12);
   transition: visibility 0.5s ease-out;
   ${({ $isClicked }) =>
     $isClicked
       ? css`
           animation: ${bottomToTop} 0.5s ease-in-out;
-          /* visibility: visible; */
           display: block;
         `
       : css`
           animation: ${TopToBottom} 0.5s ease-in-out;
-          /* visibility: hidden; */
           display: none;
         `}
 
@@ -179,7 +178,11 @@ const HistoryItemDiv = styled.div`
 `
 
 const CaseTitleP = styled.p`
-  max-width: 180px;
+  width: 200px;
+`
+
+const CaseDeleteButton = styled.button`
+  cursor: pointer;
 `
 
 export default HistoryBox
