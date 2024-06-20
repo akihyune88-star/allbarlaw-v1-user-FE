@@ -13,8 +13,6 @@ import ChevronLeftIcon from './ChevronLeftIcon.svg?react'
 import NextIcon from './NextIcon.svg?react'
 import PreviousIcon from './PreviousIcon.svg?react'
 import SeeMoreIcon from './SeeMore.svg?react'
-import MailIconBig from './MailIconBig.svg?react'
-import MailIconSmall from './MailIconSmall.svg?react'
 import Ellipse from './Ellipse.svg?react'
 import EmailIcon from './Email.svg?react'
 import LocationIcon from './Location.svg?react'
@@ -40,8 +38,6 @@ export {
   NextIcon,
   PreviousIcon,
   SeeMoreIcon,
-  MailIconBig,
-  MailIconSmall,
   Ellipse,
   ChevronRightIconSvg,
   EmailIcon,

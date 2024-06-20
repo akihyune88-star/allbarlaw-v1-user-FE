@@ -17,7 +17,6 @@ import CategoryGridItem from './Main/CategoryGridItem'
 import InfoTextBox from './Main/InfoTextBox'
 import SwiperBlogItem from './Main/SwiperBlogItem'
 import PageInfo from './PageInfo'
-import ResolutionVer from './ResolutionVer'
 import HighlightSearchText from './Search/HighlightSearchText'
 import MobileCaseNumberInfo from './Search/MobileCaseNumberInfo'
 import DetailPageInfo from './DetailPageInfo'
@@ -47,7 +46,6 @@ export {
   InfoTextBox,
   SwiperBlogItem,
   PageInfo,
-  ResolutionVer,
   HighlightSearchText,
   MobileCaseNumberInfo,
   DetailPageInfo,

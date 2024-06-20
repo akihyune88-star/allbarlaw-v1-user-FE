@@ -3,17 +3,13 @@
 //* external
 
 //* internal
-import { AIRunning, AllBarLawDotCom, BrandIdentity, ContactUs, IconGradient, Resolution } from '../components/organisms'
+import { introBackground } from '../assets/images'
+import { PageInfo } from '../components/atoms'
 
 const Intro = () => {
   return (
     <>
-      <IconGradient />
-      <AllBarLawDotCom />
-      <AIRunning />
-      <Resolution />
-      <BrandIdentity />
-      <ContactUs />
+      <PageInfo titleText='당신의 억울함, 올바로' imageUrl={introBackground} />
     </>
   )
 }
