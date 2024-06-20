@@ -53,7 +53,7 @@ const SearchInput = ({ isScroll }) => {
         <Input
           type='text'
           value={inputValue || ''}
-          placeholder='찾고 싶은 사례를 입력하세요.'
+          placeholder='어떤 어려움을 겪고 계신가요?'
           onChange={e => handleChangeSearchValue(e.target.value)}
           onFocus={() => setRecommendationsVisible(true)}
           $isScroll={isScroll}

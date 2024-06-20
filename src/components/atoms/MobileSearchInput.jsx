@@ -65,7 +65,7 @@ const MobileSearchInput = () => {
           type='text'
           value={inputValue || ''}
           onChange={e => handleChangeSearchValue(e.target.value)}
-          placeholder='찾고 싶은 사례를 입력하세요.'
+          placeholder='어떤 어려움을 겪고 계신가요?'
           onFocus={handleFocus}
         />
         {!!inputValue?.length && <CloseCircleIcon style={{ cursor: 'pointer' }} onClick={handleClose} />}

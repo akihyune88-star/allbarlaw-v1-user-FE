@@ -25,7 +25,7 @@ const WebMainTop = () => {
       <LegalCase
         categoryBoxHeight={categoryBoxHeight}
         caseInfo={'Allbarlaw Legal Case'}
-        description={'올바로에서 엄선한 올바른 법률정보 사례'}
+        description={'올바로에서 엄선한 올바른 법률정보'}
         list={legalCases}
       />
     </div>
