@@ -39,7 +39,7 @@ const SubCategoryDetail = () => {
         <HashTag tags={tags} />
       </StickerDiv>
       <ListTitle />
-      <Top3List />
+      {/* <Top3List /> */}
       <BlogList />
     </ContainerDiv>
   )
