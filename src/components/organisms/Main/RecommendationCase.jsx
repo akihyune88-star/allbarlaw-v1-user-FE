@@ -30,8 +30,8 @@ const RecomendationCase = () => {
     <ContainerDiv>
       <InfoTextBox
         color={MAZE_COLOR.BLACK}
-        caseInfo={'Blog Case'}
-        description={'올바로 추천 사례 모음'}
+        caseInfo={'변호사의 법률정보'}
+        description={'Blog Case'}
         style={{
           paddingBottom: isMobile ? '20px' : '40px',
           borderBottom: isMobile ? `1px solid ${MAZE_COLOR.BLACK}` : 'none',

@@ -15,7 +15,7 @@ const WebMain = () => {
     <div style={{ width: '100%' }}>
       <WebMainTop />
       <RecomendationCase />
-      <LegalCase caseInfo={'Video Case'} description={'올바른 법률정보 사례 영상'} list={videoCases} isVideo />
+      <LegalCase caseInfo={'변호사의 법률정보'} description={'Video Case'} list={videoCases} isVideo />
     </div>
   )
 }

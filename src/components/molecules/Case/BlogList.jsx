@@ -79,7 +79,7 @@ const BlogList = () => {
 }
 
 const ContainerDiv = styled.div`
-  padding: 24px 0;
+  padding-bottom: 24px;
   display: flex;
   flex-direction: column;
 
@@ -98,7 +98,7 @@ const ContainerDiv = styled.div`
 
           ${MEDIA_QUERY.mobile} {
             display: flex;
-            padding: 16px 24px 0;
+            padding: 0 24px 0;
             gap: 16px;
             margin: 20px 0;
           }

@@ -16,8 +16,9 @@ const DetailFooter = () => {
     <ContainerDiv>
       <ContentDiv>
         <DescriptionTextP>
-          올바로 AI Running을 이용하여 해당 블로그 내용을 요약한 정보입니다.{`\n`}정확한 정보는 해당 블로그 방문을 통해
-          사례를 확인하시기 바랍니다.
+          AI기술을 이용하여 핵심내용만 요약한 법률 정보입니다.{'\n'}
+          요약되는 과정에서 부정확한 정보가 포함될 수 있으니,{'\n'}
+          정확한 법률정보는 해당 블로그를 방문하거나 변호사 상담을 통해 확인하시기 바랍니다.
         </DescriptionTextP>
         <Button onClick={openBlogLink}>블로그 바로가기</Button>
       </ContentDiv>

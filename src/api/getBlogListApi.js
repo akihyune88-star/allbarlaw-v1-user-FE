@@ -1,12 +1,12 @@
 import { VALTIO } from '../constants/valtio'
 import { instance } from '.'
 
-export const getBlogListApi = async (subcategoryId, sort = 'recommended', isNextPage = false, order = 'DESC') => {
+export const getBlogListApi = async (subcategoryId, sort = 'recommended', isNextPage = false) => {
   const params = {
     sort,
     cursor: '',
     cursorId: '',
-    order,
+    order: VALTIO.CASE_LIST.order,
   }
   if (isNextPage) {
     params.cursor = VALTIO.CASE_LIST.cursor
@@ -15,10 +15,11 @@ export const getBlogListApi = async (subcategoryId, sort = 'recommended', isNext
   // 동일요청 방지
   else if (subcategoryId === VALTIO.CASE_LIST.subcategoryId && sort === VALTIO.CASE_LIST.sort && !isNextPage) {
     params.order = VALTIO.CASE_LIST.order === 'ASC' ? 'DESC' : 'ASC'
-    VALTIO.CASE_LIST.order = params.order
   }
 
   try {
+    VALTIO.CASE_LIST.order = params.order
+
     const { data } = await instance.get(`/categories/${subcategoryId}/blog`, {
       params,
     })

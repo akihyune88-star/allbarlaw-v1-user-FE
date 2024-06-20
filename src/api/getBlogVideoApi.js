@@ -1,12 +1,12 @@
 import { VALTIO } from '../constants/valtio'
 import instance from './instance'
 
-export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNextPage = false, order = 'DESC') => {
+export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNextPage = false) => {
   const params = {
     sort,
     cursor: '',
     cursorId: '',
-    order,
+    order: VALTIO.CASE_VIDEO.order,
   }
   if (isNextPage) {
     params.cursor = VALTIO.CASE_VIDEO.cursor
@@ -15,10 +15,11 @@ export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNex
   // 동일요청 방지
   else if (subcategoryId === VALTIO.CASE_VIDEO.subcategoryId && sort === VALTIO.CASE_VIDEO.sort && !isNextPage) {
     params.order = VALTIO.CASE_VIDEO.order === 'ASC' ? 'DESC' : 'ASC'
-    VALTIO.CASE_VIDEO.order = params.order
   }
 
   try {
+    VALTIO.CASE_VIDEO.order = params.order
+
     const { data } = await instance.get(`/categories/${subcategoryId}/video`, {
       params,
     })

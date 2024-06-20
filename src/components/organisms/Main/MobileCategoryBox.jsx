@@ -13,8 +13,8 @@ const MobileCategoryBox = () => {
     <ContainerDiv>
       <InfoTextBox
         color={MAZE_COLOR.BLACK}
-        caseInfo={'All in Allbarlaw'}
-        description={'어떤 사례를 찾으시나요?'}
+        caseInfo={'당신의 법률문제 올바로'}
+        description={'어떤 어려움을 겪고 계신가요?'}
         style={{ marginBottom: '24px' }}
       />
       <MobileCategoryGrid />

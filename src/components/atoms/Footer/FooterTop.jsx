@@ -11,26 +11,21 @@ import { BREAK_POINT } from '../../../constants'
 const CompanyInfoBox = () => {
   return (
     <ContainerDiv>
-      <CompanyInfoDiv>
-        <IconWrapperDiv>
-          <StyledIconWrapper>
-            <ResponsiveAllBarLawIcon />
-          </StyledIconWrapper>
-          <CompanyNameP>(주)올바로</CompanyNameP>
-        </IconWrapperDiv>
-        <CompanyInfoP>올바른 정보! 정제된 정보! 믿고 보는 정보!</CompanyInfoP>
-      </CompanyInfoDiv>
-      <IntroP>변호사 상담하지 말고, 유사 사례를 찾아보고 해결사례를 통해 미리 대처하세요</IntroP>
+      <IconWrapperDiv>
+        <CompanyNameP>(주)올바로</CompanyNameP>
+      </IconWrapperDiv>
+      <CompanyInfoP>당신의 법률문제</CompanyInfoP>
     </ContainerDiv>
   )
 }
 
 export default CompanyInfoBox
 
-const ResponsiveAllBarLawIcon = () => <StyledResponsiveAllBarLawIcon />
-
 const ContainerDiv = styled.div`
   margin-bottom: 52px;
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
 
   @media (max-width: ${BREAK_POINT.MOBILE}px) {
     flex-direction: column;

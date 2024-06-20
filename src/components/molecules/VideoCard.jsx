@@ -1,5 +1,5 @@
 //* react core
-import React, { useState } from 'react'
+import React from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -32,7 +32,7 @@ const VideoCard = ({
       <Image src={thumbnail} alt='thumbnail' referrerPolicy='no-referrer' />
       <LikeAndCategoryWrapperDiv $isPadding={isPadding}>
         <Sympathy likesCount={likesCount} isLiked={isLiked} clickLikeFn={clickLikeFn} />
-        {/* <CategoryTree category={categoryName} specificCategory={subcategoryName} /> */}
+        <CategoryTree category={categoryName} specificCategory={subcategoryName} />
       </LikeAndCategoryWrapperDiv>
       <TitleP $isPadding={isPadding}>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleP>
     </ContainerDiv>

@@ -19,11 +19,11 @@ const MobileMain = () => {
       <MobileCategoryBox />
       <LegalCase
         caseInfo={'Allbarlaw Legal Case'}
-        description={'올바로에서 엄선한 올바른 법률정보 사례'}
+        description={'올바로에서 엄선한 올바른 법률정보'}
         list={legalCases}
       />
       <RecomendationCase />
-      <LegalCase caseInfo={'Video Case'} description={'올바른 법률정보 사례 영상'} list={videoCases} isVideo />
+      <LegalCase caseInfo={'변호사의 법률정보'} description={'Video Case'} list={videoCases} isVideo />
     </div>
   )
 }

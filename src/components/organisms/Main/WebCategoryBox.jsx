@@ -36,9 +36,9 @@ const WebCategoryBox = ({ onBoxHeightChange }) => {
     <ContainerDiv ref={boxRef}>
       <CategoryTitleDiv>
         <p style={{ ...(isMobile ? MAZE_FONT.CAPTION_SM_12M : MAZE_FONT.BODY_SM_16M), marginBottom: 8 }}>
-          All in Allbarlaw
+          당신의 법률문제 올바로
         </p>
-        <p style={isMobile ? MAZE_FONT.BODY_LG_18B : MAZE_FONT.TITLE_SM_30B}>어떤 사례를 찾으시나요?</p>
+        <p style={isMobile ? MAZE_FONT.BODY_LG_18B : MAZE_FONT.TITLE_SM_30B}>어떤 어려움을 겪고 계신가요?</p>
       </CategoryTitleDiv>
       <WebCategoryGrid />
     </ContainerDiv>
@@ -56,9 +56,7 @@ const ContainerDiv = styled.div`
   transform: translate(-50%, 0%);
   padding: 40px 80px 60px 80px;
   border-radius: 32px;
-  box-shadow:
-    0px 0px 4px rgba(0, 0, 0, 0.1),
-    0px 4px 6px rgba(0, 0, 0, 0.12);
+  box-shadow: 0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12);
 `
 
 const CategoryTitleDiv = styled.div`
