@@ -3,22 +3,38 @@ import { useState } from 'react'
 
 //* external
 import styled from 'styled-components'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 //* internal
 import { AccordionItem } from '../atoms'
-import { MAZE_COLOR } from '../../constants'
+import { MAZE_COLOR, ROUTES } from '../../constants'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../constants/valtio'
+import { getAllBlogListApi, getAllBlogVideoApi } from '../../api'
 
 const AccordionMenu = () => {
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
   const [activeId, setActiveId] = useState(null)
 
+  const { pathname } = useLocation()
+  const navigate = useNavigate()
+
   const toggleAccordion = id => {
     setActiveId(id)
   }
+
+  const clickAllCategoryMenuHandler = () => {
+    if (pathname === ROUTES.CASE_LIST) {
+      getAllBlogListApi()
+    } else {
+      navigate(ROUTES.CASE_VIDEO, { replace: true })
+      getAllBlogVideoApi()
+    }
+  }
+
   return (
     <AccordionWrapperDiv>
+      <AccordionItem title={'전체'} categoryId={0} onClick={clickAllCategoryMenuHandler} />
       {categories.map(item => (
         <AccordionItem
           key={item.id}

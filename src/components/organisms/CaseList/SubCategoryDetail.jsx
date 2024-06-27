@@ -9,7 +9,7 @@ import { useLocation } from 'react-router-dom'
 //* internal
 import { MAZE_COLOR, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { BlogList, CaseTitle, HashTag, ListTitle, Top3List } from '../../molecules/Case'
-import { getBlogListApi, getBlogVideoApi, getInitApi } from '../../../api'
+import { getAllBlogListApi, getAllBlogVideoApi, getBlogListApi, getBlogVideoApi, getInitApi } from '../../../api'
 import { useParamValtio } from '../../../hooks'
 
 const SubCategoryDetail = () => {
@@ -20,11 +20,11 @@ const SubCategoryDetail = () => {
     if (_.isEmpty(sessionStorage.getItem('categories'))) {
       await getInitApi()
     }
-    const categories = JSON.parse(sessionStorage.getItem('categories'))
+
     if (pathname === ROUTES.CASE_LIST) {
-      getBlogListApi(state ?? categories[0].subcategories[0].id)
+      !!state ? getBlogListApi(state) : getAllBlogListApi()
     } else if (pathname === ROUTES.CASE_VIDEO) {
-      getBlogVideoApi(state ?? categories[0].subcategories[0].id)
+      !!state ? getBlogVideoApi(state) : getAllBlogVideoApi()
     }
   }
 

@@ -65,3 +65,54 @@ export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNex
     console.log('getVideoApi에러', error)
   }
 }
+
+export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false) => {
+  const params = {
+    sort,
+    cursor: '',
+    cursorId: '',
+    order: VALTIO.CASE_VIDEO.order,
+  }
+  if (isNextPage) {
+    params.cursor = VALTIO.CASE_VIDEO.cursor
+    params.cursorId = VALTIO.CASE_VIDEO.cursorId
+  }
+  // 동일요청 방지
+  else if (sort === VALTIO.CASE_VIDEO.sort && !isNextPage) {
+    params.order = VALTIO.CASE_VIDEO.order === 'ASC' ? 'DESC' : 'ASC'
+  }
+
+  try {
+    VALTIO.CASE_VIDEO.order = params.order
+
+    const { data } = await instance.get(`/categories/video`, {
+      params,
+    })
+
+    // 페이지네이션
+    if (isNextPage) {
+      const { videoCases, nextCursor, nextCursorId, tags } = data
+      VALTIO.CASE_VIDEO.videoCases.push(...videoCases)
+      VALTIO.CASE_VIDEO.cursor = nextCursor
+      VALTIO.CASE_VIDEO.cursorId = nextCursorId
+
+      const newTags = new Set([...VALTIO.CASE_VIDEO.tags, ...tags])
+      VALTIO.CASE_VIDEO.tags = [...newTags]
+    } else {
+      const { sortedBy, totalCaseCount, nextCursor, nextCursorId, tags, videoCases } = data
+      VALTIO.CASE_VIDEO.videoCases = videoCases
+      VALTIO.CASE_VIDEO.cursor = nextCursor
+      VALTIO.CASE_VIDEO.cursorId = nextCursorId
+      VALTIO.CASE_VIDEO.totalCaseCount = totalCaseCount
+      VALTIO.CASE_VIDEO.sort = sortedBy
+      VALTIO.CASE_VIDEO.tags = tags
+      VALTIO.CASE_VIDEO.subcategoryId = 0
+      VALTIO.CASE_VIDEO.subcategoryName = ''
+      VALTIO.CASE_VIDEO.categoryId = 0
+      VALTIO.CASE_VIDEO.categoryName = '전체'
+    }
+    return { isSuccess: true, message: 'success' }
+  } catch (error) {
+    console.log('getAllVideoListApi 에러', error)
+  }
+}
