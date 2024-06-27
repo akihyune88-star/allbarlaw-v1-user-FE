@@ -1,12 +1,12 @@
 //* external
 import styled from 'styled-components'
 import { useLocation, useNavigate } from 'react-router-dom'
+import isEmpty from 'lodash/isEmpty'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
 import { getBlogListApi, getBlogVideoApi } from '../../api'
 import { useParamValtio } from '../../hooks'
-import isEmpty from 'lodash/isEmpty'
 
 const AccordionItem = ({ title, content = [], categoryId, isActive, onClick }) => {
   const navigate = useNavigate()
