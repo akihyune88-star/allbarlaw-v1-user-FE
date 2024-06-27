@@ -8,7 +8,7 @@ import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
 import { getBlogListApi, getBlogVideoApi } from '../../api'
 import { useParamValtio } from '../../hooks'
 
-const AccordionItem = ({ title, content = [], categoryId, isActive, onClick }) => {
+const AccordionItem = ({ title, content = [], categoryId, isActive = false, onClick }) => {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const { subcategoryId } = useParamValtio()

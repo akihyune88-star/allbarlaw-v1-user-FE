@@ -24,7 +24,6 @@ const AccordionMenu = () => {
   }
 
   const clickAllCategoryMenuHandler = () => {
-    setActiveId(0)
     if (pathname === ROUTES.CASE_LIST) {
       getAllBlogListApi()
     } else {
@@ -35,7 +34,7 @@ const AccordionMenu = () => {
 
   return (
     <AccordionWrapperDiv>
-      <AccordionItem title={'전체'} categoryId={0} isActive={activeId === 0} onClick={clickAllCategoryMenuHandler} />
+      <AccordionItem title={'전체'} categoryId={0} onClick={clickAllCategoryMenuHandler} />
       {categories.map(item => (
         <AccordionItem
           key={item.id}
