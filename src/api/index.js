@@ -1,7 +1,7 @@
 import instance from './instance'
 import getInitApi from './getInitApi'
-import { getBlogListApi } from './getBlogListApi'
-import { getBlogVideoApi } from './getBlogVideoApi'
+import { getBlogListApi, getAllBlogListApi } from './getBlogListApi'
+import { getBlogVideoApi, getAllBlogVideoApi } from './getBlogVideoApi'
 import { getBlogDetailApi } from './getBlogDetailApi'
 import { getVideoDetailApi } from './getVideoDetailApi'
 import { setBlogLike } from './setBlogLike'
@@ -18,4 +18,6 @@ export {
   setBlogLike,
   setVideoLike,
   searchApi,
+  getAllBlogListApi,
+  getAllBlogVideoApi,
 }

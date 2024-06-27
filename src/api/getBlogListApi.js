@@ -64,3 +64,55 @@ export const getBlogListApi = async (subcategoryId, sort = 'recommended', isNext
     console.log('getBlogListApi에러', error)
   }
 }
+
+export const getAllBlogListApi = async (sort = 'latest', isNextPage = false) => {
+  const params = {
+    sort,
+    cursor: '',
+    cursorId: '',
+    order: VALTIO.CASE_LIST.order,
+  }
+  if (isNextPage) {
+    params.cursor = VALTIO.CASE_LIST.cursor
+    params.cursorId = VALTIO.CASE_LIST.cursorId
+  }
+  // 동일요청 방지
+  else if (sort === VALTIO.CASE_LIST.sort && !isNextPage) {
+    params.order = VALTIO.CASE_LIST.order === 'ASC' ? 'DESC' : 'ASC'
+  }
+
+  try {
+    VALTIO.CASE_LIST.order = params.order
+
+    const { data } = await instance.get(`/categories/blog`, {
+      params,
+    })
+
+    // 페이지네이션
+    if (isNextPage) {
+      const { blogCases, nextCursor, nextCursorId, tags } = data
+      VALTIO.CASE_LIST.blogCases.push(...blogCases)
+      VALTIO.CASE_LIST.cursor = nextCursor
+      VALTIO.CASE_LIST.cursorId = nextCursorId
+
+      const newTags = new Set([...VALTIO.CASE_LIST.tags, ...tags])
+      VALTIO.CASE_LIST.tags = [...newTags]
+    } else {
+      const { sortedBy, blogCaseCount, nextCursor, nextCursorId, tags, blogCases } = data
+      VALTIO.CASE_LIST.blogCases = blogCases
+      VALTIO.CASE_LIST.cursor = nextCursor
+      VALTIO.CASE_LIST.cursorId = nextCursorId
+      VALTIO.CASE_LIST.totalCaseCount = blogCaseCount
+      VALTIO.CASE_LIST.sort = sortedBy
+      VALTIO.CASE_LIST.tags = tags
+      VALTIO.CASE_LIST.subcategoryId = 0
+      VALTIO.CASE_LIST.subcategoryName = ''
+      VALTIO.CASE_LIST.categoryId = 0
+
+      VALTIO.CASE_LIST.categoryName = '전체'
+    }
+    return { isSuccess: true, message: 'success' }
+  } catch (error) {
+    console.log('getAllBlogListApi 에러', error)
+  }
+}

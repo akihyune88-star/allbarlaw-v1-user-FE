@@ -5,7 +5,7 @@ import { useLocation } from 'react-router-dom'
 //* internal
 import BlogCard from '../BlogCard'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
-import { getBlogListApi, getBlogVideoApi } from '../../../api'
+import { getAllBlogListApi, getAllBlogVideoApi, getBlogListApi, getBlogVideoApi } from '../../../api'
 import { useMediaQuery, useParamValtio } from '../../../hooks'
 import VideoCard from '../VideoCard'
 import { Fragment } from 'react'
@@ -14,9 +14,10 @@ import { VALTIO } from '../../../constants/valtio'
 
 const BlogList = () => {
   const { pathname } = useLocation()
-  const { blogCases, videoCases, totalCaseCount, subcategoryId, sort } = useParamValtio()
+  const { blogCases, videoCases, totalCaseCount, subcategoryId, sort, categoryName } = useParamValtio()
   const { isMobile } = useMediaQuery()
 
+  const isAllCategoryContent = categoryName === '전체'
   const listLength = pathname === ROUTES.CASE_LIST ? blogCases.length : videoCases.length
   const otherBlogCasesLength = totalCaseCount - listLength
 
@@ -24,9 +25,9 @@ const BlogList = () => {
 
   const clickOtherButtonHandler = () => {
     if (isBlog) {
-      getBlogListApi(subcategoryId, sort, true)
+      isAllCategoryContent ? getAllBlogListApi(sort, true) : getBlogListApi(subcategoryId, sort, true)
     } else {
-      getBlogVideoApi(subcategoryId, sort, true)
+      isAllCategoryContent ? getAllBlogVideoApi(sort, true) : getBlogVideoApi(subcategoryId, sort, true)
     }
   }
 

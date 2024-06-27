@@ -3,6 +3,7 @@ import { useState } from 'react'
 
 //* external
 import { styled } from 'styled-components'
+import isEmpty from 'lodash/isEmpty'
 
 //* internal
 import { useMediaQuery, useParamValtio } from '../../../hooks'
@@ -25,8 +26,12 @@ const CaseTitle = () => {
     <div>
       <TitleWrapDiv>
         {categoryName}
-        <ChevronRightIcon />
-        {subcategoryName}
+        {!isEmpty(subcategoryName) && (
+          <>
+            <ChevronRightIcon />
+            {subcategoryName}
+          </>
+        )}
         {isMobile && <SelectCategoryButton onClick={clickModalHandler}>분야 선택</SelectCategoryButton>}
       </TitleWrapDiv>
     </div>

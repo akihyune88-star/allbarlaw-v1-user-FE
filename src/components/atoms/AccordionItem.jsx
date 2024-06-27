@@ -6,8 +6,9 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
 import { getBlogListApi, getBlogVideoApi } from '../../api'
 import { useParamValtio } from '../../hooks'
+import isEmpty from 'lodash/isEmpty'
 
-const AccordionItem = ({ title, content, categoryId, isActive, onClick }) => {
+const AccordionItem = ({ title, content = [], categoryId, isActive, onClick }) => {
   const navigate = useNavigate()
   const { pathname } = useLocation()
   const { subcategoryId } = useParamValtio()
@@ -20,11 +21,12 @@ const AccordionItem = ({ title, content, categoryId, isActive, onClick }) => {
       getBlogVideoApi(subcategoryId)
     }
   }
+
   return (
     <ContainerDiv>
       <TitleDiv onClick={onClick}>
         {title}
-        {isActive && (
+        {isActive && !isEmpty(content) && (
           <ContentDiv>
             {content.map(item => (
               <ContentItemDiv
