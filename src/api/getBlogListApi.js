@@ -65,7 +65,7 @@ export const getBlogListApi = async (subcategoryId, sort = 'recommended', isNext
   }
 }
 
-export const getAllBlogListApi = async (sort = 'latest', isNextPage = false) => {
+export const getAllBlogListApi = async (sort = 'latest', isNextPage = false, isFirstTime = false) => {
   const params = {
     sort,
     cursor: '',
@@ -78,7 +78,7 @@ export const getAllBlogListApi = async (sort = 'latest', isNextPage = false) => 
   }
   // 동일요청 방지
   else if (sort === VALTIO.CASE_LIST.sort && !isNextPage) {
-    params.order = VALTIO.CASE_LIST.order === 'ASC' ? 'DESC' : 'ASC'
+    params.order = isFirstTime || VALTIO.CASE_LIST.order === 'ASC' ? 'DESC' : 'ASC'
   }
 
   try {

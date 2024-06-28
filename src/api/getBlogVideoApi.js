@@ -66,7 +66,7 @@ export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNex
   }
 }
 
-export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false) => {
+export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false, isFirstTime = true) => {
   const params = {
     sort,
     cursor: '',
@@ -79,7 +79,7 @@ export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false) =>
   }
   // 동일요청 방지
   else if (sort === VALTIO.CASE_VIDEO.sort && !isNextPage) {
-    params.order = VALTIO.CASE_VIDEO.order === 'ASC' ? 'DESC' : 'ASC'
+    params.order = isFirstTime || VALTIO.CASE_VIDEO.order === 'ASC' ? 'DESC' : 'ASC'
   }
 
   try {

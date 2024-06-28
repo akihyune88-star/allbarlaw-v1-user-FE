@@ -22,9 +22,9 @@ const SubCategoryDetail = () => {
     }
 
     if (pathname === ROUTES.CASE_LIST) {
-      !!state ? getBlogListApi(state) : getAllBlogListApi()
+      !!state ? getBlogListApi(state) : getAllBlogListApi('latest', false, true)
     } else if (pathname === ROUTES.CASE_VIDEO) {
-      !!state ? getBlogVideoApi(state) : getAllBlogVideoApi()
+      !!state ? getBlogVideoApi(state) : getAllBlogVideoApi('latest', false, true)
     }
   }
 
