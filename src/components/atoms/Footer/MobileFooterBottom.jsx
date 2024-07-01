@@ -31,7 +31,7 @@ const FooterBottomMobile = () => {
           marginBottom: '18px',
         }}
       ></div>
-      <div style={{ margin: 0 }}>@Allbarolaw Corp.</div>
+      <div style={{ margin: 0 }}>@Allbarlaw.Corp</div>
     </ContainerDiv>
   )
 }
