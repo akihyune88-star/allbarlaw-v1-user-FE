@@ -1,15 +1,11 @@
 import React from 'react'
-import { AllBarLawIcon } from '../../../assets/icons'
 import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
-import { useMediaQuery } from '../../../hooks'
 
 const AiGradient = () => {
-  const { isMobile } = useMediaQuery()
   return (
     <ContainerDiv>
       <GradintDiv>
-        <AllBarLawIcon width={isMobile ? 14 : 20} height={isMobile ? 14 : 20} color={MAZE_COLOR.WHITE} />
         <TextP>블로그 AI 요약</TextP>
       </GradintDiv>
     </ContainerDiv>
