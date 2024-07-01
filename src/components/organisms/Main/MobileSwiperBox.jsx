@@ -20,6 +20,8 @@ import { VALTIO } from '../../../constants/valtio'
 const MobileSwiperBox = ({ list, isVideo }) => {
   const [width, setWidth] = useState(window.innerWidth)
 
+  const extendedList = [...list, ...list]
+
   const setWidthHandler = () => {
     setWidth(window.innerWidth)
   }
@@ -38,6 +40,7 @@ const MobileSwiperBox = ({ list, isVideo }) => {
         spaceBetween={20}
         slidesPerView={1}
         loop={true}
+        loopAdditionalSlides={1}
         pagination={{ clickable: true }}
         style={{ height: '100%', padding: `0 ${(width - 250) / 2}px` }}
         initialSlide={Math.round(list.length / 2) - 1}
@@ -57,8 +60,8 @@ const MobileSwiperBox = ({ list, isVideo }) => {
           })
         }}
       >
-        {list.map(item => (
-          <SwiperSlide key={item.id}>
+        {extendedList.map((item, idx) => (
+          <SwiperSlide key={idx}>
             {isVideo ? (
               // <ShadowBorder style={{ padding: '24px' }}>
               <VideoCard
