@@ -59,7 +59,7 @@ const IconWrapperDiv = styled.div`
 const CategoryItemDiv = styled.div`
   ${props => (props.$isSelected ? MAZE_FONT.BODY_LG_18B : MAZE_FONT.BODY_LG_18M)};
   color: ${props => (props.$isSelected ? MAZE_COLOR.MAIN_GREEN : 'inherit')};
-  width: 110px;
+  width: 131px;
   text-align: center;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -67,6 +67,6 @@ const CategoryItemDiv = styled.div`
 
   ${MEDIA_QUERY.mobile} {
     font-size: 14px;
-    width: 100px;
+    width: 103px;
   }
 `

@@ -16,7 +16,7 @@ const WebCategoryGrid = () => {
   const [isMorePage, setIsMorePage] = useState(null)
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
 
-  const ITEMS_PER_PAGE = 13
+  const ITEMS_PER_PAGE = 11
 
   const handleLoadMore = () => {
     setIsMorePage(pre => !pre)
@@ -30,7 +30,7 @@ const WebCategoryGrid = () => {
   }, [])
   return (
     <GridContainerDiv>
-      {(isMorePage ? categories : categories.slice(0, 13)).map((item, index) => (
+      {(isMorePage ? categories : categories.slice(0, 11)).map((item, index) => (
         <Fragment key={item.id}>
           <CategoryGridItem
             name={item.categoryName}
@@ -60,7 +60,7 @@ export default WebCategoryGrid
 
 const GridContainerDiv = styled.div`
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   grid-template-rows: repeat(2, auto);
   gap: 36px 12px;
 `
