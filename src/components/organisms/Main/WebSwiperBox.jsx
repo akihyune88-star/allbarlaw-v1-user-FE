@@ -23,6 +23,8 @@ const WebSwiperBox = ({ list, isVideo }) => {
   const [width, setWidth] = useState(window.innerWidth)
   const { isTablet } = useMediaQuery()
 
+  const extendedList = [...list, ...list]
+
   const setWidthHandler = () => {
     setWidth(window.innerWidth)
   }
@@ -62,6 +64,7 @@ const WebSwiperBox = ({ list, isVideo }) => {
         slidesPerGroup={1}
         initialSlide={Math.round(list.length / 2)}
         loop={true}
+        loopAdditionalSlides={3}
         pagination={{ clickable: true }}
         navigation={{
           nextEl: isVideo ? '.image-swiper-button-next-video' : '.image-swiper-button-next',
@@ -70,21 +73,20 @@ const WebSwiperBox = ({ list, isVideo }) => {
         style={{ height: '100%', padding: `5px ${(width - 1000) / 2}px` }}
         onInit={swiper => {
           swiper.slides.forEach((slide, index) => {
-            const isVisible = index < 3
+            const isVisible = index >= swiper.activeIndex && index < swiper.activeIndex + 3
             slide.style.opacity = isVisible ? '1' : '0.5'
             slide.style.pointerEvents = isVisible ? 'auto' : 'none'
           })
         }}
         onSlideChange={swiper => {
           swiper.slides.forEach((slide, index) => {
-            const visibleIndex = swiper.activeIndex + 1
-            const isVisible = Math.abs(visibleIndex - index) <= 1
+            const isVisible = index >= swiper.activeIndex && index < swiper.activeIndex + 3
             slide.style.opacity = isVisible ? '1' : '0.5'
             slide.style.pointerEvents = isVisible ? 'auto' : 'none'
           })
         }}
       >
-        {list.map((item, idx) => (
+        {extendedList.map((item, idx) => (
           <SwiperSlide key={idx}>
             {isVideo ? (
               <ShadowBorder style={{ width: 320 }}>
@@ -119,7 +121,6 @@ const WebSwiperBox = ({ list, isVideo }) => {
     </ContainerDiv>
   )
 }
-
 export default WebSwiperBox
 
 const ContainerDiv = styled.div`

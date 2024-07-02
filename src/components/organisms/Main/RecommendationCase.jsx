@@ -57,7 +57,7 @@ const RecomendationCase = () => {
           </Fragment>
         ))}
       </ListContainerDiv>
-      <OtherButton onClick={handleClick}>올바른 사례 모음 더 알아보기</OtherButton>
+      <OtherButton onClick={handleClick}>Blog Case 더 알아보기</OtherButton>
       {!isMobile && <ButtonSparatorDiv />}
     </ContainerDiv>
   )

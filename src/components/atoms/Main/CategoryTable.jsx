@@ -6,7 +6,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 //* internal
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { VALTIO } from '../../../constants/valtio'
-import { getBlogListApi, getBlogVideoApi } from '../../../api'
+import { getAllBlogListApi, getAllBlogVideoApi, getBlogListApi, getBlogVideoApi } from '../../../api'
 import { useParamValtio } from '../../../hooks'
 
 const CategoryTable = ({ onClose, contentref }) => {
@@ -15,12 +15,12 @@ const CategoryTable = ({ onClose, contentref }) => {
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
   const { subcategoryId } = useParamValtio()
 
-  const clickCategoryFn = id => {
+  const clickCategoryFn = (id = null) => {
     if (pathname === ROUTES.CASE_LIST) {
-      getBlogListApi(id)
+      !!id ? getBlogListApi(id) : getAllBlogListApi('latest', false, true)
     } else if (pathname === ROUTES.CASE_VIDEO) {
       navigate(ROUTES.CASE_VIDEO, { replace: true })
-      getBlogVideoApi(id)
+      !!id ? getBlogVideoApi(id) : getAllBlogVideoApi('latest', false, true)
     }
     onClose()
   }
@@ -29,6 +29,16 @@ const CategoryTable = ({ onClose, contentref }) => {
     <ContainerDiv ref={contentref}>
       <table>
         <tbody>
+          <tr>
+            <td>전체</td>
+            <td>
+              <ul>
+                <StyledLi onClick={() => clickCategoryFn()} $selected={!subcategoryId}>
+                  전체
+                </StyledLi>
+              </ul>
+            </td>
+          </tr>
           {categories.map((category, idx) => (
             <tr key={category.id}>
               <td>{category.categoryName}</td>

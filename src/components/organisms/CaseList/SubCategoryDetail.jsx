@@ -36,7 +36,7 @@ const SubCategoryDetail = () => {
     <ContainerDiv $isBlogList={pathname === ROUTES.CASE_LIST}>
       <StickerDiv>
         <CaseTitle />
-        <HashTag tags={tags} />
+        <HashTag tags={_.uniq(tags)} />
       </StickerDiv>
       <ListTitle />
       {/* <Top3List /> */}
