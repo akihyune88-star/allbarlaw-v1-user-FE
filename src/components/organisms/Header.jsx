@@ -122,7 +122,7 @@ const HeaderDiv = styled.div`
 `
 
 const LogoImage = styled.img`
-  width: 90px;
+  width: 100px;
   cursor: pointer;
 `
 
