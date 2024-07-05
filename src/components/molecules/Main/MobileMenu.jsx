@@ -46,7 +46,7 @@ const DrawerContainerDiv = styled.div`
 
 const MenuItemDiv = styled.div`
   cursor: pointer;
-  padding: 10px 30px;
+  padding: 10px 20px;
   white-space: nowrap;
 
   ${({ $isSelected }) =>
