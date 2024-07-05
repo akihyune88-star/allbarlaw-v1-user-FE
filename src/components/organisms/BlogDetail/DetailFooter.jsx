@@ -48,6 +48,7 @@ const DescriptionTextP = styled.p`
 
   ${MEDIA_QUERY.mobile} {
     font-size: 12px;
+    white-space: pre-wrap;
   }
 `
 
