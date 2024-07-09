@@ -99,11 +99,11 @@ export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false, is
       const newTags = new Set([...VALTIO.CASE_VIDEO.tags, ...tags])
       VALTIO.CASE_VIDEO.tags = [...newTags]
     } else {
-      const { sortedBy, totalCaseCount, nextCursor, nextCursorId, tags, videoCases } = data
+      const { sortedBy, videoCaseCount, nextCursor, nextCursorId, tags, videoCases } = data
       VALTIO.CASE_VIDEO.videoCases = videoCases
       VALTIO.CASE_VIDEO.cursor = nextCursor
       VALTIO.CASE_VIDEO.cursorId = nextCursorId
-      VALTIO.CASE_VIDEO.totalCaseCount = totalCaseCount
+      VALTIO.CASE_VIDEO.totalCaseCount = videoCaseCount
       VALTIO.CASE_VIDEO.sort = sortedBy
       VALTIO.CASE_VIDEO.tags = tags
       VALTIO.CASE_VIDEO.subcategoryId = 0
