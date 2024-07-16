@@ -19,6 +19,12 @@ const MobileSearchInput = () => {
 
   const navigate = useNavigate()
 
+  const handleBack = () => {
+    navigate(-1)
+    VALTIO.SEARCH_VALUE.searchValue = ''
+    sessionStorage.removeItem('searchValue')
+  }
+
   const handleChangeSearchValue = value => {
     VALTIO.INPUT_FOCUS.isInputFocused = true
 
@@ -58,7 +64,7 @@ const MobileSearchInput = () => {
 
   return (
     <ContainerDiv>
-      <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={() => navigate(-1)} />
+      <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={handleBack} />
       <InputWrapperForm onSubmit={handleKeyDown}>
         <SearchGrayIcon />
         <Input
