@@ -10,7 +10,7 @@ import { getAllBlogListApi, getAllBlogVideoApi, getBlogListApi, getBlogVideoApi 
 
 const ListTitle = () => {
   const { pathname } = useLocation()
-  const { sort, totalCaseCount, subcategoryId, categoryName } = useParamValtio()
+  const { sort, subcategoryId, categoryName } = useParamValtio()
 
   const isAllCategoryContent = categoryName === '전체'
 
