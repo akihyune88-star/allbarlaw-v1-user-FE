@@ -1,21 +1,28 @@
 import React, { useState } from 'react'
 
 //* external
-import { useSnapshot } from 'valtio'
-import { useNavigate } from 'react-router-dom'
 import _ from 'lodash'
+import { useSnapshot } from 'valtio'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 //* internal
-import { AllBarLawIcon, CloseIcon } from '../../assets/icons'
+import { CloseIcon } from '../../assets/icons'
 import { css, keyframes, styled } from 'styled-components'
-import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
 import { VALTIO } from '../../constants/valtio'
 import { useMediaQuery } from '../../hooks'
 
 const HistoryBox = () => {
   const [isClicked, setIsClicked] = useState(false)
   const { history } = useSnapshot(VALTIO.HISTORY)
+
+  const { isMobile } = useMediaQuery()
+  const { pathname } = useLocation()
+
+  const isBlog = pathname.includes(ROUTES.CASE_DETAIL)
+
   const navigate = useNavigate()
+
   const handleModalClick = e => {
     // e.stopPropagation()
     setIsClicked(!isClicked)
@@ -40,7 +47,7 @@ const HistoryBox = () => {
   return (
     <>
       <BackgroundDiv onClick={handleOutsideClick} $isClicked={isClicked} />
-      <ModalContentDiv>
+      <ModalContentDiv $isMobileAndBlog={isMobile && isBlog}>
         <HistoryContentDiv $isClicked={isClicked}>
           {_.isEmpty(history) ? (
             <p>없음</p>
@@ -84,7 +91,7 @@ const ModalContentDiv = styled.div`
   z-index: 50;
 
   ${MEDIA_QUERY.mobile} {
-    bottom: 30px;
+    bottom: ${({ $isMobileAndBlog }) => ($isMobileAndBlog ? '80px' : '30px')};
     right: 20px;
   }
 `
