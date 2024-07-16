@@ -6,15 +6,22 @@ export const getBlogListApi = async (subcategoryId, sort = 'recommended', isNext
     sort,
     cursor: '',
     cursorId: '',
-    order: VALTIO.CASE_LIST.order,
+    // order: VALTIO.CASE_LIST.order,
+    order: 'DESC',
   }
   if (isNextPage) {
     params.cursor = VALTIO.CASE_LIST.cursor
     params.cursorId = VALTIO.CASE_LIST.cursorId
   }
-  // 동일요청 방지
-  else if (subcategoryId === VALTIO.CASE_LIST.subcategoryId && sort === VALTIO.CASE_LIST.sort && !isNextPage) {
-    params.order = VALTIO.CASE_LIST.order === 'ASC' ? 'DESC' : 'ASC'
+  // 동일요청 방지(추천순 제외. 추천순은 클릭할 때마다 랜덤으로 보여지도록 해야함)
+  else if (
+    sort !== 'recommended' &&
+    subcategoryId === VALTIO.CASE_LIST.subcategoryId &&
+    sort === VALTIO.CASE_LIST.sort &&
+    !isNextPage
+  ) {
+    // params.order = VALTIO.CASE_LIST.order === 'ASC' ? 'DESC' : 'ASC'
+    return
   }
 
   try {
@@ -70,7 +77,8 @@ export const getAllBlogListApi = async (sort = 'latest', isNextPage = false, isF
     sort,
     cursor: '',
     cursorId: '',
-    order: VALTIO.CASE_LIST.order,
+    // order: VALTIO.CASE_LIST.order,
+    order: 'DESC',
   }
   if (isNextPage) {
     params.cursor = VALTIO.CASE_LIST.cursor
@@ -78,7 +86,8 @@ export const getAllBlogListApi = async (sort = 'latest', isNextPage = false, isF
   }
   // 동일요청 방지
   else if (sort === VALTIO.CASE_LIST.sort && !isNextPage) {
-    params.order = isFirstTime || VALTIO.CASE_LIST.order === 'ASC' ? 'DESC' : 'ASC'
+    // params.order = isFirstTime || VALTIO.CASE_LIST.order === 'ASC' ? 'DESC' : 'ASC'
+    return
   }
 
   try {

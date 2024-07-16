@@ -6,15 +6,22 @@ export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNex
     sort,
     cursor: '',
     cursorId: '',
-    order: VALTIO.CASE_VIDEO.order,
+    // order: VALTIO.CASE_LIST.order,
+    order: 'DESC',
   }
   if (isNextPage) {
     params.cursor = VALTIO.CASE_VIDEO.cursor
     params.cursorId = VALTIO.CASE_VIDEO.cursorId
   }
   // 동일요청 방지
-  else if (subcategoryId === VALTIO.CASE_VIDEO.subcategoryId && sort === VALTIO.CASE_VIDEO.sort && !isNextPage) {
-    params.order = VALTIO.CASE_VIDEO.order === 'ASC' ? 'DESC' : 'ASC'
+  else if (
+    sort !== 'recommended' &&
+    subcategoryId === VALTIO.CASE_VIDEO.subcategoryId &&
+    sort === VALTIO.CASE_VIDEO.sort &&
+    !isNextPage
+  ) {
+    // params.order = VALTIO.CASE_VIDEO.order === 'ASC' ? 'DESC' : 'ASC'
+    return
   }
 
   try {
@@ -71,7 +78,8 @@ export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false, is
     sort,
     cursor: '',
     cursorId: '',
-    order: VALTIO.CASE_VIDEO.order,
+    // order: VALTIO.CASE_LIST.order,
+    order: 'DESC',
   }
   if (isNextPage) {
     params.cursor = VALTIO.CASE_VIDEO.cursor
@@ -79,7 +87,8 @@ export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false, is
   }
   // 동일요청 방지
   else if (sort === VALTIO.CASE_VIDEO.sort && !isNextPage) {
-    params.order = isFirstTime || VALTIO.CASE_VIDEO.order === 'ASC' ? 'DESC' : 'ASC'
+    // params.order = isFirstTime || VALTIO.CASE_LIST.order === 'ASC' ? 'DESC' : 'ASC'
+    return
   }
 
   try {
