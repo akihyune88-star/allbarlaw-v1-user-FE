@@ -3,17 +3,19 @@ import { useEffect, useState } from 'react'
 
 //* external
 import { styled } from 'styled-components'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import _ from 'lodash'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
-import { useMediaQuery, useParamValtio } from '../../../hooks'
+import { useMediaQuery } from '../../../hooks'
 import { VALTIO } from '../../../constants/valtio'
 
 const HashTag = ({ tags }) => {
   const navigate = useNavigate()
   const [isSlice, setIsSlice] = useState(null)
+  const [isScroll, setIsScroll] = useState(false)
+  const { pathname } = useLocation()
   const { isMobile } = useMediaQuery()
 
   const stringTagList = tags.map(tag => `#${tag}`).join('')
@@ -23,6 +25,23 @@ const HashTag = ({ tags }) => {
   const handleSlice = () => {
     setIsSlice(!isSlice)
   }
+
+  const scrollHandler = () => {
+    if (window.scrollY > 10) {
+      setIsScroll(true)
+      setIsSlice(true)
+    } else {
+      setIsScroll(false)
+    }
+  }
+
+  useEffect(() => {
+    document.addEventListener('wheel', scrollHandler)
+
+    return () => {
+      document.removeEventListener('wheel', scrollHandler)
+    }
+  }, [pathname, isScroll])
 
   useEffect(() => {
     if (stringTagList.length > 150) {
