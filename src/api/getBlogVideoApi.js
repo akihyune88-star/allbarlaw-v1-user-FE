@@ -1,12 +1,73 @@
 import { VALTIO } from '../constants/valtio'
 import instance from './instance'
 
-export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNextPage = false) => {
+//* 추천순
+export const getRecommendedVideoApi = async (subcategoryId, isNextPage) => {
+  try {
+    const queryURL = `&page=${VALTIO.CASE_VIDEO.page}&seed=${VALTIO.CASE_VIDEO.seed}&endPage=${VALTIO.CASE_VIDEO.endPage}`
+    const queryParams = [!!subcategoryId ? `subcategoryId=${subcategoryId}` : '', isNextPage ? queryURL : '']
+      .filter(Boolean)
+      .join('&')
+
+    const { data } = await instance.get(`/categories/video/recommended${queryParams ? '?' + queryParams : ''}`)
+
+    VALTIO.CASE_VIDEO.sort = 'recommended'
+
+    if (isNextPage) {
+      const { videoCases, page, tags } = data
+      VALTIO.CASE_VIDEO.videoCases.push(...videoCases)
+      VALTIO.CASE_VIDEO.page = page + 1
+
+      const newTags = new Set([...VALTIO.CASE_VIDEO.tags, ...tags])
+      VALTIO.CASE_VIDEO.tags = [...newTags]
+    } else {
+      const {
+        subcategoryId = 0,
+        subcategoryName,
+        categoryId,
+        videoCaseCount,
+        tags,
+        videoCases,
+        page,
+        seed,
+        endPage,
+      } = data
+      VALTIO.CASE_VIDEO.videoCases = videoCases
+      VALTIO.CASE_VIDEO.totalCaseCount = videoCaseCount
+      VALTIO.CASE_VIDEO.tags = tags
+      VALTIO.CASE_VIDEO.page = page + 1
+      VALTIO.CASE_VIDEO.seed = seed
+      VALTIO.CASE_VIDEO.endPage = endPage
+
+      //* '전체'는 subcategoryId가 없음
+      if (!!subcategoryId) {
+        VALTIO.CASE_VIDEO.subcategoryId = subcategoryId
+        VALTIO.CASE_VIDEO.subcategoryName = subcategoryName
+        VALTIO.CASE_VIDEO.categoryId = categoryId
+
+        const categories = JSON.parse(sessionStorage.getItem('categories'))
+        VALTIO.CASE_VIDEO.categoryName = categories.find(category => category.id === categoryId).categoryName
+      } else {
+        VALTIO.CASE_VIDEO.subcategoryId = 0
+        VALTIO.CASE_VIDEO.subcategoryName = ''
+        VALTIO.CASE_VIDEO.categoryId = 0
+        VALTIO.CASE_VIDEO.categoryName = '전체'
+      }
+    }
+
+    return { isSuccess: true, message: 'success' }
+  } catch (error) {
+    console.log('getRecommendedVideoApi 에러', error)
+  }
+}
+
+//* 공감순, 최신순
+export const getBlogVideoApi = async (subcategoryId, sort, isNextPage = false) => {
   const params = {
     sort,
     cursor: '',
     cursorId: '',
-    order: VALTIO.CASE_VIDEO.order,
+    order: 'DESC',
   }
   if (isNextPage) {
     params.cursor = VALTIO.CASE_VIDEO.cursor
@@ -14,7 +75,7 @@ export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNex
   }
   // 동일요청 방지
   else if (subcategoryId === VALTIO.CASE_VIDEO.subcategoryId && sort === VALTIO.CASE_VIDEO.sort && !isNextPage) {
-    params.order = VALTIO.CASE_VIDEO.order === 'ASC' ? 'DESC' : 'ASC'
+    return
   }
 
   try {
@@ -66,12 +127,12 @@ export const getBlogVideoApi = async (subcategoryId, sort = 'recommended', isNex
   }
 }
 
-export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false, isFirstTime = true) => {
+export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false) => {
   const params = {
     sort,
     cursor: '',
     cursorId: '',
-    order: VALTIO.CASE_VIDEO.order,
+    order: 'DESC',
   }
   if (isNextPage) {
     params.cursor = VALTIO.CASE_VIDEO.cursor
@@ -79,7 +140,7 @@ export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false, is
   }
   // 동일요청 방지
   else if (sort === VALTIO.CASE_VIDEO.sort && !isNextPage) {
-    params.order = isFirstTime || VALTIO.CASE_VIDEO.order === 'ASC' ? 'DESC' : 'ASC'
+    return
   }
 
   try {

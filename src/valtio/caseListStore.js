@@ -12,9 +12,13 @@ export const caseListState = proxy({
   cursor: '',
   cursorId: '',
   // latest, likesCount, recommended
-  sort: '',
+  sort: 'recommended',
   totalCaseCount: 0,
   tags: [],
+  order: 'DESC',
+  page: 0,
+  endPage: 0,
+  seed: 0,
 })
 
 export const detailCaseState = proxy({

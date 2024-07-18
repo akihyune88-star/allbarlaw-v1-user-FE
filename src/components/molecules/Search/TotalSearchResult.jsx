@@ -27,13 +27,15 @@ const TotalSearchResult = ({ selectedTab, onChangeTab }) => {
   useEffect(() => {
     if (!blogCaseCount || !videoCaseCount) {
       const LocalSearchValue = sessionStorage.getItem('searchValue')
-      searchApi(searchValue || LocalSearchValue || '재산범죄')
+      searchApi(searchValue || LocalSearchValue || '')
     }
   }, [selectedTab])
 
   return (
     <>
-      <TotalCaseNumberP>{`총 ${blogCaseCount + videoCaseCount}개 검색결과 (블로그 ${blogCaseCount}건, 동영상 ${videoCaseCount}건)`}</TotalCaseNumberP>
+      <TotalCaseNumberP>{`총 ${
+        blogCaseCount + videoCaseCount
+      }개 검색결과 (블로그 ${blogCaseCount}건, 동영상 ${videoCaseCount}건)`}</TotalCaseNumberP>
       <MobileCaseNumberInfo caseName={'블로그 사례'} caseNumber={blogCaseCount} />
       {blogCaseCount > 0 && !_.isEmpty(blogCases) && (
         <OtherBlogCaseButtonDiv>

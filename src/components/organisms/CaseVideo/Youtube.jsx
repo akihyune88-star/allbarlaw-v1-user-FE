@@ -51,8 +51,7 @@ const Youtube = () => {
   }
 
   const openVideoLink = () => {
-    // window.open(channelSource, '_blank')
-    window.open('https://www.youtube.com/', '_blank')
+    window.open(channelSource, '_blank')
   }
 
   const toggleLike = async () => {

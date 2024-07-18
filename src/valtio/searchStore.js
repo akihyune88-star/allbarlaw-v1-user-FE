@@ -2,7 +2,7 @@ import { proxy } from 'valtio'
 
 const LocalSearchValue = sessionStorage.getItem('searchValue')
 export const searchValueState = proxy({
-  searchValue: LocalSearchValue,
+  searchValue: LocalSearchValue ?? '',
 })
 
 //* 검색 페이지 모바일 버전에서만 사용하는 상태

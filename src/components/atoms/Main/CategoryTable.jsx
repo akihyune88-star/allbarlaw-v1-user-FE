@@ -6,7 +6,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 //* internal
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../../constants'
 import { VALTIO } from '../../../constants/valtio'
-import { getAllBlogListApi, getAllBlogVideoApi, getBlogListApi, getBlogVideoApi } from '../../../api'
+import { getRecommendedBlogApi, getRecommendedVideoApi } from '../../../api'
 import { useParamValtio } from '../../../hooks'
 
 const CategoryTable = ({ onClose, contentref }) => {
@@ -17,10 +17,10 @@ const CategoryTable = ({ onClose, contentref }) => {
 
   const clickCategoryFn = (id = null) => {
     if (pathname === ROUTES.CASE_LIST) {
-      !!id ? getBlogListApi(id) : getAllBlogListApi('latest', false, true)
+      !!id ? getRecommendedBlogApi(id) : getRecommendedBlogApi()
     } else if (pathname === ROUTES.CASE_VIDEO) {
       navigate(ROUTES.CASE_VIDEO, { replace: true })
-      !!id ? getBlogVideoApi(id) : getAllBlogVideoApi('latest', false, true)
+      !!id ? getRecommendedVideoApi(id) : getRecommendedVideoApi()
     }
     onClose()
   }

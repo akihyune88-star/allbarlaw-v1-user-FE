@@ -80,7 +80,7 @@ const DescTextP = styled.p`
   white-space: pre-wrap;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 12px;
+    font-size: 24px;
     padding: 24px;
   }
 `

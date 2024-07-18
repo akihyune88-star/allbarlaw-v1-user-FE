@@ -10,7 +10,7 @@ import { AccordionItem } from '../atoms'
 import { MAZE_COLOR, ROUTES } from '../../constants'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../constants/valtio'
-import { getAllBlogListApi, getAllBlogVideoApi } from '../../api'
+import { getRecommendedBlogApi, getRecommendedVideoApi } from '../../api'
 
 const AccordionMenu = () => {
   const { categories } = useSnapshot(VALTIO.CATEGOTY)
@@ -25,10 +25,10 @@ const AccordionMenu = () => {
 
   const clickAllCategoryMenuHandler = () => {
     if (pathname === ROUTES.CASE_LIST) {
-      getAllBlogListApi()
+      getRecommendedBlogApi()
     } else {
       navigate(ROUTES.CASE_VIDEO, { replace: true })
-      getAllBlogVideoApi()
+      getRecommendedVideoApi()
     }
   }
 

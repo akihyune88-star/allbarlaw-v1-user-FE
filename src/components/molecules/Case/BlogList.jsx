@@ -5,7 +5,14 @@ import { useLocation } from 'react-router-dom'
 //* internal
 import BlogCard from '../BlogCard'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
-import { getAllBlogListApi, getAllBlogVideoApi, getBlogListApi, getBlogVideoApi } from '../../../api'
+import {
+  getAllBlogListApi,
+  getAllBlogVideoApi,
+  getBlogListApi,
+  getBlogVideoApi,
+  getRecommendedBlogApi,
+  getRecommendedVideoApi,
+} from '../../../api'
 import { useMediaQuery, useParamValtio } from '../../../hooks'
 import VideoCard from '../VideoCard'
 import { Fragment } from 'react'
@@ -25,9 +32,17 @@ const BlogList = () => {
 
   const clickOtherButtonHandler = () => {
     if (isBlog) {
-      isAllCategoryContent ? getAllBlogListApi(sort, true) : getBlogListApi(subcategoryId, sort, true)
+      if (sort === 'recommended') {
+        isAllCategoryContent ? getRecommendedBlogApi(0, true) : getRecommendedBlogApi(subcategoryId, true)
+      } else {
+        isAllCategoryContent ? getAllBlogListApi(sort, true) : getBlogListApi(subcategoryId, sort, true)
+      }
     } else {
-      isAllCategoryContent ? getAllBlogVideoApi(sort, true) : getBlogVideoApi(subcategoryId, sort, true)
+      if (sort === 'recommended') {
+        isAllCategoryContent ? getRecommendedVideoApi(0, true) : getRecommendedVideoApi(subcategoryId, true)
+      } else {
+        isAllCategoryContent ? getAllBlogVideoApi(sort, true) : getBlogVideoApi(subcategoryId, sort, true)
+      }
     }
   }
 

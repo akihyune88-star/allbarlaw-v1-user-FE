@@ -63,7 +63,7 @@ const BlogCard = ({
       </LikeAndCategoryWrapperDiv>
       <TitleDiv>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleDiv>
       <ContentDiv>{mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}</ContentDiv>
-      <Image src={thumbnail} alt='thumbnail' referrerPolicy='no-referrer' />
+      <Image referrerPolicy='no-referrer' src={thumbnail} alt='thumbnail' />
     </ContainerDiv>
   )
 }
