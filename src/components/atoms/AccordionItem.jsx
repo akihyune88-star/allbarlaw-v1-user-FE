@@ -5,7 +5,7 @@ import isEmpty from 'lodash/isEmpty'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
-import { getBlogListApi, getBlogVideoApi } from '../../api'
+import { getRecommendedBlogApi, getRecommendedVideoApi } from '../../api'
 import { useParamValtio } from '../../hooks'
 
 const AccordionItem = ({ title, content = [], categoryId, isActive = false, onClick }) => {
@@ -15,10 +15,10 @@ const AccordionItem = ({ title, content = [], categoryId, isActive = false, onCl
 
   const clickItemHandler = subcategoryId => {
     if (pathname === ROUTES.CASE_LIST) {
-      getBlogListApi(subcategoryId)
+      getRecommendedBlogApi(subcategoryId)
     } else {
       navigate(ROUTES.CASE_VIDEO, { replace: true })
-      getBlogVideoApi(subcategoryId)
+      getRecommendedVideoApi(subcategoryId)
     }
   }
 

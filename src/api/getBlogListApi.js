@@ -1,26 +1,80 @@
 import { VALTIO } from '../constants/valtio'
 import { instance } from '.'
 
-export const getBlogListApi = async (subcategoryId, sort = 'recommended', isNextPage = false) => {
+//* 추천순
+export const getRecommendedBlogApi = async (subcategoryId = 0, isNextPage) => {
+  try {
+    const queryURL = `&page=${VALTIO.CASE_LIST.page}&seed=${VALTIO.CASE_LIST.seed}&endPage=${VALTIO.CASE_LIST.endPage}`
+    const queryParams = [!!subcategoryId ? `subcategoryId=${subcategoryId}` : '', isNextPage ? queryURL : '']
+      .filter(Boolean)
+      .join('&')
+
+    const { data } = await instance.get(`/categories/blog/recommended${queryParams ? '?' + queryParams : ''}`)
+
+    VALTIO.CASE_LIST.sort = 'recommended'
+
+    if (isNextPage) {
+      const { blogCases, page, tags } = data
+      VALTIO.CASE_LIST.blogCases.push(...blogCases)
+      VALTIO.CASE_LIST.page = page + 1
+
+      const newTags = new Set([...VALTIO.CASE_LIST.tags, ...tags])
+      VALTIO.CASE_LIST.tags = [...newTags]
+    } else {
+      const {
+        subcategoryId = 0,
+        subcategoryName,
+        categoryId,
+        blogCaseCount,
+        tags,
+        blogCases,
+        page,
+        seed,
+        endPage,
+      } = data
+      VALTIO.CASE_LIST.blogCases = blogCases
+      VALTIO.CASE_LIST.totalCaseCount = blogCaseCount
+      VALTIO.CASE_LIST.tags = tags
+      VALTIO.CASE_LIST.page = page + 1
+      VALTIO.CASE_LIST.seed = seed
+      VALTIO.CASE_LIST.endPage = endPage
+
+      //* '전체'는 subcategoryId가 없음
+      if (!!subcategoryId) {
+        VALTIO.CASE_LIST.subcategoryId = subcategoryId
+        VALTIO.CASE_LIST.subcategoryName = subcategoryName
+        VALTIO.CASE_LIST.categoryId = categoryId
+
+        const categories = JSON.parse(sessionStorage.getItem('categories'))
+        VALTIO.CASE_LIST.categoryName = categories.find(category => category.id === categoryId).categoryName
+      } else {
+        VALTIO.CASE_LIST.subcategoryId = 0
+        VALTIO.CASE_LIST.subcategoryName = ''
+        VALTIO.CASE_LIST.categoryId = 0
+        VALTIO.CASE_LIST.categoryName = '전체'
+      }
+    }
+
+    return { isSuccess: true, message: 'success' }
+  } catch (error) {
+    console.log('getRecommendedBlogApi 에러', error)
+  }
+}
+
+//* 공감순, 최신순
+export const getBlogListApi = async (subcategoryId, sort, isNextPage = false) => {
   const params = {
     sort,
     cursor: '',
     cursorId: '',
-    // order: VALTIO.CASE_LIST.order,
     order: 'DESC',
   }
   if (isNextPage) {
     params.cursor = VALTIO.CASE_LIST.cursor
     params.cursorId = VALTIO.CASE_LIST.cursorId
   }
-  // 동일요청 방지(추천순 제외. 추천순은 클릭할 때마다 랜덤으로 보여지도록 해야함)
-  else if (
-    sort !== 'recommended' &&
-    subcategoryId === VALTIO.CASE_LIST.subcategoryId &&
-    sort === VALTIO.CASE_LIST.sort &&
-    !isNextPage
-  ) {
-    // params.order = VALTIO.CASE_LIST.order === 'ASC' ? 'DESC' : 'ASC'
+  // 동일요청 방지
+  else if (subcategoryId === VALTIO.CASE_LIST.subcategoryId && sort === VALTIO.CASE_LIST.sort && !isNextPage) {
     return
   }
 
@@ -72,12 +126,11 @@ export const getBlogListApi = async (subcategoryId, sort = 'recommended', isNext
   }
 }
 
-export const getAllBlogListApi = async (sort = 'latest', isNextPage = false, isFirstTime = false) => {
+export const getAllBlogListApi = async (sort = 'latest', isNextPage = false) => {
   const params = {
     sort,
     cursor: '',
     cursorId: '',
-    // order: VALTIO.CASE_LIST.order,
     order: 'DESC',
   }
   if (isNextPage) {
@@ -86,7 +139,6 @@ export const getAllBlogListApi = async (sort = 'latest', isNextPage = false, isF
   }
   // 동일요청 방지
   else if (sort === VALTIO.CASE_LIST.sort && !isNextPage) {
-    // params.order = isFirstTime || VALTIO.CASE_LIST.order === 'ASC' ? 'DESC' : 'ASC'
     return
   }
 
@@ -117,7 +169,6 @@ export const getAllBlogListApi = async (sort = 'latest', isNextPage = false, isF
       VALTIO.CASE_LIST.subcategoryId = 0
       VALTIO.CASE_LIST.subcategoryName = ''
       VALTIO.CASE_LIST.categoryId = 0
-
       VALTIO.CASE_LIST.categoryName = '전체'
     }
     return { isSuccess: true, message: 'success' }

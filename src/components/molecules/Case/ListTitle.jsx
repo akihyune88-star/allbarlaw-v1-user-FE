@@ -6,7 +6,14 @@ import { useLocation } from 'react-router-dom'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { Ellipse } from '../../../assets/icons'
 import { useParamValtio } from '../../../hooks'
-import { getAllBlogListApi, getAllBlogVideoApi, getBlogListApi, getBlogVideoApi } from '../../../api'
+import {
+  getAllBlogListApi,
+  getAllBlogVideoApi,
+  getBlogListApi,
+  getBlogVideoApi,
+  getRecommendedBlogApi,
+  getRecommendedVideoApi,
+} from '../../../api'
 
 const ListTitle = () => {
   const { pathname } = useLocation()
@@ -16,23 +23,25 @@ const ListTitle = () => {
 
   const setSortBy = sort => {
     if (pathname === ROUTES.CASE_LIST) {
-      isAllCategoryContent ? getAllBlogListApi(sort) : getBlogListApi(subcategoryId, sort)
-    } else if (pathname === ROUTES.CASE_VIDEO)
-      isAllCategoryContent ? getAllBlogVideoApi(sort) : getBlogVideoApi(subcategoryId, sort)
+      if (sort === 'recommended') {
+        isAllCategoryContent ? getRecommendedBlogApi() : getRecommendedBlogApi(subcategoryId)
+      } else {
+        isAllCategoryContent ? getAllBlogListApi(sort) : getBlogListApi(subcategoryId, sort)
+      }
+    } else {
+      if (sort === 'recommended') {
+        isAllCategoryContent ? getRecommendedVideoApi() : getRecommendedVideoApi(subcategoryId)
+      } else {
+        isAllCategoryContent ? getAllBlogVideoApi(sort) : getBlogVideoApi(subcategoryId, sort)
+      }
+    }
   }
 
-  const sortOption = isAllCategoryContent
-    ? [
-        { name: 'latest', desc: '최신순' },
-        { name: 'likesCount', desc: '공감순' },
-        // { name: 'isCertified', desc: '인증순' },
-      ]
-    : [
-        { name: 'recommended', desc: '추천순' },
-        { name: 'likesCount', desc: '공감순' },
-        { name: 'latest', desc: '최신순' },
-        // { name: 'isCertified', desc: '인증순' },
-      ]
+  const sortOption = [
+    { name: 'recommended', desc: '추천순' },
+    { name: 'likesCount', desc: '공감순' },
+    { name: 'latest', desc: '최신순' },
+  ]
 
   return (
     <ContainerDiv>
