@@ -21,18 +21,20 @@ const ListTitle = () => {
 
   const isAllCategoryContent = categoryName === '전체'
 
-  const setSortBy = sort => {
+  const setSortBy = selectedSort => {
+    if (selectedSort === sort) return
+
     if (pathname === ROUTES.CASE_LIST) {
-      if (sort === 'recommended') {
+      if (selectedSort === 'recommended') {
         isAllCategoryContent ? getRecommendedBlogApi() : getRecommendedBlogApi(subcategoryId)
       } else {
-        isAllCategoryContent ? getAllBlogListApi(sort) : getBlogListApi(subcategoryId, sort)
+        isAllCategoryContent ? getAllBlogListApi(selectedSort) : getBlogListApi(subcategoryId, selectedSort)
       }
     } else {
-      if (sort === 'recommended') {
+      if (selectedSort === 'recommended') {
         isAllCategoryContent ? getRecommendedVideoApi() : getRecommendedVideoApi(subcategoryId)
       } else {
-        isAllCategoryContent ? getAllBlogVideoApi(sort) : getBlogVideoApi(subcategoryId, sort)
+        isAllCategoryContent ? getAllBlogVideoApi(selectedSort) : getBlogVideoApi(subcategoryId, selectedSort)
       }
     }
   }
