@@ -5,5 +5,6 @@ import CaseTitle from './CaseTitle'
 import HashTag from './HashTag'
 import AiLoadingModal from './AiLoadingModal'
 import LawyerInfo from './LawyerInfo'
+import FontSizeSetting from './FontSizeSetting'
 
-export { ListTitle, Top3List, BlogList, CaseTitle, HashTag, AiLoadingModal, LawyerInfo }
+export { ListTitle, Top3List, BlogList, CaseTitle, HashTag, AiLoadingModal, LawyerInfo, FontSizeSetting }

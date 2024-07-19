@@ -43,4 +43,5 @@ export const detailCaseState = proxy({
   tags: [],
   publishedAt: '',
   order: 'DESC',
+  fontSize: 2,
 })
