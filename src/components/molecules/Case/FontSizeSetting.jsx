@@ -50,7 +50,7 @@ const ContainerDiv = styled.div`
   padding: 5px 10px;
 
   ${MEDIA_QUERY.mobile} {
-    padding: 5px;
+    padding: 3px 8px;
     border-radius: 30px;
   }
 `
@@ -60,8 +60,7 @@ const TitleDiv = styled.div`
   color: ${MAZE_COLOR.BLACK};
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 10px;
-    font-family: 'Pretandard';
+    ${MAZE_FONT.CAPTION_SM_12B}
   }
 `
 
@@ -90,8 +89,8 @@ const CircleDiv = styled.div`
   position: relative;
 
   ${MEDIA_QUERY.mobile} {
-    width: 20px;
-    height: 20px;
+    width: 25px;
+    height: 25px;
     border: 2px solid ${MAZE_COLOR.WHITE};
   }
 
@@ -123,17 +122,15 @@ const LabelDiv = styled.div`
   font-family: 'Pretandard';
   font-size: ${({ $fontSize }) => 12 + $fontSize}px;
   font-weight: 700;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   line-height: 35px;
   color: ${({ $selected }) => ($selected ? MAZE_COLOR.BLACK : MAZE_COLOR.WHITE)};
 
   ${MEDIA_QUERY.mobile} {
-    font-size: ${({ $fontSize }) => 7 + $fontSize}px;
-    line-height: 20px;
+    font-size: ${({ $fontSize }) => 8 + $fontSize}px;
+    line-height: 23px;
   }
 `
 
@@ -144,7 +141,7 @@ const TextDiv = styled.div`
 
   ${MEDIA_QUERY.mobile} {
     font-family: 'Pretandard';
-    font-size: 7px;
+    font-size: 10px;
     margin-top: 3px;
     white-space: pre-wrap;
   }
