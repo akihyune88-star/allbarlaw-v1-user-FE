@@ -11,8 +11,19 @@ import { useLocation } from 'react-router-dom'
 import { Sympathy } from '../../atoms'
 
 const Content = () => {
-  const { lawfirmName, lawyerContact, lawyerEmail, lawyerName, aiContent, isLiked, id, likesCount, tags, title } =
-    useSnapshot(VALTIO.DETAIL_CASE)
+  const {
+    lawfirmName,
+    lawyerContact,
+    lawyerEmail,
+    lawyerName,
+    aiContent,
+    isLiked,
+    id,
+    likesCount,
+    tags,
+    title,
+    fontSize,
+  } = useSnapshot(VALTIO.DETAIL_CASE)
   const { pathname } = useLocation()
 
   const toggleLike = async () => {
@@ -47,7 +58,7 @@ const Content = () => {
 
   return (
     <ContainerDiv>
-      <DescTextP>{aiContent}</DescTextP>
+      <DescTextP $fontSize={fontSize}>{aiContent}</DescTextP>
       <FooterDiv>
         <HashTag tags={tags} />
         <SympathyWrapperDiv>
@@ -74,13 +85,14 @@ const ContainerDiv = styled.div`
 `
 
 const DescTextP = styled.p`
-  ${MAZE_FONT.BODY_SM_16M};
+  font-family: 'Pretandard';
+  font-size: ${({ $fontSize }) => 14 + $fontSize}px;
   padding: 40px 0;
   line-height: 200%;
   white-space: pre-wrap;
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.BODY_SM_16M}
+    font-size: ${({ $fontSize }) => 12 + $fontSize}px;
     padding: 24px;
   }
 `

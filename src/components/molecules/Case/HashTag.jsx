@@ -2,9 +2,9 @@
 import { useEffect, useState } from 'react'
 
 //* external
+import _ from 'lodash'
 import { styled } from 'styled-components'
 import { useLocation, useNavigate } from 'react-router-dom'
-import _, { set } from 'lodash'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
@@ -28,7 +28,7 @@ const HashTag = ({ tags }) => {
   }
 
   const scrollHandler = () => {
-    if (scrolling) {
+    if (!!scrolling) {
       setIsSlice(true)
     }
 

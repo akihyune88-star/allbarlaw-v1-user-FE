@@ -12,6 +12,7 @@ import { VALTIO } from '../../constants/valtio'
 import { ChevronRightIcon } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
 import { setHistory } from '../../Helpers'
+import { FontSizeSetting } from '../molecules/Case'
 
 const DetailPageInfo = () => {
   const { categoryName, subcategoryName, title, thumbnail } = useSnapshot(VALTIO.DETAIL_CASE)
@@ -28,11 +29,16 @@ const DetailPageInfo = () => {
   return (
     <ContainerDiv $imageUrl={thumbnail}>
       <TextWrapDiv>
-        <CategoryTextDiv>
-          {categoryName}
-          <ChevronRightIcon style={{ width: 25, height: isMobile ? 7 : 10 }} />
-          {subcategoryName}
-        </CategoryTextDiv>
+        <CategoryAndSettingWrapDiv>
+          <CategoryTextDiv>
+            {categoryName}
+            <ChevronRightIcon style={{ width: 25, height: isMobile ? 7 : 10 }} />
+            {subcategoryName}
+          </CategoryTextDiv>
+          <FontSizeSettingWrapper>
+            <FontSizeSetting />
+          </FontSizeSettingWrapper>
+        </CategoryAndSettingWrapDiv>
         <TitleTextP>{title}</TitleTextP>
       </TextWrapDiv>
     </ContainerDiv>
@@ -56,6 +62,28 @@ const TextWrapDiv = styled.div`
   margin: 0 auto;
   ${MEDIA_QUERY.mobile} {
     padding: 0 24px;
+  }
+`
+
+const CategoryAndSettingWrapDiv = styled.div`
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  ${MEDIA_QUERY.mobile} {
+    flex-direction: column;
+    gap: 5px;
+    justify-content: center;
+    align-items: flex-start;
+  }
+`
+
+const FontSizeSettingWrapper = styled.div`
+  ${MEDIA_QUERY.mobile} {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
   }
 `
 
