@@ -13,6 +13,7 @@ const FontSizeSetting = () => {
 
   const handleChangeFontSize = size => {
     VALTIO.DETAIL_CASE.fontSize = size
+    localStorage.setItem('fontSize', size)
   }
 
   return (

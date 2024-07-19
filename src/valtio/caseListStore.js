@@ -1,6 +1,7 @@
 import { proxy } from 'valtio'
 
 const categories = JSON.parse(sessionStorage.getItem('categories')) ?? []
+const fontSize = JSON.parse(localStorage.getItem('fontSize')) ?? 2
 
 export const caseListState = proxy({
   subcategoryId: categories[0]?.subcategories[0]?.id,
@@ -43,5 +44,5 @@ export const detailCaseState = proxy({
   tags: [],
   publishedAt: '',
   order: 'DESC',
-  fontSize: 2,
+  fontSize: fontSize,
 })
