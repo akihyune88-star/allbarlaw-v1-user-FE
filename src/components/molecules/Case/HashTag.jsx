@@ -3,26 +3,50 @@ import { useEffect, useState } from 'react'
 
 //* external
 import { styled } from 'styled-components'
-import { useNavigate } from 'react-router-dom'
-import _ from 'lodash'
+import { useLocation, useNavigate } from 'react-router-dom'
+import _, { set } from 'lodash'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
-import { useMediaQuery, useParamValtio } from '../../../hooks'
+import { useMediaQuery } from '../../../hooks'
 import { VALTIO } from '../../../constants/valtio'
 
 const HashTag = ({ tags }) => {
   const navigate = useNavigate()
   const [isSlice, setIsSlice] = useState(null)
+  const { pathname } = useLocation()
   const { isMobile } = useMediaQuery()
 
   const stringTagList = tags.map(tag => `#${tag}`).join('')
   const tagList = stringTagList.slice(0, 125).split('#')
   const newTagList = tagList.slice(1, tagList.length - 1)
 
+  let scrolling
+
   const handleSlice = () => {
     setIsSlice(!isSlice)
   }
+
+  const scrollHandler = () => {
+    if (scrolling) {
+      setIsSlice(true)
+    }
+
+    //* 일정시간(250ms) 뒤에 스크롤 동작 멈춤을 감지
+    clearTimeout(scrolling)
+
+    scrolling = setTimeout(() => {
+      scrolling = undefined
+    }, 250)
+  }
+
+  useEffect(() => {
+    document.addEventListener('scroll', scrollHandler)
+
+    return () => {
+      document.removeEventListener('scroll', scrollHandler)
+    }
+  }, [pathname])
 
   useEffect(() => {
     if (stringTagList.length > 150) {

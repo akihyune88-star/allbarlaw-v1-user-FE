@@ -2,7 +2,7 @@ import { VALTIO } from '../constants/valtio'
 import instance from './instance'
 
 //* 추천순
-export const getRecommendedVideoApi = async (subcategoryId, isNextPage) => {
+export const getRecommendedVideoApi = async (subcategoryId = 0, isNextPage = false) => {
   try {
     const queryURL = `&page=${VALTIO.CASE_VIDEO.page}&seed=${VALTIO.CASE_VIDEO.seed}&endPage=${VALTIO.CASE_VIDEO.endPage}`
     const queryParams = [!!subcategoryId ? `subcategoryId=${subcategoryId}` : '', isNextPage ? queryURL : '']
