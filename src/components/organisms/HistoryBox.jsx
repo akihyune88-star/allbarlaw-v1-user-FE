@@ -92,7 +92,7 @@ const ModalContentDiv = styled.div`
 
   ${MEDIA_QUERY.mobile} {
     bottom: ${({ $isMobileAndBlog }) => ($isMobileAndBlog ? '80px' : '30px')};
-    right: 20px;
+    right: 11px;
   }
 `
 const ModalButtonDiv = styled.div`
