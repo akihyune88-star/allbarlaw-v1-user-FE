@@ -67,6 +67,6 @@ const CategoryItemDiv = styled.div`
 
   ${MEDIA_QUERY.mobile} {
     font-size: 14px;
-    width: 103px;
+    width: 83px;
   }
 `
