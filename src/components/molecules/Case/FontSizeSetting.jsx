@@ -28,7 +28,7 @@ const FontSizeSetting = () => {
         <TiMinus
           style={{ cursor: fontSize === 0 ? 'not-allowed' : 'pointer' }}
           size={isMobile ? 22 : 25}
-          color={MAZE_COLOR.MAIN_GREEN}
+          color={MAZE_COLOR.RED}
           onClick={() => handleChangeFontSize(fontSize - 1)}
         />
         {map(fontSizes, (size, index) => (
@@ -96,7 +96,7 @@ const CircleDiv = styled.div`
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: ${({ $selected }) => ($selected ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE)};
+  background-color: ${({ $selected }) => ($selected ? MAZE_COLOR.GREY500 : MAZE_COLOR.WHITE)};
   transition: background-color 0.3s;
   position: relative;
 
