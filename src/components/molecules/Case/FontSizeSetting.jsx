@@ -2,29 +2,48 @@
 import styled from 'styled-components'
 import { useSnapshot } from 'valtio'
 import map from 'lodash/map'
+import { TiMinus } from 'react-icons/ti'
+import { TiPlus } from 'react-icons/ti'
 
 //* internal
 import { VALTIO } from '../../../constants/valtio'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
+import { useMediaQuery } from '../../../hooks'
 
 const FontSizeSetting = () => {
   //* 폰트 기본은 16px
   const { fontSize } = useSnapshot(VALTIO.DETAIL_CASE)
+  const { isMobile } = useMediaQuery()
 
   const handleChangeFontSize = size => {
+    if (size < 0 || size > 4) return
     VALTIO.DETAIL_CASE.fontSize = size
     localStorage.setItem('fontSize', size)
   }
 
   return (
     <ContainerDiv>
-      <TitleDiv>글자크기</TitleDiv>
-      {map(fontSizes, (size, index) => (
-        <OptionWrapDiv key={index} onClick={() => handleChangeFontSize(size.value)}>
-          <CircleDiv $selected={fontSize === size.value} $isLast={index === 4} $size={index} />
-          <TextDiv>{size.LabelDiv}</TextDiv>
-        </OptionWrapDiv>
-      ))}
+      <TitleDiv>글자 크기</TitleDiv>
+      <div style={{ display: 'flex' }}>
+        <TiMinus
+          style={{ cursor: fontSize === 0 ? 'not-allowed' : 'pointer' }}
+          size={isMobile ? 22 : 25}
+          color={MAZE_COLOR.MAIN_GREEN}
+          onClick={() => handleChangeFontSize(fontSize - 1)}
+        />
+        {map(fontSizes, (size, index) => (
+          <OptionWrapDiv key={index} onClick={() => handleChangeFontSize(size.value)}>
+            <CircleDiv $selected={fontSize === size.value} $isLast={index === 4} />
+            <TextDiv>{size.LabelDiv}</TextDiv>
+          </OptionWrapDiv>
+        ))}
+        <TiPlus
+          style={{ cursor: fontSize === 4 ? 'not-allowed' : 'pointer' }}
+          size={isMobile ? 22 : 25}
+          color={MAZE_COLOR.MAIN_GREEN}
+          onClick={() => handleChangeFontSize(fontSize + 1)}
+        />
+      </div>
     </ContainerDiv>
   )
 }
@@ -41,10 +60,12 @@ const fontSizes = [
 
 const ContainerDiv = styled.div`
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   border-radius: 20px;
   background-color: rgba(255, 255, 255, 0.65);
   padding: 10px 20px;
+  gap: 10px;
 
   ${MEDIA_QUERY.mobile} {
     padding: 8px 17px;
@@ -69,8 +90,8 @@ const OptionWrapDiv = styled.div`
 `
 
 const CircleDiv = styled.div`
-  width: ${({ $size }) => 16 + $size * 2}px;
-  height: ${({ $size }) => 16 + $size * 2}px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -80,8 +101,8 @@ const CircleDiv = styled.div`
   position: relative;
 
   ${MEDIA_QUERY.mobile} {
-    width: ${({ $size }) => 15 + $size * 2}px;
-    height: ${({ $size }) => 15 + $size * 2}px;
+    width: 14px;
+    height: 14px;
   }
 
   &:not(:last-child)::after {
