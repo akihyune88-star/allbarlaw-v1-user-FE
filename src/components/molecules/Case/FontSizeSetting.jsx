@@ -66,10 +66,6 @@ const OptionWrapDiv = styled.div`
   align-items: center;
   margin: 0 11px;
   cursor: pointer;
-
-  ${MEDIA_QUERY.mobile} {
-    margin: 0 9px;
-  }
 `
 
 const CircleDiv = styled.div`
@@ -84,8 +80,8 @@ const CircleDiv = styled.div`
   position: relative;
 
   ${MEDIA_QUERY.mobile} {
-    width: ${({ $size }) => 14 + $size * 2}px;
-    height: ${({ $size }) => 14 + $size * 2}px;
+    width: ${({ $size }) => 15 + $size * 2}px;
+    height: ${({ $size }) => 15 + $size * 2}px;
   }
 
   &:not(:last-child)::after {
