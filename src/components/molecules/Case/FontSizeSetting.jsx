@@ -18,14 +18,10 @@ const FontSizeSetting = () => {
 
   return (
     <ContainerDiv>
-      <TitleDiv>글자크기 설정</TitleDiv>
+      <TitleDiv>글자크기</TitleDiv>
       {map(fontSizes, (size, index) => (
         <OptionWrapDiv key={index} onClick={() => handleChangeFontSize(size.value)}>
-          <CircleDiv $selected={fontSize === size.value} $isLast={index === 4}>
-            <LabelDiv $selected={fontSize === size.value} $fontSize={size.value}>
-              가
-            </LabelDiv>
-          </CircleDiv>
+          <CircleDiv $selected={fontSize === size.value} $isLast={index === 4} $size={index} />
           <TextDiv>{size.LabelDiv}</TextDiv>
         </OptionWrapDiv>
       ))}
@@ -46,13 +42,12 @@ const fontSizes = [
 const ContainerDiv = styled.div`
   display: flex;
   align-items: center;
-  border-radius: 50px;
-  background-color: rgba(255, 255, 255, 0.7);
-  padding: 5px 10px;
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.65);
+  padding: 10px 20px;
 
   ${MEDIA_QUERY.mobile} {
-    padding: 3px 8px;
-    border-radius: 30px;
+    padding: 8px 17px;
   }
 `
 
@@ -69,40 +64,39 @@ const OptionWrapDiv = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 0 15px;
+  margin: 0 11px;
   cursor: pointer;
 
   ${MEDIA_QUERY.mobile} {
-    margin: 0 5px;
+    margin: 0 9px;
   }
 `
 
 const CircleDiv = styled.div`
-  width: 35px;
-  height: 35px;
+  width: ${({ $size }) => 16 + $size * 2}px;
+  height: ${({ $size }) => 16 + $size * 2}px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: ${({ $selected }) => ($selected ? '#35CAB4' : MAZE_COLOR.GREY400)};
+  background-color: ${({ $selected }) => ($selected ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE)};
   transition: background-color 0.3s;
-  border: 3px solid ${MAZE_COLOR.WHITE};
   position: relative;
 
   ${MEDIA_QUERY.mobile} {
-    width: 25px;
-    height: 25px;
-    border: 2px solid ${MAZE_COLOR.WHITE};
+    width: ${({ $size }) => 14 + $size * 2}px;
+    height: ${({ $size }) => 14 + $size * 2}px;
   }
 
   &:not(:last-child)::after {
     content: '';
     position: absolute;
     top: 50%;
-    right: -40px;
-    width: 40px;
-    height: 2px;
-    background: ${MAZE_COLOR.WHITE};
+    right: -45px;
+    width: 45px;
+    height: 0;
+    border-top: 2px solid rgba(255, 255, 255, 0.6);
+    transform: translateY(-50%);
 
     ${MEDIA_QUERY.mobile} {
       right: -33px;
@@ -117,22 +111,6 @@ const CircleDiv = styled.div`
       display: none;
     }
   `}
-`
-
-const LabelDiv = styled.div`
-  font-family: 'Pretandard';
-  font-size: ${({ $fontSize }) => 12 + $fontSize}px;
-  font-weight: 700;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  line-height: 35px;
-  color: ${({ $selected }) => ($selected ? MAZE_COLOR.BLACK : MAZE_COLOR.WHITE)};
-
-  ${MEDIA_QUERY.mobile} {
-    font-size: ${({ $fontSize }) => 8 + $fontSize}px;
-    line-height: 23px;
-  }
 `
 
 const TextDiv = styled.div`
