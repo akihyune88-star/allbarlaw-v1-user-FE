@@ -2,18 +2,14 @@
 import styled from 'styled-components'
 import { useSnapshot } from 'valtio'
 import map from 'lodash/map'
-import { TiMinus } from 'react-icons/ti'
-import { TiPlus } from 'react-icons/ti'
 
 //* internal
 import { VALTIO } from '../../../constants/valtio'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
-import { useMediaQuery } from '../../../hooks'
 
 const FontSizeSetting = () => {
   //* 폰트 기본은 16px
   const { fontSize } = useSnapshot(VALTIO.DETAIL_CASE)
-  const { isMobile } = useMediaQuery()
 
   const handleChangeFontSize = size => {
     if (size < 0 || size > 4) return
@@ -25,24 +21,12 @@ const FontSizeSetting = () => {
     <ContainerDiv>
       <TitleDiv>글자 크기</TitleDiv>
       <div style={{ display: 'flex' }}>
-        <TiMinus
-          style={{ cursor: fontSize === 0 ? 'not-allowed' : 'pointer' }}
-          size={isMobile ? 22 : 25}
-          color={MAZE_COLOR.RED}
-          onClick={() => handleChangeFontSize(fontSize - 1)}
-        />
         {map(fontSizes, (size, index) => (
           <OptionWrapDiv key={index} onClick={() => handleChangeFontSize(size.value)}>
             <CircleDiv $selected={fontSize === size.value} $isLast={index === 4} />
             <TextDiv>{size.LabelDiv}</TextDiv>
           </OptionWrapDiv>
         ))}
-        <TiPlus
-          style={{ cursor: fontSize === 4 ? 'not-allowed' : 'pointer' }}
-          size={isMobile ? 22 : 25}
-          color={MAZE_COLOR.MAIN_GREEN}
-          onClick={() => handleChangeFontSize(fontSize + 1)}
-        />
       </div>
     </ContainerDiv>
   )
@@ -63,7 +47,7 @@ const ContainerDiv = styled.div`
   flex-direction: column;
   align-items: flex-start;
   border-radius: 20px;
-  background-color: rgba(255, 255, 255, 0.65);
+  background-color: rgba(255, 255, 255, 0.8);
   padding: 10px 20px;
   gap: 10px;
 
@@ -83,10 +67,15 @@ const TitleDiv = styled.div`
 
 const OptionWrapDiv = styled.div`
   display: flex;
+  width: 60px;
+  flex: 1;
   flex-direction: column;
   align-items: center;
-  margin: 0 11px;
   cursor: pointer;
+
+  ${MEDIA_QUERY.mobile} {
+    width: 50px;
+  }
 `
 
 const CircleDiv = styled.div`
@@ -116,8 +105,8 @@ const CircleDiv = styled.div`
     transform: translateY(-50%);
 
     ${MEDIA_QUERY.mobile} {
-      right: -33px;
-      width: 33px;
+      right: -40px;
+      width: 40px;
     }
   }
 
