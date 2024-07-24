@@ -105,8 +105,8 @@ const CircleDiv = styled.div`
     transform: translateY(-50%);
 
     ${MEDIA_QUERY.mobile} {
-      right: -33px;
-      width: 33px;
+      right: -40px;
+      width: 40px;
     }
   }
 
