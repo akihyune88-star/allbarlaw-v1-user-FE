@@ -1,6 +1,6 @@
 //* react core
 import { useNavigate } from 'react-router-dom'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -16,6 +16,7 @@ import { searchApi } from '../../api'
 const MobileSearchInput = () => {
   const { searchValue } = useSnapshot(VALTIO.SEARCH_VALUE)
   const [inputValue, setInputValue] = useState(searchValue)
+  const inputRef = useRef(null)
 
   const navigate = useNavigate()
 
@@ -54,7 +55,7 @@ const MobileSearchInput = () => {
     if (inputValue.trim() !== '') {
       VALTIO.INPUT_FOCUS.isInputFocused = false
       searchApi(inputValue)
-      event.target.blur()
+      inputRef.current.blur()
     }
   }
 
@@ -73,6 +74,7 @@ const MobileSearchInput = () => {
           onChange={e => handleChangeSearchValue(e.target.value)}
           placeholder='어떤 어려움을 겪고 계신가요?'
           onFocus={handleFocus}
+          ref={inputRef}
         />
         {!!inputValue?.length && <CloseCircleIcon style={{ cursor: 'pointer' }} onClick={handleClose} />}
       </InputWrapperForm>
