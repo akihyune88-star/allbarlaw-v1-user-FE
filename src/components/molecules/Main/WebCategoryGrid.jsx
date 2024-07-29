@@ -67,5 +67,5 @@ const GridContainerDiv = styled.div`
 
 const SubCategoryContainer = styled.div`
   grid-column: 1 / -1;
-  grid-row: ${({ $index }) => Math.floor($index / 7) + 2};
+  grid-row: ${({ $index }) => Math.floor($index / 6) + 2};
 `
