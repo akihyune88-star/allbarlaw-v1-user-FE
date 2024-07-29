@@ -23,6 +23,7 @@ const CategoryTable = ({ onClose, contentref }) => {
       !!id ? getRecommendedVideoApi(id) : getRecommendedVideoApi()
     }
     onClose()
+    window.scrollTo(0, 0)
   }
 
   return (

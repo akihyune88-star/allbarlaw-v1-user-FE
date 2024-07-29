@@ -30,6 +30,7 @@ const AccordionMenu = () => {
       navigate(ROUTES.CASE_VIDEO, { replace: true })
       getRecommendedVideoApi()
     }
+    window.scrollTo(0, 0)
   }
 
   return (

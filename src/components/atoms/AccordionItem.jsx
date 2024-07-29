@@ -20,6 +20,7 @@ const AccordionItem = ({ title, content = [], categoryId, isActive = false, onCl
       navigate(ROUTES.CASE_VIDEO, { replace: true })
       getRecommendedVideoApi(subcategoryId)
     }
+    window.scrollTo(0, 0)
   }
 
   return (
