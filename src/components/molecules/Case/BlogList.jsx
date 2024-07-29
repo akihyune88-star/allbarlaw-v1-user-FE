@@ -1,8 +1,5 @@
-//* external
 import { css, styled } from 'styled-components'
 import { useLocation } from 'react-router-dom'
-
-//* internal
 import BlogCard from '../BlogCard'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import {
@@ -25,10 +22,9 @@ const BlogList = () => {
   const { isMobile } = useMediaQuery()
 
   const isAllCategoryContent = categoryName === '전체'
-  const listLength = pathname === ROUTES.CASE_LIST ? blogCases.length : videoCases.length
-  const otherBlogCasesLength = totalCaseCount - listLength
-
   const isBlog = pathname === ROUTES.CASE_LIST
+  const listLength = isBlog ? blogCases.length : videoCases.length
+  const otherBlogCasesLength = totalCaseCount - listLength
 
   const clickOtherButtonHandler = () => {
     if (isBlog) {
@@ -46,42 +42,55 @@ const BlogList = () => {
     }
   }
 
+  const renderContent = () => {
+    if (isBlog) {
+      return blogCases.length ? (
+        blogCases.map(item => (
+          <Fragment key={item.id}>
+            <BlogCard
+              categoryName={item.categoryName}
+              subcategoryName={item.subcategoryName}
+              thumbnail={item.thumbnail}
+              likesCount={item.likesCount}
+              isLiked={item.isLiked}
+              title={item.title}
+              aiContent={item.aiContent}
+              id={item.id}
+              originalContentLength={item.originalContentLength}
+              clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.CASE_LIST)}
+            />
+            {!isMobile && <SparatorDiv />}
+          </Fragment>
+        ))
+      ) : (
+        <NoCasesDiv>해당 분류에 등록된 사례가 없습니다.</NoCasesDiv>
+      )
+    } else {
+      return videoCases.length ? (
+        videoCases.map(item => (
+          <div key={item.id} style={{ width: isMobile ? '100%' : 260 }}>
+            <VideoCard
+              categoryName={item.categoryName}
+              subcategoryName={item.subcategoryName}
+              thumbnail={item.thumbnail}
+              likesCount={item.likesCount}
+              isLiked={item.isLiked}
+              title={item.title}
+              id={item.id}
+              clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.CASE_VIDEO)}
+            />
+            {isMobile && <SparatorDiv style={{ width: '100%' }} />}
+          </div>
+        ))
+      ) : (
+        <NoCasesDiv>해당 분류에 등록된 사례가 없습니다.</NoCasesDiv>
+      )
+    }
+  }
+
   return (
     <ContainerDiv $isBlog={isBlog}>
-      {isBlog
-        ? blogCases.map(item => (
-            <Fragment key={item.id}>
-              <BlogCard
-                categoryName={item.categoryName}
-                subcategoryName={item.subcategoryName}
-                thumbnail={item.thumbnail}
-                likesCount={item.likesCount}
-                isLiked={item.isLiked}
-                title={item.title}
-                aiContent={item.aiContent}
-                id={item.id}
-                originalContentLength={item.originalContentLength}
-                clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.CASE_LIST)}
-              />
-              {!isMobile && <SparatorDiv />}
-            </Fragment>
-          ))
-        : videoCases.map(item => (
-            <div key={item.id} style={{ width: isMobile ? '100%' : 260 }}>
-              <VideoCard
-                key={item.id}
-                categoryName={item.categoryName}
-                subcategoryName={item.subcategoryName}
-                thumbnail={item.thumbnail}
-                likesCount={item.likesCount}
-                isLiked={item.isLiked}
-                title={item.title}
-                id={item.id}
-                clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.CASE_VIDEO)}
-              />
-              {isMobile && <SparatorDiv style={{ width: '100%' }} />}
-            </div>
-          ))}
+      {renderContent()}
       {otherBlogCasesLength > 0 && (
         <ButtonWrapDiv>
           <OtherButton onClick={clickOtherButtonHandler}>
@@ -119,6 +128,14 @@ const ContainerDiv = styled.div`
             margin: 20px 0;
           }
         `}
+`
+
+const NoCasesDiv = styled.div`
+  ${MAZE_FONT.BODY_SM_16B};
+
+  ${MEDIA_QUERY.mobile} {
+    ${MAZE_FONT.CAPTION_LG_14B};
+  }
 `
 
 const ButtonWrapDiv = styled.div`
@@ -166,4 +183,5 @@ const SparatorDiv = styled.div`
   background-color: ${MAZE_COLOR.GREY100};
   margin: 0 auto;
 `
+
 export default BlogList
