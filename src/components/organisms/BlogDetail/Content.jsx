@@ -10,6 +10,7 @@ import { LawyerInfo } from '../../molecules/Case'
 import { useLocation } from 'react-router-dom'
 import { Sympathy } from '../../atoms'
 import { useMediaQuery } from '../../../hooks'
+import { set } from 'lodash'
 
 const Content = () => {
   const [toggleFontSetting, setToggleFontSetting] = useState(false)
@@ -34,6 +35,11 @@ const Content = () => {
 
   const iconWidth = isMobile ? '42' : '48'
   const iconHeight = isMobile ? '34' : '40'
+
+  const handleOutsideClick = () => {
+    setToggleFontSetting(false)
+    setToggleShare(false)
+  }
 
   const toggleLike = async () => {
     const { isSuccess, isLiked } = await setBlogLike(id)
@@ -70,42 +76,62 @@ const Content = () => {
   }, [title])
 
   return (
-    <ContainerDiv>
-      <ContentHeaderWrapperDiv>
-        {isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />}
-        <IconWrapperDiv>
-          <FontSetting
-            width={iconWidth}
-            height={iconHeight}
-            onClick={() => setToggleFontSetting(prev => !prev)}
-            style={{ cursor: 'pointer' }}
+    <>
+      <BackgroundDiv onClick={handleOutsideClick} $isClicked={toggleFontSetting || toggleShare} />
+      <ContainerDiv>
+        <ContentHeaderWrapperDiv>
+          {isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />}
+          <IconWrapperDiv>
+            <FontSetting
+              width={iconWidth}
+              height={iconHeight}
+              onClick={e => {
+                e.stopPropagation()
+                setToggleFontSetting(prev => !prev)
+              }}
+              style={{ cursor: 'pointer' }}
+            />
+            <Share
+              width={iconWidth}
+              height={iconHeight}
+              onClick={e => {
+                e.stopPropagation()
+                setToggleShare(prev => !prev)
+              }}
+              style={{ cursor: 'pointer' }}
+            />
+          </IconWrapperDiv>
+          {toggleFontSetting && <FontSizeSetting />}
+        </ContentHeaderWrapperDiv>
+        <DescTextP $fontSize={fontSize}>{aiContent}</DescTextP>
+        <FooterDiv>
+          {/* <HashTag tags={tags} /> */}
+          <SympathyWrapperDiv>
+            {!isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />}
+            <Button onClick={openBlogLink}>블로그 바로가기</Button>
+          </SympathyWrapperDiv>
+          <LawyerInfo
+            lawfirmName={lawfirmName}
+            lawyerContact={lawyerContact}
+            lawyerEmail={lawyerEmail}
+            lawyerName={lawyerName}
           />
-          <Share
-            width={iconWidth}
-            height={iconHeight}
-            onClick={() => setToggleShare(prev => !prev)}
-            style={{ cursor: 'pointer' }}
-          />
-        </IconWrapperDiv>
-        {toggleFontSetting && <FontSizeSetting />}
-      </ContentHeaderWrapperDiv>
-      <DescTextP $fontSize={fontSize}>{aiContent}</DescTextP>
-      <FooterDiv>
-        {/* <HashTag tags={tags} /> */}
-        <SympathyWrapperDiv>
-          {!isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />}
-          <Button onClick={openBlogLink}>블로그 바로가기</Button>
-        </SympathyWrapperDiv>
-        <LawyerInfo
-          lawfirmName={lawfirmName}
-          lawyerContact={lawyerContact}
-          lawyerEmail={lawyerEmail}
-          lawyerName={lawyerName}
-        />
-      </FooterDiv>
-    </ContainerDiv>
+        </FooterDiv>
+      </ContainerDiv>
+    </>
   )
 }
+
+const BackgroundDiv = styled.div`
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  z-index: 50;
+
+  display: ${({ $isClicked }) => ($isClicked ? 'block' : 'none')};
+`
 
 const ContainerDiv = styled.div`
   max-width: 1200px;

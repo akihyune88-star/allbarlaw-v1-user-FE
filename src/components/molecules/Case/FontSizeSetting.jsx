@@ -54,6 +54,7 @@ const ContainerDiv = styled.div`
   border: 1px solid ${MAZE_COLOR.GREY100};
   padding: 20px 16px;
   box-shadow: 2px 4px 9px 0px #0000002e;
+  z-index: 50;
 
   ${MEDIA_QUERY.mobile} {
     top: 58px;
