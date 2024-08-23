@@ -12,7 +12,6 @@ import { VALTIO } from '../../constants/valtio'
 import { ChevronRightIcon } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
 import { setHistory } from '../../Helpers'
-import { FontSizeSetting } from '../molecules/Case'
 
 const DetailPageInfo = () => {
   const { categoryName, subcategoryName, title, thumbnail } = useSnapshot(VALTIO.DETAIL_CASE)
@@ -29,16 +28,11 @@ const DetailPageInfo = () => {
   return (
     <ContainerDiv $imageUrl={thumbnail}>
       <TextWrapDiv>
-        <CategoryAndSettingWrapDiv>
-          <CategoryTextDiv>
-            {categoryName}
-            <ChevronRightIcon style={{ width: 25, height: isMobile ? 7 : 10 }} />
-            {subcategoryName}
-          </CategoryTextDiv>
-          <FontSizeSettingWrapper>
-            <FontSizeSetting />
-          </FontSizeSettingWrapper>
-        </CategoryAndSettingWrapDiv>
+        <CategoryTextDiv>
+          {categoryName}
+          <ChevronRightIcon style={{ width: 25, height: isMobile ? 7 : 10 }} />
+          {subcategoryName}
+        </CategoryTextDiv>
         <TitleTextP>{title}</TitleTextP>
       </TextWrapDiv>
     </ContainerDiv>
@@ -65,28 +59,6 @@ const TextWrapDiv = styled.div`
   }
 `
 
-const CategoryAndSettingWrapDiv = styled.div`
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  ${MEDIA_QUERY.mobile} {
-    flex-direction: column;
-    gap: 5px;
-    justify-content: center;
-    align-items: flex-start;
-  }
-`
-
-const FontSizeSettingWrapper = styled.div`
-  ${MEDIA_QUERY.mobile} {
-    width: 100%;
-    display: flex;
-    justify-content: flex-end;
-  }
-`
-
 const CategoryTextDiv = styled.div`
   ${MAZE_FONT.BODY_SM_16B}
   color: ${MAZE_COLOR.WHITE};
@@ -105,17 +77,6 @@ const TitleTextP = styled.p`
 
   ${MEDIA_QUERY.mobile} {
     font-size: 24px;
-    padding-top: 20px;
-  }
-`
-
-const DateTextP = styled.p`
-  ${MAZE_FONT.CAPTION_LG_14M}
-  color: ${MAZE_COLOR.WHITE};
-  padding-top: 24px;
-
-  ${MEDIA_QUERY.mobile} {
-    font-size: 12px;
     padding-top: 20px;
   }
 `
