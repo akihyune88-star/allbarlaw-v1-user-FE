@@ -7,29 +7,41 @@ import map from 'lodash/map'
 import { VALTIO } from '../../../constants/valtio'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 
-const FontSizeSetting = () => {
+const FontSizeSetting = ({ toggle, setToggle }) => {
   //* 폰트 기본은 16px
   const { fontSize } = useSnapshot(VALTIO.DETAIL_CASE)
+
+  const handleOutsideClick = e => {
+    e.stopPropagation()
+    setToggle({ ...toggle, fontSetting: false })
+  }
 
   const handleChangeFontSize = size => {
     if (size < 0 || size > 4) return
     VALTIO.DETAIL_CASE.fontSize = size
     localStorage.setItem('fontSize', size)
+    setToggle({
+      fontSetting: false,
+      share: false,
+    })
   }
 
   return (
-    <ContainerDiv>
-      {map(fontSizes, (size, index) => (
-        <OptionWrapDiv key={index} onClick={() => handleChangeFontSize(size.value)} $value={size.value}>
-          <CircleDiv $selected={fontSize === size.value} $isLast={index === 4}>
-            <LabelDiv $selected={fontSize === size.value} $fontSize={size.value}>
-              가
-            </LabelDiv>
-          </CircleDiv>
-          <TextDiv>{size.LabelDiv}</TextDiv>
-        </OptionWrapDiv>
-      ))}
-    </ContainerDiv>
+    <>
+      <BackgroundDiv onClick={handleOutsideClick} $isClicked={toggle.fontSetting} />
+      <ContainerDiv>
+        {map(fontSizes, (size, index) => (
+          <OptionWrapDiv key={index} onClick={() => handleChangeFontSize(size.value)} $value={size.value}>
+            <CircleDiv $selected={fontSize === size.value} $isLast={index === 4}>
+              <LabelDiv $selected={fontSize === size.value} $fontSize={size.value}>
+                가
+              </LabelDiv>
+            </CircleDiv>
+            <TextDiv>{size.LabelDiv}</TextDiv>
+          </OptionWrapDiv>
+        ))}
+      </ContainerDiv>
+    </>
   )
 }
 
@@ -42,6 +54,17 @@ const fontSizes = [
   { LabelDiv: '아주크게', value: 3 },
   { LabelDiv: '최대크게', value: 4 },
 ]
+
+const BackgroundDiv = styled.div`
+  position: fixed;
+  width: 100vw;
+  height: 100vh;
+  left: 0;
+  top: 0;
+  z-index: 40;
+
+  display: ${({ $isClicked }) => ($isClicked ? 'block' : 'none')};
+`
 
 const ContainerDiv = styled.div`
   position: absolute;

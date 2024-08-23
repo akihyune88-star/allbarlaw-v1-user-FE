@@ -6,5 +6,6 @@ import HashTag from './HashTag'
 import AiLoadingModal from './AiLoadingModal'
 import LawyerInfo from './LawyerInfo'
 import FontSizeSetting from './FontSizeSetting'
+import ShareBox from './ShareBox'
 
-export { ListTitle, Top3List, BlogList, CaseTitle, HashTag, AiLoadingModal, LawyerInfo, FontSizeSetting }
+export { ListTitle, Top3List, BlogList, CaseTitle, HashTag, AiLoadingModal, LawyerInfo, FontSizeSetting, ShareBox }
