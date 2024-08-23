@@ -1,16 +1,20 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
 import { css, styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
-import { WhiteHeartIcon } from '../../../assets/icons'
+import { FontSetting, Share, WhiteHeartIcon } from '../../../assets/icons'
 import { setBlogLike } from '../../../api'
-import { HashTag } from '../../molecules/Case'
+import { FontSizeSetting, HashTag } from '../../molecules/Case'
 import { LawyerInfo } from '../../molecules/Case'
 import { useLocation } from 'react-router-dom'
 import { Sympathy } from '../../atoms'
+import { useMediaQuery } from '../../../hooks'
 
 const Content = () => {
+  const [toggleFontSetting, setToggleFontSetting] = useState(false)
+  const [toggleShare, setToggleShare] = useState(false)
+
   const {
     lawfirmName,
     lawyerContact,
@@ -23,8 +27,13 @@ const Content = () => {
     tags,
     title,
     fontSize,
+    source,
   } = useSnapshot(VALTIO.DETAIL_CASE)
   const { pathname } = useLocation()
+  const { isMobile } = useMediaQuery()
+
+  const iconWidth = isMobile ? '42' : '48'
+  const iconHeight = isMobile ? '34' : '40'
 
   const toggleLike = async () => {
     const { isSuccess, isLiked } = await setBlogLike(id)
@@ -50,6 +59,10 @@ const Content = () => {
     }
   }
 
+  const openBlogLink = () => {
+    window.open(source, '_blank')
+  }
+
   useEffect(() => {
     const history = { pathname, title, type: 'blog' }
 
@@ -58,11 +71,30 @@ const Content = () => {
 
   return (
     <ContainerDiv>
+      <ContentHeaderWrapperDiv>
+        {isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />}
+        <IconWrapperDiv>
+          <FontSetting
+            width={iconWidth}
+            height={iconHeight}
+            onClick={() => setToggleFontSetting(prev => !prev)}
+            style={{ cursor: 'pointer' }}
+          />
+          <Share
+            width={iconWidth}
+            height={iconHeight}
+            onClick={() => setToggleShare(prev => !prev)}
+            style={{ cursor: 'pointer' }}
+          />
+        </IconWrapperDiv>
+        {toggleFontSetting && <FontSizeSetting />}
+      </ContentHeaderWrapperDiv>
       <DescTextP $fontSize={fontSize}>{aiContent}</DescTextP>
       <FooterDiv>
-        <HashTag tags={tags} />
+        {/* <HashTag tags={tags} /> */}
         <SympathyWrapperDiv>
-          <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />
+          {!isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />}
+          <Button onClick={openBlogLink}>블로그 바로가기</Button>
         </SympathyWrapperDiv>
         <LawyerInfo
           lawfirmName={lawfirmName}
@@ -80,33 +112,79 @@ const ContainerDiv = styled.div`
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  min-height: 55vh;
+  /* justify-content: space-between; */
+  /* min-height: 55vh; */
+`
+
+const ContentHeaderWrapperDiv = styled.div`
+  position: relative;
+  padding: 25px 0px 15px;
+
+  ${MEDIA_QUERY.mobile} {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 26px 10px;
+  }
+`
+
+const IconWrapperDiv = styled.div`
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
 `
 
 const DescTextP = styled.p`
   font-family: 'Pretandard';
-  font-size: ${({ $fontSize }) => 14 + $fontSize}px;
-  padding: 40px 0;
+  font-size: ${({ $fontSize }) => 15 + $fontSize}px;
   line-height: 200%;
   white-space: pre-wrap;
+  margin-bottom: 30px;
 
   ${MEDIA_QUERY.mobile} {
     font-size: ${({ $fontSize }) => 12 + $fontSize}px;
-    padding: 24px;
-  }
-`
-
-const SympathyWrapperDiv = styled.div`
-  ${MEDIA_QUERY.mobile} {
-    padding: 0 24px;
+    padding: 0px 24px;
+    margin-bottom: 24px;
   }
 `
 
 const FooterDiv = styled.div`
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 30px;
+
+  ${MEDIA_QUERY.mobile} {
+    gap: 0px;
+  }
+`
+
+const SympathyWrapperDiv = styled.div`
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+`
+
+const Button = styled.button`
+  ${MAZE_FONT.BODY_SM_16M}
+  background-color: ${MAZE_COLOR.MAIN_GREEN};
+  color: ${MAZE_COLOR.WHITE};
+  border-radius: 25px;
+  height: 40px;
+  padding: 0 16px;
+
+  ${MEDIA_QUERY.mobile} {
+    height: 70px;
+    font-size: 18px;
+    font-weight: 700;
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    padding: 0;
+    border-radius: 0px;
+  }
 `
 
 export default Content

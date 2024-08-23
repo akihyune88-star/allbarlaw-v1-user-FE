@@ -3,8 +3,8 @@ import SearchIconSmall from './SearchIconSmall.svg?react'
 import AllBarLawIcon from './AllbarlawIcon.svg?react'
 import SearchGrayIcon from './SearchGrayIcon.svg?react'
 import MenuIcon from './MenuIcon.svg?react'
-import HeartFillIconSmall from './HeartFillIconSmall.svg?react'
-import HeartIconSmall from './HeartIconSmall.svg?react'
+import HeartFill from './HeartFill.svg?react'
+import Heart from './Heart.svg?react'
 import ChevronRightIcon from './ChevronRightIcon.svg?react'
 import ChevronRightIconSvg from './ChevronRightIcon.svg'
 import CloseIcon from './CloseIcon.svg?react'
@@ -22,6 +22,8 @@ import YoutubeIcon from './YoutubeIcon.svg?react'
 import CheckCircleIcon from './CheckCircle.svg?react'
 import CheckIcon from './Check.svg?react'
 import Minimize from './minimize.svg?react'
+import FontSetting from './FontSetting.svg?react'
+import Share from './Share.svg?react'
 
 export {
   AllBarLawLogoMid,
@@ -29,8 +31,8 @@ export {
   AllBarLawIcon,
   SearchGrayIcon,
   MenuIcon,
-  HeartFillIconSmall,
-  HeartIconSmall,
+  HeartFill,
+  Heart,
   ChevronRightIcon,
   CloseIcon,
   CloseCircleIcon,
@@ -48,4 +50,6 @@ export {
   CheckCircleIcon,
   CheckIcon,
   Minimize,
+  FontSetting,
+  Share,
 }

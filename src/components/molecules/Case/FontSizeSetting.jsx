@@ -19,15 +19,16 @@ const FontSizeSetting = () => {
 
   return (
     <ContainerDiv>
-      <TitleDiv>글자 크기</TitleDiv>
-      <div style={{ display: 'flex' }}>
-        {map(fontSizes, (size, index) => (
-          <OptionWrapDiv key={index} onClick={() => handleChangeFontSize(size.value)}>
-            <CircleDiv $selected={fontSize === size.value} $isLast={index === 4} />
-            <TextDiv>{size.LabelDiv}</TextDiv>
-          </OptionWrapDiv>
-        ))}
-      </div>
+      {map(fontSizes, (size, index) => (
+        <OptionWrapDiv key={index} onClick={() => handleChangeFontSize(size.value)} $value={size.value}>
+          <CircleDiv $selected={fontSize === size.value} $isLast={index === 4}>
+            <LabelDiv $selected={fontSize === size.value} $fontSize={size.value}>
+              가
+            </LabelDiv>
+          </CircleDiv>
+          <TextDiv>{size.LabelDiv}</TextDiv>
+        </OptionWrapDiv>
+      ))}
     </ContainerDiv>
   )
 }
@@ -35,81 +36,61 @@ const FontSizeSetting = () => {
 export default FontSizeSetting
 
 const fontSizes = [
-  { LabelDiv: '가장작게', value: 0 },
-  { LabelDiv: '작게', value: 1 },
-  { LabelDiv: '보통', value: 2 },
-  { LabelDiv: '크게', value: 3 },
-  { LabelDiv: '아주크게', value: 4 },
+  { LabelDiv: '작게', value: 0 },
+  { LabelDiv: '보통', value: 1 },
+  { LabelDiv: '크게', value: 2 },
+  { LabelDiv: '아주크게', value: 3 },
+  { LabelDiv: '최대크게', value: 4 },
 ]
 
 const ContainerDiv = styled.div`
+  position: absolute;
+  top: 80px;
+  right: 0;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  border-radius: 20px;
-  background-color: rgba(255, 255, 255, 0.8);
-  padding: 10px 20px;
-  gap: 10px;
+  align-items: center;
+  border-radius: 15px;
+  background-color: #f5f5f5;
+  border: 1px solid ${MAZE_COLOR.GREY100};
+  padding: 20px 16px;
+  box-shadow: 2px 4px 9px 0px #0000002e;
 
   ${MEDIA_QUERY.mobile} {
-    padding: 8px 17px;
-  }
-`
-
-const TitleDiv = styled.div`
-  ${MAZE_FONT.BODY_SM_16B}
-  color: ${MAZE_COLOR.BLACK};
-
-  ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.CAPTION_SM_12B}
+    top: 58px;
+    right: 20px;
   }
 `
 
 const OptionWrapDiv = styled.div`
   display: flex;
-  width: 60px;
-  flex: 1;
   flex-direction: column;
   align-items: center;
   cursor: pointer;
-
-  ${MEDIA_QUERY.mobile} {
-    width: 50px;
-  }
+  margin-right: ${({ $value = 0 }) => ($value < 3 ? '17px' : $value < 4 ? '24px' : '0px')};
 `
 
 const CircleDiv = styled.div`
-  width: 16px;
-  height: 16px;
+  position: relative;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: ${({ $selected }) => ($selected ? MAZE_COLOR.GREY500 : MAZE_COLOR.WHITE)};
+  background-color: ${({ $selected }) => ($selected ? MAZE_COLOR.MAIN_GREEN : MAZE_COLOR.WHITE)};
   transition: background-color 0.3s;
-  position: relative;
-
-  ${MEDIA_QUERY.mobile} {
-    width: 14px;
-    height: 14px;
-  }
+  border: 1px solid #e8e8e8;
+  box-shadow: ${({ $selected }) => $selected && '0px 0px 4px 0px #08AC0480'};
 
   &:not(:last-child)::after {
     content: '';
     position: absolute;
     top: 50%;
-    right: -45px;
-    width: 45px;
-    height: 0;
-    border-top: 2px solid rgba(255, 255, 255, 0.6);
-    transform: translateY(-50%);
-
-    ${MEDIA_QUERY.mobile} {
-      right: -40px;
-      width: 40px;
-    }
+    right: -50px;
+    width: 50px;
+    height: 4px;
+    background: #d9d9d9;
   }
-
   ${({ $isLast }) =>
     $isLast &&
     `
@@ -119,15 +100,28 @@ const CircleDiv = styled.div`
   `}
 `
 
+const LabelDiv = styled.div`
+  font-family: 'Pretandard';
+  font-size: ${({ $fontSize }) => 14 + $fontSize * 2}px;
+  font-weight: 700;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  line-height: 23px;
+  color: ${({ $selected }) => ($selected ? MAZE_COLOR.WHITE : MAZE_COLOR.GREY300)};
+  transition: color 0.3s;
+`
+
 const TextDiv = styled.div`
-  ${MAZE_FONT.CAPTION_LG_14M}
-  margin-top: 5px;
+  ${MAZE_FONT.BODY_SM_16M}
+  margin-top: 8px;
   color: ${MAZE_COLOR.BLACK};
 
   ${MEDIA_QUERY.mobile} {
     font-family: 'Pretandard';
-    font-size: 10px;
-    margin-top: 3px;
+    font-size: 12px;
     white-space: pre-wrap;
   }
 `
