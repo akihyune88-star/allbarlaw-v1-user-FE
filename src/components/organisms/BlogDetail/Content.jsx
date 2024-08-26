@@ -159,7 +159,7 @@ const DescTextP = styled.p`
   margin-bottom: 30px;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: ${({ $fontSize }) => 12 + $fontSize}px;
+    font-size: ${({ $fontSize }) => 11 + $fontSize}px;
     padding: 0px 24px;
     margin-bottom: 24px;
   }
