@@ -7,7 +7,7 @@ const DetailFooter = () => {
     <ContainerDiv>
       <ContentDiv>
         <DescriptionTextP>
-          AI기술을 이용하여 핵심내용만 요약한 법률 정보입니다.{'\n'}
+          올바로 AI Running을 이용하여 해당 블로그 내용을 요약한 정보입니다.{'\n'}
           정확한 정보는 해당 블로그 방문을 통해 사례를 확인하시기 바랍니다.
         </DescriptionTextP>
       </ContentDiv>
