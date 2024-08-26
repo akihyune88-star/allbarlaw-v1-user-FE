@@ -9,7 +9,7 @@ import { FontSizeSetting, ShareBox } from '../../molecules/Case'
 import { LawyerInfo } from '../../molecules/Case'
 import { useLocation } from 'react-router-dom'
 import { useMediaQuery } from '../../../hooks'
-import BlogSympathy from './BlogSympathy'
+import { Sympathy } from '../../atoms'
 
 const Content = () => {
   const [toggle, setToggle] = useState({ fontSetting: false, share: false })
@@ -87,7 +87,7 @@ const Content = () => {
   return (
     <ContainerDiv>
       <ContentHeaderWrapperDiv>
-        {isMobile && <BlogSympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />}
+        {isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='large' />}
         <IconWrapperDiv>
           <FontSetting
             width={iconWidth}
@@ -109,7 +109,7 @@ const Content = () => {
       <FooterDiv>
         {/* <HashTag tags={tags} /> */}
         <SympathyWrapperDiv>
-          {!isMobile && <BlogSympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />}
+          {!isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='large' />}
           <Button onClick={openBlogLink}>블로그 바로가기</Button>
         </SympathyWrapperDiv>
         <LawyerInfo

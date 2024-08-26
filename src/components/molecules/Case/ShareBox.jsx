@@ -103,8 +103,13 @@ const SourceTextDiv = styled.div`
   border-radius: 10px;
   width: 205px;
   box-sizing: border-box;
-  overflow: hidden;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
   text-overflow: ellipsis;
+  word-break: break-word;
+  display: flex;
+  align-items: center;
 `
 
 const Button = styled.button`
