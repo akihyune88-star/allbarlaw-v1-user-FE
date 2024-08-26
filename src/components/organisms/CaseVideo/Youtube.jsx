@@ -81,7 +81,7 @@ const Youtube = () => {
           />
         </VideoWrapDiv>
         <TitleP>{title}</TitleP>
-        <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} />
+        <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='large' />
       </VideoInfoWrapDiv>
 
       <HashTag tags={tags} />

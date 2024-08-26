@@ -1,71 +1,54 @@
-import { css, styled } from 'styled-components'
+import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
+import { Heart, HeartFill } from '../../assets/icons'
+import { useMediaQuery } from '../../hooks'
 
-const Sympathy = ({ likesCount, isLiked, style, clickLikeFn }) => {
+//* type: small(메인페이지, 블로그/영상 리스트 페이지), large(상세 페이지)
+const Sympathy = ({ likesCount, isLiked, style, clickLikeFn, type = 'small' }) => {
+  const { isMobile } = useMediaQuery()
+
+  const iconSize = isMobile ? '18' : '24'
+
   const clickLikeHandler = e => {
     e.stopPropagation()
     clickLikeFn()
   }
+
   return (
-    <ContainerDiv style={style} onClick={clickLikeHandler}>
-      <TextSpan $isLiked={isLiked}>공감</TextSpan>
-      <CountText>{likesCount}</CountText>
+    <ContainerDiv style={style} onClick={clickLikeHandler} $type={type}>
+      {isLiked ? <HeartFill width={iconSize} height={iconSize} /> : <Heart width={iconSize} height={iconSize} />}
+      <CountText>공감 {likesCount}</CountText>
     </ContainerDiv>
   )
 }
 
 const ContainerDiv = styled.div`
   display: flex;
+  justify-content: center;
+  align-items: center;
   white-space: nowrap;
   cursor: pointer;
   border: 1px solid ${MAZE_COLOR.MAIN_GREEN};
-  border-radius: 16px;
+  border-radius: 25px;
   box-sizing: content-box;
-  height: 28px;
+  height: ${({ $type }) => ($type === 'small' ? '30px' : '40px')};
   width: fit-content;
+  gap: 2px;
+  padding: 0 12px;
 
   ${MEDIA_QUERY.mobile} {
-    height: 20px;
-  }
-`
-
-const TextSpan = styled.span`
-  ${MAZE_FONT.BODY_SM_16B};
-  position: relative;
-  top: -1px;
-  padding: 2px 8px;
-  border-radius: 14px;
-  height: 30px;
-
-  ${({ $isLiked }) =>
-    $isLiked
-      ? css`
-          border: 1px solid ${MAZE_COLOR.MAIN_GREEN};
-          background-color: ${MAZE_COLOR.MAIN_GREEN};
-          color: ${MAZE_COLOR.WHITE};
-        `
-      : css`
-          background-color: rgba(8, 172, 4, 0.08);
-          border: 1px solid ${MAZE_COLOR.MAIN_GREEN};
-          border-left: 0;
-          color: ${MAZE_COLOR.BLACK};
-        `}
-  border-left: 0;
-
-  ${MEDIA_QUERY.mobile} {
-    font-size: 12px;
-    height: 22px;
+    height: ${({ $type }) => ($type === 'small' ? '22px' : '34px')};
   }
 `
 
 const CountText = styled.span`
   ${MAZE_FONT.BODY_SM_16M};
-  padding: 3px 8px 2px 4px;
   color: ${MAZE_COLOR.MAIN_GREEN};
+  display: flex;
+  align-items: center;
 
   ${MEDIA_QUERY.mobile} {
     font-size: 12px;
-    height: 22px;
   }
 `
 
