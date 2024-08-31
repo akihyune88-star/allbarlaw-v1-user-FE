@@ -82,6 +82,19 @@ const Content = () => {
     const history = { pathname, title, type: 'blog' }
 
     window.opener?.postMessage({ history }, window.location.origin)
+
+    const handleScroll = () => {
+      setToggle({
+        fontSetting: false,
+        share: false,
+      })
+    }
+
+    window.addEventListener('scroll', handleScroll)
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
   }, [title])
 
   return (
@@ -93,13 +106,13 @@ const Content = () => {
             width={iconWidth}
             height={iconHeight}
             onClick={toggleFontBox}
-            style={{ cursor: 'pointer', zIndex: '60' }}
+            style={{ cursor: 'pointer', zIndex: toggle.share ? '10' : '0' }}
           />
           <Share
             width={iconWidth}
             height={iconHeight}
             onClick={toggleShareBox}
-            style={{ cursor: 'pointer', zIndex: '60' }}
+            style={{ cursor: 'pointer', zIndex: toggle.fontSetting ? '10' : '0' }}
           />
         </IconWrapperDiv>
         {toggle.fontSetting && <FontSizeSetting toggle={toggle} setToggle={setToggle} />}
