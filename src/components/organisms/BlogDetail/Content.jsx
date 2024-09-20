@@ -5,7 +5,7 @@ import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { FontSetting, Share } from '../../../assets/icons'
 import { setBlogLike } from '../../../api'
-import { FontSizeSetting, ShareBox } from '../../molecules/Case'
+import { FontSizeSetting, HashTag, ShareBox } from '../../molecules/Case'
 import { LawyerInfo } from '../../molecules/Case'
 import { useLocation } from 'react-router-dom'
 import { useMediaQuery } from '../../../hooks'
@@ -120,7 +120,7 @@ const Content = () => {
       </ContentHeaderWrapperDiv>
       <DescTextP $fontSize={fontSize}>{aiContent}</DescTextP>
       <FooterDiv>
-        {/* <HashTag tags={tags} /> */}
+        <HashTag tags={tags} />
         <SympathyWrapperDiv>
           {!isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='large' />}
           <Button onClick={openBlogLink}>블로그 바로가기</Button>
