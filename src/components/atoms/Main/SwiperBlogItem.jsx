@@ -61,12 +61,7 @@ const SwiperBlogItem = ({
         <TitleP>{title}</TitleP>
       </TitleWrapperDiv>
       <ContentWrapperDiv>
-        <Sympathy
-          clickLikeFn={clickLikeFn}
-          isLiked={isLiked}
-          likesCount={likesCount}
-          style={{ border: `1px solid ${MAZE_COLOR.MAIN_GREEN}` }}
-        />
+        <Sympathy clickLikeFn={clickLikeFn} isLiked={isLiked} likesCount={likesCount} type='content' />
         <ContentDiv>{aiContent}</ContentDiv>
       </ContentWrapperDiv>
     </ContainerDiv>

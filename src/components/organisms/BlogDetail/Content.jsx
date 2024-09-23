@@ -122,7 +122,7 @@ const Content = () => {
       <FooterDiv>
         <HashTag tags={tags} />
         <SympathyWrapperDiv>
-          {!isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='large' />}
+          {!isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='content' />}
           <Button onClick={openBlogLink}>블로그 바로가기</Button>
         </SympathyWrapperDiv>
         <LawyerInfo

@@ -3,8 +3,7 @@ import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { Heart, HeartFill } from '../../assets/icons'
 import { useMediaQuery } from '../../hooks'
 
-//* type: small(메인페이지, 블로그/영상 리스트 페이지), large(상세 페이지)
-const Sympathy = ({ likesCount, isLiked, style, clickLikeFn, type = 'small' }) => {
+const Sympathy = ({ likesCount, isLiked, style, clickLikeFn, type = 'list' }) => {
   const { isMobile } = useMediaQuery()
 
   const iconSize = isMobile ? '18' : '24'
@@ -31,13 +30,14 @@ const ContainerDiv = styled.div`
   border-radius: 25px;
   box-sizing: content-box;
   background: #ffffffd9;
-  height: ${({ $type }) => ($type === 'small' ? '30px' : '40px')};
+  border: ${({ $type }) => ($type === 'content' ? `1px solid ${MAZE_COLOR.MAIN_GREEN}` : 'none')};
+  height: 30px;
   width: fit-content;
   gap: 2px;
   padding: 3px 12px;
 
   ${MEDIA_QUERY.mobile} {
-    height: ${({ $type }) => ($type === 'small' ? '22px' : '34px')};
+    height: 22px;
   }
 `
 
