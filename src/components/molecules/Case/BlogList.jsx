@@ -59,7 +59,7 @@ const BlogList = () => {
               originalContentLength={item.originalContentLength}
               clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.CASE_LIST)}
             />
-            {!isMobile && <SparatorDiv />}
+            <SparatorDiv />
           </Fragment>
         ))
       ) : (
@@ -104,6 +104,7 @@ const BlogList = () => {
 }
 
 const ContainerDiv = styled.div`
+  padding-top: 20px;
   padding-bottom: 24px;
   display: flex;
   flex-direction: column;
@@ -178,10 +179,14 @@ const ButtonSparatorDiv = styled.div`
 `
 
 const SparatorDiv = styled.div`
-  width: calc(100% - 48px);
+  width: 100%;
   height: 1px;
-  background-color: ${MAZE_COLOR.GREY100};
+  background-color: ${MAZE_COLOR.GREY50};
   margin: 0 auto;
+
+  ${MEDIA_QUERY.mobile} {
+    width: calc(100% - 48px);
+  }
 `
 
 export default BlogList

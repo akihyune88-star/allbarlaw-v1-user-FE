@@ -97,7 +97,7 @@ const InfoWrapperDiv = styled.div`
 
 const TotalCountDiv = styled.div`
   ${MAZE_FONT.CAPTION_LG_14M};
-  color: ${MAZE_COLOR.GREY400};
+  color: #00000080;
 
   ${MEDIA_QUERY.mobile} {
     font-size: 12px;

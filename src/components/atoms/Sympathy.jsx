@@ -28,13 +28,13 @@ const ContainerDiv = styled.div`
   align-items: center;
   white-space: nowrap;
   cursor: pointer;
-  border: 1px solid ${MAZE_COLOR.MAIN_GREEN};
   border-radius: 25px;
   box-sizing: content-box;
+  background: #ffffffd9;
   height: ${({ $type }) => ($type === 'small' ? '30px' : '40px')};
   width: fit-content;
   gap: 2px;
-  padding: 0 12px;
+  padding: 3px 12px;
 
   ${MEDIA_QUERY.mobile} {
     height: ${({ $type }) => ($type === 'small' ? '22px' : '34px')};
