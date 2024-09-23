@@ -113,10 +113,10 @@ const CountAndTitleDiv = styled.div`
     margin: 0 24px;
     border-bottom: 1px solid ${MAZE_COLOR.BLACK};
 
-    /* position: sticky;
+    position: sticky;
     top: 176px;
     z-index: 1;
-    background-color: ${MAZE_COLOR.WHITE}; */
+    background-color: ${MAZE_COLOR.WHITE};
   }
 `
 
