@@ -9,7 +9,6 @@ import { styled } from 'styled-components'
 import { CaseTitle } from '../../molecules/Case'
 import { getVideoDetailApi } from '../../../api'
 import { MEDIA_QUERY } from '../../../constants'
-import RecommandVideo from './RecommandVideo'
 import { Youtube } from './'
 
 const VideoDetail = () => {
@@ -31,7 +30,7 @@ const VideoDetail = () => {
     <ContainerDiv>
       <CaseTitle />
       <Youtube />
-      <RecommandVideo />
+      {/* <RecommandVideo /> */}
     </ContainerDiv>
   )
 }
@@ -40,11 +39,11 @@ const ContainerDiv = styled.div`
   max-width: 980px;
   padding-left: 40px;
   padding-right: 40px;
+  padding-top: 32px;
 
   ${MEDIA_QUERY.mobile} {
     width: 100%;
-    padding-left: 0px;
-    padding-right: 0px;
+    padding: 0px;
   }
 `
 export default VideoDetail

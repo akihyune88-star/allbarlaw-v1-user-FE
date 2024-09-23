@@ -100,7 +100,7 @@ const Content = () => {
   return (
     <ContainerDiv>
       <ContentHeaderWrapperDiv>
-        {isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='large' />}
+        {isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='content' />}
         <IconWrapperDiv>
           <FontSetting
             width={iconWidth}

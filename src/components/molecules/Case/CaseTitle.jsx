@@ -40,6 +40,8 @@ const ContainerDiv = styled.div`
     display: flex;
     justify-content: space-between;
     align-items: center;
+    padding: 8px 24px;
+    border-bottom: 1px solid ${MAZE_COLOR.GREY50};
   }
 `
 
@@ -50,7 +52,7 @@ const TitleWrapDiv = styled.div`
   gap: 8px;
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.BODY_SM_16B}
+    ${MAZE_FONT.CAPTION_SM_12B}
     gap: 5px;
   }
 `

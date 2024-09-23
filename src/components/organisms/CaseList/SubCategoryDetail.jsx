@@ -80,8 +80,8 @@ const StickerDiv = styled.div`
 
   ${MEDIA_QUERY.mobile} {
     top: 113px;
-    padding: 15.5px 24px;
-    border-bottom: 1px solid ${MAZE_COLOR.GREY50};
+    padding: 0px;
+    border: none;
   }
 `
 
@@ -114,7 +114,7 @@ const CountAndTitleDiv = styled.div`
     border-bottom: 1px solid ${MAZE_COLOR.BLACK};
 
     position: sticky;
-    top: 176px;
+    top: 162px;
     z-index: 1;
     background-color: ${MAZE_COLOR.WHITE};
   }

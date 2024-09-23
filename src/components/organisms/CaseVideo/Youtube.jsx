@@ -84,7 +84,7 @@ const Youtube = () => {
         <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='content' />
       </VideoInfoWrapDiv>
 
-      <HashTag tags={tags} />
+      {/* <HashTag tags={tags} /> */}
 
       <LawyerInfo
         lawfirmName={lawfirmName}
@@ -117,7 +117,7 @@ const Youtube = () => {
 }
 
 const VideoInfoWrapDiv = styled.div`
-  padding-bottom: 32px;
+  padding: 32px 0px;
 
   ${MEDIA_QUERY.mobile} {
     padding: 24px;
@@ -132,7 +132,7 @@ const VideoWrapDiv = styled.div`
 const TitleP = styled.p`
   ${MAZE_FONT.TITLE_SM_30B};
   padding-top: 32px;
-  padding-bottom: 8px;
+  padding-bottom: 20px;
 
   ${MEDIA_QUERY.mobile} {
     padding-top: 12px;
@@ -191,8 +191,8 @@ const ChannelImage = styled.img`
 const TextWrapDiv = styled.div`
   width: 100%;
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
+  /* justify-content: space-between; */
+  align-items: center;
   gap: 32px;
 
   ${MEDIA_QUERY.mobile} {
@@ -230,6 +230,7 @@ const ChannelIdDiv = styled.div`
 
   ${MEDIA_QUERY.mobile} {
     gap: 8px;
+    margin-bottom: 0px;
   }
 `
 
