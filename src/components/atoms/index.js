@@ -25,6 +25,7 @@ import DetailLikeBox from './DetailLikeBox'
 import Loading from './Loading'
 import ShadowBorder from './ShadowBorder'
 import Sympathy from './Sympathy'
+import AISwiperBlogItem from './AISwiperBlogItem'
 
 export {
   HeaderMenuItem,
@@ -54,4 +55,5 @@ export {
   Loading,
   ShadowBorder,
   Sympathy,
+  AISwiperBlogItem,
 }

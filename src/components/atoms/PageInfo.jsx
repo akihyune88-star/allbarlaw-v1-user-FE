@@ -27,8 +27,9 @@ const ContainerDiv = styled.div`
   position: relative;
 
   ${MEDIA_QUERY.mobile} {
-    height: ${({ $isOpen }) => ($isOpen ? '424px' : '224px')};
-    padding-top: 110px;
+    height: ${({ $isOpen }) => ($isOpen ? '457px' : '257px')};
+    padding-top: 150px;
+    padding-bottom: 75px;
   }
 `
 const TitleP = styled.p`
@@ -37,7 +38,7 @@ const TitleP = styled.p`
   text-align: center;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 20px;
+    font-size: 18px;
   }
 `
 
@@ -49,7 +50,7 @@ const DescP = styled.p`
   white-space: pre-wrap;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 14px;
+    font-size: 12px;
     margin-top: 8px;
   }
 `

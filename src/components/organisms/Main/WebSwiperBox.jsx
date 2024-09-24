@@ -3,7 +3,7 @@
 //* external
 import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
-import { Navigation } from 'swiper/modules'
+import { Navigation, Pagination } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
@@ -11,15 +11,17 @@ import 'swiper/css/scrollbar'
 
 //* internal
 import { NextIcon, PreviousIcon } from '../../../assets/icons'
-import { ShadowBorder, SwiperBlogItem } from '../../atoms'
+import { AISwiperBlogItem, ShadowBorder, SwiperBlogItem } from '../../atoms'
 import styled from 'styled-components'
 import { VideoCard } from '../../molecules'
 import { useEffect, useState } from 'react'
 import { useMediaQuery } from '../../../hooks'
 import { setBlogLikeHandler, setVideoLikeHandler } from '../../../Helpers'
 import { VALTIO } from '../../../constants/valtio'
+import { MAZE_COLOR } from '../../../constants'
 
-const WebSwiperBox = ({ list, isVideo }) => {
+//* type : main(메인페이지), ai(추천리스트)
+const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
   const [width, setWidth] = useState(window.innerWidth)
   const { isTablet } = useMediaQuery()
 
@@ -37,8 +39,54 @@ const WebSwiperBox = ({ list, isVideo }) => {
     }
   }, [])
 
+  const renderSwiperItem = item => {
+    if (isVideo) {
+      return (
+        <ShadowBorder style={{ width: 320 }}>
+          <VideoCard
+            categoryName={item.categoryName}
+            subcategoryName={item.subcategoryName}
+            thumbnail={item.thumbnail}
+            isLiked={item.isLiked}
+            likesCount={item.likesCount}
+            title={item.title}
+            id={item.id}
+            isPadding
+            clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
+          />
+        </ShadowBorder>
+      )
+    } else {
+      if (type === 'main') {
+        return (
+          <SwiperBlogItem
+            id={item.id}
+            categoryName={item.categoryName}
+            thumbnail={item.thumbnail}
+            isLiked={item.isLiked}
+            likesCount={item.likesCount}
+            title={item.title}
+            aiContent={item.aiContent}
+            originalContentLength={item.originalContentLength}
+            clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
+          />
+        )
+      } else {
+        return (
+          <AISwiperBlogItem
+            id={item.id}
+            thumbnail={item.thumbnail}
+            title={item.title}
+            aiContent={item.aiContent}
+            originalContentLength={item.originalContentLength}
+          />
+        )
+      }
+    }
+  }
+
   return (
-    <ContainerDiv $innerWidth={width}>
+    <ContainerDiv $innerWidth={width} $type={type}>
       {!isTablet && (
         <>
           <div
@@ -58,64 +106,41 @@ const WebSwiperBox = ({ list, isVideo }) => {
         </>
       )}
       <Swiper
-        modules={[Navigation]}
+        modules={type === 'ai' ? [Navigation, Pagination] : [Navigation]}
         spaceBetween={20}
-        slidesPerView={3}
-        slidesPerGroup={1}
-        initialSlide={Math.round(list.length / 2)}
+        slidesPerView={type === 'ai' ? 2 : 3}
         loop={true}
-        loopAdditionalSlides={3}
+        slidesPerGroup={1}
+        initialSlide={type === 'ai' ? 1 : Math.round(list.length / 2)}
+        loopAdditionalSlides={type === 'ai' ? 2 : 3}
         pagination={{ clickable: true }}
         navigation={{
           nextEl: isVideo ? '.image-swiper-button-next-video' : '.image-swiper-button-next',
           prevEl: isVideo ? '.image-swiper-button-prev-video' : '.image-swiper-button-prev',
         }}
-        style={{ height: '100%', padding: `5px ${(width - 1000) / 2}px` }}
+        style={{
+          height: '100%',
+          padding: `5px ${(width - 1000) / 2}px`,
+        }}
         onInit={swiper => {
+          const plus = type === 'ai' ? 2 : 3
           swiper.slides.forEach((slide, index) => {
-            const isVisible = index >= swiper.activeIndex && index < swiper.activeIndex + 3
+            const isVisible = index >= swiper.activeIndex && index < swiper.activeIndex + plus
             slide.style.opacity = isVisible ? '1' : '0.5'
             slide.style.pointerEvents = isVisible ? 'auto' : 'none'
           })
         }}
         onSlideChange={swiper => {
+          const plus = type === 'ai' ? 2 : 3
           swiper.slides.forEach((slide, index) => {
-            const isVisible = index >= swiper.activeIndex && index < swiper.activeIndex + 3
+            const isVisible = index >= swiper.activeIndex && index < swiper.activeIndex + plus
             slide.style.opacity = isVisible ? '1' : '0.5'
             slide.style.pointerEvents = isVisible ? 'auto' : 'none'
           })
         }}
       >
         {extendedList.map((item, idx) => (
-          <SwiperSlide key={idx}>
-            {isVideo ? (
-              <ShadowBorder style={{ width: 320 }}>
-                <VideoCard
-                  categoryName={item.categoryName}
-                  subcategoryName={item.subcategoryName}
-                  thumbnail={item.thumbnail}
-                  isLiked={item.isLiked}
-                  likesCount={item.likesCount}
-                  title={item.title}
-                  id={item.id}
-                  isPadding
-                  clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
-                />
-              </ShadowBorder>
-            ) : (
-              <SwiperBlogItem
-                id={item.id}
-                categoryName={item.categoryName}
-                thumbnail={item.thumbnail}
-                isLiked={item.isLiked}
-                likesCount={item.likesCount}
-                title={item.title}
-                aiContent={item.aiContent}
-                originalContentLength={item.originalContentLength}
-                clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
-              />
-            )}
-          </SwiperSlide>
+          <SwiperSlide key={idx}>{renderSwiperItem(item)}</SwiperSlide>
         ))}
       </Swiper>
     </ContainerDiv>
@@ -130,6 +155,7 @@ const ContainerDiv = styled.div`
   .swiper {
     width: 100%;
     height: 100%;
+    z-index: 0;
   }
 
   .swiper-slide {
@@ -148,7 +174,7 @@ const ContainerDiv = styled.div`
   .swiper-button,
   .swiper-button-video {
     position: absolute;
-    top: 45%;
+    top: ${({ $type }) => ($type === 'ai' ? '30%' : '45%')};
     z-index: 10;
     cursor: pointer;
   }
@@ -175,5 +201,26 @@ const ContainerDiv = styled.div`
   .swiper-button-video-disabled {
     opacity: 0.5;
     pointer-events: none;
+  }
+
+  .swiper-pagination-bullet {
+    background-color: transparent;
+    border: 1px solid #ffffffcc;
+    width: 10px;
+    height: 10px;
+    margin: 0 10px;
+  }
+
+  .swiper-pagination-bullet-active {
+    background-color: ${MAZE_COLOR.WHITE};
+  }
+
+  .swiper-pagination {
+    position: relative;
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    z-index: 10;
   }
 `

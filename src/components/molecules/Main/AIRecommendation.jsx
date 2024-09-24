@@ -2,8 +2,19 @@ import React, { useState } from 'react'
 import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { ChevronExpand } from '../../../assets/icons'
+import { useMediaQuery } from '../../../hooks'
+import { MobileSwiperBox, WebSwiperBox } from '../../organisms'
+import { useSnapshot } from 'valtio'
+import { VALTIO } from '../../../constants/valtio'
 
 const AIRecommendation = ({ type = 'blog', onOpenChange, isOpen }) => {
+  const { isMobile } = useMediaQuery()
+
+  //* TODO: api 적용 시 수정 필
+  const { legalCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
+
+  const iconSize = isMobile ? 20 : 30
+
   const toggleOpen = () => {
     onOpenChange(prev => !prev)
   }
@@ -13,20 +24,29 @@ const AIRecommendation = ({ type = 'blog', onOpenChange, isOpen }) => {
       {isOpen ? (
         <SlideUpContainerDiv $isOpen={isOpen}>
           <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
-            <div>AI 추천 글 닫기</div>
+            <div>AI 추천 닫기</div>
             <ChevronExpand
+              width={iconSize}
+              height={iconSize}
               style={{
                 transition: 'transform 0.3s ease',
                 transform: 'rotate(180deg)',
               }}
             />
           </ToggleDiv>
-          <RecommendationTitle>AI 추천 글</RecommendationTitle>
+          <SeparatorDiv />
+          <TitleP>{`AI 추천${type === 'blog' ? '글' : '영상'}`}</TitleP>
+          <DescP>{`찾고있는 변호사의 ${type === 'blog' ? '글' : '영상'}을 AI가 분석하여 추천하는 ${
+            type === 'blog' ? '글' : '영상'
+          }입니다`}</DescP>
+          {isMobile ? <MobileSwiperBox type='ai' list={legalCases} /> : <WebSwiperBox type='ai' list={legalCases} />}
         </SlideUpContainerDiv>
       ) : (
         <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
-          <div>AI 추천으로 맞춤형 스토리를 살펴보세요!</div>
+          <div>{isMobile ? 'AI 추천 열기' : 'AI 추천으로 맞춤형 스토리를 살펴보세요!'}</div>
           <ChevronExpand
+            width={iconSize}
+            height={iconSize}
             style={{
               transition: 'transform 0.3s ease',
               transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
@@ -47,7 +67,7 @@ const ToggleDiv = styled.div`
   position: ${({ $isOpen }) => ($isOpen ? 'block' : 'absolute')};
   left: 0;
   bottom: 0;
-  padding: 12px 0px;
+  padding: 12px 0;
   color: ${MAZE_COLOR.WHITE};
   background: ${({ $isOpen }) => ($isOpen ? 'transparent' : 'linear-gradient(0deg, #86E983 -57.74%, #15BDC8 193.45%)')};
   cursor: pointer;
@@ -55,6 +75,24 @@ const ToggleDiv = styled.div`
   border-top-left-radius: 32px;
   gap: 10px;
   transition: bottom 0.5s ease;
+
+  ${MEDIA_QUERY.mobile} {
+    font-size: 12px;
+    padding: 8px 0;
+    border-top-right-radius: 18px;
+    border-top-left-radius: 18px;
+    gap: 5px;
+  }
+`
+
+const SeparatorDiv = styled.div`
+  margin: 0 45px 14px 44px;
+  height: 1px;
+  background: ${MAZE_COLOR.WHITE};
+
+  ${MEDIA_QUERY.mobile} {
+    margin: 0 20px 10px;
+  }
 `
 
 const SlideUpContainerDiv = styled.div`
@@ -70,15 +108,39 @@ const SlideUpContainerDiv = styled.div`
   border-top-right-radius: 32px;
   border-top-left-radius: 32px;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
-`
-
-const RecommendationTitle = styled.div`
-  ${MAZE_FONT.HEADING_LG_24B};
-  text-align: center;
-  margin-bottom: 20px;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 20px;
+    padding-bottom: 20px;
+    border-top-right-radius: 18px;
+    border-top-left-radius: 18px;
+  }
+`
+
+const TitleP = styled.p`
+  font-family: 'Pretendard-Bold';
+  font-size: 28px;
+  text-align: center;
+  color: ${MAZE_COLOR.WHITE};
+  margin-bottom: 5px;
+  line-height: 40px;
+
+  ${MEDIA_QUERY.mobile} {
+    ${MAZE_FONT.CAPTION_LG_14B}
+    color: ${MAZE_COLOR.WHITE};
+    margin-bottom: 2px;
+  }
+`
+
+const DescP = styled.p`
+  ${MAZE_FONT.HEADING_SM_20M}
+  text-align: center;
+  color: ${MAZE_COLOR.WHITE};
+  margin-bottom: 25px;
+
+  ${MEDIA_QUERY.mobile} {
+    ${MAZE_FONT.CAPTION_LG_14M}
+    color: ${MAZE_COLOR.WHITE};
+    margin-bottom: 15px;
   }
 `
 
