@@ -1,6 +1,6 @@
 //* external
 import { styled } from 'styled-components'
-import { useSnapshot } from 'valtio'
+import { useLocation, useParams } from 'react-router-dom'
 
 //* internal
 import { useMediaQuery } from '../hooks'
@@ -9,8 +9,8 @@ import { PageInfo } from '../components/atoms'
 import { CaseVideoInfo } from '../assets/images'
 import { MEDIA_QUERY } from '../constants'
 import { VideoDetail } from '../components/organisms/CaseVideo'
-import { useParams } from 'react-router-dom'
 import { SubCategoryDetail } from '../components/organisms/CaseList'
+import { AICaseTag } from '../components/molecules'
 
 const CaseVideo = () => {
   const { isMobile } = useMediaQuery()
@@ -28,6 +28,7 @@ const CaseVideo = () => {
       />
       {isMobile || <AccordionMenu />}
       {videoId ? <VideoDetail /> : <SubCategoryDetail />}
+      {/* {videoId && <AICaseTag type='content' />} */}
     </ContainerDiv>
   )
 }

@@ -8,6 +8,7 @@ import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { DetailPageInfo } from '../components/atoms'
 import { getBlogDetailApi } from '../api'
 import { AiGradient, Content, DetailFooter } from '../components/organisms/BlogDetail'
+import { AICaseTag, AIRecommendation } from '../components/molecules'
 
 const BlogDetail = () => {
   const { id: caseId } = useParams()
@@ -30,6 +31,7 @@ const BlogDetail = () => {
       <DetailPageInfo />
       <Content />
       <DetailFooter />
+      <AICaseTag type='content' />
     </div>
   )
 }

@@ -15,7 +15,7 @@ const PageInfo = ({ imageUrl, titleText, descText, style }) => {
   }, [pathname])
 
   return (
-    <ContainerDiv $imageUrl={imageUrl} style={style} $isOpen={isOpen} $isBlog={isBlog} $isList={isList}>
+    <ContainerDiv $imageUrl={imageUrl} style={style} $isOpen={isOpen} $isBlog={isBlog}>
       <TitleP>{titleText}</TitleP>
       <DescP>{descText}</DescP>
       {isList && <AIRecommendation onOpenChange={setIsOpen} isOpen={isOpen} />}
@@ -25,7 +25,7 @@ const PageInfo = ({ imageUrl, titleText, descText, style }) => {
 
 const ContainerDiv = styled.div`
   width: 100%;
-  height: ${({ $isOpen }) => ($isOpen ? '604px' : '404px')};
+  height: ${({ $isOpen, $isBlog }) => ($isOpen ? ($isBlog ? '550px' : '600px') : '404px')};
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -35,9 +35,8 @@ const ContainerDiv = styled.div`
   position: relative;
 
   ${MEDIA_QUERY.mobile} {
-    height: ${({ $isOpen, $isBlog }) => ($isOpen ? ($isBlog ? '520px' : '650px') : '257px')};
+    height: ${({ $isOpen, $isBlog }) => ($isOpen ? ($isBlog ? '520px' : '660px') : '257px')};
     padding-top: 200px;
-    padding-bottom: 75px;
   }
 `
 const TitleP = styled.p`
