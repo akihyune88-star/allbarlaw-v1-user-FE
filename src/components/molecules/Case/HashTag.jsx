@@ -20,7 +20,7 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
   const { isMobile } = useMediaQuery()
 
   const stringTagList = tags.map(tag => `#${tag}`).join('')
-  const tagList = type === 'ai' ? stringTagList.slice(0, 60).split('#') : stringTagList.slice(0, 100).split('#')
+  const tagList = type === 'ai' ? stringTagList.slice(0, 55).split('#') : stringTagList.slice(0, 100).split('#')
   const newTagList = tagList.slice(1, tagList.length - 1)
 
   let scrolling
@@ -66,7 +66,7 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
       {!_.isEmpty(tags) && (
         <>
           <TitleP>{type === 'ai' ? 'AI추천 태그' : '키워드'}</TitleP>
-          <TagWrapDiv>
+          <TagWrapDiv $type={type}>
             {(isSlice ? newTagList : tags).map((item, idx) => (
               <TagP key={idx} onClick={() => clickTag(item)}>
                 #{item}
@@ -109,13 +109,14 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
 
 const ContainerDiv = styled.div`
   display: flex;
-  align-items: center;
-  width: ${({ $type }) => ($type === 'ai' ? '1088px' : '700px')};
-  padding: 10px 12.5px 10px 30px;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: ${({ $type }) => ($type === 'ai' ? '1088px' : '100%')};
+  padding: 10px 25px 10px 30px;
   border-radius: 12px;
-  background: ${({ $type }) => ($type === 'ai' ? MAZE_COLOR.WHITE : MAZE_COLOR.GREY100)};
-  box-shadow: ${({ $isSlice }) =>
-    $isSlice ? 'none' : '0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12)'};
+  background: ${({ $type }) => ($type === 'ai' ? MAZE_COLOR.WHITE : MAZE_COLOR.GREY50)};
+  box-shadow: ${({ $isSlice, $type }) =>
+    !$isSlice && $type === 'ai' && '0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12)'};
 
   ${MEDIA_QUERY.mobile} {
     width: 314px;
@@ -126,18 +127,26 @@ const ContainerDiv = styled.div`
 `
 
 const TitleP = styled.p`
-  ${MAZE_FONT.BODY_LG_18B};
-  margin-right: 30px;
+  font-family: 'Pretendard';
+  font-weight: 700;
+  font-size: ${({ $type }) => ($type === 'ai' ? '18px' : '16px')};
+  line-height: ${({ $type }) => ($type === 'ai' ? '25.2px' : '22.4px')};
+  color: #464646;
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.CAPTION_LG_14B}
     margin-right: 0;
-    margin-bottom: 2px;
+    margin-bottom: ${({ $type }) => ($type === 'ai' ? '2px' : '10px')};
   }
 `
 
 const TagWrapDiv = styled.div`
-  width: 828px;
+  width: ${({ $type }) => ($type === 'ai' ? '828px' : 'calc(100% - 65px)')};
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
   display: flex;
   flex-wrap: wrap;
   transition: all 0.5s linear;
@@ -146,9 +155,9 @@ const TagWrapDiv = styled.div`
   ${MEDIA_QUERY.mobile} {
     width: 100%;
     font-size: 12px;
-    flex-wrap: nowrap;
-    overflow-x: scroll;
-    white-space: nowrap;
+    flex-wrap: ${({ $type }) => ($type === 'ai' ? 'nowrap' : 'wrap')};
+    overflow-x: ${({ $type }) => $type === 'ai' && 'scroll'};
+    white-space: ${({ $type }) => $type === 'ai' && 'nowrap'};
     border-radius: 0px;
   }
 
@@ -180,7 +189,7 @@ const TagP = styled.p`
 const MoreWrapDiv = styled.div`
   display: flex;
   align-items: center;
-  margin-left: ${({ $isSlice }) => ($isSlice ? '21px' : '50px')};
+  margin-left: ${({ $isSlice }) => ($isSlice ? '0px' : '40px')};
   cursor: pointer;
 `
 

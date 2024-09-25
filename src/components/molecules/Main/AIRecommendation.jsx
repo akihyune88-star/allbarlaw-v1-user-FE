@@ -157,7 +157,7 @@ const DescP = styled.p`
   margin-bottom: 25px;
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.CAPTION_LG_14M}
+    ${MAZE_FONT.CAPTION_SM_12M}
     color: ${MAZE_COLOR.WHITE};
     margin-bottom: 15px;
   }

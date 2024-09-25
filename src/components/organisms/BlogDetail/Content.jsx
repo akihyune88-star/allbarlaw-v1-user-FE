@@ -145,6 +145,7 @@ const Content = () => {
           {!isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='content' />}
           <Button onClick={openBlogLink}>블로그 바로가기</Button>
         </SympathyWrapperDiv>
+        <HashTag tags={tags} type='content' style={{ marginBottom: isMobile && '24px' }} />
         <LawyerInfo
           lawfirmName={lawfirmName}
           lawyerContact={lawyerContact}
@@ -258,6 +259,7 @@ const FooterDiv = styled.div`
   gap: 30px;
 
   ${MEDIA_QUERY.mobile} {
+    align-items: center;
     gap: 0px;
   }
 `
