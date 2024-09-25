@@ -20,7 +20,7 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
   const { isMobile } = useMediaQuery()
 
   const stringTagList = tags.map(tag => `#${tag}`).join('')
-  const tagList = type === 'ai' ? stringTagList.slice(0, 55).split('#') : stringTagList.slice(0, 100).split('#')
+  const tagList = type === 'ai' ? stringTagList.slice(0, 60).split('#') : stringTagList.slice(0, 100).split('#')
   const newTagList = tagList.slice(1, tagList.length - 1)
 
   let scrolling
