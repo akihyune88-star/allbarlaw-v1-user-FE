@@ -39,6 +39,52 @@ const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
     }
   }, [])
 
+  const renderSwiperItem = item => {
+    const isMainType = type === 'main'
+
+    if (isVideo) {
+      return isMainType ? (
+        <ShadowBorder style={{ width: 320 }}>
+          <VideoCard
+            categoryName={item.categoryName}
+            subcategoryName={item.subcategoryName}
+            thumbnail={item.thumbnail}
+            isLiked={item.isLiked}
+            likesCount={item.likesCount}
+            title={item.title}
+            id={item.id}
+            isPadding
+            clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
+          />
+        </ShadowBorder>
+      ) : (
+        <AISwiperVideoItem title={item.title} thumbnail={item.thumbnail} id={item.id} />
+      )
+    } else {
+      return isMainType ? (
+        <SwiperBlogItem
+          id={item.id}
+          categoryName={item.categoryName}
+          thumbnail={item.thumbnail}
+          isLiked={item.isLiked}
+          likesCount={item.likesCount}
+          title={item.title}
+          aiContent={item.aiContent}
+          originalContentLength={item.originalContentLength}
+          clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
+        />
+      ) : (
+        <AISwiperBlogItem
+          id={item.id}
+          thumbnail={item.thumbnail}
+          title={item.title}
+          aiContent={item.aiContent}
+          originalContentLength={item.originalContentLength}
+        />
+      )
+    }
+  }
+
   return (
     <ContainerDiv $innerWidth={width} $type={type}>
       {!isTablet && (
@@ -101,52 +147,6 @@ const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
   )
 }
 export default WebSwiperBox
-
-const renderSwiperItem = item => {
-  const isMainType = type === 'main'
-
-  if (isVideo) {
-    return isMainType ? (
-      <ShadowBorder style={{ width: 320 }}>
-        <VideoCard
-          categoryName={item.categoryName}
-          subcategoryName={item.subcategoryName}
-          thumbnail={item.thumbnail}
-          isLiked={item.isLiked}
-          likesCount={item.likesCount}
-          title={item.title}
-          id={item.id}
-          isPadding
-          clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
-        />
-      </ShadowBorder>
-    ) : (
-      <AISwiperVideoItem title={item.title} thumbnail={item.thumbnail} id={item.id} />
-    )
-  } else {
-    return isMainType ? (
-      <SwiperBlogItem
-        id={item.id}
-        categoryName={item.categoryName}
-        thumbnail={item.thumbnail}
-        isLiked={item.isLiked}
-        likesCount={item.likesCount}
-        title={item.title}
-        aiContent={item.aiContent}
-        originalContentLength={item.originalContentLength}
-        clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
-      />
-    ) : (
-      <AISwiperBlogItem
-        id={item.id}
-        thumbnail={item.thumbnail}
-        title={item.title}
-        aiContent={item.aiContent}
-        originalContentLength={item.originalContentLength}
-      />
-    )
-  }
-}
 
 const ContainerDiv = styled.div`
   margin-top: '40px';

@@ -119,7 +119,7 @@ const ContainerDiv = styled.div`
     !$isSlice && $type === 'ai' && '0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12)'};
 
   ${MEDIA_QUERY.mobile} {
-    width: 314px;
+    width: ${({ $type }) => ($type === 'ai' ? '312px' : '100%')};
     flex-direction: column;
     align-items: flex-start;
     padding: 10px 15px;

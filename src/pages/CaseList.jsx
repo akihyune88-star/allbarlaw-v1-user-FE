@@ -22,7 +22,6 @@ const CaseList = () => {
         style={{
           gridColumn: '1 / 3',
         }}
-        type='blogList'
       />
       {!isMobile && <AccordionMenu />}
       <SubCategoryDetail />

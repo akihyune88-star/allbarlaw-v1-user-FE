@@ -83,9 +83,9 @@ const Youtube = () => {
         <TitleP>{title}</TitleP>
         <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='content' />
       </VideoInfoWrapDiv>
-
-      {/* <HashTag tags={tags} /> */}
-
+      <div style={{ margin: isMobile ? '24px' : '0px 0px 32px' }}>
+        <HashTag tags={tags} type='content' />
+      </div>
       <LawyerInfo
         lawfirmName={lawfirmName}
         lawyerContact={lawyerContact}
@@ -140,27 +140,6 @@ const TitleP = styled.p`
   }
 `
 
-const FlexDiv = styled.div`
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-`
-
-const YoutubeIconWrapDiv = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 0;
-
-  p {
-    ${MAZE_FONT.BODY_SM_16M};
-
-    ${MEDIA_QUERY.mobile} {
-      font-size: 12px;
-    }
-  }
-`
-
 const ChannelInfoWrapDiv = styled.div`
   display: flex;
   align-items: center;
@@ -191,7 +170,6 @@ const ChannelImage = styled.img`
 const TextWrapDiv = styled.div`
   width: 100%;
   display: flex;
-  /* justify-content: space-between; */
   align-items: center;
   gap: 32px;
 
@@ -232,42 +210,6 @@ const ChannelIdDiv = styled.div`
     gap: 8px;
     margin-bottom: 0px;
   }
-`
-
-const ChannelButton = styled.button`
-  ${MAZE_FONT.CAPTION_LG_14M};
-  color: ${MAZE_COLOR.WHITE};
-  padding: 8px 20px;
-  background-color: ${MAZE_COLOR.MAIN_GREEN};
-  border-radius: 100px;
-  white-space: nowrap;
-`
-
-const Button1 = styled.button`
-  padding: 8px 12px;
-  border-radius: 4px;
-  border: ${({ $isLiked }) => ($isLiked ? `1px solid ${MAZE_COLOR.MAIN_GREEN}` : `1px solid ${MAZE_COLOR.GREY100}`)};
-  align-self: flex-start;
-`
-
-const Button2 = styled.button`
-  padding: 8px 20px;
-  border-radius: 100px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-
-  ${({ $isLiked }) =>
-    $isLiked
-      ? css`
-          background-color: ${MAZE_COLOR.MAIN_GREEN};
-          border: 1px solid ${MAZE_COLOR.MAIN_GREEN};
-          color: ${MAZE_COLOR.WHITE};
-        `
-      : css`
-          border: 1px solid ${MAZE_COLOR.GREY100};
-        `};
-  align-self: flex-start;
 `
 
 export default Youtube

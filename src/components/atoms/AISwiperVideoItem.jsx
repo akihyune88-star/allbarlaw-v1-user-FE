@@ -7,12 +7,9 @@ import { useNavigate } from 'react-router-dom'
 
 //* internal
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
-import { useMediaQuery } from '../../hooks'
 
 const AISwiperVideoItem = ({ thumbnail, title, id, channelName, channelThumbnail, channelSource }) => {
   const navigate = useNavigate()
-
-  const isMobile = useMediaQuery()
 
   const clickCardHandler = () => {
     navigate(`${ROUTES.CASE_VIDEO}/${id}`)

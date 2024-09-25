@@ -145,7 +145,9 @@ const Content = () => {
           {!isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='content' />}
           <Button onClick={openBlogLink}>블로그 바로가기</Button>
         </SympathyWrapperDiv>
-        <HashTag tags={tags} type='content' style={{ marginBottom: isMobile && '24px' }} />
+        <div style={{ margin: isMobile && '24px' }}>
+          <HashTag tags={tags} type='content' />
+        </div>
         <LawyerInfo
           lawfirmName={lawfirmName}
           lawyerContact={lawyerContact}
