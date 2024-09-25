@@ -25,7 +25,7 @@ const CaseVideo = () => {
         style={{
           gridColumn: '1 / 3',
         }}
-        type='video'
+        type='videoList'
       />
       {isMobile || <AccordionMenu />}
       {videoId ? <VideoDetail /> : <SubCategoryDetail />}

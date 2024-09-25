@@ -2,24 +2,26 @@ import React, { useEffect, useState } from 'react'
 import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { ChevronExpand } from '../../../assets/icons'
-import { useMediaQuery } from '../../../hooks'
+import { useMediaQuery, useParamValtio } from '../../../hooks'
 import { MobileSwiperBox, WebSwiperBox } from '../../organisms'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
 import { HashTag } from '../Case'
 
-const AIRecommendation = ({ type = 'blog', onOpenChange, isOpen }) => {
+//* type : blogList(변호사의 글), videoList(변호사의 영상), blogCase(변호사의 사례), videoCase(변호사의 영상 사례)
+const AIRecommendation = ({ type = 'blogList', onOpenChange, isOpen }) => {
   const [width, setWidth] = useState(window.innerWidth)
   const { isMobile } = useMediaQuery()
 
   //* TODO: api 적용 시 수정 필, 영상/블로그 나눠서 가져오기
-  const { legalCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
-  const { tags } = useSnapshot(VALTIO.CASE_LIST)
+  const { legalCases, videoCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
+  const { tags } = useParamValtio()
 
   const iconSize = isMobile ? 20 : 30
   const hashTagStyle = !isMobile
     ? { position: 'absolute', top: '375px', left: `${(width - 1088) / 2}px`, zIndex: '30' }
     : { margin: `12px ${(width - 314) / 2}px 0px` }
+  const isVideo = type === 'videoList' || type === 'videoCase'
 
   const toggleOpen = () => {
     onOpenChange(prev => !prev)
@@ -41,23 +43,31 @@ const AIRecommendation = ({ type = 'blog', onOpenChange, isOpen }) => {
     <>
       {isOpen ? (
         <SlideUpContainerDiv $isOpen={isOpen}>
-          <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
-            <div>AI 추천 닫기</div>
-            <ChevronExpand
-              width={iconSize}
-              height={iconSize}
-              style={{
-                transition: 'transform 0.3s ease',
-                transform: 'rotate(180deg)',
-              }}
-            />
-          </ToggleDiv>
-          <SeparatorDiv />
-          <TitleP>{`AI 추천${type === 'blog' ? '글' : '영상'}`}</TitleP>
-          <DescP>{`찾고있는 변호사의 ${type === 'blog' ? '글' : '영상'}을 AI가 분석하여 추천하는 ${
-            type === 'blog' ? '글' : '영상'
+          {(type === 'blogList' || type === 'videoList') && (
+            <>
+              <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
+                <div>AI 추천 닫기</div>
+                <ChevronExpand
+                  width={iconSize}
+                  height={iconSize}
+                  style={{
+                    transition: 'transform 0.3s ease',
+                    transform: 'rotate(180deg)',
+                  }}
+                />
+              </ToggleDiv>
+              <SeparatorDiv />
+            </>
+          )}
+          <TitleP>{`AI 추천${!isVideo ? '글' : '영상'}`}</TitleP>
+          <DescP>{`찾고있는 변호사의 ${!isVideo ? '글' : '영상'}을 AI가 분석하여 추천하는 ${
+            !isVideo ? '글' : '영상'
           }입니다`}</DescP>
-          {isMobile ? <MobileSwiperBox type='ai' list={legalCases} /> : <WebSwiperBox type='ai' list={legalCases} />}
+          {isMobile ? (
+            <MobileSwiperBox type='ai' list={!isVideo ? legalCases : videoCases} isVideo={isVideo} />
+          ) : (
+            <WebSwiperBox type='ai' list={!isVideo ? legalCases : videoCases} isVideo={isVideo} />
+          )}
           <HashTag tags={tags} style={hashTagStyle} />
         </SlideUpContainerDiv>
       ) : (

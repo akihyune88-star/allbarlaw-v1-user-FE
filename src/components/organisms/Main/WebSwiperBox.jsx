@@ -11,7 +11,7 @@ import 'swiper/css/scrollbar'
 
 //* internal
 import { NextIcon, PreviousIcon } from '../../../assets/icons'
-import { AISwiperBlogItem, ShadowBorder, SwiperBlogItem } from '../../atoms'
+import { AISwiperBlogItem, AISwiperVideoItem, ShadowBorder, SwiperBlogItem } from '../../atoms'
 import styled from 'styled-components'
 import { VideoCard } from '../../molecules'
 import { useEffect, useState } from 'react'
@@ -39,52 +39,6 @@ const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
     }
   }, [])
 
-  const renderSwiperItem = item => {
-    if (isVideo) {
-      return (
-        <ShadowBorder style={{ width: 320 }}>
-          <VideoCard
-            categoryName={item.categoryName}
-            subcategoryName={item.subcategoryName}
-            thumbnail={item.thumbnail}
-            isLiked={item.isLiked}
-            likesCount={item.likesCount}
-            title={item.title}
-            id={item.id}
-            isPadding
-            clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
-          />
-        </ShadowBorder>
-      )
-    } else {
-      if (type === 'main') {
-        return (
-          <SwiperBlogItem
-            id={item.id}
-            categoryName={item.categoryName}
-            thumbnail={item.thumbnail}
-            isLiked={item.isLiked}
-            likesCount={item.likesCount}
-            title={item.title}
-            aiContent={item.aiContent}
-            originalContentLength={item.originalContentLength}
-            clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
-          />
-        )
-      } else {
-        return (
-          <AISwiperBlogItem
-            id={item.id}
-            thumbnail={item.thumbnail}
-            title={item.title}
-            aiContent={item.aiContent}
-            originalContentLength={item.originalContentLength}
-          />
-        )
-      }
-    }
-  }
-
   return (
     <ContainerDiv $innerWidth={width} $type={type}>
       {!isTablet && (
@@ -111,7 +65,7 @@ const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
         slidesPerView={type === 'ai' ? 2 : 3}
         loop={true}
         slidesPerGroup={1}
-        initialSlide={type === 'ai' ? 1 : Math.round(list.length / 2)}
+        initialSlide={Math.round(list.length / 2)}
         loopAdditionalSlides={type === 'ai' ? 2 : 3}
         pagination={{ clickable: true }}
         navigation={{
@@ -147,6 +101,52 @@ const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
   )
 }
 export default WebSwiperBox
+
+const renderSwiperItem = item => {
+  const isMainType = type === 'main'
+
+  if (isVideo) {
+    return isMainType ? (
+      <ShadowBorder style={{ width: 320 }}>
+        <VideoCard
+          categoryName={item.categoryName}
+          subcategoryName={item.subcategoryName}
+          thumbnail={item.thumbnail}
+          isLiked={item.isLiked}
+          likesCount={item.likesCount}
+          title={item.title}
+          id={item.id}
+          isPadding
+          clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
+        />
+      </ShadowBorder>
+    ) : (
+      <AISwiperVideoItem title={item.title} thumbnail={item.thumbnail} id={item.id} />
+    )
+  } else {
+    return isMainType ? (
+      <SwiperBlogItem
+        id={item.id}
+        categoryName={item.categoryName}
+        thumbnail={item.thumbnail}
+        isLiked={item.isLiked}
+        likesCount={item.likesCount}
+        title={item.title}
+        aiContent={item.aiContent}
+        originalContentLength={item.originalContentLength}
+        clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
+      />
+    ) : (
+      <AISwiperBlogItem
+        id={item.id}
+        thumbnail={item.thumbnail}
+        title={item.title}
+        aiContent={item.aiContent}
+        originalContentLength={item.originalContentLength}
+      />
+    )
+  }
+}
 
 const ContainerDiv = styled.div`
   margin-top: '40px';
