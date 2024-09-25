@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { ChevronExpand } from '../../../assets/icons'
@@ -6,18 +6,36 @@ import { useMediaQuery } from '../../../hooks'
 import { MobileSwiperBox, WebSwiperBox } from '../../organisms'
 import { useSnapshot } from 'valtio'
 import { VALTIO } from '../../../constants/valtio'
+import { HashTag } from '../Case'
 
 const AIRecommendation = ({ type = 'blog', onOpenChange, isOpen }) => {
+  const [width, setWidth] = useState(window.innerWidth)
   const { isMobile } = useMediaQuery()
 
-  //* TODO: api 적용 시 수정 필
+  //* TODO: api 적용 시 수정 필, 영상/블로그 나눠서 가져오기
   const { legalCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
+  const { tags } = useSnapshot(VALTIO.CASE_LIST)
 
   const iconSize = isMobile ? 20 : 30
+  const hashTagStyle = !isMobile
+    ? { position: 'absolute', top: '375px', left: `${(width - 1088) / 2}px`, zIndex: '30' }
+    : { margin: `12px ${(width - 314) / 2}px 0px` }
 
   const toggleOpen = () => {
     onOpenChange(prev => !prev)
   }
+
+  const setWidthHandler = () => {
+    setWidth(window.innerWidth)
+  }
+
+  useEffect(() => {
+    window.addEventListener('resize', setWidthHandler)
+
+    return () => {
+      window.removeEventListener('resize', setWidthHandler)
+    }
+  }, [])
 
   return (
     <>
@@ -40,6 +58,7 @@ const AIRecommendation = ({ type = 'blog', onOpenChange, isOpen }) => {
             type === 'blog' ? '글' : '영상'
           }입니다`}</DescP>
           {isMobile ? <MobileSwiperBox type='ai' list={legalCases} /> : <WebSwiperBox type='ai' list={legalCases} />}
+          <HashTag tags={tags} style={hashTagStyle} />
         </SlideUpContainerDiv>
       ) : (
         <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
@@ -104,7 +123,7 @@ const SlideUpContainerDiv = styled.div`
   flex-direction: column;
   background: linear-gradient(0deg, #86e983 -57.74%, #15bdc8 193.45%);
   transition: bottom 0.5s ease;
-  padding-bottom: 30px;
+  padding-bottom: 105px;
   border-top-right-radius: 32px;
   border-top-left-radius: 32px;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);

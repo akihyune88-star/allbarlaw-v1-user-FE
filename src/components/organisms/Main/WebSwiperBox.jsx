@@ -217,7 +217,7 @@ const ContainerDiv = styled.div`
 
   .swiper-pagination {
     position: relative;
-    margin-top: 25px;
+    margin-top: 35px;
     display: flex;
     justify-content: center;
     width: 100%;

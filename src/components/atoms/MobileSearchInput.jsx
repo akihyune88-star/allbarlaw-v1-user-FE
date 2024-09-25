@@ -65,7 +65,7 @@ const MobileSearchInput = () => {
 
   return (
     <ContainerDiv>
-      <ChevronLeftIcon style={{ cursor: 'pointer' }} onClick={handleBack} />
+      <ChevronLeftIcon style={{ cursor: 'pointer', width: '36px', height: '36px' }} onClick={handleBack} />
       <InputWrapperForm onSubmit={handleKeyDown}>
         <SearchGrayIcon />
         <Input

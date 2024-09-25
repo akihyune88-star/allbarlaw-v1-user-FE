@@ -3,14 +3,14 @@ import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
 import { AIRecommendation } from '../molecules'
 
-const PageInfo = ({ imageUrl, titleText, descText, style }) => {
+const PageInfo = ({ imageUrl, titleText, descText, style, type }) => {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
     <ContainerDiv $imageUrl={imageUrl} style={style} $isOpen={isOpen}>
       <TitleP>{titleText}</TitleP>
       <DescP>{descText}</DescP>
-      <AIRecommendation onOpenChange={setIsOpen} isOpen={isOpen} />
+      <AIRecommendation onOpenChange={setIsOpen} isOpen={isOpen} type={type} />
     </ContainerDiv>
   )
 }
@@ -27,8 +27,8 @@ const ContainerDiv = styled.div`
   position: relative;
 
   ${MEDIA_QUERY.mobile} {
-    height: ${({ $isOpen }) => ($isOpen ? '457px' : '257px')};
-    padding-top: 150px;
+    height: ${({ $isOpen }) => ($isOpen ? '530px' : '257px')};
+    padding-top: 200px;
     padding-bottom: 75px;
   }
 `
