@@ -17,26 +17,28 @@ const CaseVideo = () => {
   const { id: videoId } = useParams()
 
   return (
-    <ContainerDiv>
-      <PageInfo
-        imageUrl={CaseVideoInfo}
-        titleText='변호사의 영상'
-        descText={`변호사의 영상을 보고\n내 법률 문제의 해결방법을 찾으세요.`}
-        style={{
-          gridColumn: '1 / 3',
-        }}
-      />
-      {isMobile || <AccordionMenu />}
-      {videoId ? <VideoDetail /> : <SubCategoryDetail />}
-      {/* {videoId && <AICaseTag type='content' />} */}
-    </ContainerDiv>
+    <>
+      <ContainerDiv>
+        <PageInfo
+          imageUrl={CaseVideoInfo}
+          titleText='변호사의 영상'
+          descText={`변호사의 영상을 보고\n내 법률 문제의 해결방법을 찾으세요.`}
+          style={{
+            gridColumn: '1 / 3',
+          }}
+        />
+        {isMobile || <AccordionMenu />}
+        {videoId ? <VideoDetail /> : <SubCategoryDetail />}
+      </ContainerDiv>
+      {videoId && <AICaseTag type='content' />}
+    </>
   )
 }
 
 const ContainerDiv = styled.div`
   display: grid;
   /* grid-template-columns: 1fr 2fr; */
-  grid-template-rows: repeat(2, auto);
+  grid-template-rows: repeat(3, auto);
   margin-bottom: 70px;
 
   ${MEDIA_QUERY.mobile} {

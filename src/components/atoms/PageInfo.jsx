@@ -36,7 +36,7 @@ const ContainerDiv = styled.div`
 
   ${MEDIA_QUERY.mobile} {
     height: ${({ $isOpen, $isBlog }) => ($isOpen ? ($isBlog ? '520px' : '660px') : '257px')};
-    padding-top: 200px;
+    padding-top: 110px;
   }
 `
 const TitleP = styled.p`

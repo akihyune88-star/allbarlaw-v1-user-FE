@@ -30,7 +30,6 @@ const VideoDetail = () => {
     <ContainerDiv>
       <CaseTitle />
       <Youtube />
-      {/* <RecommandVideo /> */}
     </ContainerDiv>
   )
 }

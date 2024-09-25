@@ -8,7 +8,7 @@ import { VALTIO } from '../../../constants/valtio'
 import { HashTag } from '../Case'
 import { useLocation } from 'react-router-dom'
 
-//* type : content(상세 페이지), ai(추천 리스트)
+//* type : content(상세 페이지), main(추천 리스트)
 const AICaseTag = ({ type = 'main' }) => {
   const [width, setWidth] = useState(window.innerWidth)
   const { isMobile } = useMediaQuery()
@@ -16,7 +16,8 @@ const AICaseTag = ({ type = 'main' }) => {
 
   //* TODO: api 적용 시 수정 필, 영상/블로그 나눠서 가져오기
   const { legalCases, videoCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
-  const { tags } = useParamValtio()
+  // const { tags } = useParamValtio()
+  const tags = ['AI', '추천', '변호사', '법률', '영상', '블로그']
 
   const isBlog = pathname === ROUTES.CASE_LIST || pathname === ROUTES.CASE_DETAIL
 
@@ -44,7 +45,7 @@ const AICaseTag = ({ type = 'main' }) => {
         <WebSwiperBox type='ai' list={isBlog ? legalCases : videoCases} isVideo={!isBlog} />
       )}
       <HashTagWrapDiv $width={width} $isBlog={isBlog} $type={type}>
-        <HashTag tags={tags} />
+        <HashTag tags={tags} type='ai' />
       </HashTagWrapDiv>
     </ContainerDiv>
   )
@@ -58,9 +59,10 @@ const ContainerDiv = styled.div`
   background: linear-gradient(0deg, #86e983 -57.74%, #15bdc8 193.45%);
   background: ${({ $type }) =>
     $type === 'main' ? 'transparent' : 'linear-gradient(0deg, #86E983 -57.74%, #15BDC8 193.45%)'};
-  padding: ${({ $type }) => ($type === 'main' ? '14px 0px 30px' : '30px 0px 90px')};
+  padding: 14px 0px 30px;
 
   ${MEDIA_QUERY.mobile} {
+    padding: 10px 0px 20px;
   }
 `
 
