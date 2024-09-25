@@ -16,8 +16,8 @@ const AICaseTag = ({ type = 'main' }) => {
 
   //* TODO: api 적용 시 수정 필, 영상/블로그 나눠서 가져오기
   const { legalCases, videoCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
-  // const { tags } = useParamValtio()
-  const tags = ['AI', '추천', '변호사', '법률', '영상', '블로그']
+  const { tags } = useParamValtio()
+  // const tags = ['AI', '추천', '변호사', '법률', '영상', '블로그']
 
   const isBlog = pathname === ROUTES.CASE_LIST || pathname === ROUTES.CASE_DETAIL
 
@@ -59,9 +59,10 @@ const ContainerDiv = styled.div`
   background: linear-gradient(0deg, #86e983 -57.74%, #15bdc8 193.45%);
   background: ${({ $type }) =>
     $type === 'main' ? 'transparent' : 'linear-gradient(0deg, #86E983 -57.74%, #15BDC8 193.45%)'};
-  padding: 14px 0px 30px;
+  padding: ${({ $type }) => ($type === 'main' ? '14px 0px 10px' : '30px 0px 70px')};
 
   ${MEDIA_QUERY.mobile} {
+    /* padding: ${({ $type }) => ($type === 'main' ? '10px 0px 20px' : '10px 0px 30px')}; */
     padding: 10px 0px 20px;
   }
 `
