@@ -56,7 +56,8 @@ const BlogCard = ({
   return (
     <ContainerDiv onClick={clickModalHandler}>
       <InfoDiv>
-        {lawyerName} 변호사 [{lawfirmName}]
+        {lawyerName && `${lawyerName} 변호사`}
+        {lawfirmName && `  [${lawfirmName}]`}
       </InfoDiv>
       <TitleDiv>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleDiv>
       <ContentDiv $isFirstColumn={!lawyerName && !lawfirmName}>
