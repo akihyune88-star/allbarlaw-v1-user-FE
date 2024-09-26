@@ -29,7 +29,7 @@ const PageInfo = ({ imageUrl, titleText, descText, style }) => {
 
 const ContainerDiv = styled.div`
   width: 100%;
-  height: ${({ $isOpen, $isBlog }) => ($isOpen ? ($isBlog ? '550px' : '600px') : '404px')};
+  height: ${({ $isOpen, $isBlog }) => ($isOpen ? ($isBlog ? '550px' : '580px') : '404px')};
   display: flex;
   flex-direction: column;
   justify-content: center;

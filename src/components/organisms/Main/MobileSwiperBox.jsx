@@ -53,7 +53,15 @@ const MobileSwiperBox = ({ list, isVideo, type = 'main' }) => {
           />
         </ShadowBorder>
       ) : (
-        <AISwiperVideoItem title={item.title} thumbnail={item.thumbnail} id={item.id} />
+        <AISwiperVideoItem
+          title={item.title}
+          thumbnail={item.thumbnail}
+          id={item.id}
+          channelName={item.channelName}
+          channelThumbnail={item.channelThumbnail}
+          lawyerName={item.lawyerName}
+          subscriberCount={item.subscriberCount}
+        />
       )
     } else {
       return isMainType ? (

@@ -9,9 +9,9 @@ import { useLocation } from 'react-router-dom'
 //* type : content(상세 페이지), main(추천 리스트)
 const AICaseTag = ({ type = 'main' }) => {
   const [width, setWidth] = useState(window.innerWidth)
+  const { aiCases, aiTags } = useParamValtio()
   const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
-  const { aiCases, aiTags } = useParamValtio()
 
   const isBlog = pathname === ROUTES.CASE_LIST || pathname.includes(ROUTES.CASE_DETAIL)
 
@@ -91,7 +91,7 @@ const DescP = styled.p`
 
 const HashTagWrapDiv = styled.div`
   position: absolute;
-  top: ${({ $isBlog }) => ($isBlog ? '320px' : '370px')};
+  top: ${({ $isBlog, $type }) => ($isBlog ? ($type === 'main' ? '320px' : '335px') : '370px')};
   left: ${({ $width }) => `${($width - 1088) / 2}px`};
   z-index: 30;
 

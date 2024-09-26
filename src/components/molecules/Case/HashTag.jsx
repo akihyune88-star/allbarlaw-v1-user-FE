@@ -21,7 +21,7 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
 
   const stringTagList = tags.map(tag => `#${tag}`).join('')
   const tagList = stringTagList
-    .slice(0, 55)
+    .slice(0, 50)
     .split('#')
     .filter(tag => tag.length)
   const newTagList = tagList.slice(
@@ -57,7 +57,7 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
   }, [pathname])
 
   useEffect(() => {
-    if (stringTagList.length > 150) {
+    if (stringTagList.length > 55) {
       setIsSlice(true)
     }
   }, [stringTagList])
@@ -80,19 +80,35 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
             ))}
           </TagWrapDiv>
         </TitleAndTagWrapDiv>
-        {!isMobile && type === 'ai' && !_.isNull(isSlice) && tags.length !== newTagList.length && (
-          <MoreWrapDiv onClick={handleSlice}>
-            <MoreButton>{isSlice ? '전체보기' : '닫기'}</MoreButton>
-            <ChevronLeftIcon
-              style={{
-                transform: `rotate(${isSlice ? '-90deg' : '90deg'})`,
-                width: '20px',
-                height: '20px',
-                cursor: 'pointer',
-              }}
-            />
-          </MoreWrapDiv>
-        )}
+
+        {!isMobile &&
+          type === 'ai' &&
+          tags.length !== newTagList.length &&
+          (isSlice ? (
+            <MoreWrapDiv $isSlice={isSlice} onClick={handleSlice}>
+              <MoreButton>전체보기</MoreButton>
+              <ChevronLeftIcon
+                style={{
+                  transform: 'rotate(-90deg)',
+                  width: '20px',
+                  height: '20px',
+                  cursor: 'pointer',
+                }}
+              />
+            </MoreWrapDiv>
+          ) : (
+            <MoreWrapDiv $isSlice={isSlice} onClick={handleSlice}>
+              <MoreButton>닫기</MoreButton>
+              <ChevronLeftIcon
+                style={{
+                  transform: 'rotate(90deg)',
+                  width: '20px',
+                  height: '20px',
+                  cursor: 'pointer',
+                }}
+              />
+            </MoreWrapDiv>
+          ))}
       </ContainerDiv>
     )
   )

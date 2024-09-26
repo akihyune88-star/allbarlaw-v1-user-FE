@@ -8,26 +8,36 @@ import { useNavigate } from 'react-router-dom'
 //* internal
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
 
-const AISwiperVideoItem = ({ thumbnail, title, id, channelName, channelThumbnail, channelSource }) => {
+const AISwiperVideoItem = ({ thumbnail, title, id, channelName, channelThumbnail, lawyerName, subscriberCount }) => {
   const navigate = useNavigate()
 
   const clickCardHandler = () => {
     navigate(`${ROUTES.CASE_VIDEO}/${id}`)
   }
 
+  const convertSubscribers = number => {
+    if (number >= 10000) {
+      return number / 10000 + '만명'
+    } else if (number >= 1000) {
+      return number / 1000 + '천명'
+    } else {
+      return number + '명'
+    }
+  }
+
   return (
     <ContainerDiv onClick={clickCardHandler}>
       <InfoContainerDiv>
-        <ChannelImage src={thumbnail} alt='thumbnail' referrerPolicy='no-referrer' />
+        <ChannelImage src={channelThumbnail} alt='thumbnail' referrerPolicy='no-referrer' />
         <ChannelInfoWrapDiv>
-          <div>구독자 2천명</div>
-          <div>ㅇㅇㅇ변호사</div>
+          <div>구독자 {convertSubscribers(subscriberCount)}</div>
+          <div>{lawyerName} 변호사</div>
         </ChannelInfoWrapDiv>
       </InfoContainerDiv>
       <VideoContainerDiv>
         <YoutubeImage src={thumbnail} alt='thumbnail' referrerPolicy='no-referrer' />
         <VideoInfoWrapDiv>
-          <DescP>형사전문 변호사 리엔파트너스</DescP>
+          <DescP>{channelName}</DescP>
           <TitleP>{title}</TitleP>
         </VideoInfoWrapDiv>
       </VideoContainerDiv>
