@@ -114,7 +114,7 @@ const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
         </>
       )}
       <Swiper
-        modules={type === 'ai' ? [Navigation, Pagination] : [Navigation]}
+        modules={[Navigation]}
         spaceBetween={20}
         slidesPerView={type === 'ai' ? 2 : 3}
         loop={true}
