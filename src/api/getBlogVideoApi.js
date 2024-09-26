@@ -22,7 +22,7 @@ export const getRecommendedVideoApi = async (subcategoryId = 0, isNextPage = fal
       VALTIO.CASE_VIDEO.tags = [...newTags]
     } else {
       const {
-        subcategoryId = 0,
+        subcategoryId,
         subcategoryName,
         categoryId,
         videoCaseCount,
@@ -52,7 +52,7 @@ export const getRecommendedVideoApi = async (subcategoryId = 0, isNextPage = fal
         const categories = JSON.parse(sessionStorage.getItem('categories'))
         VALTIO.CASE_VIDEO.categoryName = categories.find(category => category.id === categoryId).categoryName
       } else {
-        VALTIO.CASE_VIDEO.subcategoryId = 0
+        // VALTIO.CASE_VIDEO.subcategoryId = 0
         VALTIO.CASE_VIDEO.subcategoryName = ''
         VALTIO.CASE_VIDEO.categoryId = 0
         VALTIO.CASE_VIDEO.categoryName = '전체'

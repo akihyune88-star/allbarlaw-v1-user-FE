@@ -14,7 +14,7 @@ import { useMediaQuery, useParamValtio } from '../../../hooks'
 
 const SubCategoryDetail = () => {
   const { pathname, state } = useLocation()
-  const { totalCaseCount } = useParamValtio()
+  const { totalCaseCount, subcategoryId } = useParamValtio()
 
   const { isMobile } = useMediaQuery()
 
@@ -24,15 +24,15 @@ const SubCategoryDetail = () => {
     }
 
     if (pathname === ROUTES.CASE_LIST) {
-      !!state ? getRecommendedBlogApi(state) : getRecommendedBlogApi()
+      subcategoryId > 0 ? getRecommendedBlogApi(subcategoryId) : getRecommendedBlogApi()
     } else if (pathname === ROUTES.CASE_VIDEO) {
-      !!state ? getRecommendedVideoApi(state) : getRecommendedVideoApi()
+      subcategoryId > 0 ? getRecommendedVideoApi(subcategoryId) : getRecommendedVideoApi()
     }
   }
 
   useEffect(() => {
     getListData()
-  }, [])
+  }, [subcategoryId])
 
   return (
     <ContainerDiv $isBlogList={pathname === ROUTES.CASE_LIST}>
