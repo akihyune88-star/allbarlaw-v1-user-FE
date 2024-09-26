@@ -14,6 +14,8 @@ import BlogSearchResult from './Search/BlogSearchResult'
 import VideoSearchResult from './Search/VideoSearchResult'
 import RecommendKeyword from './Search/RecommendKeyword'
 import RecommendCase from './Search/RecommendCase'
+import AIRecommendation from './Main/AIRecommendation'
+import AICaseTag from './Main/AICaseTag'
 
 export {
   HeaderMenuList,
@@ -32,4 +34,6 @@ export {
   VideoSearchResult,
   RecommendKeyword,
   RecommendCase,
+  AIRecommendation,
+  AICaseTag,
 }

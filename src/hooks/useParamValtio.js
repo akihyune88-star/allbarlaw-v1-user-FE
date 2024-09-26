@@ -6,6 +6,10 @@ import { ROUTES } from '../constants'
 const useParamValtio = () => {
   const { pathname } = useLocation()
 
+  if (pathname.includes(ROUTES.CASE_DETAIL)) {
+    return useSnapshot(VALTIO.DETAIL_CASE)
+  }
+
   switch (pathname) {
     case ROUTES.CASE_LIST:
       return useSnapshot(VALTIO.CASE_LIST)

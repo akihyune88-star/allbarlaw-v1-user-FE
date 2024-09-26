@@ -7,6 +7,7 @@ import isEmpty from 'lodash/isEmpty'
 import { MAZE_COLOR, MAZE_FONT, ROUTES } from '../../constants'
 import { getRecommendedBlogApi, getRecommendedVideoApi } from '../../api'
 import { useParamValtio } from '../../hooks'
+import { VALTIO } from '../../constants/valtio'
 
 const AccordionItem = ({ title, content = [], categoryId, isActive = false, onClick }) => {
   const navigate = useNavigate()
@@ -15,10 +16,10 @@ const AccordionItem = ({ title, content = [], categoryId, isActive = false, onCl
 
   const clickItemHandler = subcategoryId => {
     if (pathname === ROUTES.CASE_LIST) {
-      getRecommendedBlogApi(subcategoryId)
+      VALTIO.CASE_LIST.subcategoryId = subcategoryId
     } else {
       navigate(ROUTES.CASE_VIDEO, { replace: true })
-      getRecommendedVideoApi(subcategoryId)
+      VALTIO.CASE_VIDEO.subcategoryId = subcategoryId
     }
     window.scrollTo(0, 0)
   }

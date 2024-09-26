@@ -5,11 +5,15 @@ import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { FontSetting, Share } from '../../../assets/icons'
 import { setBlogLike } from '../../../api'
-import { FontSizeSetting, ShareBox } from '../../molecules/Case'
+import { FontSizeSetting, HashTag, ShareBox } from '../../molecules/Case'
 import { LawyerInfo } from '../../molecules/Case'
 import { useLocation } from 'react-router-dom'
 import { useMediaQuery } from '../../../hooks'
 import { Sympathy } from '../../atoms'
+import ReactMarkdown from 'react-markdown'
+import remarkGfm from 'remark-gfm'
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
+import { materialLight } from 'react-syntax-highlighter/dist/cjs/styles/prism'
 
 const Content = () => {
   const [toggle, setToggle] = useState({ fontSetting: false, share: false })
@@ -100,7 +104,7 @@ const Content = () => {
   return (
     <ContainerDiv>
       <ContentHeaderWrapperDiv>
-        {isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='large' />}
+        {isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='content' />}
         <IconWrapperDiv>
           <FontSetting
             width={iconWidth}
@@ -118,13 +122,32 @@ const Content = () => {
         {toggle.fontSetting && <FontSizeSetting toggle={toggle} setToggle={setToggle} />}
         {toggle.share && <ShareBox toggle={toggle} setToggle={setToggle} />}
       </ContentHeaderWrapperDiv>
-      <DescTextP $fontSize={fontSize}>{aiContent}</DescTextP>
+      <StyledMarkdown
+        remarkPlugins={[remarkGfm]}
+        $fontSize={fontSize}
+        components={{
+          code({ node, inline, className, children, ...props }) {
+            const match = /language-(\w+)/.exec(className || '')
+            return !inline && match ? (
+              <SyntaxHighlighter language={match[1]} PreTag='div' {...props}>
+                {String(children).replace(/\n$/, '')}
+              </SyntaxHighlighter>
+            ) : (
+              <code {...props}>{children}</code>
+            )
+          },
+        }}
+      >
+        {aiContent}
+      </StyledMarkdown>
       <FooterDiv>
-        {/* <HashTag tags={tags} /> */}
         <SympathyWrapperDiv>
-          {!isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='large' />}
+          {!isMobile && <Sympathy isLiked={isLiked} likesCount={likesCount} clickLikeFn={toggleLike} type='content' />}
           <Button onClick={openBlogLink}>블로그 바로가기</Button>
         </SympathyWrapperDiv>
+        <div style={{ margin: isMobile && '24px' }}>
+          <HashTag tags={tags} type='content' />
+        </div>
         <LawyerInfo
           lawfirmName={lawfirmName}
           lawyerContact={lawyerContact}
@@ -141,13 +164,11 @@ const ContainerDiv = styled.div`
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  /* justify-content: space-between; */
-  /* min-height: 55vh; */
 `
 
 const ContentHeaderWrapperDiv = styled.div`
   position: relative;
-  padding: 25px 0px 15px;
+  padding: 25px 0px 18px;
 
   ${MEDIA_QUERY.mobile} {
     display: flex;
@@ -164,17 +185,73 @@ const IconWrapperDiv = styled.div`
   gap: 10px;
 `
 
-const DescTextP = styled.p`
-  font-family: 'Pretandard';
-  font-size: ${({ $fontSize }) => 15 + $fontSize}px;
+const StyledMarkdown = styled(ReactMarkdown)`
+  font-family: 'Pretandard-medium';
+  letter-spacing: -0.5px;
+  font-size: ${({ $fontSize }) => 14 + $fontSize}px;
   line-height: 200%;
-  white-space: pre-wrap;
-  margin-bottom: 30px;
+
+  h1 {
+    font-size: ${({ $fontSize }) => 24 + $fontSize}px;
+  }
+  h2 {
+    font-size: ${({ $fontSize }) => 22 + $fontSize}px;
+  }
+  h3 {
+    font-size: ${({ $fontSize }) => 20 + $fontSize}px;
+  }
+  h4 {
+    font-size: ${({ $fontSize }) => 18 + $fontSize}px;
+  }
+  h5 {
+    font-size: ${({ $fontSize }) => 16 + $fontSize}px;
+  }
+  h6 {
+    font-size: ${({ $fontSize }) => 14 + $fontSize}px;
+  }
+  p,
+  li {
+    font-size: ${({ $fontSize }) => 14 + $fontSize}px;
+  }
+
+  ul,
+  ol {
+    padding-left: 20px;
+    margin: 16px 0;
+    /* list-style-position: inside; */
+    list-style-type: disc;
+  }
+
+  ol {
+    list-style-type: decimal;
+  }
 
   ${MEDIA_QUERY.mobile} {
-    font-size: ${({ $fontSize }) => 11 + $fontSize}px;
-    padding: 0px 24px;
-    margin-bottom: 24px;
+    font-size: ${({ $fontSize }) => 12 + $fontSize}px;
+    padding: 0 24px;
+
+    h1 {
+      font-size: ${({ $fontSize }) => 20 + $fontSize}px;
+    }
+    h2 {
+      font-size: ${({ $fontSize }) => 18 + $fontSize}px;
+    }
+    h3 {
+      font-size: ${({ $fontSize }) => 16 + $fontSize}px;
+    }
+    h4 {
+      font-size: ${({ $fontSize }) => 14 + $fontSize}px;
+    }
+    h5 {
+      font-size: ${({ $fontSize }) => 12 + $fontSize}px;
+    }
+    h6 {
+      font-size: ${({ $fontSize }) => 10 + $fontSize}px;
+    }
+    p,
+    li {
+      font-size: ${({ $fontSize }) => 12 + $fontSize}px;
+    }
   }
 `
 
@@ -184,6 +261,7 @@ const FooterDiv = styled.div`
   gap: 30px;
 
   ${MEDIA_QUERY.mobile} {
+    align-items: center;
     gap: 0px;
   }
 `

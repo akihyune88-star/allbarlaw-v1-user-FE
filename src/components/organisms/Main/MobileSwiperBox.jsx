@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 //* external
 import { Swiper, SwiperSlide } from 'swiper/react'
 import 'swiper/css'
-import { Navigation } from 'swiper/modules'
+import { Navigation, Pagination } from 'swiper/modules'
 import 'swiper/css'
 import 'swiper/css/navigation'
 import 'swiper/css/pagination'
@@ -12,15 +12,15 @@ import 'swiper/css/scrollbar'
 import styled from 'styled-components'
 
 //* internal
-import { ShadowBorder, SwiperBlogItem } from '../../atoms'
+import { AISwiperBlogItem, AISwiperVideoItem, ShadowBorder, SwiperBlogItem } from '../../atoms'
 import { VideoCard } from '../../molecules'
 import { setBlogLikeHandler, setVideoLikeHandler } from '../../../Helpers'
 import { VALTIO } from '../../../constants/valtio'
+import { MAZE_COLOR } from '../../../constants'
 
-const MobileSwiperBox = ({ list, isVideo }) => {
+//* type : main(메인페이지), ai(추천리스트)
+const MobileSwiperBox = ({ list, isVideo, type = 'main' }) => {
   const [width, setWidth] = useState(window.innerWidth)
-
-  const extendedList = [...list, ...list]
 
   const setWidthHandler = () => {
     setWidth(window.innerWidth)
@@ -33,17 +33,72 @@ const MobileSwiperBox = ({ list, isVideo }) => {
       window.removeEventListener('resize', setWidthHandler)
     }
   }, [])
+
+  const renderSwiperItem = item => {
+    const isMainType = type === 'main'
+
+    if (isVideo) {
+      return isMainType ? (
+        <ShadowBorder style={{ width: 320 }}>
+          <VideoCard
+            categoryName={item.categoryName}
+            subcategoryName={item.subcategoryName}
+            thumbnail={item.thumbnail}
+            isLiked={item.isLiked}
+            likesCount={item.likesCount}
+            title={item.title}
+            id={item.id}
+            isPadding
+            clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
+          />
+        </ShadowBorder>
+      ) : (
+        <AISwiperVideoItem
+          title={item.title}
+          thumbnail={item.thumbnail}
+          id={item.id}
+          channelName={item.channelName}
+          channelThumbnail={item.channelThumbnail}
+          lawyerName={item.lawyerName}
+          subscriberCount={item.subscriberCount}
+        />
+      )
+    } else {
+      return isMainType ? (
+        <SwiperBlogItem
+          id={item.id}
+          categoryName={item.categoryName}
+          thumbnail={item.thumbnail}
+          isLiked={item.isLiked}
+          likesCount={item.likesCount}
+          title={item.title}
+          aiContent={item.aiContent}
+          originalContentLength={item.originalContentLength}
+          clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
+        />
+      ) : (
+        <AISwiperBlogItem
+          id={item.id}
+          thumbnail={item.thumbnail}
+          title={item.title}
+          aiContent={item.aiContent}
+          originalContentLength={item.originalContentLength}
+        />
+      )
+    }
+  }
+
   return (
     <ContainerDiv>
       <Swiper
-        modules={[Navigation]}
-        spaceBetween={20}
+        modules={type === 'ai' ? [Navigation, Pagination] : [Navigation]}
+        spaceBetween={type === 'ai' ? 10 : 20}
         slidesPerView={1}
+        centeredSlides={true}
         loop={true}
-        loopAdditionalSlides={1}
         pagination={{ clickable: true }}
-        style={{ height: '100%', padding: `0 ${(width - 250) / 2}px` }}
-        initialSlide={1}
+        style={{ height: '100%', padding: type === 'ai' ? `0 ${(width - 272) / 2}px` : `0 ${(width - 250) / 2}px` }}
+        initialSlide={0}
         onInit={swiper => {
           swiper.slides.forEach((slide, index) => {
             const isVisible = index === 1
@@ -60,36 +115,8 @@ const MobileSwiperBox = ({ list, isVideo }) => {
           })
         }}
       >
-        {extendedList.map((item, idx) => (
-          <SwiperSlide key={idx}>
-            {isVideo ? (
-              // <ShadowBorder style={{ padding: '24px' }}>
-              <VideoCard
-                categoryName={item.categoryName}
-                subcategoryName={item.subcategoryName}
-                thumbnail={item.thumbnail}
-                likesCount={item.likesCount}
-                isLiked={item.isLiked}
-                title={item.title}
-                id={item.id}
-                isPadding
-                clickLikeFn={() => setVideoLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
-              />
-            ) : (
-              // </ShadowBorder>
-              <SwiperBlogItem
-                id={item.id}
-                categoryName={item.categoryName}
-                thumbnail={item.thumbnail}
-                likesCount={item.likesCount}
-                isLiked={item.isLiked}
-                title={item.title}
-                aiContent={item.aiContent}
-                originalContentLength={item.originalContentLength}
-                clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
-              />
-            )}
-          </SwiperSlide>
+        {list.map((item, idx) => (
+          <SwiperSlide key={idx}>{renderSwiperItem(item)}</SwiperSlide>
         ))}
       </Swiper>
     </ContainerDiv>
@@ -118,5 +145,26 @@ const ContainerDiv = styled.div`
   .swiper-button-prev:after,
   .swiper-button-next:after {
     display: none;
+  }
+
+  .swiper-pagination-bullet {
+    background-color: transparent;
+    border: 1px solid #ffffffcc;
+    width: 6px;
+    height: 6px;
+    margin: 0 6px;
+  }
+
+  .swiper-pagination-bullet-active {
+    background-color: ${MAZE_COLOR.WHITE};
+  }
+
+  .swiper-pagination {
+    position: relative;
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    z-index: 10;
   }
 `

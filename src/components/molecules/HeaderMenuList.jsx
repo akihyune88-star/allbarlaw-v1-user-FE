@@ -15,6 +15,8 @@ const HeaderMenuList = ({ isScroll }) => {
 
   const handleMenuClick = menuitem => {
     navigate(menuitem.route)
+    VALTIO.CASE_LIST.subcategoryId = 0
+    VALTIO.CASE_VIDEO.subcategoryId = 0
 
     if (menuitem !== ROUTES.SEARCH) {
       VALTIO.IS_SEARCHING.isSearching = false

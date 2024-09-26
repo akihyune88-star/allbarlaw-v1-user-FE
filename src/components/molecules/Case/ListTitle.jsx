@@ -47,10 +47,6 @@ const ListTitle = () => {
 
   return (
     <ContainerDiv>
-      {/* <ListTitleWrapDiv>
-        <p>올바른 법률정보</p>
-        <TotalCountP>총 {totalCaseCount}건</TotalCountP>
-      </ListTitleWrapDiv> */}
       <SortButtonWrapDiv>
         {sortOption.map(item => {
           const isClicked = item.name === sort
@@ -68,40 +64,8 @@ const ListTitle = () => {
 
 const ContainerDiv = styled.div`
   display: flex;
-  /* justify-content: space-between; */
   justify-content: end;
   align-items: center;
-  padding: 24px 0;
-
-  ${MEDIA_QUERY.mobile} {
-    padding: 12px 24px;
-    position: sticky;
-    top: 210px;
-    z-index: 1;
-    background-color: ${MAZE_COLOR.WHITE};
-  }
-`
-
-const ListTitleWrapDiv = styled.div`
-  display: flex;
-  align-items: center;
-  ${MAZE_FONT.BODY_LG_18B};
-  gap: 12px;
-  white-space: nowrap;
-
-  ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.BODY_SM_16B};
-    gap: 8px;
-  }
-`
-
-const TotalCountP = styled.p`
-  ${MAZE_FONT.BODY_SM_16B};
-  color: ${MAZE_COLOR.MAIN_GREEN};
-
-  ${MEDIA_QUERY.mobile} {
-    font-size: 14px;
-  }
 `
 
 const SortButtonWrapDiv = styled.div`

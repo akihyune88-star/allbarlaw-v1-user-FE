@@ -8,6 +8,7 @@ import { useNavigate } from 'react-router-dom'
 //* internal
 import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
+import { useMediaQuery } from '../../hooks'
 
 const VideoCard = ({
   categoryName,
@@ -24,16 +25,26 @@ const VideoCard = ({
 }) => {
   const navigate = useNavigate()
 
+  const isMobile = useMediaQuery()
+
   const clickCardHandler = e => {
     navigate(`${ROUTES.CASE_VIDEO}/${id}`)
   }
   return (
     <ContainerDiv onClick={clickCardHandler}>
-      <Image src={thumbnail} alt='thumbnail' referrerPolicy='no-referrer' />
-      <LikeAndCategoryWrapperDiv $isPadding={isPadding}>
-        <Sympathy likesCount={likesCount} isLiked={isLiked} clickLikeFn={clickLikeFn} />
-        <CategoryTree category={categoryName} specificCategory={subcategoryName} />
-      </LikeAndCategoryWrapperDiv>
+      <ImageContainerDiv>
+        <Image src={thumbnail} alt='thumbnail' referrerPolicy='no-referrer' />
+        <Sympathy
+          likesCount={likesCount}
+          isLiked={isLiked}
+          clickLikeFn={clickLikeFn}
+          style={{
+            position: 'absolute',
+            top: isMobile ? '10.5px' : '13px',
+            right: isMobile ? '10px' : '10.5px',
+          }}
+        />
+      </ImageContainerDiv>
       <TitleP $isPadding={isPadding}>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleP>
     </ContainerDiv>
   )
@@ -54,22 +65,15 @@ const ContainerDiv = styled.div`
   padding-bottom: 24px;
 `
 
+const ImageContainerDiv = styled.div`
+  position: relative;
+  width: 100%;
+`
+
 const Image = styled.img`
   width: 100%;
   object-fit: cover;
   aspect-ratio: 16/9;
-  margin-bottom: 10px;
-`
-
-const LikeAndCategoryWrapperDiv = styled.div`
-  display: flex;
-  align-items: center;
-  gap: 20px;
-  padding: ${({ $isPadding }) => ($isPadding ? '0 24px' : '0')};
-
-  ${MEDIA_QUERY.mobile} {
-    gap: 12px;
-  }
 `
 
 const TitleP = styled.p`

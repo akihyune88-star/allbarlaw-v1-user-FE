@@ -31,6 +31,8 @@ export const getRecommendedBlogApi = async (subcategoryId = 0, isNextPage = fals
         page,
         seed,
         endPage,
+        aiCases,
+        aiTags,
       } = data
       VALTIO.CASE_LIST.blogCases = blogCases
       VALTIO.CASE_LIST.totalCaseCount = blogCaseCount
@@ -38,6 +40,8 @@ export const getRecommendedBlogApi = async (subcategoryId = 0, isNextPage = fals
       VALTIO.CASE_LIST.page = page + 1
       VALTIO.CASE_LIST.seed = seed
       VALTIO.CASE_LIST.endPage = endPage
+      VALTIO.CASE_LIST.aiCases = aiCases
+      VALTIO.CASE_LIST.aiTags = aiTags
 
       //* '전체'는 subcategoryId가 없음
       if (!!subcategoryId) {
@@ -105,6 +109,8 @@ export const getBlogListApi = async (subcategoryId, sort, isNextPage = false) =>
         tags,
         pickCases,
         blogCases,
+        aiCases,
+        aiTags,
       } = data
       VALTIO.CASE_LIST.blogCases = blogCases
       VALTIO.CASE_LIST.pickCases = pickCases
@@ -116,6 +122,8 @@ export const getBlogListApi = async (subcategoryId, sort, isNextPage = false) =>
       VALTIO.CASE_LIST.subcategoryId = subcategoryId
       VALTIO.CASE_LIST.subcategoryName = subcategoryName
       VALTIO.CASE_LIST.categoryId = categoryId
+      VALTIO.CASE_LIST.aiCases = aiCases
+      VALTIO.CASE_LIST.aiTags = aiTags
 
       const categories = JSON.parse(sessionStorage.getItem('categories'))
       VALTIO.CASE_LIST.categoryName = categories.find(category => category.id === categoryId).categoryName
@@ -159,7 +167,7 @@ export const getAllBlogListApi = async (sort = 'latest', isNextPage = false) => 
       const newTags = new Set([...VALTIO.CASE_LIST.tags, ...tags])
       VALTIO.CASE_LIST.tags = [...newTags]
     } else {
-      const { sortedBy, blogCaseCount, nextCursor, nextCursorId, tags, blogCases } = data
+      const { sortedBy, blogCaseCount, nextCursor, nextCursorId, tags, blogCases, aiCases, aiTags } = data
       VALTIO.CASE_LIST.blogCases = blogCases
       VALTIO.CASE_LIST.cursor = nextCursor
       VALTIO.CASE_LIST.cursorId = nextCursorId
@@ -170,6 +178,8 @@ export const getAllBlogListApi = async (sort = 'latest', isNextPage = false) => 
       VALTIO.CASE_LIST.subcategoryName = ''
       VALTIO.CASE_LIST.categoryId = 0
       VALTIO.CASE_LIST.categoryName = '전체'
+      VALTIO.CASE_LIST.aiCases = aiCases
+      VALTIO.CASE_LIST.aiTags = aiTags
     }
     return { isSuccess: true, message: 'success' }
   } catch (error) {

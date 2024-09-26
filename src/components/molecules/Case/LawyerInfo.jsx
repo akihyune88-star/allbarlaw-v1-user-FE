@@ -38,6 +38,7 @@ const ContactWrapDiv = styled.div`
   border-top: 1px solid ${MAZE_COLOR.GREY100};
 
   ${MEDIA_QUERY.mobile} {
+    width: 100%;
     padding: 24px;
   }
 `

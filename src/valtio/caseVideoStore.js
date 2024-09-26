@@ -19,6 +19,9 @@ export const caseVideoState = proxy({
   page: 0,
   endPage: 0,
   seed: 0,
+  //* ai추천
+  aiCases: [],
+  aiTags: [],
 })
 
 export const detailVideoState = proxy({
@@ -48,4 +51,7 @@ export const detailVideoState = proxy({
   publishedAt: new Date(),
   tags: [],
   RecommendedVideoCase: [],
+  //* ai추천
+  aiCases: [],
+  aiTags: [],
 })

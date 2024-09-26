@@ -10,16 +10,24 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { useMediaQuery } from '../../../hooks'
 import { VALTIO } from '../../../constants/valtio'
+import { ChevronLeftIcon } from '../../../assets/icons'
 
-const HashTag = ({ tags }) => {
+//* type : content(상세 페이지), ai(추천리스트)
+const HashTag = ({ tags, style, type = 'ai' }) => {
   const navigate = useNavigate()
   const [isSlice, setIsSlice] = useState(null)
   const { pathname } = useLocation()
   const { isMobile } = useMediaQuery()
 
   const stringTagList = tags.map(tag => `#${tag}`).join('')
-  const tagList = stringTagList.slice(0, 125).split('#')
-  const newTagList = tagList.slice(1, tagList.length - 1)
+  const tagList = stringTagList
+    .slice(0, 50)
+    .split('#')
+    .filter(tag => tag.length)
+  const newTagList = tagList.slice(
+    0,
+    tags[tagList.length - 1] === tagList[tagList.length - 1] ? tagList.length : tagList.length - 1
+  )
 
   let scrolling
 
@@ -49,7 +57,7 @@ const HashTag = ({ tags }) => {
   }, [pathname])
 
   useEffect(() => {
-    if (stringTagList.length > 150) {
+    if (stringTagList.length > 55) {
       setIsSlice(true)
     }
   }, [stringTagList])
@@ -60,56 +68,118 @@ const HashTag = ({ tags }) => {
   }
 
   return (
-    <div>
-      {!_.isEmpty(tags) && (
-        <TagWrapDiv>
-          {(isSlice ? newTagList : tags).map((item, idx) => (
-            <TagP key={idx} onClick={() => clickTag(item)}>
-              #{item}
-            </TagP>
-          ))}
-          {!isMobile &&
-            !_.isNull(isSlice) &&
-            (isSlice ? (
-              <div>
-                <span>...</span>
-                <MoreButton onClick={handleSlice}>더보기</MoreButton>
-              </div>
-            ) : (
-              <div style={{ marginLeft: 'auto' }}>
-                <MoreButton onClick={handleSlice}>닫기</MoreButton>
-              </div>
+    !_.isEmpty(tags) && (
+      <ContainerDiv style={style} $type={type} $isSlice={isSlice}>
+        <TitleAndTagWrapDiv>
+          <TitleP>{type === 'ai' ? 'AI추천 태그' : '키워드'}</TitleP>
+          <TagWrapDiv $type={type}>
+            {(isSlice ? newTagList : tags).map((item, idx) => (
+              <TagP key={idx} onClick={() => clickTag(item)}>
+                #{item}
+              </TagP>
             ))}
-        </TagWrapDiv>
-      )}
-    </div>
+          </TagWrapDiv>
+        </TitleAndTagWrapDiv>
+
+        {!isMobile &&
+          type === 'ai' &&
+          tags.length !== newTagList.length &&
+          (isSlice ? (
+            <MoreWrapDiv $isSlice={isSlice} onClick={handleSlice}>
+              <MoreButton>전체보기</MoreButton>
+              <ChevronLeftIcon
+                style={{
+                  transform: 'rotate(-90deg)',
+                  width: '20px',
+                  height: '20px',
+                  cursor: 'pointer',
+                }}
+              />
+            </MoreWrapDiv>
+          ) : (
+            <MoreWrapDiv $isSlice={isSlice} onClick={handleSlice}>
+              <MoreButton>닫기</MoreButton>
+              <ChevronLeftIcon
+                style={{
+                  transform: 'rotate(90deg)',
+                  width: '20px',
+                  height: '20px',
+                  cursor: 'pointer',
+                }}
+              />
+            </MoreWrapDiv>
+          ))}
+      </ContainerDiv>
+    )
   )
 }
 
-const TagWrapDiv = styled.div`
+const ContainerDiv = styled.div`
   display: flex;
-  flex-wrap: wrap;
-  padding: 20px 24px;
-  background: rgba(8, 172, 4, 0.05);
-  gap: 12px;
-  color: ${MAZE_COLOR.MAIN_GREEN};
-  border-radius: 8px;
-  transition: all 0.5s linear;
-
-  div {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    cursor: pointer;
-  }
+  justify-content: space-between;
+  align-items: flex-start;
+  width: ${({ $type }) => ($type === 'ai' ? '1088px' : '100%')};
+  padding: 10px 25px 10px 30px;
+  border-radius: 12px;
+  background: ${({ $type }) => ($type === 'ai' ? MAZE_COLOR.WHITE : MAZE_COLOR.GREY50)};
+  box-shadow: ${({ $isSlice, $type }) =>
+    !$isSlice && $type === 'ai' && '0px 0px 4px rgba(0, 0, 0, 0.1), 0px 4px 6px rgba(0, 0, 0, 0.12)'};
 
   ${MEDIA_QUERY.mobile} {
+    width: ${({ $type }) => ($type === 'ai' ? '312px' : '100%')};
+    padding: 10px 15px;
+  }
+`
+
+const TitleAndTagWrapDiv = styled.div`
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+
+  ${MEDIA_QUERY.mobile} {
+    width: 100%;
+    flex-direction: column;
+    gap: 0px;
+  }
+`
+
+const TitleP = styled.p`
+  font-family: 'Pretendard';
+  font-weight: 700;
+  font-size: ${({ $type }) => ($type === 'ai' ? '18px' : '16px')};
+  line-height: ${({ $type }) => ($type === 'ai' ? '25.2px' : '22.4px')};
+  color: #464646;
+
+  ${MEDIA_QUERY.mobile} {
+    ${MAZE_FONT.CAPTION_LG_14B}
+    margin-right: 0;
+    margin-bottom: ${({ $type }) => ($type === 'ai' ? '2px' : '10px')};
+  }
+`
+
+const TagWrapDiv = styled.div`
+  width: ${({ $type }) => ($type === 'ai' ? '828px' : '594')};
+  display: flex;
+  flex-wrap: wrap;
+  transition: all 0.5s linear;
+  gap: 10px;
+
+  ${MEDIA_QUERY.mobile} {
+    width: 100%;
     font-size: 12px;
-    flex-wrap: nowrap;
-    overflow-x: scroll;
-    white-space: nowrap;
+    flex-wrap: ${({ $type }) => ($type === 'ai' ? 'nowrap' : 'wrap')};
+    overflow-x: ${({ $type }) => $type === 'ai' && 'scroll'};
+    white-space: ${({ $type }) => $type === 'ai' && 'nowrap'};
     border-radius: 0px;
-    padding: 12px 24px;
+  }
+
+  div {
+    ${MAZE_FONT.CAPTION_LG_14R}
+    color: ${MAZE_COLOR.MAIN_GREEN};
+
+    ${MEDIA_QUERY.mobile} {
+      font-size: 12px;
+    }
   }
 `
 
@@ -128,11 +198,17 @@ const TagP = styled.p`
   }
 `
 
-const MoreButton = styled.button`
-  ${MAZE_FONT.BODY_SM_16R};
-  color: ${MAZE_COLOR.MAIN_GREEN};
+const MoreWrapDiv = styled.div`
+  display: flex;
+  align-items: center;
+  /* margin-left: ${({ $isSlice }) => ($isSlice ? '0px' : '40px')}; */
   cursor: pointer;
-  margin-left: auto;
+`
+
+const MoreButton = styled.button`
+  ${MAZE_FONT.CAPTION_LG_14R};
+  color: ${MAZE_COLOR.GREY300};
+  cursor: pointer;
 
   &:hover {
     transform: scale(1.1);

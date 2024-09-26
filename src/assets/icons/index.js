@@ -24,6 +24,7 @@ import CheckIcon from './Check.svg?react'
 import Minimize from './minimize.svg?react'
 import FontSetting from './FontSetting.svg?react'
 import Share from './Share.svg?react'
+import ChevronExpand from './ChevronExpand.svg?react'
 
 export {
   AllBarLawLogoMid,
@@ -52,4 +53,5 @@ export {
   Minimize,
   FontSetting,
   Share,
+  ChevronExpand,
 }

@@ -1,18 +1,14 @@
-//* react core
 import React, { useEffect, useState } from 'react'
-
-//* external
 import styled from 'styled-components'
-
-//* internal
-import { MAZE_FONT, MEDIA_QUERY } from '../../constants'
-import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
+import { HighlightSearchText, Sympathy } from '../atoms'
 import { AiLoadingModal } from './Case'
 import { modalOpen, setHistory } from '../../Helpers'
+import { useMediaQuery } from '../../hooks'
 
 const BlogCard = ({
-  categoryName,
-  subcategoryName,
+  lawfirmName = '',
+  lawyerName = '',
   thumbnail,
   likesCount,
   isLiked,
@@ -25,6 +21,7 @@ const BlogCard = ({
   clickLikeFn,
 }) => {
   const [popup, setPopup] = useState()
+  const { isMobile } = useMediaQuery()
 
   const clickModalHandler = e => {
     e.stopPropagation()
@@ -35,6 +32,7 @@ const BlogCard = ({
       setPopup,
     })
   }
+
   const getDataFromDetail = e => {
     if (e.origin !== window.location.origin) return
 
@@ -57,13 +55,28 @@ const BlogCard = ({
 
   return (
     <ContainerDiv onClick={clickModalHandler}>
-      <LikeAndCategoryWrapperDiv>
-        <Sympathy likesCount={likesCount} isLiked={isLiked} clickLikeFn={clickLikeFn} />
-        <CategoryTree category={categoryName} specificCategory={subcategoryName} />
-      </LikeAndCategoryWrapperDiv>
+      <InfoDiv>
+        {lawyerName && `${lawyerName} 변호사`}
+        {lawfirmName && `  [${lawfirmName}]`}
+      </InfoDiv>
       <TitleDiv>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleDiv>
-      <ContentDiv>{mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}</ContentDiv>
-      <Image referrerPolicy='no-referrer' src={thumbnail} alt='thumbnail' />
+      <ContentDiv $isFirstColumn={!lawyerName && !lawfirmName}>
+        {mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}
+      </ContentDiv>
+      <ImageContainerDiv>
+        <Image referrerPolicy='no-referrer' src={thumbnail} alt='thumbnail' />
+        <Sympathy
+          likesCount={likesCount}
+          isLiked={isLiked}
+          clickLikeFn={clickLikeFn}
+          style={{
+            position: 'absolute',
+            bottom: isMobile ? '8px' : '10px',
+            left: '50%',
+            transform: 'translateX(-50%)',
+          }}
+        />
+      </ImageContainerDiv>
     </ContainerDiv>
   )
 }
@@ -72,8 +85,9 @@ export default React.memo(BlogCard)
 
 const ContainerDiv = styled.div`
   display: grid;
+  width: 100%;
   grid-template-columns: auto 160px;
-  grid-template-rows: auto 1fr auto;
+  align-items: center;
   gap: 12px;
   padding: 24px 0;
   cursor: pointer;
@@ -84,17 +98,40 @@ const ContainerDiv = styled.div`
   }
 `
 
-const LikeAndCategoryWrapperDiv = styled.div`
+const InfoDiv = styled.div`
+  ${MAZE_FONT.BODY_LG_18B}
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 8px;
   grid-column: 1/2;
   grid-row: 1;
+  color: ${MAZE_COLOR.MAIN_GREEN};
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
 
   @media (max-width: 720px) {
+    height: 20px;
+    font-size: 14px;
+    gap: 4px;
     grid-column: 1/3;
     grid-row: 1;
-    width: 90vw;
+  }
+`
+
+const ImageContainerDiv = styled.div`
+  position: relative;
+  grid-column: 2/3;
+  grid-row: 1/4;
+  width: 100%;
+  height: 100%;
+  max-height: 160px;
+
+  ${MEDIA_QUERY.mobile} {
+    grid-row: 2/4;
+    max-height: 100px;
   }
 `
 
@@ -102,14 +139,6 @@ const Image = styled.img`
   width: 100%;
   height: 100%;
   border-radius: 12px;
-  grid-column: 2/3;
-  grid-row: 1/4;
-  max-height: 160px;
-
-  ${MEDIA_QUERY.mobile} {
-    grid-row: 2/4;
-    max-height: 100px;
-  }
 `
 
 const TitleDiv = styled.div`
@@ -119,9 +148,7 @@ const TitleDiv = styled.div`
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  grid-row: 2/3;
-
-  ${MEDIA_QUERY.mobile} {
+  grid-row: 2/3 ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.BODY_SM_16B}
   }
 `
@@ -131,11 +158,12 @@ const ContentDiv = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: ${({ $isFirstColumn }) => ($isFirstColumn ? 5 : 3)};
   -webkit-box-orient: vertical;
   grid-row: 3/4;
 
   ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.CAPTION_LG_14M}
+    ${MAZE_FONT.CAPTION_SM_12M}
+    -webkit-line-clamp: 2;
   }
 `
