@@ -56,8 +56,7 @@ const BlogCard = ({
   return (
     <ContainerDiv onClick={clickModalHandler}>
       <InfoDiv>
-        <div>{lawyerName}</div>
-        <div>{lawfirmName}</div>
+        {lawyerName} 변호사 [{lawfirmName}]
       </InfoDiv>
       <TitleDiv>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleDiv>
       <ContentDiv $isFirstColumn={!lawyerName && !lawfirmName}>
@@ -102,13 +101,20 @@ const InfoDiv = styled.div`
   ${MAZE_FONT.BODY_LG_18B}
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 8px;
   grid-column: 1/2;
   grid-row: 1;
   color: ${MAZE_COLOR.MAIN_GREEN};
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
 
   @media (max-width: 720px) {
+    height: 20px;
     font-size: 14px;
+    gap: 4px;
     grid-column: 1/3;
     grid-row: 1;
   }

@@ -55,6 +55,8 @@ const BlogList = () => {
               isLiked={item.isLiked}
               title={item.title}
               aiContent={item.aiContent}
+              lawfirmName={item.lawfirmName}
+              lawyerName={item.lawyerName}
               id={item.id}
               originalContentLength={item.originalContentLength}
               clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.CASE_LIST)}
