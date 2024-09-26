@@ -1,13 +1,15 @@
 import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { ChevronExpand } from '../../../assets/icons'
-import { useMediaQuery } from '../../../hooks'
+import { useMediaQuery, useParamValtio } from '../../../hooks'
 import AICaseTag from './AICaseTag'
 import { useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 
 const AIRecommendation = ({ onOpenChange, isOpen }) => {
   const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
+  const { subcategoryId } = useParamValtio()
 
   const isBlog = pathname === ROUTES.CASE_LIST
   const iconSize = isMobile ? 20 : 30
@@ -15,6 +17,10 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
   const toggleOpen = () => {
     onOpenChange(prev => !prev)
   }
+
+  useEffect(() => {
+    onOpenChange(false)
+  }, [subcategoryId])
 
   return (
     <>

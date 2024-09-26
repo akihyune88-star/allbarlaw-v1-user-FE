@@ -20,8 +20,14 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
   const { isMobile } = useMediaQuery()
 
   const stringTagList = tags.map(tag => `#${tag}`).join('')
-  const tagList = type === 'ai' ? stringTagList.slice(0, 55).split('#') : stringTagList.slice(0, 100).split('#')
-  const newTagList = tagList.slice(1, tagList.length - 1)
+  const tagList = stringTagList
+    .slice(0, 55)
+    .split('#')
+    .filter(tag => tag.length)
+  const newTagList = tagList.slice(
+    0,
+    tags[tagList.length - 1] === tagList[tagList.length - 1] ? tagList.length : tagList.length - 1
+  )
 
   let scrolling
 
@@ -51,7 +57,7 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
   }, [pathname])
 
   useEffect(() => {
-    if (stringTagList.length > 150 && type === 'ai') {
+    if (stringTagList.length > 150) {
       setIsSlice(true)
     }
   }, [stringTagList])
@@ -62,9 +68,9 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
   }
 
   return (
-    <ContainerDiv style={style} $type={type} $isSlice={isSlice}>
-      {!_.isEmpty(tags) && (
-        <>
+    !_.isEmpty(tags) && (
+      <ContainerDiv style={style} $type={type} $isSlice={isSlice}>
+        <TitleAndTagWrapDiv>
           <TitleP>{type === 'ai' ? 'AI추천 태그' : '키워드'}</TitleP>
           <TagWrapDiv $type={type}>
             {(isSlice ? newTagList : tags).map((item, idx) => (
@@ -73,37 +79,22 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
               </TagP>
             ))}
           </TagWrapDiv>
-          {!isMobile &&
-            type === 'ai' &&
-            !_.isNull(isSlice) &&
-            (isSlice ? (
-              <MoreWrapDiv $isSlice={isSlice} onClick={handleSlice}>
-                <MoreButton>전체보기</MoreButton>
-                <ChevronLeftIcon
-                  style={{
-                    transform: 'rotate(-90deg)',
-                    width: '20px',
-                    height: '20px',
-                    cursor: 'pointer',
-                  }}
-                />
-              </MoreWrapDiv>
-            ) : (
-              <MoreWrapDiv $isSlice={isSlice} onClick={handleSlice}>
-                <MoreButton>닫기</MoreButton>
-                <ChevronLeftIcon
-                  style={{
-                    transform: 'rotate(90deg)',
-                    width: '20px',
-                    height: '20px',
-                    cursor: 'pointer',
-                  }}
-                />
-              </MoreWrapDiv>
-            ))}
-        </>
-      )}
-    </ContainerDiv>
+        </TitleAndTagWrapDiv>
+        {!isMobile && type === 'ai' && !_.isNull(isSlice) && tags.length !== newTagList.length && (
+          <MoreWrapDiv onClick={handleSlice}>
+            <MoreButton>{isSlice ? '전체보기' : '닫기'}</MoreButton>
+            <ChevronLeftIcon
+              style={{
+                transform: `rotate(${isSlice ? '-90deg' : '90deg'})`,
+                width: '20px',
+                height: '20px',
+                cursor: 'pointer',
+              }}
+            />
+          </MoreWrapDiv>
+        )}
+      </ContainerDiv>
+    )
   )
 }
 
@@ -120,9 +111,19 @@ const ContainerDiv = styled.div`
 
   ${MEDIA_QUERY.mobile} {
     width: ${({ $type }) => ($type === 'ai' ? '312px' : '100%')};
-    flex-direction: column;
-    align-items: flex-start;
     padding: 10px 15px;
+  }
+`
+
+const TitleAndTagWrapDiv = styled.div`
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+
+  ${MEDIA_QUERY.mobile} {
+    width: 100%;
+    flex-direction: column;
+    gap: 0px;
   }
 `
 
@@ -142,11 +143,6 @@ const TitleP = styled.p`
 
 const TagWrapDiv = styled.div`
   width: ${({ $type }) => ($type === 'ai' ? '828px' : 'calc(100% - 65px)')};
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
   display: flex;
   flex-wrap: wrap;
   transition: all 0.5s linear;
@@ -189,7 +185,7 @@ const TagP = styled.p`
 const MoreWrapDiv = styled.div`
   display: flex;
   align-items: center;
-  margin-left: ${({ $isSlice }) => ($isSlice ? '0px' : '40px')};
+  /* margin-left: ${({ $isSlice }) => ($isSlice ? '0px' : '40px')}; */
   cursor: pointer;
 `
 
