@@ -158,7 +158,7 @@ const TitleP = styled.p`
 `
 
 const TagWrapDiv = styled.div`
-  width: ${({ $type }) => ($type === 'ai' ? '828px' : 'calc(100% - 65px)')};
+  width: ${({ $type }) => ($type === 'ai' ? '828px' : '594')};
   display: flex;
   flex-wrap: wrap;
   transition: all 0.5s linear;
