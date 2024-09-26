@@ -1,14 +1,14 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
-import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
+import { HighlightSearchText, Sympathy } from '../atoms'
 import { AiLoadingModal } from './Case'
 import { modalOpen, setHistory } from '../../Helpers'
 import { useMediaQuery } from '../../hooks'
 
 const BlogCard = ({
-  categoryName,
-  subcategoryName,
+  lawfirmName = '',
+  lawyerName = '',
   thumbnail,
   likesCount,
   isLiked,
@@ -55,9 +55,14 @@ const BlogCard = ({
 
   return (
     <ContainerDiv onClick={clickModalHandler}>
-      <InfoDiv>변호사 이름</InfoDiv>
+      <InfoDiv>
+        <div>{lawyerName}</div>
+        <div>{lawfirmName}</div>
+      </InfoDiv>
       <TitleDiv>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleDiv>
-      <ContentDiv>{mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}</ContentDiv>
+      <ContentDiv $isFirstColumn={!lawyerName && !lawfirmName}>
+        {mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}
+      </ContentDiv>
       <ImageContainerDiv>
         <Image referrerPolicy='no-referrer' src={thumbnail} alt='thumbnail' />
         <Sympathy
@@ -136,9 +141,7 @@ const TitleDiv = styled.div`
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  grid-row: 2/3;
-
-  ${MEDIA_QUERY.mobile} {
+  grid-row: 2/3 ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.BODY_SM_16B}
   }
 `
@@ -148,7 +151,7 @@ const ContentDiv = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: ${({ $isFirstColumn }) => ($isFirstColumn ? 5 : 3)};
   -webkit-box-orient: vertical;
   grid-row: 3/4;
 
