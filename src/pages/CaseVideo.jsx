@@ -1,6 +1,7 @@
 //* external
 import { styled } from 'styled-components'
 import { useLocation, useParams } from 'react-router-dom'
+import { useSnapshot } from 'valtio'
 
 //* internal
 import { useMediaQuery } from '../hooks'
@@ -11,10 +12,13 @@ import { MEDIA_QUERY } from '../constants'
 import { VideoDetail } from '../components/organisms/CaseVideo'
 import { SubCategoryDetail } from '../components/organisms/CaseList'
 import { AICaseTag } from '../components/molecules'
+import { VALTIO } from '../constants/valtio'
+import { isEmpty } from 'lodash'
 
 const CaseVideo = () => {
   const { isMobile } = useMediaQuery()
   const { id: videoId } = useParams()
+  const { aiCases } = useSnapshot(VALTIO.DETAIL_VIDEO)
 
   return (
     <>
@@ -30,7 +34,7 @@ const CaseVideo = () => {
         {isMobile || <AccordionMenu />}
         {videoId ? <VideoDetail /> : <SubCategoryDetail />}
       </ContainerDiv>
-      {videoId && <AICaseTag type='content' />}
+      {videoId && !isEmpty(aiCases) && <AICaseTag type='content' />}
     </>
   )
 }

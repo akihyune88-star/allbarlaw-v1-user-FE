@@ -3,12 +3,16 @@ import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
 import { AIRecommendation } from '../molecules'
 import { useLocation } from 'react-router-dom'
+import { useParamValtio } from '../../hooks'
+import { isEmpty } from 'lodash'
 
 const PageInfo = ({ imageUrl, titleText, descText, style }) => {
   const [isOpen, setIsOpen] = useState(false)
   const { pathname } = useLocation()
   const isBlog = pathname === ROUTES.CASE_LIST
   const isList = pathname === ROUTES.CASE_VIDEO || pathname === ROUTES.CASE_LIST
+
+  const { aiCases } = useParamValtio()
 
   useEffect(() => {
     setIsOpen(false)
@@ -18,7 +22,7 @@ const PageInfo = ({ imageUrl, titleText, descText, style }) => {
     <ContainerDiv $imageUrl={imageUrl} style={style} $isOpen={isOpen} $isBlog={isBlog}>
       <TitleP>{titleText}</TitleP>
       <DescP>{descText}</DescP>
-      {isList && <AIRecommendation onOpenChange={setIsOpen} isOpen={isOpen} />}
+      {isList && !isEmpty(aiCases) && <AIRecommendation onOpenChange={setIsOpen} isOpen={isOpen} />}
     </ContainerDiv>
   )
 }

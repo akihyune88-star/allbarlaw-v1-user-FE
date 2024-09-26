@@ -26,7 +26,7 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
     .filter(tag => tag.length)
   const newTagList = tagList.slice(
     0,
-    tags[tagList.length - 1].length === tagList[tagList.length - 1].length ? tagList.length : tagList.length - 1
+    tags[tagList.length - 1] === tagList[tagList.length - 1] ? tagList.length : tagList.length - 1
   )
 
   let scrolling

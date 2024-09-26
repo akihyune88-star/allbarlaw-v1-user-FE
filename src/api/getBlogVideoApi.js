@@ -31,6 +31,8 @@ export const getRecommendedVideoApi = async (subcategoryId = 0, isNextPage = fal
         page,
         seed,
         endPage,
+        aiCases,
+        aiTags,
       } = data
       VALTIO.CASE_VIDEO.videoCases = videoCases
       VALTIO.CASE_VIDEO.totalCaseCount = videoCaseCount
@@ -38,6 +40,8 @@ export const getRecommendedVideoApi = async (subcategoryId = 0, isNextPage = fal
       VALTIO.CASE_VIDEO.page = page + 1
       VALTIO.CASE_VIDEO.seed = seed
       VALTIO.CASE_VIDEO.endPage = endPage
+      VALTIO.CASE_VIDEO.aiCases = aiCases
+      VALTIO.CASE_VIDEO.aiTags = aiTags
 
       //* '전체'는 subcategoryId가 없음
       if (!!subcategoryId) {
@@ -105,6 +109,8 @@ export const getBlogVideoApi = async (subcategoryId, sort, isNextPage = false) =
         tags,
         pickCases,
         videoCases,
+        aiCases,
+        aiTags,
       } = data
       VALTIO.CASE_VIDEO.videoCases = videoCases
       VALTIO.CASE_VIDEO.pickCases = pickCases
@@ -116,6 +122,8 @@ export const getBlogVideoApi = async (subcategoryId, sort, isNextPage = false) =
       VALTIO.CASE_VIDEO.subcategoryId = subcategoryId
       VALTIO.CASE_VIDEO.subcategoryName = subcategoryName
       VALTIO.CASE_VIDEO.categoryId = categoryId
+      VALTIO.CASE_VIDEO.aiCases = aiCases
+      VALTIO.CASE_VIDEO.aiTags = aiTags
 
       const categories = JSON.parse(sessionStorage.getItem('categories'))
       VALTIO.CASE_VIDEO.categoryName = categories.find(category => category.id === categoryId).categoryName
@@ -160,7 +168,7 @@ export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false) =>
       const newTags = new Set([...VALTIO.CASE_VIDEO.tags, ...tags])
       VALTIO.CASE_VIDEO.tags = [...newTags]
     } else {
-      const { sortedBy, videoCaseCount, nextCursor, nextCursorId, tags, videoCases } = data
+      const { sortedBy, videoCaseCount, nextCursor, nextCursorId, tags, videoCases, aiCases, aiTags } = data
       VALTIO.CASE_VIDEO.videoCases = videoCases
       VALTIO.CASE_VIDEO.cursor = nextCursor
       VALTIO.CASE_VIDEO.cursorId = nextCursorId
@@ -171,6 +179,8 @@ export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false) =>
       VALTIO.CASE_VIDEO.subcategoryName = ''
       VALTIO.CASE_VIDEO.categoryId = 0
       VALTIO.CASE_VIDEO.categoryName = '전체'
+      VALTIO.CASE_VIDEO.aiCases = aiCases
+      VALTIO.CASE_VIDEO.aiTags = aiTags
     }
     return { isSuccess: true, message: 'success' }
   } catch (error) {

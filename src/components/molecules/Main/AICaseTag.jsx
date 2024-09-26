@@ -3,8 +3,6 @@ import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { useMediaQuery, useParamValtio } from '../../../hooks'
 import { MobileSwiperBox, WebSwiperBox } from '../../organisms'
-import { useSnapshot } from 'valtio'
-import { VALTIO } from '../../../constants/valtio'
 import { HashTag } from '../Case'
 import { useLocation } from 'react-router-dom'
 
@@ -13,13 +11,9 @@ const AICaseTag = ({ type = 'main' }) => {
   const [width, setWidth] = useState(window.innerWidth)
   const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
+  const { aiCases, aiTags } = useParamValtio()
 
-  //* TODO: api 적용 시 수정 필, 영상/블로그 나눠서 가져오기
-  const { legalCases, videoCases } = useSnapshot(VALTIO.RECOMMAND_CASE)
-  const { tags } = useParamValtio()
-  // const tags = ['AI', '추천', '변호사', '법률', '영상', '블로그']
-
-  const isBlog = pathname === ROUTES.CASE_LIST || pathname === ROUTES.CASE_DETAIL
+  const isBlog = pathname === ROUTES.CASE_LIST || pathname.includes(ROUTES.CASE_DETAIL)
 
   const setWidthHandler = () => {
     setWidth(window.innerWidth)
@@ -40,12 +34,12 @@ const AICaseTag = ({ type = 'main' }) => {
         isBlog ? '글' : '영상'
       }입니다`}</DescP>
       {isMobile ? (
-        <MobileSwiperBox type='ai' list={isBlog ? legalCases : videoCases} isVideo={!isBlog} />
+        <MobileSwiperBox type='ai' list={aiCases} isVideo={!isBlog} />
       ) : (
-        <WebSwiperBox type='ai' list={isBlog ? legalCases : videoCases} isVideo={!isBlog} />
+        <WebSwiperBox type='ai' list={aiCases} isVideo={!isBlog} />
       )}
       <HashTagWrapDiv $width={width} $isBlog={isBlog} $type={type}>
-        <HashTag tags={tags} type='ai' />
+        <HashTag tags={aiTags} type='ai' />
       </HashTagWrapDiv>
     </ContainerDiv>
   )

@@ -20,6 +20,9 @@ export const caseListState = proxy({
   page: 0,
   endPage: 0,
   seed: 0,
+  //* ai추천
+  aiCases: [],
+  aiTags: [],
 })
 
 export const detailCaseState = proxy({
@@ -45,4 +48,7 @@ export const detailCaseState = proxy({
   publishedAt: '',
   order: 'DESC',
   fontSize: fontSize,
+  //* ai추천
+  aiCases: [],
+  aiTags: [],
 })
