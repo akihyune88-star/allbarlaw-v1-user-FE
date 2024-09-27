@@ -1,30 +1,32 @@
-import React, { useState } from 'react'
-
-//* external
+// * react core
+import React, { useRef, useState, useEffect } from 'react'
 import _ from 'lodash'
 import { useSnapshot } from 'valtio'
 import { useLocation, useNavigate } from 'react-router-dom'
-
-//* internal
-import { CloseIcon } from '../../assets/icons'
-import { css, keyframes, styled } from 'styled-components'
+import styled, { css, keyframes } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
-import { VALTIO } from '../../constants/valtio'
 import { useMediaQuery } from '../../hooks'
+import { CloseIcon } from '../../assets/icons'
+import { VALTIO } from '../../constants/valtio'
 
-const HistoryBox = () => {
+const HistoryBox = ({ footerRef }) => {
   const [isClicked, setIsClicked] = useState(false)
+  const [footerHeight, setFooterHeight] = useState(0)
   const { history } = useSnapshot(VALTIO.HISTORY)
 
   const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
 
   const isBlog = pathname.includes(ROUTES.CASE_DETAIL)
-
   const navigate = useNavigate()
 
-  const handleModalClick = e => {
-    // e.stopPropagation()
+  useEffect(() => {
+    if (footerRef.current) {
+      setFooterHeight(footerRef.current.offsetHeight)
+    }
+  }, [footerRef])
+
+  const handleModalClick = () => {
     setIsClicked(!isClicked)
   }
 
@@ -47,7 +49,7 @@ const HistoryBox = () => {
   return (
     <>
       <BackgroundDiv onClick={handleOutsideClick} $isClicked={isClicked} />
-      <ModalContentDiv $isMobileAndBlog={isMobile && isBlog}>
+      <ModalContentDiv $footerHeight={footerHeight} $isMobileAndBlog={isMobile && isBlog}>
         <HistoryContentDiv $isClicked={isClicked}>
           {_.isEmpty(history) ? (
             <p>없음</p>
@@ -80,21 +82,22 @@ const BackgroundDiv = styled.div`
   left: 0;
   top: 0;
   z-index: 50;
-
   display: ${({ $isClicked }) => ($isClicked ? 'block' : 'none')};
 `
 
 const ModalContentDiv = styled.div`
-  position: fixed;
-  bottom: 50px;
+  position: absolute;
+  bottom: ${({ $footerHeight }) => `${$footerHeight + 30}px`};
   right: 50px;
   z-index: 50;
 
   ${MEDIA_QUERY.mobile} {
-    bottom: ${({ $isMobileAndBlog }) => ($isMobileAndBlog ? '80px' : '30px')};
+    bottom: ${({ $footerHeight, $isMobileAndBlog }) =>
+      $isMobileAndBlog ? `${$footerHeight + 80}px` : `${$footerHeight + 30}px`};
     right: 11px;
   }
 `
+
 const ModalButtonDiv = styled.div`
   ${MAZE_FONT.BODY_SM_16B};
   position: relative;
@@ -108,16 +111,6 @@ const ModalButtonDiv = styled.div`
   z-index: 60;
   cursor: pointer;
   padding: 10px 20px;
-`
-
-const HistoryTitleP = styled.p`
-  ${MAZE_FONT.HEADING_LG_24B};
-  padding-bottom: 10px;
-
-  ${MEDIA_QUERY.mobile} {
-    ${MAZE_FONT.HEADING_SM_20B};
-    padding-bottom: 5px;
-  }
 `
 
 const bottomToTop = keyframes`

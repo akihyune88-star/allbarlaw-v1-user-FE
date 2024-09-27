@@ -1,5 +1,5 @@
 //* react core
-import { useEffect, useState } from 'react'
+import { useRef } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -8,12 +8,15 @@ import styled from 'styled-components'
 import { BREAK_POINT, MAZE_COLOR } from '../../constants'
 import { FooterTop, MobileFooterBottom, WebFooterBottom } from '../atoms'
 import { useMediaQuery } from '../../hooks'
+import HistoryBox from './HistoryBox'
 
 const Footer = () => {
   const { isMobile } = useMediaQuery()
+  const footerRef = useRef()
 
   return (
-    <ContainerDiv>
+    <ContainerDiv ref={footerRef}>
+      <HistoryBox footerRef={footerRef} />
       <InnerContainerDiv>
         <FooterTop />
         {isMobile ? <MobileFooterBottom /> : <WebFooterBottom />}
@@ -28,6 +31,7 @@ const ContainerDiv = styled.div`
   width: 100%;
   color: ${MAZE_COLOR.WHITE};
   background-color: #464646;
+  position: relative;
 `
 
 const InnerContainerDiv = styled.div`

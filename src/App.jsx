@@ -31,7 +31,6 @@ function App() {
           <Route path='*' element={<Navigate to='/' />} />
         </Routes>
       </div>
-      <HistoryBox />
       <Footer />
     </BrowserRouter>
   )
