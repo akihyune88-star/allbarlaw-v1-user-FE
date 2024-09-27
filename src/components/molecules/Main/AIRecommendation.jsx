@@ -1,17 +1,15 @@
-import React, { useEffect, useState } from 'react'
-import styled, { keyframes, css } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { ChevronExpand } from '../../../assets/icons'
 import { useMediaQuery, useParamValtio } from '../../../hooks'
 import AICaseTag from './AICaseTag'
 import { useLocation } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import styled, { keyframes, css } from 'styled-components'
 
 const AIRecommendation = ({ onOpenChange, isOpen }) => {
   const [isVisible, setIsVisible] = useState(isOpen)
-
   const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
-  const { subcategoryId } = useParamValtio()
 
   const isBlog = pathname === ROUTES.CASE_LIST
   const iconSize = isMobile ? 20 : 30
@@ -19,10 +17,6 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
   const toggleOpen = () => {
     onOpenChange(prev => !prev)
   }
-
-  useEffect(() => {
-    onOpenChange(false)
-  }, [subcategoryId])
 
   useEffect(() => {
     if (isOpen) {
@@ -36,7 +30,7 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
 
   return (
     <>
-      {isVisible && (
+      {isVisible ? (
         <SlideUpContainerDiv $isOpen={isOpen} $isBlog={isBlog}>
           <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
             <div>AI 추천 닫기</div>
@@ -54,8 +48,7 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
           <SeparatorDiv />
           <AICaseTag />
         </SlideUpContainerDiv>
-      )}
-      {!isVisible && (
+      ) : (
         <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
           <div>{isMobile ? 'AI 추천 열기' : 'AI 추천으로 맞춤형 스토리를 살펴보세요!'}</div>
           <StyledChevron>
@@ -102,7 +95,7 @@ const slideDown = keyframes`
     opacity: 1;
   }
   100% {
-    transform: translateY(2%); 
+    transform: translateY(1%); 
     opacity: 0; 
   }
 `
@@ -155,12 +148,13 @@ const SeparatorDiv = styled.div`
 
 const SlideUpContainerDiv = styled.div`
   position: absolute;
-  bottom: 0;
+  bottom: ${({ $isOpen }) => ($isOpen ? '0' : '-100%')};
   left: 0;
   width: 100%;
   display: flex;
   flex-direction: column;
   background: linear-gradient(0deg, #86e983 -57.74%, #15bdc8 193.45%);
+  transition: bottom 0.5s ease;
   padding-bottom: 70px;
   border-top-right-radius: 32px;
   border-top-left-radius: 32px;
@@ -169,12 +163,11 @@ const SlideUpContainerDiv = styled.div`
   ${({ $isOpen }) =>
     $isOpen
       ? css`
-          animation: ${slideUp} 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+          animation: ${slideUp} 0.6s cubic-bezier(0.23, 1, 0.32, 1);
         `
       : css`
           animation: ${slideDown} 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         `}
-
   ${MEDIA_QUERY.mobile} {
     padding-bottom: 0px;
     border-top-right-radius: 18px;

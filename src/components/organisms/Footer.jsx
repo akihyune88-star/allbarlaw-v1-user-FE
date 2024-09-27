@@ -8,15 +8,12 @@ import styled from 'styled-components'
 import { BREAK_POINT, MAZE_COLOR } from '../../constants'
 import { FooterTop, MobileFooterBottom, WebFooterBottom } from '../atoms'
 import { useMediaQuery } from '../../hooks'
-import HistoryBox from './HistoryBox'
 
 const Footer = () => {
   const { isMobile } = useMediaQuery()
-  const footerRef = useRef()
 
   return (
-    <ContainerDiv ref={footerRef}>
-      <HistoryBox footerRef={footerRef} />
+    <ContainerDiv>
       <InnerContainerDiv>
         <FooterTop />
         {isMobile ? <MobileFooterBottom /> : <WebFooterBottom />}
