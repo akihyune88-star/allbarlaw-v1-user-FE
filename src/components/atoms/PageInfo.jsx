@@ -4,6 +4,7 @@ import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
 import { AIRecommendation } from '../molecules'
 import { useLocation } from 'react-router-dom'
 import { useParamValtio } from '../../hooks'
+import { isEmpty } from 'lodash'
 
 const PageInfo = ({ imageUrl, titleText, descText, style }) => {
   const [isOpen, setIsOpen] = useState(false)
@@ -12,10 +13,10 @@ const PageInfo = ({ imageUrl, titleText, descText, style }) => {
   const isList = pathname === ROUTES.CASE_VIDEO || pathname === ROUTES.CASE_LIST
 
   //* TODO : 추천리스트 있는지 없는지 플래그 적용해서 isOpen값 관리
-  // const { aiCases } = useParamValtio()
+  const { aiCases } = useParamValtio()
 
   useEffect(() => {
-    setIsOpen(false)
+    //* TODO : 추천리스트 있는지 없는지 플래그 적용해서 isOpen값 관리
   }, [pathname])
 
   return (

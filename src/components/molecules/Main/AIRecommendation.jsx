@@ -40,14 +40,16 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
         <SlideUpContainerDiv $isOpen={isOpen} $isBlog={isBlog}>
           <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
             <div>AI 추천 닫기</div>
-            <ChevronExpand
-              width={iconSize}
-              height={iconSize}
-              style={{
-                transition: 'transform 0.3s ease',
-                transform: 'rotate(180deg)',
-              }}
-            />
+            <StyledChevron>
+              <ChevronExpand
+                width={iconSize}
+                height={iconSize}
+                style={{
+                  transition: 'transform 0.3s ease',
+                  transform: 'rotate(180deg)',
+                }}
+              />
+            </StyledChevron>
           </ToggleDiv>
           <SeparatorDiv />
           <AICaseTag />
@@ -56,14 +58,16 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
       {!isVisible && (
         <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
           <div>{isMobile ? 'AI 추천 열기' : 'AI 추천으로 맞춤형 스토리를 살펴보세요!'}</div>
-          <ChevronExpand
-            width={iconSize}
-            height={iconSize}
-            style={{
-              transition: 'transform 0.3s ease',
-              transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-            }}
-          />
+          <StyledChevron>
+            <ChevronExpand
+              width={iconSize}
+              height={iconSize}
+              style={{
+                transition: 'transform 0.3s ease',
+                transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+              }}
+            />
+          </StyledChevron>
         </ToggleDiv>
       )}
     </>
@@ -100,6 +104,15 @@ const slideDown = keyframes`
   100% {
     transform: translateY(2%); 
     opacity: 0; 
+  }
+`
+
+const bounceAnimation = keyframes`
+  0%, 100% {
+    transform: translateY(5px); 
+  }
+  50% {
+    transform: translateY(-3px); 
   }
 `
 
@@ -167,6 +180,11 @@ const SlideUpContainerDiv = styled.div`
     border-top-right-radius: 18px;
     border-top-left-radius: 18px;
   }
+`
+
+const StyledChevron = styled.div`
+  display: inline-block;
+  animation: ${bounceAnimation} 1s ease-in-out infinite;
 `
 
 export default AIRecommendation
