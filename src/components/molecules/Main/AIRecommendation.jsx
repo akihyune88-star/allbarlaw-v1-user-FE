@@ -1,10 +1,10 @@
-import { styled } from 'styled-components'
+import React, { useEffect } from 'react'
+import styled, { keyframes, css } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { ChevronExpand } from '../../../assets/icons'
 import { useMediaQuery, useParamValtio } from '../../../hooks'
 import AICaseTag from './AICaseTag'
 import { useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
 
 const AIRecommendation = ({ onOpenChange, isOpen }) => {
   const { isMobile } = useMediaQuery()
@@ -57,6 +57,32 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
   )
 }
 
+const slideUp = keyframes`
+  0% {
+    transform: translateY(5%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+`
+
+const slideDown = keyframes`
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50%{
+    transform: translateY(5%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+`
+
 const ToggleDiv = styled.div`
   ${MAZE_FONT.HEADING_SM_20M}
   width: 100%;
@@ -73,7 +99,7 @@ const ToggleDiv = styled.div`
   border-top-right-radius: 32px;
   border-top-left-radius: 32px;
   gap: 10px;
-  transition: bottom 0.5s ease;
+  transition: opacity 0.3s ease, transform 0.3s ease;
 
   ${MEDIA_QUERY.mobile} {
     font-size: 12px;
@@ -96,17 +122,25 @@ const SeparatorDiv = styled.div`
 
 const SlideUpContainerDiv = styled.div`
   position: absolute;
-  bottom: ${({ $isOpen }) => ($isOpen ? '0' : '-100%')};
+  bottom: 0;
   left: 0;
   width: 100%;
   display: flex;
   flex-direction: column;
   background: linear-gradient(0deg, #86e983 -57.74%, #15bdc8 193.45%);
-  transition: bottom 0.5s ease;
   padding-bottom: 70px;
   border-top-right-radius: 32px;
   border-top-left-radius: 32px;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+
+  ${({ $isOpen }) =>
+    $isOpen
+      ? css`
+          animation: ${slideUp} 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        `
+      : css`
+          animation: ${slideDown} 2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        `}
 
   ${MEDIA_QUERY.mobile} {
     padding-bottom: 0px;

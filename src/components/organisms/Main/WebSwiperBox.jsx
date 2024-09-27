@@ -216,7 +216,7 @@ const ContainerDiv = styled.div`
 
   .swiper-pagination-bullet {
     background-color: transparent;
-    border: 1px solid #ffffffcc;
+    border: 2.5px solid #ffffffcc;
     width: 10px;
     height: 10px;
     margin: 0 10px;
