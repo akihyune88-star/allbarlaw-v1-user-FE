@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react'
+import React, { useEffect, useState } from 'react'
 import styled, { keyframes, css } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { ChevronExpand } from '../../../assets/icons'
@@ -7,6 +7,8 @@ import AICaseTag from './AICaseTag'
 import { useLocation } from 'react-router-dom'
 
 const AIRecommendation = ({ onOpenChange, isOpen }) => {
+  const [isVisible, setIsVisible] = useState(isOpen)
+
   const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
   const { subcategoryId } = useParamValtio()
@@ -22,9 +24,19 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
     onOpenChange(false)
   }, [subcategoryId])
 
+  useEffect(() => {
+    if (isOpen) {
+      setIsVisible(true)
+    } else {
+      // 애니메이션 후 DOM에서 제거
+      const timer = setTimeout(() => setIsVisible(false), 200)
+      return () => clearTimeout(timer)
+    }
+  }, [isOpen])
+
   return (
     <>
-      {isOpen ? (
+      {isVisible && (
         <SlideUpContainerDiv $isOpen={isOpen} $isBlog={isBlog}>
           <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
             <div>AI 추천 닫기</div>
@@ -40,7 +52,8 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
           <SeparatorDiv />
           <AICaseTag />
         </SlideUpContainerDiv>
-      ) : (
+      )}
+      {!isVisible && (
         <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
           <div>{isMobile ? 'AI 추천 열기' : 'AI 추천으로 맞춤형 스토리를 살펴보세요!'}</div>
           <ChevronExpand
@@ -57,9 +70,20 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
   )
 }
 
+const slideIn = keyframes`
+  0% {
+    transform: translateY(20%); 
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1; 
+  }
+`
+
 const slideUp = keyframes`
   0% {
-    transform: translateY(5%);
+    transform: translateY(10%);
     opacity: 0;
   }
   100% {
@@ -73,13 +97,9 @@ const slideDown = keyframes`
     transform: translateY(0);
     opacity: 1;
   }
-  50%{
-    transform: translateY(5%);
-    opacity: 0;
-  }
   100% {
-    transform: translateY(-100%);
-    opacity: 0;
+    transform: translateY(2%); 
+    opacity: 0; 
   }
 `
 
@@ -99,7 +119,7 @@ const ToggleDiv = styled.div`
   border-top-right-radius: 32px;
   border-top-left-radius: 32px;
   gap: 10px;
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  animation: ${slideIn} 0.5s ease-out forwards;
 
   ${MEDIA_QUERY.mobile} {
     font-size: 12px;
@@ -139,7 +159,7 @@ const SlideUpContainerDiv = styled.div`
           animation: ${slideUp} 0.6s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         `
       : css`
-          animation: ${slideDown} 2s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+          animation: ${slideDown} 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         `}
 
   ${MEDIA_QUERY.mobile} {
