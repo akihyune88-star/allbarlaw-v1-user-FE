@@ -7,9 +7,9 @@ import { ChevronRightIcon } from '../../assets/icons'
 //* internal
 import { MAZE_FONT, MAZE_COLOR, MEDIA_QUERY } from '../../constants'
 
-const CategoryTree = ({ category, specificCategory }) => {
+const CategoryTree = ({ category, specificCategory, style }) => {
   return (
-    <ContainerDiv>
+    <ContainerDiv style={style}>
       {category}
       <ChevronRightIcon width={20} height={10} />
       {specificCategory}
@@ -26,7 +26,7 @@ const ContainerDiv = styled.div`
   word-break: break-all;
 
   ${MEDIA_QUERY.mobile} {
-    font-size: 16px;
+    font-size: 14px;
   }
 `
 
