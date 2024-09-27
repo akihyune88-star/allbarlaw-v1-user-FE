@@ -14,7 +14,7 @@ import { NextIcon, PreviousIcon } from '../../../assets/icons'
 import { AISwiperBlogItem, AISwiperVideoItem, ShadowBorder, SwiperBlogItem } from '../../atoms'
 import styled from 'styled-components'
 import { VideoCard } from '../../molecules'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useMediaQuery } from '../../../hooks'
 import { setBlogLikeHandler, setVideoLikeHandler } from '../../../Helpers'
 import { VALTIO } from '../../../constants/valtio'
@@ -24,6 +24,7 @@ import { MAZE_COLOR } from '../../../constants'
 const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
   const [width, setWidth] = useState(window.innerWidth)
   const { isTablet } = useMediaQuery()
+  const swiperRef = useRef(null)
 
   const extendedList = [...list, ...list]
 
@@ -114,14 +115,17 @@ const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
         </>
       )}
       <Swiper
-        modules={[Navigation]}
+        modules={type === 'ai' ? [Navigation, Pagination] : [Navigation]}
+        ref={swiperRef}
         spaceBetween={20}
         slidesPerView={type === 'ai' ? 2 : 3}
         loop={true}
-        slidesPerGroup={1}
-        initialSlide={Math.round(list.length / 2)}
+        slidesPerGroup={type === 'ai' ? 2 : 1}
+        initialSlide={type === 'ai' ? 2 : Math.round(list.length / 2)}
         loopAdditionalSlides={type === 'ai' ? 2 : 3}
-        pagination={{ clickable: true }}
+        pagination={{
+          clickable: true,
+        }}
         navigation={{
           nextEl: isVideo ? '.image-swiper-button-next-video' : '.image-swiper-button-next',
           prevEl: isVideo ? '.image-swiper-button-prev-video' : '.image-swiper-button-prev',
