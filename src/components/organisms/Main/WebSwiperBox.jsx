@@ -25,7 +25,8 @@ const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
   const [width, setWidth] = useState(window.innerWidth)
   const { isTablet } = useMediaQuery()
 
-  const extendedList = [...list, ...list]
+  // list 배열이 원본이고, 이를 바탕으로 길이가 10개가 되는 extendedList 생성, 한 페이지에 총 10개의 아이템이 보여지도록 함
+  const extendedList = isVideo ? Array.from({ length: 10 }, (_, i) => list[i % list.length]) : [...list, ...list]
 
   const setWidthHandler = () => {
     setWidth(window.innerWidth)
