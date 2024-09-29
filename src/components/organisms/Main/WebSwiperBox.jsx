@@ -25,8 +25,12 @@ const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
   const [width, setWidth] = useState(window.innerWidth)
   const { isTablet } = useMediaQuery()
 
-  // list 배열이 원본이고, 이를 바탕으로 길이가 10개가 되는 extendedList 생성, 한 페이지에 총 10개의 아이템이 보여지도록 함
-  const extendedList = isVideo ? Array.from({ length: 10 }, (_, i) => list[i % list.length]) : [...list, ...list]
+  // list 배열이 원본이고, 이를 바탕으로 길이가 10개가 되는 extendedList 생성, 한 번에 총 10개의 아이템이 보여지도록 함
+  const extendedList = isVideo
+    ? Array.from({ length: 10 }, (_, i) => list[i % list.length])
+    : type === 'main'
+    ? [...list, ...list]
+    : list
 
   const setWidthHandler = () => {
     setWidth(window.innerWidth)
@@ -119,8 +123,8 @@ const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
         spaceBetween={20}
         slidesPerView={type === 'ai' ? 2 : 3}
         loop={true}
-        slidesPerGroup={type === 'ai' ? 2 : 1}
-        initialSlide={type === 'ai' ? 2 : Math.round(list.length / 2)}
+        slidesPerGroup={1}
+        initialSlide={Math.round(list.length / 2)}
         loopAdditionalSlides={type === 'ai' ? 2 : 3}
         pagination={{
           clickable: true,

@@ -23,6 +23,7 @@ export const caseListState = proxy({
   //* ai추천
   aiCases: [],
   aiTags: [],
+  expand: false,
 })
 
 export const detailCaseState = proxy({

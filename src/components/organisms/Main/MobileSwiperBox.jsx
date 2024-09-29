@@ -99,6 +99,7 @@ const MobileSwiperBox = ({ list, isVideo, type = 'main' }) => {
         pagination={{ clickable: true }}
         style={{ height: '100%', padding: type === 'ai' ? `0 ${(width - 272) / 2}px` : `0 ${(width - 250) / 2}px` }}
         initialSlide={0}
+        loopAdditionalSlides={4}
         onInit={swiper => {
           swiper.slides.forEach((slide, index) => {
             const isVisible = index === 1
