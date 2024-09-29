@@ -21,7 +21,7 @@ const HashTag = ({ tags, style, type = 'ai' }) => {
 
   const stringTagList = tags.map(tag => `#${tag}`).join('')
   const tagList = stringTagList
-    .slice(0, 50)
+    .slice(0, 58)
     .split('#')
     .filter(tag => tag.length)
   const newTagList = tagList.slice(

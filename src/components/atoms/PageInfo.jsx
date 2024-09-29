@@ -7,16 +7,15 @@ import { useParamValtio } from '../../hooks'
 
 const PageInfo = ({ imageUrl, titleText, descText, style }) => {
   const { expand } = useParamValtio()
-  const [isOpen, setIsOpen] = useState(expand)
   const { pathname } = useLocation()
   const isBlog = pathname === ROUTES.CASE_LIST
   const isList = pathname === ROUTES.CASE_VIDEO || pathname === ROUTES.CASE_LIST
 
   return (
-    <ContainerDiv $imageUrl={imageUrl} style={style} $isOpen={isOpen} $isBlog={isBlog}>
+    <ContainerDiv $imageUrl={imageUrl} style={style} $isOpen={expand} $isBlog={isBlog}>
       <TitleP>{titleText}</TitleP>
       <DescP>{descText}</DescP>
-      {isList && <AIRecommendation onOpenChange={setIsOpen} isOpen={isOpen} />}
+      {isList && <AIRecommendation />}
     </ContainerDiv>
   )
 }

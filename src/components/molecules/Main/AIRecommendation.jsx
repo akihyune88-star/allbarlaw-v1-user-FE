@@ -1,11 +1,13 @@
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { ChevronExpand } from '../../../assets/icons'
-import { useMediaQuery } from '../../../hooks'
+import { useMediaQuery, useParamValtio } from '../../../hooks'
 import AICaseTag from './AICaseTag'
 import { useLocation } from 'react-router-dom'
 import styled, { keyframes, css } from 'styled-components'
+import { VALTIO } from '../../../constants/valtio'
 
-const AIRecommendation = ({ onOpenChange, isOpen }) => {
+const AIRecommendation = () => {
+  const { expand } = useParamValtio()
   const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
 
@@ -13,18 +15,23 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
   const iconSize = isMobile ? 20 : 30
 
   const toggleSlide = () => {
-    if (!!isOpen) {
-      setTimeout(() => onOpenChange(false), 200) // 애니메이션 시간이 지나면 DOM에서 제거
+    const expandKey = isBlog ? 'CASE_LIST' : 'CASE_VIDEO'
+
+    if (expand) {
+      // 애니메이션 시간이 지나면 DOM에서 제거
+      setTimeout(() => {
+        VALTIO[expandKey].expand = false
+      }, 200)
     } else {
-      onOpenChange(true)
+      VALTIO[expandKey].expand = true
     }
   }
 
   return (
     <>
-      {isOpen ? (
-        <SlideUpContainerDiv $isOpen={isOpen} $isBlog={isBlog}>
-          <ToggleDiv onClick={toggleSlide} $isOpen={isOpen}>
+      {expand ? (
+        <SlideUpContainerDiv $isOpen={expand} $isBlog={isBlog}>
+          <ToggleDiv onClick={toggleSlide} $isOpen={expand}>
             <div>AI 추천 닫기</div>
             <StyledChevron>
               <ChevronExpand
@@ -41,7 +48,7 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
           <AICaseTag />
         </SlideUpContainerDiv>
       ) : (
-        <ToggleDiv onClick={toggleSlide} $isOpen={isOpen}>
+        <ToggleDiv onClick={toggleSlide} $isOpen={expand}>
           <div>{isMobile ? 'AI 추천 열기' : 'AI 추천으로 맞춤형 스토리를 살펴보세요!'}</div>
           <StyledChevron>
             <ChevronExpand
@@ -49,7 +56,7 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
               height={iconSize}
               style={{
                 transition: 'transform 0.3s ease',
-                transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
+                transform: expand ? 'rotate(180deg)' : 'rotate(0deg)',
               }}
             />
           </StyledChevron>
