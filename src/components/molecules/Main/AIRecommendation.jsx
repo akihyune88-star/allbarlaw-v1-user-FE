@@ -1,38 +1,30 @@
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { ChevronExpand } from '../../../assets/icons'
-import { useMediaQuery, useParamValtio } from '../../../hooks'
+import { useMediaQuery } from '../../../hooks'
 import AICaseTag from './AICaseTag'
 import { useLocation } from 'react-router-dom'
-import { useEffect, useState } from 'react'
 import styled, { keyframes, css } from 'styled-components'
 
 const AIRecommendation = ({ onOpenChange, isOpen }) => {
-  const [isVisible, setIsVisible] = useState(isOpen)
   const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
 
   const isBlog = pathname === ROUTES.CASE_LIST
   const iconSize = isMobile ? 20 : 30
 
-  const toggleOpen = () => {
-    onOpenChange(prev => !prev)
-  }
-
-  useEffect(() => {
-    if (isOpen) {
-      setIsVisible(true)
+  const toggleSlide = () => {
+    if (!!isOpen) {
+      setTimeout(() => onOpenChange(false), 200) // 애니메이션 시간이 지나면 DOM에서 제거
     } else {
-      // 애니메이션 후 DOM에서 제거
-      const timer = setTimeout(() => setIsVisible(false), 200)
-      return () => clearTimeout(timer)
+      onOpenChange(true)
     }
-  }, [isOpen])
+  }
 
   return (
     <>
-      {isVisible ? (
+      {isOpen ? (
         <SlideUpContainerDiv $isOpen={isOpen} $isBlog={isBlog}>
-          <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
+          <ToggleDiv onClick={toggleSlide} $isOpen={isOpen}>
             <div>AI 추천 닫기</div>
             <StyledChevron>
               <ChevronExpand
@@ -49,7 +41,7 @@ const AIRecommendation = ({ onOpenChange, isOpen }) => {
           <AICaseTag />
         </SlideUpContainerDiv>
       ) : (
-        <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
+        <ToggleDiv onClick={toggleSlide} $isOpen={isOpen}>
           <div>{isMobile ? 'AI 추천 열기' : 'AI 추천으로 맞춤형 스토리를 살펴보세요!'}</div>
           <StyledChevron>
             <ChevronExpand

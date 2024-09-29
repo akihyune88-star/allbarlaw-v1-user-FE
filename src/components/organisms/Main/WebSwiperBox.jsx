@@ -124,7 +124,7 @@ const WebSwiperBox = ({ list, isVideo, type = 'main' }) => {
         slidesPerView={type === 'ai' ? 2 : 3}
         loop={true}
         slidesPerGroup={1}
-        initialSlide={Math.round(list.length / 2)}
+        initialSlide={Math.round(list.length / 2) - 1}
         loopAdditionalSlides={type === 'ai' ? 2 : 3}
         pagination={{
           clickable: true,
