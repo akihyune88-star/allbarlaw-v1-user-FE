@@ -125,6 +125,7 @@ const ToggleDiv = styled.div`
   border-top-left-radius: 32px;
   gap: 10px;
   animation: ${slideIn} 0.5s ease-out forwards;
+  z-index: 90;
 
   ${MEDIA_QUERY.mobile} {
     font-size: 12px;
@@ -158,6 +159,7 @@ const SlideUpContainerDiv = styled.div`
   border-top-right-radius: 32px;
   border-top-left-radius: 32px;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
+  z-index: 90;
 
   ${({ $isOpen }) =>
     $isOpen
@@ -167,6 +169,7 @@ const SlideUpContainerDiv = styled.div`
       : css`
           animation: ${slideDown} 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
         `}
+
   ${MEDIA_QUERY.mobile} {
     padding-bottom: 0px;
     border-top-right-radius: 18px;
