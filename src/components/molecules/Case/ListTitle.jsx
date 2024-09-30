@@ -37,6 +37,8 @@ const ListTitle = () => {
         isAllCategoryContent ? getAllBlogVideoApi(selectedSort) : getBlogVideoApi(subcategoryId, selectedSort)
       }
     }
+
+    window.scrollTo(0, 0)
   }
 
   const sortOption = [
