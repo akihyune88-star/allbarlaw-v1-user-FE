@@ -4,9 +4,9 @@ const categories = JSON.parse(sessionStorage.getItem('categories')) ?? []
 const fontSize = JSON.parse(localStorage.getItem('fontSize')) ?? 1
 
 export const caseListState = proxy({
-  subcategoryId: categories[0]?.subcategories[0]?.id,
+  subcategoryId: 0,
   subcategoryName: '',
-  categoryId: categories[0]?.id || 1,
+  categoryId: 0,
   categoryName: '전체',
   pickCases: [],
   blogCases: [],

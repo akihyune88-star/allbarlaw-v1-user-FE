@@ -22,7 +22,7 @@ export const getRecommendedBlogApi = async (subcategoryId = 0, isNextPage = fals
       VALTIO.CASE_LIST.tags = [...newTags]
     } else {
       const {
-        subcategoryId = 0,
+        subcategoryId,
         subcategoryName,
         categoryId,
         blogCaseCount,
