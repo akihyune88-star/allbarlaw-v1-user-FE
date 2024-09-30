@@ -2,10 +2,10 @@
 
 //* external
 import { styled } from 'styled-components'
-import { ChevronRightIcon } from '../../assets/icons'
 
 //* internal
 import { MAZE_FONT, MAZE_COLOR, MEDIA_QUERY } from '../../constants'
+import { ChevronRightIcon } from '../../assets/icons'
 
 const CategoryTree = ({ category, specificCategory, style }) => {
   return (

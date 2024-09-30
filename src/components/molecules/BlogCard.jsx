@@ -60,24 +60,24 @@ const BlogCard = ({
   }, [popup])
 
   return (
-    <ContainerDiv onClick={clickModalHandler}>
+    <ContainerDiv $isMain={isMain} onClick={clickModalHandler}>
       <InfoDiv>
         {isMain && (
           <CategoryTree
             category={categoryName}
             specificCategory={subcategoryName}
             style={{
-              marginBottom: isMobile ? '6px' : '13px',
+              marginBottom: isMobile ? '6px' : '5px',
             }}
           />
         )}
-        {lawyerName && `${lawyerName} 변호사`}
-        {lawfirmName && `  [${lawfirmName}]`}
+        <LawFirmAndLawyerDiv $isMain={isMain}>
+          {lawyerName && `${lawyerName} 변호사`}
+          {lawfirmName && `  [${lawfirmName}]`}
+        </LawFirmAndLawyerDiv>
       </InfoDiv>
       <TitleDiv>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleDiv>
-      <ContentDiv $isFirstColumn={!lawyerName && !lawfirmName}>
-        {mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}
-      </ContentDiv>
+      <ContentDiv>{mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}</ContentDiv>
       <ImageContainerDiv>
         <Image referrerPolicy='no-referrer' src={thumbnail} alt='thumbnail' />
         <Sympathy
@@ -103,7 +103,7 @@ const ContainerDiv = styled.div`
   width: 100%;
   grid-template-columns: auto 160px;
   align-items: center;
-  gap: 10px;
+  gap: ${({ $isMain }) => ($isMain ? '12px' : '0px')};
   padding: 24px 0;
   cursor: pointer;
   box-sizing: border-box;
@@ -115,12 +115,10 @@ const ContainerDiv = styled.div`
 `
 
 const InfoDiv = styled.div`
-  ${MAZE_FONT.BODY_LG_18B}
   display: flex;
   align-items: center;
   gap: 8px;
   grid-row: ${({ $isMain }) => ($isMain ? '2' : '1')};
-  color: ${MAZE_COLOR.MAIN_GREEN};
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -128,9 +126,18 @@ const InfoDiv = styled.div`
   -webkit-box-orient: vertical;
   grid-column: 1/3;
 
-  @media (max-width: 720px) {
-    font-size: 14px;
+  ${MEDIA_QUERY.mobile} {
     gap: 4px;
+  }
+`
+
+const LawFirmAndLawyerDiv = styled.div`
+  ${MAZE_FONT.BODY_LG_18B}
+  color: ${MAZE_COLOR.MAIN_GREEN};
+  line-height: ${({ $isMain }) => !$isMain && '100%'};
+
+  ${MEDIA_QUERY.mobile} {
+    font-size: 14px;
   }
 `
 
@@ -138,13 +145,14 @@ const ImageContainerDiv = styled.div`
   position: relative;
   grid-column: 2/3;
   grid-row: 1/4;
-  width: 100%;
-  height: 100%;
-  max-height: 160px;
+  width: 160px;
+  height: 160px;
 
   ${MEDIA_QUERY.mobile} {
     grid-row: 2/4;
-    max-height: 100px;
+    width: 100px;
+    height: 100px;
+    /* max-height: 100px; */
   }
 `
 
@@ -156,6 +164,7 @@ const Image = styled.img`
 
 const TitleDiv = styled.div`
   ${MAZE_FONT.BODY_LG_18B}
+  line-height: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -175,10 +184,11 @@ const ContentDiv = styled.div`
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
-  grid-row: ${({ $isMain }) => ($isMain ? '4/4' : '3/4')};
+  margin-top: 10px;
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.CAPTION_SM_12M}
     -webkit-line-clamp: 2;
+    margin-top: 0px;
   }
 `

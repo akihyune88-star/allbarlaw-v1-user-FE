@@ -117,7 +117,7 @@ const ToggleDiv = styled.div`
   position: ${({ $isOpen }) => ($isOpen ? 'block' : 'absolute')};
   left: 0;
   bottom: 0;
-  padding: 12px 0;
+  padding: 8.5px 0;
   color: ${MAZE_COLOR.WHITE};
   background: ${({ $isOpen }) => ($isOpen ? 'transparent' : 'linear-gradient(0deg, #86E983 -57.74%, #15BDC8 193.45%)')};
   cursor: pointer;
