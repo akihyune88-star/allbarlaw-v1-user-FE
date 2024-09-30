@@ -4,7 +4,7 @@ import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
 import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
 import { AiLoadingModal } from './Case'
 import { modalOpen, setHistory } from '../../Helpers'
-import { useMediaQuery } from '../../hooks'
+import { useMediaQuery, useParamValtio } from '../../hooks'
 import { useLocation } from 'react-router-dom'
 
 const BlogCard = ({
@@ -26,8 +26,11 @@ const BlogCard = ({
   const [popup, setPopup] = useState()
   const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
+  const { categoryId: curCateogoryId, categoryName: curCategoryName } = useParamValtio()
 
-  const isMain = pathname === ROUTES.MAIN
+  //* 메인 또는 검색 페이지와 리스트 페이지의 레이아웃이 다르기 때문에 이를 구분
+  const isMain = pathname === ROUTES.MAIN || pathname.includes(ROUTES.SEARCH)
+  const categoryIsAll = curCateogoryId === 0 && curCategoryName === '전체'
 
   const clickModalHandler = e => {
     e.stopPropagation()
@@ -60,9 +63,9 @@ const BlogCard = ({
   }, [popup])
 
   return (
-    <ContainerDiv $isMain={isMain} onClick={clickModalHandler}>
+    <ContainerDiv $isMain={isMain || categoryIsAll} onClick={clickModalHandler}>
       <InfoDiv>
-        {isMain && (
+        {(isMain || categoryIsAll) && (
           <CategoryTree
             category={categoryName}
             specificCategory={subcategoryName}
@@ -71,7 +74,7 @@ const BlogCard = ({
             }}
           />
         )}
-        <LawFirmAndLawyerDiv $isMain={isMain}>
+        <LawFirmAndLawyerDiv>
           {lawyerName && `${lawyerName} 변호사`}
           {lawfirmName && `  [${lawfirmName}]`}
         </LawFirmAndLawyerDiv>
@@ -103,7 +106,7 @@ const ContainerDiv = styled.div`
   width: 100%;
   grid-template-columns: auto 160px;
   align-items: center;
-  gap: ${({ $isMain }) => ($isMain ? '12px' : '0px 12px')};
+  gap: ${({ $isMain }) => ($isMain ? '10px' : '3px 10px')};
 
   padding: 24px 0;
   cursor: pointer;
@@ -119,7 +122,7 @@ const InfoDiv = styled.div`
   display: flex;
   align-items: center;
   gap: 8px;
-  grid-row: ${({ $isMain }) => ($isMain ? '2' : '1')};
+  grid-row: 1;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
@@ -135,7 +138,6 @@ const InfoDiv = styled.div`
 const LawFirmAndLawyerDiv = styled.div`
   ${MAZE_FONT.BODY_LG_18B}
   color: ${MAZE_COLOR.MAIN_GREEN};
-  line-height: ${({ $isMain }) => !$isMain && '100%'};
 
   ${MEDIA_QUERY.mobile} {
     font-size: 14px;
@@ -153,7 +155,6 @@ const ImageContainerDiv = styled.div`
     grid-row: 2/4;
     width: 100px;
     height: 100px;
-    /* max-height: 100px; */
   }
 `
 
@@ -171,7 +172,6 @@ const TitleDiv = styled.div`
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  grid-row: ${({ $isMain }) => ($isMain ? '3/4' : '2/3')};
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.BODY_SM_16B}
