@@ -52,6 +52,8 @@ const RecomendationCase = () => {
               aiContent={item.aiContent}
               id={item.id}
               clickLikeFn={() => setBlogLikeHandler(item.id, VALTIO.RECOMMAND_CASE)}
+              lawyerName={item.lawyerName}
+              lawfirmName={item.lawfirmName}
             />
             <SparatorDiv />
           </Fragment>

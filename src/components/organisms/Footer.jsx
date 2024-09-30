@@ -1,5 +1,5 @@
 //* react core
-import { useEffect, useState } from 'react'
+import { useRef } from 'react'
 
 //* external
 import styled from 'styled-components'
@@ -28,6 +28,7 @@ const ContainerDiv = styled.div`
   width: 100%;
   color: ${MAZE_COLOR.WHITE};
   background-color: #464646;
+  position: relative;
 `
 
 const InnerContainerDiv = styled.div`

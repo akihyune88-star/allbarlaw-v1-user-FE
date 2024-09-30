@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react'
 import styled from 'styled-components'
-import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../constants'
-import { HighlightSearchText, Sympathy } from '../atoms'
+import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../constants'
+import { CategoryTree, HighlightSearchText, Sympathy } from '../atoms'
 import { AiLoadingModal } from './Case'
 import { modalOpen, setHistory } from '../../Helpers'
 import { useMediaQuery } from '../../hooks'
+import { useLocation } from 'react-router-dom'
 
 const BlogCard = ({
   lawfirmName = '',
@@ -19,9 +20,14 @@ const BlogCard = ({
   searchValue = '',
   originalContentLength,
   clickLikeFn,
+  categoryName,
+  subcategoryName,
 }) => {
   const [popup, setPopup] = useState()
   const { isMobile } = useMediaQuery()
+  const { pathname } = useLocation()
+
+  const isMain = pathname === ROUTES.MAIN
 
   const clickModalHandler = e => {
     e.stopPropagation()
@@ -54,15 +60,24 @@ const BlogCard = ({
   }, [popup])
 
   return (
-    <ContainerDiv onClick={clickModalHandler}>
+    <ContainerDiv $isMain={isMain} onClick={clickModalHandler}>
       <InfoDiv>
-        {lawyerName && `${lawyerName} 변호사`}
-        {lawfirmName && `  [${lawfirmName}]`}
+        {isMain && (
+          <CategoryTree
+            category={categoryName}
+            specificCategory={subcategoryName}
+            style={{
+              marginBottom: isMobile ? '6px' : '5px',
+            }}
+          />
+        )}
+        <LawFirmAndLawyerDiv $isMain={isMain}>
+          {lawyerName && `${lawyerName} 변호사`}
+          {lawfirmName && `  [${lawfirmName}]`}
+        </LawFirmAndLawyerDiv>
       </InfoDiv>
       <TitleDiv>{mustHighlight ? HighlightSearchText(searchValue, title) : title}</TitleDiv>
-      <ContentDiv $isFirstColumn={!lawyerName && !lawfirmName}>
-        {mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}
-      </ContentDiv>
+      <ContentDiv>{mustHighlight ? HighlightSearchText(searchValue, aiContent) : aiContent}</ContentDiv>
       <ImageContainerDiv>
         <Image referrerPolicy='no-referrer' src={thumbnail} alt='thumbnail' />
         <Sympathy
@@ -88,36 +103,42 @@ const ContainerDiv = styled.div`
   width: 100%;
   grid-template-columns: auto 160px;
   align-items: center;
-  gap: 12px;
+  gap: ${({ $isMain }) => ($isMain ? '12px' : '0px 12px')};
+
   padding: 24px 0;
   cursor: pointer;
   box-sizing: border-box;
 
   ${MEDIA_QUERY.mobile} {
     grid-template-columns: auto 100px;
+    gap: 5px;
   }
 `
 
 const InfoDiv = styled.div`
-  ${MAZE_FONT.BODY_LG_18B}
   display: flex;
   align-items: center;
   gap: 8px;
-  grid-column: 1/2;
-  grid-row: 1;
-  color: ${MAZE_COLOR.MAIN_GREEN};
+  grid-row: ${({ $isMain }) => ($isMain ? '2' : '1')};
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
   -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
+  grid-column: 1/3;
 
-  @media (max-width: 720px) {
-    height: 20px;
-    font-size: 14px;
+  ${MEDIA_QUERY.mobile} {
     gap: 4px;
-    grid-column: 1/3;
-    grid-row: 1;
+  }
+`
+
+const LawFirmAndLawyerDiv = styled.div`
+  ${MAZE_FONT.BODY_LG_18B}
+  color: ${MAZE_COLOR.MAIN_GREEN};
+  line-height: ${({ $isMain }) => !$isMain && '100%'};
+
+  ${MEDIA_QUERY.mobile} {
+    font-size: 14px;
   }
 `
 
@@ -125,13 +146,14 @@ const ImageContainerDiv = styled.div`
   position: relative;
   grid-column: 2/3;
   grid-row: 1/4;
-  width: 100%;
-  height: 100%;
-  max-height: 160px;
+  width: 160px;
+  height: 160px;
 
   ${MEDIA_QUERY.mobile} {
     grid-row: 2/4;
-    max-height: 100px;
+    width: 100px;
+    height: 100px;
+    /* max-height: 100px; */
   }
 `
 
@@ -143,12 +165,15 @@ const Image = styled.img`
 
 const TitleDiv = styled.div`
   ${MAZE_FONT.BODY_LG_18B}
+  line-height: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
-  grid-row: 2/3 ${MEDIA_QUERY.mobile} {
+  grid-row: ${({ $isMain }) => ($isMain ? '3/4' : '2/3')};
+
+  ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.BODY_SM_16B}
   }
 `
@@ -158,12 +183,13 @@ const ContentDiv = styled.div`
   overflow: hidden;
   text-overflow: ellipsis;
   display: -webkit-box;
-  -webkit-line-clamp: ${({ $isFirstColumn }) => ($isFirstColumn ? 5 : 3)};
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
-  grid-row: 3/4;
+  margin-top: 10px;
 
   ${MEDIA_QUERY.mobile} {
     ${MAZE_FONT.CAPTION_SM_12M}
     -webkit-line-clamp: 2;
+    margin-top: 0px;
   }
 `

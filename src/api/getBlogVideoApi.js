@@ -33,6 +33,7 @@ export const getRecommendedVideoApi = async (subcategoryId = 0, isNextPage = fal
         endPage,
         aiCases,
         aiTags,
+        expand,
       } = data
       VALTIO.CASE_VIDEO.videoCases = videoCases
       VALTIO.CASE_VIDEO.totalCaseCount = videoCaseCount
@@ -42,6 +43,7 @@ export const getRecommendedVideoApi = async (subcategoryId = 0, isNextPage = fal
       VALTIO.CASE_VIDEO.endPage = endPage
       VALTIO.CASE_VIDEO.aiCases = aiCases
       VALTIO.CASE_VIDEO.aiTags = aiTags
+      VALTIO.CASE_VIDEO.expand = expand
 
       //* '전체'는 subcategoryId가 없음
       if (!!subcategoryId) {
@@ -52,7 +54,7 @@ export const getRecommendedVideoApi = async (subcategoryId = 0, isNextPage = fal
         const categories = JSON.parse(sessionStorage.getItem('categories'))
         VALTIO.CASE_VIDEO.categoryName = categories.find(category => category.id === categoryId).categoryName
       } else {
-        // VALTIO.CASE_VIDEO.subcategoryId = 0
+        VALTIO.CASE_VIDEO.subcategoryId = 0
         VALTIO.CASE_VIDEO.subcategoryName = ''
         VALTIO.CASE_VIDEO.categoryId = 0
         VALTIO.CASE_VIDEO.categoryName = '전체'
@@ -111,6 +113,7 @@ export const getBlogVideoApi = async (subcategoryId, sort, isNextPage = false) =
         videoCases,
         aiCases,
         aiTags,
+        expand,
       } = data
       VALTIO.CASE_VIDEO.videoCases = videoCases
       VALTIO.CASE_VIDEO.pickCases = pickCases
@@ -124,6 +127,7 @@ export const getBlogVideoApi = async (subcategoryId, sort, isNextPage = false) =
       VALTIO.CASE_VIDEO.categoryId = categoryId
       VALTIO.CASE_VIDEO.aiCases = aiCases
       VALTIO.CASE_VIDEO.aiTags = aiTags
+      VALTIO.CASE_VIDEO.expand = expand
 
       const categories = JSON.parse(sessionStorage.getItem('categories'))
       VALTIO.CASE_VIDEO.categoryName = categories.find(category => category.id === categoryId).categoryName
@@ -168,7 +172,7 @@ export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false) =>
       const newTags = new Set([...VALTIO.CASE_VIDEO.tags, ...tags])
       VALTIO.CASE_VIDEO.tags = [...newTags]
     } else {
-      const { sortedBy, videoCaseCount, nextCursor, nextCursorId, tags, videoCases, aiCases, aiTags } = data
+      const { sortedBy, videoCaseCount, nextCursor, nextCursorId, tags, videoCases, aiCases, aiTags, expand } = data
       VALTIO.CASE_VIDEO.videoCases = videoCases
       VALTIO.CASE_VIDEO.cursor = nextCursor
       VALTIO.CASE_VIDEO.cursorId = nextCursorId
@@ -181,6 +185,7 @@ export const getAllBlogVideoApi = async (sort = 'latest', isNextPage = false) =>
       VALTIO.CASE_VIDEO.categoryName = '전체'
       VALTIO.CASE_VIDEO.aiCases = aiCases
       VALTIO.CASE_VIDEO.aiTags = aiTags
+      VALTIO.CASE_VIDEO.expand = expand
     }
     return { isSuccess: true, message: 'success' }
   } catch (error) {

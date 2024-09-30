@@ -24,9 +24,9 @@ const SubCategoryDetail = () => {
     }
 
     if (pathname === ROUTES.CASE_LIST) {
-      subcategoryId > 0 ? getRecommendedBlogApi(subcategoryId) : getRecommendedBlogApi()
+      getRecommendedBlogApi(state || subcategoryId)
     } else if (pathname === ROUTES.CASE_VIDEO) {
-      subcategoryId > 0 ? getRecommendedVideoApi(subcategoryId) : getRecommendedVideoApi()
+      getRecommendedVideoApi(state || subcategoryId)
     }
   }
 

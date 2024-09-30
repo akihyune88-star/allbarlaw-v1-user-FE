@@ -17,9 +17,9 @@ const getInitApi = async () => {
     VALTIO.RECOMMAND_CASE.legalCases = legalCases
     VALTIO.RECOMMAND_CASE.videoCases = videoCases
 
-    VALTIO.CASE_LIST.subcategoryId = categories[0].subcategories[0].id
+    VALTIO.CASE_LIST.subcategoryId = 0
     VALTIO.CASE_LIST.subcategoryName = ''
-    VALTIO.CASE_LIST.categoryId = categories[0].id
+    VALTIO.CASE_LIST.categoryId = 0
     VALTIO.CASE_LIST.categoryName = '전체'
 
     sessionStorage.setItem('categories', JSON.stringify(categories))

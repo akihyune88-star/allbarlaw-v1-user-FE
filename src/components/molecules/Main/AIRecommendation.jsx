@@ -1,61 +1,112 @@
-import { styled } from 'styled-components'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY, ROUTES } from '../../../constants'
 import { ChevronExpand } from '../../../assets/icons'
 import { useMediaQuery, useParamValtio } from '../../../hooks'
 import AICaseTag from './AICaseTag'
 import { useLocation } from 'react-router-dom'
-import { useEffect } from 'react'
+import styled, { keyframes, css } from 'styled-components'
+import { VALTIO } from '../../../constants/valtio'
 
-const AIRecommendation = ({ onOpenChange, isOpen }) => {
+const AIRecommendation = () => {
+  const { expand } = useParamValtio()
   const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
-  const { subcategoryId } = useParamValtio()
 
   const isBlog = pathname === ROUTES.CASE_LIST
   const iconSize = isMobile ? 20 : 30
 
-  const toggleOpen = () => {
-    onOpenChange(prev => !prev)
-  }
+  const toggleSlide = () => {
+    const expandKey = isBlog ? 'CASE_LIST' : 'CASE_VIDEO'
 
-  useEffect(() => {
-    onOpenChange(false)
-  }, [subcategoryId])
+    if (expand) {
+      // 애니메이션 시간이 지나면 DOM에서 제거
+      setTimeout(() => {
+        VALTIO[expandKey].expand = false
+      }, 200)
+    } else {
+      VALTIO[expandKey].expand = true
+    }
+  }
 
   return (
     <>
-      {isOpen ? (
-        <SlideUpContainerDiv $isOpen={isOpen} $isBlog={isBlog}>
-          <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
+      {expand ? (
+        <SlideUpContainerDiv $isOpen={expand} $isBlog={isBlog}>
+          <ToggleDiv onClick={toggleSlide} $isOpen={expand}>
             <div>AI 추천 닫기</div>
-            <ChevronExpand
-              width={iconSize}
-              height={iconSize}
-              style={{
-                transition: 'transform 0.3s ease',
-                transform: 'rotate(180deg)',
-              }}
-            />
+            <StyledChevron>
+              <ChevronExpand
+                width={iconSize}
+                height={iconSize}
+                style={{
+                  transition: 'transform 0.3s ease',
+                  transform: 'rotate(180deg)',
+                }}
+              />
+            </StyledChevron>
           </ToggleDiv>
           <SeparatorDiv />
           <AICaseTag />
         </SlideUpContainerDiv>
       ) : (
-        <ToggleDiv onClick={toggleOpen} $isOpen={isOpen}>
+        <ToggleDiv onClick={toggleSlide} $isOpen={expand}>
           <div>{isMobile ? 'AI 추천 열기' : 'AI 추천으로 맞춤형 스토리를 살펴보세요!'}</div>
-          <ChevronExpand
-            width={iconSize}
-            height={iconSize}
-            style={{
-              transition: 'transform 0.3s ease',
-              transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-            }}
-          />
+          <StyledChevron>
+            <ChevronExpand
+              width={iconSize}
+              height={iconSize}
+              style={{
+                transition: 'transform 0.3s ease',
+                transform: expand ? 'rotate(180deg)' : 'rotate(0deg)',
+              }}
+            />
+          </StyledChevron>
         </ToggleDiv>
       )}
     </>
   )
 }
+
+const slideIn = keyframes`
+  0% {
+    transform: translateY(20%); 
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1; 
+  }
+`
+
+const slideUp = keyframes`
+  0% {
+    transform: translateY(10%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+`
+
+const slideDown = keyframes`
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(1%); 
+    opacity: 0; 
+  }
+`
+
+const bounceAnimation = keyframes`
+  0%, 100% {
+    transform: translateY(5px); 
+  }
+  50% {
+    transform: translateY(-3px); 
+  }
+`
 
 const ToggleDiv = styled.div`
   ${MAZE_FONT.HEADING_SM_20M}
@@ -66,14 +117,14 @@ const ToggleDiv = styled.div`
   position: ${({ $isOpen }) => ($isOpen ? 'block' : 'absolute')};
   left: 0;
   bottom: 0;
-  padding: 12px 0;
+  padding: 8.5px 0;
   color: ${MAZE_COLOR.WHITE};
   background: ${({ $isOpen }) => ($isOpen ? 'transparent' : 'linear-gradient(0deg, #86E983 -57.74%, #15BDC8 193.45%)')};
   cursor: pointer;
   border-top-right-radius: 32px;
   border-top-left-radius: 32px;
   gap: 10px;
-  transition: bottom 0.5s ease;
+  animation: ${slideIn} 0.5s ease-out forwards;
 
   ${MEDIA_QUERY.mobile} {
     font-size: 12px;
@@ -108,11 +159,24 @@ const SlideUpContainerDiv = styled.div`
   border-top-left-radius: 32px;
   box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.2);
 
+  ${({ $isOpen }) =>
+    $isOpen
+      ? css`
+          animation: ${slideUp} 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        `
+      : css`
+          animation: ${slideDown} 0.3s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+        `}
   ${MEDIA_QUERY.mobile} {
     padding-bottom: 0px;
     border-top-right-radius: 18px;
     border-top-left-radius: 18px;
   }
+`
+
+const StyledChevron = styled.div`
+  display: inline-block;
+  animation: ${bounceAnimation} 1s ease-in-out infinite;
 `
 
 export default AIRecommendation
