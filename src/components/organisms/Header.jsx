@@ -86,7 +86,7 @@ export default Header
 
 const BorderBottomDiv = styled.div`
   position: fixed;
-  z-index: 50;
+  z-index: 91;
   width: 100%;
   border-bottom: 1px solid ${MAZE_COLOR.GREY100};
 
