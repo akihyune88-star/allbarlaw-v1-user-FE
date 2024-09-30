@@ -103,7 +103,8 @@ const ContainerDiv = styled.div`
   width: 100%;
   grid-template-columns: auto 160px;
   align-items: center;
-  gap: ${({ $isMain }) => ($isMain ? '12px' : '0px')};
+  gap: ${({ $isMain }) => ($isMain ? '12px' : '0px 12px')};
+
   padding: 24px 0;
   cursor: pointer;
   box-sizing: border-box;
