@@ -5,6 +5,7 @@ import AICaseTag from './AICaseTag'
 import { useLocation } from 'react-router-dom'
 import styled, { keyframes, css } from 'styled-components'
 import { VALTIO } from '../../../constants/valtio'
+import { useEffect } from 'react'
 
 const AIRecommendation = () => {
   const { expand } = useParamValtio()
@@ -13,10 +14,9 @@ const AIRecommendation = () => {
 
   const isBlog = pathname === ROUTES.CASE_LIST
   const iconSize = isMobile ? 20 : 30
+  const expandKey = isBlog ? 'CASE_LIST' : 'CASE_VIDEO'
 
   const toggleSlide = () => {
-    const expandKey = isBlog ? 'CASE_LIST' : 'CASE_VIDEO'
-
     if (expand) {
       // 애니메이션 시간이 지나면 DOM에서 제거
       setTimeout(() => {
@@ -26,6 +26,29 @@ const AIRecommendation = () => {
       VALTIO[expandKey].expand = true
     }
   }
+
+  let scrolling
+
+  const scrollHandler = () => {
+    if (!!scrolling) {
+      VALTIO[expandKey].expand = false
+    }
+
+    //* 일정시간(250ms) 뒤에 스크롤 동작 멈춤을 감지
+    clearTimeout(scrolling)
+
+    scrolling = setTimeout(() => {
+      scrolling = undefined
+    }, 250)
+  }
+
+  useEffect(() => {
+    document.addEventListener('scroll', scrollHandler)
+
+    return () => {
+      document.removeEventListener('scroll', scrollHandler)
+    }
+  }, [pathname])
 
   return (
     <>

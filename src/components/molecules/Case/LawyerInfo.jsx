@@ -17,7 +17,7 @@ const LawyerInfo = ({ lawfirmName, lawyerContact, lawyerEmail, lawyerName }) => 
   const contactInfo = [
     { id: 1, svg: LocationIcon, content: lawfirmName },
     { id: 2, svg: EmailIcon, content: lawyerEmail },
-    { id: 3, svg: PhoneIcon, content: sanitizePhoneNumber(lawyerContact), isPhone: true }, // 전화번호 처리
+    { id: 3, svg: PhoneIcon, content: sanitizePhoneNumber(lawyerContact), isPhone: true },
   ]
 
   return (
