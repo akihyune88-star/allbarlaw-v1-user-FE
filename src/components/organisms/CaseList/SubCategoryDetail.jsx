@@ -114,7 +114,7 @@ const CountAndTitleDiv = styled.div`
     border-bottom: 1px solid ${MAZE_COLOR.BLACK};
 
     position: sticky;
-    top: 162px;
+    top: 159px;
     z-index: 1;
     background-color: ${MAZE_COLOR.WHITE};
   }
