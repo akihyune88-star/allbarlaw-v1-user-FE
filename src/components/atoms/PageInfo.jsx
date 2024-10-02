@@ -50,13 +50,13 @@ const ContainerDiv = styled.div`
   padding-top: 60px;
   position: relative;
   position: ${({ $isSticky }) => ($isSticky ? 'sticky' : 'relative')};
-  top: ${({ $isSticky }) => ($isSticky ? '60px' : 'unset')};
+  top: ${({ $isSticky }) => ($isSticky ? '31px' : 'unset')};
   transition: top 0.3s ease;
 
   ${MEDIA_QUERY.mobile} {
     height: ${({ $isOpen, $isBlog, $isSticky }) =>
       $isOpen ? ($isBlog ? '520px' : '660px') : $isSticky ? '50px' : '257px'};
-    top: ${({ $isSticky }) => ($isSticky ? '55px' : 'unset')};
+    top: ${({ $isSticky }) => ($isSticky ? '25px' : 'unset')};
     padding-top: 110px;
   }
 `

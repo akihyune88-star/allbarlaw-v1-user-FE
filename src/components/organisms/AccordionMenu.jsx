@@ -56,8 +56,7 @@ const AccordionWrapperDiv = styled.div`
   padding: 32px;
   justify-self: flex-end;
   position: sticky;
-  /* top: 64px; */
-  top: 180px;
+  top: 118px;
 
   align-self: flex-start;
 `
