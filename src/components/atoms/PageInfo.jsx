@@ -39,6 +39,7 @@ const PageInfo = ({ imageUrl, titleText, descText, style }) => {
 }
 
 const ContainerDiv = styled.div`
+  z-index: 10;
   width: 100%;
   height: ${({ $isOpen, $isBlog, $isSticky }) =>
     $isOpen ? ($isBlog ? '550px' : '580px') : $isSticky ? '60px' : '404px'};
