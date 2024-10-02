@@ -23,7 +23,7 @@ const AIRecommendation = ({ isSticky }) => {
         VALTIO[expandKey].expand = false
       }, 200)
     } else {
-      window.scrollTo(0, 0)
+      // window.scrollTo(0, 0)
       VALTIO[expandKey].expand = true
     }
   }
