@@ -48,7 +48,6 @@ const ContainerDiv = styled.div`
   background-image: url(${({ $imageUrl }) => $imageUrl});
   background-size: cover;
   padding-top: 60px;
-  position: relative;
   position: ${({ $isSticky }) => ($isSticky ? 'sticky' : 'relative')};
   top: ${({ $isSticky }) => ($isSticky ? '31px' : 'unset')};
   transition: top 0.3s ease;
