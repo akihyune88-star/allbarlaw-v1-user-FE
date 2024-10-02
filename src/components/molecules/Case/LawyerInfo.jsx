@@ -30,7 +30,11 @@ const LawyerInfo = ({ lawfirmName, lawyerContact, lawyerEmail, lawyerName }) => 
               <div style={{ display: 'flex', gap: 8 }} key={item.id}>
                 <item.svg style={{ width: isMobile ? 18 : 24, height: isMobile ? 18 : 24 }} />
                 {item.isPhone ? (
-                  <ContactInfoP as='a' href={`tel:${item.content}`}>
+                  <ContactInfoP
+                    as='a'
+                    href={`tel:${item.content}`}
+                    style={{ color: 'inherit', textDecoration: 'none' }}
+                  >
                     {item.content}
                   </ContactInfoP>
                 ) : (
@@ -80,11 +84,6 @@ const ContactInfoP = styled.p`
 
   ${MEDIA_QUERY.mobile} {
     font-size: 12px;
-  }
-
-  a {
-    color: inherit;
-    text-decoration: none; /* 밑줄 제거 */
   }
 `
 
