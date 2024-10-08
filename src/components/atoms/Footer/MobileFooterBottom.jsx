@@ -16,7 +16,7 @@ const FooterBottomMobile = () => {
           marginBottom: '40px',
         }}
       >
-        컨텐츠 및 제휴 문의 : allbarlaw@gmail.com
+        컨텐츠 및 제휴 문의 : allbarlaw@allbarlaw.com
       </div>
       <div
         style={{

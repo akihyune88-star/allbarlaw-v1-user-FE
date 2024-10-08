@@ -12,7 +12,7 @@ const CompanyInfoBox = () => {
   return (
     <ContainerDiv>
       <IconWrapperDiv>
-        <CompanyNameP>(주)올바로</CompanyNameP>
+        <CompanyNameP>올바로</CompanyNameP>
       </IconWrapperDiv>
       <CompanyInfoP>당신의 법률문제</CompanyInfoP>
     </ContainerDiv>
