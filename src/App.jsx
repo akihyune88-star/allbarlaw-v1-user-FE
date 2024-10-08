@@ -11,10 +11,12 @@ import { ROUTES } from './constants'
 import { BlogDetail, CaseList, CaseVideo, Main, Search, Intro } from './pages'
 import { ScrollToTop } from './components/atoms'
 import Modals from './components/atoms/Modal'
+import RouteChangeTracker from './RouteChangeTracker'
 
 function App() {
   return (
     <BrowserRouter>
+      <RouteChangeTracker />
       <GlobalStyle />
       <ScrollToTop />
       <Modals />
