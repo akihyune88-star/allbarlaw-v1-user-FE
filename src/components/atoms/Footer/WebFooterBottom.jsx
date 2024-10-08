@@ -9,7 +9,7 @@ const FooterBottomWeb = () => {
   return (
     <div>
       <div style={{ ...MAZE_FONT.BODY_SM_16M, color: MAZE_COLOR.WHITE, marginBottom: '25px' }}>
-        사업자등록번호 : 495-35-01382 | 대표이사 : 이현이 | 컨텐츠 및 제휴 문의 : allbarlaw@gmail.com
+        사업자등록번호 : 495-35-01382 | 대표이사 : 이현이 | 컨텐츠 및 제휴 문의 : allbarlaw@allbarlaw.com
       </div>
       <div
         style={{
