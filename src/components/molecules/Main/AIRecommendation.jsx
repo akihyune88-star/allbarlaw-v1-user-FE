@@ -5,27 +5,51 @@ import AICaseTag from './AICaseTag'
 import { useLocation } from 'react-router-dom'
 import styled, { keyframes, css } from 'styled-components'
 import { VALTIO } from '../../../constants/valtio'
+import { useEffect } from 'react'
 
-const AIRecommendation = () => {
+const AIRecommendation = ({ isSticky }) => {
   const { expand } = useParamValtio()
   const { isMobile } = useMediaQuery()
   const { pathname } = useLocation()
 
   const isBlog = pathname === ROUTES.CASE_LIST
   const iconSize = isMobile ? 20 : 30
+  const expandKey = isBlog ? 'CASE_LIST' : 'CASE_VIDEO'
 
   const toggleSlide = () => {
-    const expandKey = isBlog ? 'CASE_LIST' : 'CASE_VIDEO'
-
     if (expand) {
       // 애니메이션 시간이 지나면 DOM에서 제거
       setTimeout(() => {
         VALTIO[expandKey].expand = false
       }, 200)
     } else {
+      // window.scrollTo(0, 0)
       VALTIO[expandKey].expand = true
     }
   }
+
+  let scrolling
+
+  const scrollHandler = () => {
+    if (!!scrolling) {
+      VALTIO[expandKey].expand = false
+    }
+
+    //* 일정시간(250ms) 뒤에 스크롤 동작 멈춤을 감지
+    clearTimeout(scrolling)
+
+    scrolling = setTimeout(() => {
+      scrolling = undefined
+    }, 250)
+  }
+
+  useEffect(() => {
+    document.addEventListener('scroll', scrollHandler)
+
+    return () => {
+      document.removeEventListener('scroll', scrollHandler)
+    }
+  }, [pathname])
 
   return (
     <>
@@ -48,7 +72,7 @@ const AIRecommendation = () => {
           <AICaseTag />
         </SlideUpContainerDiv>
       ) : (
-        <ToggleDiv onClick={toggleSlide} $isOpen={expand}>
+        <ToggleDiv onClick={toggleSlide} $isOpen={expand} $isSticky={isSticky}>
           <div>{isMobile ? 'AI 추천 열기' : 'AI 추천으로 맞춤형 스토리를 살펴보세요!'}</div>
           <StyledChevron>
             <ChevronExpand
@@ -114,7 +138,7 @@ const ToggleDiv = styled.div`
   display: flex;
   justify-content: center;
   align-items: center;
-  position: ${({ $isOpen }) => ($isOpen ? 'block' : 'absolute')};
+  position: ${({ $isOpen, $isSticky }) => ($isOpen ? 'block' : $isSticky ? 'sticky' : 'absolute')};
   left: 0;
   bottom: 0;
   padding: 8.5px 0;

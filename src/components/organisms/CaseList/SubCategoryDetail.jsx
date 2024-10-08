@@ -71,7 +71,7 @@ const StickerDiv = styled.div`
   display: flex;
   justify-content: space-between;
   align-items: center;
-  top: 64px;
+  top: 118px;
   background-color: ${MAZE_COLOR.WHITE};
   z-index: 2;
   border-bottom: 1px solid ${MAZE_COLOR.BLACK};
@@ -79,7 +79,7 @@ const StickerDiv = styled.div`
   padding-bottom: 24px;
 
   ${MEDIA_QUERY.mobile} {
-    top: 113px;
+    top: 155px;
     padding: 0px;
     border: none;
   }
@@ -114,7 +114,7 @@ const CountAndTitleDiv = styled.div`
     border-bottom: 1px solid ${MAZE_COLOR.BLACK};
 
     position: sticky;
-    top: 162px;
+    top: 203px;
     z-index: 1;
     background-color: ${MAZE_COLOR.WHITE};
   }

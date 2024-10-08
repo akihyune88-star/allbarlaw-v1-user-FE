@@ -1,7 +1,4 @@
-//* external
 import { styled } from 'styled-components'
-
-//* internal
 import { EmailIcon, LocationIcon, PhoneIcon } from '../../../assets/icons'
 import { MAZE_COLOR, MAZE_FONT, MEDIA_QUERY } from '../../../constants'
 import { useMediaQuery } from '../../../hooks'
@@ -9,10 +6,18 @@ import { useMediaQuery } from '../../../hooks'
 const LawyerInfo = ({ lawfirmName, lawyerContact, lawyerEmail, lawyerName }) => {
   const { isMobile } = useMediaQuery()
 
+  // undefined가 포함된 전화번호 및 불필요한 하이픈 제거 함수
+  const sanitizePhoneNumber = number => {
+    if (!number) return ''
+    return number
+      .replace(/undefined/g, '') // 'undefined' 문자열 제거
+      .replace(/-+$/g, '') // 불필요한 하이픈이 끝에 붙는 경우 제거
+  }
+
   const contactInfo = [
     { id: 1, svg: LocationIcon, content: lawfirmName },
     { id: 2, svg: EmailIcon, content: lawyerEmail },
-    { id: 3, svg: PhoneIcon, content: lawyerContact },
+    { id: 3, svg: PhoneIcon, content: sanitizePhoneNumber(lawyerContact), isPhone: true },
   ]
 
   return (
@@ -24,7 +29,17 @@ const LawyerInfo = ({ lawfirmName, lawyerContact, lawyerEmail, lawyerName }) => 
             item.content && (
               <div style={{ display: 'flex', gap: 8 }} key={item.id}>
                 <item.svg style={{ width: isMobile ? 18 : 24, height: isMobile ? 18 : 24 }} />
-                <ContactInfoP>{item.content}</ContactInfoP>
+                {item.isPhone ? (
+                  <ContactInfoP
+                    as='a'
+                    href={`tel:${item.content}`}
+                    style={{ color: 'inherit', textDecoration: 'none' }}
+                  >
+                    {item.content}
+                  </ContactInfoP>
+                ) : (
+                  <ContactInfoP>{item.content}</ContactInfoP>
+                )}
               </div>
             )
         )}

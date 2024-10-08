@@ -192,19 +192,24 @@ const StyledMarkdown = styled(ReactMarkdown)`
   line-height: 200%;
 
   h1 {
-    font-size: ${({ $fontSize }) => 24 + $fontSize}px;
+    font-size: ${({ $fontSize }) => 19 + $fontSize}px;
   }
   h2 {
-    font-size: ${({ $fontSize }) => 22 + $fontSize}px;
+    font-size: ${({ $fontSize }) => 18 + $fontSize}px;
+    background-color: #08ac0412;
+    padding: 10.5px 0 10.5px 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    border-radius: 12px;
   }
   h3 {
-    font-size: ${({ $fontSize }) => 20 + $fontSize}px;
+    font-size: ${({ $fontSize }) => 17 + $fontSize}px;
   }
   h4 {
-    font-size: ${({ $fontSize }) => 18 + $fontSize}px;
+    font-size: ${({ $fontSize }) => 16 + $fontSize}px;
   }
   h5 {
-    font-size: ${({ $fontSize }) => 16 + $fontSize}px;
+    font-size: ${({ $fontSize }) => 15 + $fontSize}px;
   }
   h6 {
     font-size: ${({ $fontSize }) => 14 + $fontSize}px;
@@ -212,14 +217,28 @@ const StyledMarkdown = styled(ReactMarkdown)`
   p,
   li {
     font-size: ${({ $fontSize }) => 14 + $fontSize}px;
+    margin-bottom: 12px;
+
+    :last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  li::marker {
+    color: ${MAZE_COLOR.MAIN_GREEN};
   }
 
   ul,
   ol {
     padding-left: 20px;
-    margin: 16px 0;
     /* list-style-position: inside; */
     list-style-type: disc;
+
+    margin-bottom: 35px;
+
+    :last-child {
+      margin-bottom: 0;
+    }
   }
 
   ol {
@@ -231,19 +250,21 @@ const StyledMarkdown = styled(ReactMarkdown)`
     padding: 0 24px;
 
     h1 {
-      font-size: ${({ $fontSize }) => 20 + $fontSize}px;
+      font-size: ${({ $fontSize }) => 15 + $fontSize}px;
     }
     h2 {
-      font-size: ${({ $fontSize }) => 18 + $fontSize}px;
+      font-size: ${({ $fontSize }) => 14 + $fontSize}px;
+      padding: 8px 0px 8px 20px;
+      margin-bottom: 8px;
     }
     h3 {
-      font-size: ${({ $fontSize }) => 16 + $fontSize}px;
+      font-size: ${({ $fontSize }) => 13 + $fontSize}px;
     }
     h4 {
-      font-size: ${({ $fontSize }) => 14 + $fontSize}px;
+      font-size: ${({ $fontSize }) => 12 + $fontSize}px;
     }
     h5 {
-      font-size: ${({ $fontSize }) => 12 + $fontSize}px;
+      font-size: ${({ $fontSize }) => 11 + $fontSize}px;
     }
     h6 {
       font-size: ${({ $fontSize }) => 10 + $fontSize}px;
@@ -251,6 +272,15 @@ const StyledMarkdown = styled(ReactMarkdown)`
     p,
     li {
       font-size: ${({ $fontSize }) => 12 + $fontSize}px;
+    }
+
+    ul,
+    ol {
+      margin-bottom: 20px;
+
+      :last-child {
+        margin-bottom: 0;
+      }
     }
   }
 `
